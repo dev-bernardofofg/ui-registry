@@ -1,17 +1,45 @@
 import { useEffect, useState } from "react";
 
-import { NEUTRAL_PRESET } from "../gallery-theme.constant";
+import { THEME_STORAGE_KEYS } from "../gallery-theme.constant";
+import type { IThemePreset } from "../types/gallery.interface";
+import {
+  applyStoredTheme,
+  readAppliedTheme,
+  saveThemeChoice,
+} from "../utils/gallery-theme.util";
 
 export function useGalleryTheme() {
-  const [preset, setPreset] = useState(NEUTRAL_PRESET);
-  const [isDark, setIsDark] = useState(
-    () => window.matchMedia("(prefers-color-scheme: dark)").matches,
-  );
+  const [theme, setTheme] = useState(readAppliedTheme);
+
+  // Ao voltar, o navegador pode devolver a página congelada, com o tema de antes.
+  useEffect(() => {
+    const syncTheme = () => {
+      applyStoredTheme(THEME_STORAGE_KEYS);
+      setTheme(readAppliedTheme());
+    };
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) syncTheme();
+    };
+    window.addEventListener("pageshow", handlePageShow);
+    window.addEventListener("storage", syncTheme);
+    return () => {
+      window.removeEventListener("pageshow", handlePageShow);
+      window.removeEventListener("storage", syncTheme);
+    };
+  }, []);
+
+  const changePreset = (preset: IThemePreset) => {
+    document.documentElement.dataset.preset = preset.id;
+    saveThemeChoice("preset", preset.id);
+    setTheme(readAppliedTheme());
+  };
 
   // A classe vai no <html> porque a lista do Select abre em portal, fora da página.
-  useEffect(() => {
+  const changeDark = (isDark: boolean) => {
     document.documentElement.classList.toggle("dark", isDark);
-  }, [isDark]);
+    saveThemeChoice("mode", isDark ? "dark" : "light");
+    setTheme(readAppliedTheme());
+  };
 
-  return { preset, setPreset, isDark, setIsDark };
+  return { ...theme, changePreset, changeDark };
 }

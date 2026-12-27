@@ -1,4 +1,7 @@
-import type { IThemePreset } from "./types/gallery.interface";
+import type {
+  IThemePreset,
+  IThemeStorageKeys,
+} from "./types/gallery.interface";
 
 // input e ring são mais fortes que o padrão do shadcn: borda e foco precisam de contraste 3:1.
 // O foco do shadcn usa ring com 50% de opacidade: no tema claro, o tom tem de ser bem escuro.
@@ -141,3 +144,8 @@ export const WARM_PRESET: IThemePreset = {
 };
 
 export const THEME_PRESETS = [NEUTRAL_PRESET, COLD_PRESET, WARM_PRESET];
+
+export const THEME_STORAGE_KEYS: IThemeStorageKeys = {
+  preset: "ui-registry:preset",
+  mode: "ui-registry:mode",
+};

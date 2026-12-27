@@ -1,4 +1,8 @@
-import { REGISTRY_SOURCE, SHADCN_CLI } from "@/constants/registry.constant";
+import {
+  GALLERY_URL,
+  REGISTRY_SOURCE,
+  SHADCN_CLI,
+} from "@/constants/registry.constant";
 import type { IRegistryItem } from "@/types/registry.interface";
 
 import { CATEGORY_LABELS, TARGET_LABELS } from "./gallery.constant";
@@ -6,7 +10,9 @@ import type {
   IGalleryCategory,
   IGalleryItem,
   IGalleryItemInput,
+  IPackageChanges,
 } from "./types/gallery.interface";
+import { toItemPath } from "./utils/gallery-location.util";
 
 const toItemReference = (item: IRegistryItem) =>
   `${REGISTRY_SOURCE}/${item.name}#v${item.meta.version}`;
@@ -21,17 +27,45 @@ const toInstalledPath = (target: string) => {
   return target;
 };
 
-const withOwnDependencies = ({ item, registryItems }: IGalleryItemInput) => [
+const toDryRunCommand = (item: IRegistryItem) =>
+  `npx ${SHADCN_CLI} add ${toItemReference(item)} --dry-run`;
+
+const toCategoryLabel = (id: string) => CATEGORY_LABELS[id] || id;
+
+const withOwnDependencies = (
+  item: IRegistryItem,
+  registryItems: IRegistryItem[],
+) => [
   item,
   ...registryItems.filter((candidate) =>
     item.registryDependencies?.includes(toItemReference(candidate)),
   ),
 ];
 
-function toAgentInstruction(input: IGalleryItemInput) {
-  const { item, pageUrl } = input;
-  const installedFiles = withOwnDependencies(input).flatMap(({ name, files }) =>
-    files.map((file) => `   - ${toInstalledPath(file.target)} (${name})`),
+function toPackageChanges(
+  item: IRegistryItem,
+  registryItems: IRegistryItem[],
+): IPackageChanges {
+  const items = withOwnDependencies(item, registryItems);
+  const dependencies = items.flatMap((entry) => entry.dependencies || []);
+  const officialItems = items
+    .flatMap((entry) => entry.registryDependencies || [])
+    .filter((dependency) => !dependency.startsWith(`${REGISTRY_SOURCE}/`));
+
+  return {
+    dependencies: [...new Set(dependencies)],
+    officialItems: [...new Set(officialItems)],
+    setup: item.meta.setup || "",
+  };
+}
+
+function toAgentInstruction(
+  item: IRegistryItem,
+  registryItems: IRegistryItem[],
+) {
+  const installedFiles = withOwnDependencies(item, registryItems).flatMap(
+    ({ name, files }) =>
+      files.map((file) => `   - ${toInstalledPath(file.target)} (${name})`),
   );
   const commands = [toInstallCommand(item)];
   if (item.meta.setup) commands.push(item.meta.setup);
@@ -56,40 +90,40 @@ ${installedFiles.join("\n")}
 5. Rode o \`tsc\` do projeto.
 6. Props e regras de uso: npx ${SHADCN_CLI} view ${toItemReference(item)}
 
-Preview e código: ${pageUrl}#${item.name}`;
+Preview e código: ${GALLERY_URL}${toItemPath(item.name)}`;
 }
 
-function toGalleryItem(input: IGalleryItemInput): IGalleryItem {
-  const { item, sources, demos } = input;
-  const demo = demos[`/src/demos/${item.name}.demo.tsx`];
-  if (!demo) throw new Error(`Falta a demo de ${item.name}.`);
-
+export function toGalleryItem({
+  item,
+  registryItems,
+  sourceFiles,
+  Demo,
+}: IGalleryItemInput): IGalleryItem {
+  const [categoryId = ""] = item.categories;
   return {
     name: item.name,
     description: item.description,
     version: item.meta.version,
+    categoryLabel: toCategoryLabel(categoryId),
     command: toInstallCommand(item),
-    instruction: toAgentInstruction(input),
-    files: item.files.map((file) => ({
-      name: file.path.slice(file.path.lastIndexOf("/") + 1),
-      content: sources[`/${file.path}`] || "",
-    })),
-    Demo: demo.Demo,
+    dryRunCommand: toDryRunCommand(item),
+    instruction: toAgentInstruction(item, registryItems),
+    packageChanges: toPackageChanges(item, registryItems),
+    sourceFiles,
+    Demo,
   };
 }
 
-export function toGalleryCategories(
-  inputs: IGalleryItemInput[],
-): IGalleryCategory[] {
+export function toGalleryCategories(items: IRegistryItem[]) {
   const categories = new Map<string, IGalleryCategory>();
-  for (const input of inputs) {
-    const [id = ""] = input.item.categories;
+  for (const { name, description, categories: ids } of items) {
+    const [id = ""] = ids;
     const category = categories.get(id) || {
       id,
-      label: CATEGORY_LABELS[id] || id,
+      label: toCategoryLabel(id),
       items: [],
     };
-    category.items.push(toGalleryItem(input));
+    category.items.push({ name, description });
     categories.set(id, category);
   }
   return [...categories.values()];

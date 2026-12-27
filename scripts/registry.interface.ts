@@ -27,3 +27,11 @@ export interface IReleaseStepResult {
   name: string;
   error: string;
 }
+
+export interface IHtmlPage {
+  fileName: string;
+  title: string;
+  description: string;
+  // O que aparece sem JavaScript.
+  content: string;
+}

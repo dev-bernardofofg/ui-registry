@@ -17,20 +17,46 @@ export interface ISourceFile {
   content: string;
 }
 
-export interface IGalleryItem {
+export interface IThemeStorageKeys {
+  preset: string;
+  mode: string;
+}
+
+export interface IGalleryTheme {
+  preset: IThemePreset;
+  isDark: boolean;
+}
+
+export interface IGalleryCard {
   name: string;
   description: string;
-  version: string;
-  command: string;
-  instruction: string;
-  files: ISourceFile[];
-  Demo: ComponentType;
 }
 
 export interface IGalleryCategory {
   id: string;
   label: string;
-  items: IGalleryItem[];
+  items: IGalleryCard[];
+}
+
+export interface IPackageChanges {
+  dependencies: string[];
+  // Componentes do shadcn que a CLI instala junto e que trazem dependências próprias.
+  officialItems: string[];
+  setup: string;
+}
+
+export interface IGalleryItem {
+  name: string;
+  description: string;
+  version: string;
+  categoryLabel: string;
+  command: string;
+  dryRunCommand: string;
+  instruction: string;
+  packageChanges: IPackageChanges;
+  // null: o código não carregou.
+  sourceFiles: Promise<ISourceFile[] | null>;
+  Demo: ComponentType;
 }
 
 export interface IDemoModule {
@@ -40,17 +66,32 @@ export interface IDemoModule {
 export interface IGalleryItemInput {
   item: IRegistryItem;
   registryItems: IRegistryItem[];
-  pageUrl: string;
-  sources: Record<string, string>;
-  demos: Record<string, IDemoModule>;
+  sourceFiles: Promise<ISourceFile[] | null>;
+  Demo: ComponentType;
+}
+
+export interface IGalleryAppProps {
+  pathname: string;
+}
+
+export interface IGalleryLayoutProps {
+  children: ReactNode;
 }
 
 export interface IGalleryItemProps {
+  name: string;
+}
+
+export interface IGalleryCardProps {
+  card: IGalleryCard;
+}
+
+export interface IPackageChangesProps {
   item: IGalleryItem;
 }
 
-export interface IGalleryNavProps {
-  categories: IGalleryCategory[];
+export interface ISourceFilesProps {
+  sourceFiles: IGalleryItem["sourceFiles"];
 }
 
 export interface IThemeControlsProps {

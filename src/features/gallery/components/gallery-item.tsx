@@ -1,33 +1,35 @@
+import { Suspense, useState } from "react";
+
 import { Badge } from "@/components/ui/badge";
+import { INDEX_PATH } from "@/constants/registry.constant";
 
 import type { IGalleryItemProps } from "../types/gallery.interface";
+import { readGalleryItem } from "../utils/gallery-catalog.util";
 import { CopyButton } from "./copy-button";
 import { InlineCodeText } from "./inline-code-text";
+import { PackageChanges } from "./package-changes";
+import { SourceFiles } from "./source-files";
 import { TextBlock } from "./text-block";
 
-export function GalleryItem({ item }: IGalleryItemProps) {
+export function GalleryItem({ name }: IGalleryItemProps) {
+  const [item] = useState(() => readGalleryItem(name));
   const { Demo } = item;
 
   return (
-    <article
-      id={item.name}
-      aria-labelledby={`${item.name}-title`}
-      className="flex min-w-0 flex-col gap-5 border-t pt-6"
-    >
-      <header className="flex flex-col gap-3">
+    <article className="flex min-w-0 flex-col gap-10">
+      <header className="flex flex-col items-start gap-3">
+        <a
+          href={INDEX_PATH}
+          className="rounded-sm text-sm underline underline-offset-4"
+        >
+          Todos os itens
+        </a>
         <div className="flex flex-wrap items-center gap-2">
-          <h3
-            id={`${item.name}-title`}
-            className="font-mono text-lg font-semibold"
-          >
-            <a
-              href={`#${item.name}`}
-              className="rounded-sm underline-offset-4 hover:underline"
-            >
-              {item.name}
-            </a>
-          </h3>
+          <h1 className="font-mono text-2xl font-semibold tracking-tight">
+            {item.name}
+          </h1>
           <Badge variant="outline">v{item.version}</Badge>
+          <Badge variant="secondary">{item.categoryLabel}</Badge>
         </div>
         <p className="max-w-prose text-sm leading-relaxed">
           <InlineCodeText text={item.description} />
@@ -35,26 +37,31 @@ export function GalleryItem({ item }: IGalleryItemProps) {
         <CopyButton
           text={item.instruction}
           label="Copiar instrução para o agente"
-          context={`sobre ${item.name}`}
           variant="default"
         />
       </header>
 
-      <section aria-label={`Preview de ${item.name}`}>
-        <Demo />
+      <section aria-labelledby="preview" className="flex flex-col gap-3">
+        <h2 id="preview" className="text-lg font-semibold tracking-tight">
+          Preview
+        </h2>
+        <Suspense
+          fallback={
+            <p role="status" className="text-sm text-muted-foreground">
+              Carregando preview...
+            </p>
+          }
+        >
+          <Demo />
+        </Suspense>
       </section>
 
-      <section
-        aria-label={`Instalação de ${item.name}`}
-        className="flex flex-col gap-2"
-      >
+      <section aria-labelledby="comando" className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h4 className="text-sm font-medium">Comando (Bash)</h4>
-          <CopyButton
-            text={item.command}
-            label="Copiar comando"
-            context={`de ${item.name}`}
-          />
+          <h2 id="comando" className="text-lg font-semibold tracking-tight">
+            Comando (Bash)
+          </h2>
+          <CopyButton text={item.command} label="Copiar comando" />
         </div>
         <TextBlock
           text={item.command}
@@ -63,11 +70,12 @@ export function GalleryItem({ item }: IGalleryItemProps) {
         />
       </section>
 
-      <section
-        aria-label={`Código de ${item.name}`}
-        className="flex flex-col gap-2"
-      >
-        <h4 className="text-sm font-medium">Texto e código</h4>
+      <PackageChanges item={item} />
+
+      <section aria-labelledby="codigo" className="flex flex-col gap-2">
+        <h2 id="codigo" className="text-lg font-semibold tracking-tight">
+          Texto e código
+        </h2>
         <details>
           <summary className="w-fit cursor-pointer rounded-sm py-1 text-sm">
             Instrução para o agente
@@ -80,21 +88,15 @@ export function GalleryItem({ item }: IGalleryItemProps) {
             />
           </div>
         </details>
-        {item.files.map((file) => (
-          <details key={file.name}>
-            <summary className="w-fit cursor-pointer rounded-sm py-1 font-mono text-sm break-all">
-              {file.name}
-            </summary>
-            <div className="mt-2 flex flex-col items-start gap-2 [&>pre]:w-full">
-              <CopyButton
-                text={file.content}
-                label="Copiar código"
-                context={`de ${file.name}`}
-              />
-              <TextBlock text={file.content} label={`Código de ${file.name}`} />
-            </div>
-          </details>
-        ))}
+        <Suspense
+          fallback={
+            <p role="status" className="text-sm text-muted-foreground">
+              Carregando código...
+            </p>
+          }
+        >
+          <SourceFiles sourceFiles={item.sourceFiles} />
+        </Suspense>
       </section>
     </article>
   );

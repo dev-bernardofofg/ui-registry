@@ -1,4 +1,5 @@
 import { REGISTRY_SOURCE } from "../src/constants/registry.constant.ts";
+import type { IHtmlPage } from "./registry.interface.ts";
 
 export const DEMOS_DIRECTORY = "src/demos";
 export const DESCRIPTION_PREFIX = "Usar quando ";
@@ -38,3 +39,17 @@ export const LOCAL_REGISTRY_DIRECTORY = "r";
 export const LOCAL_REGISTRY_PATH = `../${LOCAL_REGISTRY_DIRECTORY}`;
 export const NO_ANSWERS = "n\n".repeat(100);
 export const COMMAND_OUTPUT_TAIL = 2500;
+
+export const INDEX_FILE = "index.html";
+export const NOT_FOUND_FILE = "404.html";
+export const HEAD_MARKER = "<!--gallery:head-->";
+export const BODY_MARKER = "<!--gallery:body-->";
+export const GALLERY_DESCRIPTION =
+  "Galeria do ui-registry: veja cada item, copie o comando ou a instrução para o agente.";
+export const NOT_FOUND_PAGE: IHtmlPage = {
+  fileName: NOT_FOUND_FILE,
+  title: "Página não encontrada | ui-registry",
+  description: "Este endereço não existe na galeria do ui-registry.",
+  content:
+    '<h1>Página não encontrada</h1><p><a href="/">Todos os itens</a></p>',
+};
