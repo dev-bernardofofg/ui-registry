@@ -1,8 +1,9 @@
 import type { IGalleryCardProps } from "../types/gallery.interface";
 import { toItemPath } from "../utils/gallery-location.util";
+import { toCardDescription } from "../utils/gallery-search.util";
 import { InlineCodeText } from "./inline-code-text";
 
-export function GalleryCard({ card }: IGalleryCardProps) {
+export function GalleryCard({ card, search }: IGalleryCardProps) {
   return (
     <li className="relative flex min-w-0 flex-col gap-2 rounded-lg border bg-card p-4 text-card-foreground hover:border-input">
       <h3 className="font-mono font-semibold">
@@ -15,7 +16,7 @@ export function GalleryCard({ card }: IGalleryCardProps) {
         </a>
       </h3>
       <p className="text-sm leading-relaxed text-muted-foreground">
-        <InlineCodeText text={card.description} />
+        <InlineCodeText text={toCardDescription(card, search)} />
       </p>
     </li>
   );

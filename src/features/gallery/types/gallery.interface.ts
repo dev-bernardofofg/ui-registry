@@ -1,4 +1,4 @@
-import type { ComponentType, ReactNode } from "react";
+import type { ComponentType, ReactNode, RefObject } from "react";
 
 import type { IRegistryItem } from "@/types/registry.interface";
 
@@ -36,6 +36,11 @@ export interface IGalleryCategory {
   id: string;
   label: string;
   items: IGalleryCard[];
+}
+
+export interface IGalleryFilters {
+  search: string;
+  categoryId: string;
 }
 
 export interface IPackageChanges {
@@ -84,6 +89,14 @@ export interface IGalleryItemProps {
 
 export interface IGalleryCardProps {
   card: IGalleryCard;
+  search: string;
+}
+
+export interface IGalleryFiltersProps {
+  filters: IGalleryFilters;
+  categories: IGalleryCategory[];
+  searchRef: RefObject<HTMLInputElement | null>;
+  onChange: (filters: IGalleryFilters) => void;
 }
 
 export interface IPackageChangesProps {

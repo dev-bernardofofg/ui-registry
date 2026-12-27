@@ -17,3 +17,10 @@ export const COPY_STATUS_MESSAGES = {
   copied: "Copiado",
   failed: "Não foi possível copiar. Selecione o texto e copie à mão.",
 } as const;
+
+export const FILTER_PARAMS = {
+  search: "busca",
+  category: "categoria",
+} as const;
+// Valor do botão "Todas": o ToggleGroup do Radix usa "" para "nada marcado".
+export const ALL_CATEGORIES = "todas";
