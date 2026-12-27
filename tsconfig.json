@@ -23,6 +23,9 @@
       "@/components/form/form-select-field*": [
         "./registry/form-select-field/form-select-field*"
       ],
+      "@/components/form/form-textarea-field*": [
+        "./registry/form-textarea-field/form-textarea-field*"
+      ],
       "@/components/form/form-currency-field*": [
         "./registry/form-currency-field/form-currency-field*"
       ],

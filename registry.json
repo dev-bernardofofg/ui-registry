@@ -109,6 +109,33 @@
       }
     },
     {
+      "name": "form-textarea-field",
+      "type": "registry:component",
+      "title": "Form Textarea Field",
+      "description": "Usar quando o formulário pedir texto longo, com mais de uma linha: observação, descrição, mensagem, endereço completo. Textarea para React Hook Form + zod 4 (shadcn Radix), com label, descrição, erro e aria prontos. Não tem contador nem formatação de texto. Texto em uma linha: `form-text-field`. Uso: `<FormTextareaField control={form.control} name=\"notes\" label=\"Observações\" />`. Instale no Bash com `yes n |` antes do comando add: sem isso, a CLI pode parar numa pergunta e não instalar.",
+      "dependencies": ["react-hook-form@^7.55.0"],
+      "registryDependencies": ["field", "textarea"],
+      "files": [
+        {
+          "path": "registry/form-textarea-field/form-textarea-field.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-textarea-field.tsx"
+        },
+        {
+          "path": "registry/form-textarea-field/form-textarea-field.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-textarea-field.interface.ts"
+        }
+      ],
+      "docs": "**Uso:** `<FormTextareaField control={form.control} name=\"notes\" label=\"Observações\" />`, importado de `<components>/form/form-textarea-field`.\n\n**Props:** `control`, `name` e `label` obrigatórias; `description`, `rows`, `disabled` e demais props do `Textarea` opcionais.\n\n**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Dê `defaultValues` a todo campo. `name` só aceita campo string. Limite de tamanho vai no schema, com `.max(500, \"Use até 500 caracteres\")`: `maxLength` corta o texto colado sem avisar.",
+      "categories": ["form"],
+      "meta": {
+        "version": "0.3.0",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+        "setup": "npm install zod@^4 @hookform/resolvers"
+      }
+    },
+    {
       "name": "format-br",
       "type": "registry:lib",
       "title": "Format BR",

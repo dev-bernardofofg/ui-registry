@@ -11,12 +11,13 @@ Galeria: https://ui-registry-ten.vercel.app. O índice tem busca e filtro por ca
 | Texto digitado em uma linha: nome, e-mail, senha, busca, telefone, URL | `form-text-field` |
 | O mesmo, com máscara a cada tecla: CPF, CNPJ, telefone | `form-text-field` com `mask`, mais `format-br` |
 | Valor em reais digitado pela pessoa | `form-currency-field` |
+| Texto longo, com mais de uma linha | `form-textarea-field` |
 | Escolha de uma opção em lista fechada | `form-select-field` |
 | Exibir moeda, data, CPF, CNPJ ou telefone no formato brasileiro | `format-br` |
 | Validar CPF, CNPJ (numérico ou alfanumérico), telefone com DDD ou data ISO | `format-br` |
 | Tirar a máscara de documento ou telefone antes de enviar | `format-br` |
 | Formulário novo, com máscara, validação e formatação já ligadas | `form-example` |
-| Textarea, data, arquivo, checkbox, múltipla escolha, busca na lista ou máscara durante a digitação | Não existe aqui: veja a regra 8 |
+| Data, número que não é dinheiro, arquivo, checkbox, múltipla escolha ou busca na lista | Não existe aqui: veja a regra 8 |
 
 ## Regras
 
@@ -53,6 +54,7 @@ O comando da tabela instala só aquele item. `< <(yes n)` faz o mesmo que `yes n
 | `form-text-field` | `control`, `name`, `label` (obrigatórias); `description`, `type` (`text`, `email`, `password`, `search`, `tel`, `url`), `mask`, `disabled` e demais props do `Input` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.3.0 --yes < <(yes n)` | `<FormTextField control={form.control} name="email" label="E-mail" type="email" />` |
 | `form-select-field` | `control`, `name`, `label`, `options` (obrigatórias; cada opção é `{ label, value, disabled? }`); `description`, `placeholder`, `disabled`, `className` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-select-field#v0.3.0 --yes < <(yes n)` | `<FormSelectField control={form.control} name="state" label="Estado" placeholder="Selecione" options={[{ label: "Pernambuco", value: "PE" }]} />` |
 | `form-currency-field` | `control`, `name`, `label` (obrigatórias); `description`, `disabled` e demais props do `Input`. Instala também o `format-br` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-currency-field#v0.3.0 --yes < <(yes n)` | `<FormCurrencyField control={form.control} name="price" label="Preço" />` |
+| `form-textarea-field` | `control`, `name`, `label` (obrigatórias); `description`, `rows`, `disabled` e demais props do `Textarea` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-textarea-field#v0.3.0 --yes < <(yes n)` | `<FormTextareaField control={form.control} name="notes" label="Observações" />` |
 | `format-br` | `formatCurrency`, `formatDate`, `formatCpf`, `formatCnpj`, `formatPhone`; `isValidDate`, `isValidCpf`, `isValidCnpj`, `isValidPhone`; `maskCpf`, `maskCnpj`, `maskDocument`, `maskPhone`; `normalizeDocument`, `normalizePhone` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/format-br#v0.3.0 --yes < <(yes n)` | `formatCpf("11144477735")` |
 | `form-example` | `onSubmit`, que recebe os dados validados e sem máscara e devolve uma Promise. Instala `form-text-field`, `form-select-field`, `format-br`, o zod e os resolvers | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-example#v0.3.0 --yes < <(yes n)` | `<FormExample onSubmit={saveCustomer} />` |
 
