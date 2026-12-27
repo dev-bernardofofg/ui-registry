@@ -7,7 +7,7 @@
       "name": "form-text-field",
       "type": "registry:component",
       "title": "Form Text Field",
-      "description": "Campo de texto ligado ao React Hook Form via Controller, com label, descrição e erro do Field do shadcn (Radix).",
+      "description": "Campo de texto de uma linha para formulário com React Hook Form + zod 4 (shadcn Radix). Use para string digitada: nome, e-mail, senha, busca, telefone, URL. Já inclui label, descrição, erro e aria. Não serve para textarea, data, arquivo ou checkbox. Uso: `<FormTextField control={form.control} name=\"email\" label=\"E-mail\" type=\"email\" />`. Instale no Bash com `yes n |` antes do comando add: sem isso, a CLI pode parar numa pergunta e não instalar.",
       "dependencies": ["react-hook-form@^7.55.0"],
       "registryDependencies": ["field", "input"],
       "files": [
@@ -22,15 +22,17 @@
           "target": "@components/form/form-text-field.interface.ts"
         }
       ],
-      "docs": "Validação com zod 4: npm install zod@^4 @hookform/resolvers. Todo campo precisa de defaultValues no useForm.",
+      "docs": "**Uso:** `<FormTextField control={form.control} name=\"email\" label=\"E-mail\" type=\"email\" />`, importado de `<components>/form/form-text-field`.\n\n**Props:** `control`, `name` e `label` obrigatórias; `description`, `type` (text, email, password, search, tel, url), `disabled` e demais props do `Input` opcionais.\n\n**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Dê `defaultValues` a todo campo. `name` só aceita campo string. Para número, use `z.string().transform(Number)`, não `z.coerce`.",
       "categories": ["form"],
-      "meta": { "version": "0.1.0" }
+      "meta": {
+        "version": "0.1.0"
+      }
     },
     {
       "name": "form-select-field",
       "type": "registry:component",
       "title": "Form Select Field",
-      "description": "Select do shadcn (Radix) ligado ao React Hook Form via Controller, com label, descrição e erro do Field. O valor do campo é sempre string.",
+      "description": "Select de escolha única para formulário com React Hook Form + zod 4 (shadcn Radix). Use para lista fechada de opções com valor string. Já inclui label, descrição, erro e aria. Não serve para múltipla escolha nem busca na lista. Uso: `<FormSelectField control={form.control} name=\"state\" label=\"Estado\" options={[{ label: \"Pernambuco\", value: \"PE\" }]} />`. Instale no Bash com `yes n |` antes do comando add: sem isso, a CLI pode parar numa pergunta e não instalar.",
       "dependencies": ["react-hook-form@^7.55.0"],
       "registryDependencies": ["field", "select"],
       "files": [
@@ -45,9 +47,11 @@
           "target": "@components/form/form-select-field.interface.ts"
         }
       ],
-      "docs": "Validação com zod 4: npm install zod@^4 @hookform/resolvers. Use \"\" em defaultValues para mostrar o placeholder.",
+      "docs": "**Uso:** `<FormSelectField control={form.control} name=\"state\" label=\"Estado\" placeholder=\"Selecione\" options={[{ label: \"Pernambuco\", value: \"PE\" }]} />`, importado de `<components>/form/form-select-field`.\n\n**Props:** `control`, `name`, `label` e `options` (`{ label, value, disabled? }[]`) obrigatórias; `description`, `placeholder` e `disabled` opcionais.\n\n**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `\"\"` em `defaultValues` para mostrar o placeholder. Nenhuma opção pode ter `value` vazio. `name` só aceita campo string.",
       "categories": ["form"],
-      "meta": { "version": "0.1.0" }
+      "meta": {
+        "version": "0.1.0"
+      }
     }
   ]
 }
