@@ -36,6 +36,7 @@ export function FormSelectField<
   description,
   placeholder,
   disabled,
+  className,
 }: IFormSelectFieldProps<TFieldValues, TName, TTransformedValues>) {
   const triggerId = useId();
   const descriptionId = `${triggerId}-description`;
@@ -72,6 +73,7 @@ export function FormSelectField<
                 ref={field.ref}
                 onBlur={handleBlur}
                 id={triggerId}
+                className={className}
                 aria-invalid={fieldState.invalid}
                 aria-describedby={describedBy.join(" ") || undefined}
               >

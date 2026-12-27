@@ -43,6 +43,7 @@ export const SELECT_FIELD_DEFAULTS = {
   empty: "",
   filled: "PE",
   described: "",
+  tall: "",
   invalid: "",
   disabled: "PB",
 };

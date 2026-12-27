@@ -46,6 +46,16 @@ export function Demo() {
           options={STATE_OPTIONS}
         />
       </DemoState>
+      <DemoState title="Mais alto, com className">
+        <FormSelectField
+          control={control}
+          name="tall"
+          label="Estado da filial"
+          placeholder="Selecione"
+          options={STATE_OPTIONS}
+          className="data-[size=default]:h-11"
+        />
+      </DemoState>
       <DemoState title="Com erro">
         <FormSelectField
           control={control}

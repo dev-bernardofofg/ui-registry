@@ -21,4 +21,6 @@ export interface IFormSelectFieldProps<
   description?: ReactNode;
   placeholder?: string;
   disabled?: boolean;
+  // Vai no SelectTrigger. Altura pede "data-[size=default]:h-10": "h-10" sozinho não muda nada.
+  className?: string;
 }

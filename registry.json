@@ -59,7 +59,7 @@
           "target": "@components/form/form-select-field.interface.ts"
         }
       ],
-      "docs": "**Uso:** `<FormSelectField control={form.control} name=\"state\" label=\"Estado\" placeholder=\"Selecione\" options={[{ label: \"Pernambuco\", value: \"PE\" }]} />`, importado de `<components>/form/form-select-field`.\n\n**Props:** `control`, `name`, `label` e `options` (`{ label, value, disabled? }[]`) obrigatórias; `description`, `placeholder` e `disabled` opcionais.\n\n**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `\"\"` em `defaultValues` para mostrar o placeholder. Nenhuma opção pode ter `value` vazio. `name` só aceita campo string.",
+      "docs": "**Uso:** `<FormSelectField control={form.control} name=\"state\" label=\"Estado\" placeholder=\"Selecione\" options={[{ label: \"Pernambuco\", value: \"PE\" }]} />`, importado de `<components>/form/form-select-field`.\n\n**Props:** `control`, `name`, `label` e `options` (`{ label, value, disabled? }[]`) obrigatórias; `description`, `placeholder`, `disabled` e `className` (vai no `SelectTrigger`) opcionais.\n\n**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `\"\"` em `defaultValues` para mostrar o placeholder. Nenhuma opção pode ter `value` vazio. `name` só aceita campo string. Para mudar a altura, use `className=\"data-[size=default]:h-10\"`: `h-10` sozinho não muda nada, porque o `SelectTrigger` define a altura por `data-size`.",
       "categories": ["form"],
       "meta": {
         "version": "0.3.0",
