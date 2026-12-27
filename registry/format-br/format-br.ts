@@ -7,10 +7,12 @@ import {
   CHECK_DIGITS_LENGTH,
   CNPJ_PATTERN,
   CNPJ_WEIGHT_CYCLE,
+  COUNTRY_PREFIX_PATTERN,
   CPF_PATTERN,
   CPF_WEIGHT_CYCLE,
   CURRENCY_FORMATTER,
   DEFAULT_TIME_ZONE,
+  DOCUMENT_LABEL_PATTERN,
   DOCUMENT_MASK_PATTERN,
   ISO_DATE_PATTERN,
   ISO_INSTANT_PATTERN,
@@ -66,13 +68,16 @@ function hasValidCheckDigits(document: string, weightCycle: number) {
 }
 
 export function normalizeDocument(value: string) {
-  return value.replace(DOCUMENT_MASK_PATTERN, "").toUpperCase();
+  return value
+    .replace(DOCUMENT_LABEL_PATTERN, "")
+    .replace(DOCUMENT_MASK_PATTERN, "")
+    .toUpperCase();
 }
 
 export function normalizePhone(value: string) {
-  return value
-    .replace(PHONE_MASK_PATTERN, "")
-    .replace(PHONE_COUNTRY_CODE_PATTERN, "");
+  const phone = value.replace(PHONE_MASK_PATTERN, "");
+  if (!COUNTRY_PREFIX_PATTERN.test(value)) return phone;
+  return phone.replace(PHONE_COUNTRY_CODE_PATTERN, "");
 }
 
 // O Intl separa "R$" do número com espaço inquebrável (U+00A0), não com espaço comum.

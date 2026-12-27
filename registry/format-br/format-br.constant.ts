@@ -15,6 +15,8 @@ export const ISO_INSTANT_PATTERN =
   /^(\d{4}-\d{2}-\d{2})T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$/;
 
 export const DOCUMENT_MASK_PATTERN = /[.\-/\s]/g;
+// Rótulo colado junto. Sem espaço ou dois-pontos depois, "CPF" pode ser o começo de um CNPJ com letras.
+export const DOCUMENT_LABEL_PATTERN = /^\s*(?:CPF|CNPJ)[\s:]+/i;
 export const CPF_PATTERN = /^(\d{3})(\d{3})(\d{3})(\d{2})$/;
 // CNPJ alfanumérico, emitido desde 31/07/2026: 12 posições de 0-9 ou A-Z e 2 dígitos verificadores.
 export const CNPJ_PATTERN =
@@ -33,6 +35,10 @@ export const ASCII_ZERO = 48;
 // O "+" fica: sem ele, +51 987 654 321, do Peru, viraria um celular do DDD 51.
 export const PHONE_MASK_PATTERN = /[().\-\s]/g;
 export const PHONE_COUNTRY_CODE_PATTERN = /^\+?55(?=\d{10,11}$)/;
+// O 55 só é país com "+", sem parênteses ou antes de outro DDD entre parênteses.
+// Sem isto, um dígito a mais em (55) 99321-1234 ou (51) 92282-3174 daria outro telefone válido.
+export const COUNTRY_PREFIX_PATTERN =
+  /^\s*(?:\(?\+|55(?!\))|\(55\)\s*\(\d{2}\))/;
 export const MOBILE_PATTERN = /^([1-9]{2})(9\d{4})(\d{4})$/;
 export const LANDLINE_PATTERN = /^([1-9]{2})([2-5]\d{3})(\d{4})$/;
 export const AREA_CODE_LENGTH = 2;

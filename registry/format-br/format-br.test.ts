@@ -146,7 +146,7 @@ describe("CPF", () => {
     expect(formatCpf(value)).toBe("");
   });
 
-  it.each(["111444777", "111444777351", "CPF 11144477735"])(
+  it.each(["111444777", "111444777351", "RG 11144477735"])(
     "devolve %j sem mudança",
     (value) => {
       expect(formatCpf(value)).toBe(value);
@@ -275,6 +275,47 @@ describe("telefone de outro país", () => {
   it("mantém o código do país ao tirar a máscara", () => {
     expect(normalizePhone("+51 987 654 321")).toBe("+51987654321");
   });
+});
+
+describe("código do Brasil", () => {
+  it.each([
+    "+55 81 98765-4321",
+    "+(55) 81 98765-4321",
+    "(+55) 81 98765-4321",
+    "5581987654321",
+    "55 (81) 98765-4321",
+    "(55) (81) 98765-4321",
+    "(55)(81) 98765-4321",
+  ])("sai de %s", (value) => {
+    expect(normalizePhone(value)).toBe("81987654321");
+    expect(isValidPhone(value)).toBe(true);
+    expect(formatPhone(value)).toBe("(81) 98765-4321");
+  });
+
+  it("fica quando é o DDD", () => {
+    expect(normalizePhone("(55) 99321-1234")).toBe("55993211234");
+    expect(isValidPhone("(55) 99321-1234")).toBe(true);
+  });
+});
+
+describe("rótulo do documento", () => {
+  it.each(["CPF 621.106.781-00", "cpf: 62110678100", "CPF:621.106.781-00"])(
+    "sai de %j",
+    (value) => {
+      expect(normalizeDocument(value)).toBe("62110678100");
+      expect(isValidCpf(value)).toBe(true);
+      expect(isValidCnpj(value)).toBe(false);
+    },
+  );
+
+  // CNPJ válido que começa por "CPF".
+  it.each(["CPF62110678100", "CP.F62.110/6781-00"])(
+    "não muda %s, que é CNPJ",
+    (value) => {
+      expect(normalizeDocument(value)).toBe("CPF62110678100");
+      expect(isValidCnpj(value)).toBe(true);
+    },
+  );
 });
 
 describe("normalização", () => {

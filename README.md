@@ -66,8 +66,9 @@ O comando da tabela instala só aquele item. `< <(yes n)` faz o mesmo que `yes n
 - CNPJ pode ter letras desde 31/07/2026, conforme a [Receita Federal](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/julho/receita-federal-gera-o-primeiro-cnpj-em-formato-alfanumerico). Guarde como texto e não filtre só dígitos.
 - `formatDate` aceita data ISO (`2026-03-10`) ou instante com `Z` ou deslocamento. O fuso padrão é `America/Sao_Paulo`, igual no servidor e no navegador. Instante sem deslocamento é inválido, porque o dia mudaria de máquina para máquina.
 - Data pura que a API manda como meia-noite UTC (`1990-05-20T00:00:00.000Z`) pede `formatDate(value, "UTC")`. No fuso padrão, sai o dia anterior: 19/05/1990.
-- Telefone com código de outro país (`+51 987 654 321`) é inválido e volta sem mudança.
+- Telefone com código de outro país (`+51 987 654 321`) é inválido e volta sem mudança. `(55)` é DDD, a não ser antes de outro DDD entre parênteses: `(55) (81) 98765-4321` vale, e `(55) 81 98765-4321` é inválido, porque pode ser um número do DDD 55 com dígito a mais.
 - `formatCurrency` recebe reais, não centavos, e usa espaço inquebrável (U+00A0) depois de `R$`.
+- Rótulo `CPF` ou `CNPJ` no começo do documento, seguido de espaço ou dois-pontos, é ignorado. Colado sem separador, fica: um CNPJ com letras pode começar por `CPF`.
 - A validação confere dígitos e formato. Ela não prova que o documento ou o telefone existe.
 
 ### `form-example`
