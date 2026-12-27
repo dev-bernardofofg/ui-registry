@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-select-field v0.1.0
+// ui-registry: form-select-field v0.2.0
 import { type FocusEvent, useId } from "react";
 import {
   Controller,
