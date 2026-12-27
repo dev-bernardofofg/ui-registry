@@ -1,0 +1,114 @@
+import {
+  formatCnpj,
+  formatCpf,
+  formatDate,
+  formatPhone,
+  isValidCnpj,
+  isValidCpf,
+  isValidDate,
+  isValidPhone,
+} from "@/lib/format-br";
+
+import type { IFormatGroup } from "./demo.interface";
+import { toCurrencyRow, toTextRows } from "./demo.mapper";
+
+export const TEXT_FIELD_DEFAULTS = {
+  empty: "",
+  filled: "Ana Souza",
+  described: "",
+  password: "",
+  invalid: "ana@",
+  disabled: "ana@example.com",
+};
+
+export const TEXT_FIELD_ERRORS = {
+  invalid: { type: "manual", message: "Informe um e-mail válido" },
+};
+
+export const STATE_OPTIONS = [
+  { label: "Bahia", value: "BA" },
+  { label: "Paraíba", value: "PB" },
+  { label: "Pernambuco", value: "PE" },
+  { label: "Sergipe (indisponível)", value: "SE", disabled: true },
+];
+
+export const SELECT_FIELD_DEFAULTS = {
+  empty: "",
+  filled: "PE",
+  described: "",
+  invalid: "",
+  disabled: "PB",
+};
+
+export const SELECT_FIELD_ERRORS = {
+  invalid: { type: "manual", message: "Escolha o estado" },
+};
+
+export const FORMAT_GROUPS: IFormatGroup[] = [
+  {
+    title: "Moeda",
+    usage: "formatCurrency",
+    rows: [
+      toCurrencyRow("Valor", 1234567.89),
+      toCurrencyRow("Negativo", -12.5),
+      toCurrencyRow("Arredonda", 1.005),
+      toCurrencyRow("Não é número", Number.NaN),
+    ],
+  },
+  {
+    title: "Data",
+    usage: "formatDate, isValidDate",
+    rows: toTextRows({
+      format: formatDate,
+      validate: isValidDate,
+      valuesByDescription: {
+        "Data sem hora": "2026-03-10",
+        "Instante em UTC, dia de São Paulo": "2026-03-10T02:00:00Z",
+        "Dia que não existe": "2026-02-30",
+        Vazio: "",
+      },
+    }),
+  },
+  {
+    title: "CPF",
+    usage: "formatCpf, isValidCpf",
+    rows: toTextRows({
+      format: formatCpf,
+      validate: isValidCpf,
+      valuesByDescription: {
+        Válido: "11144477735",
+        "Dígito errado": "11144477700",
+        Incompleto: "111444",
+        Vazio: "",
+      },
+    }),
+  },
+  {
+    title: "CNPJ",
+    usage: "formatCnpj, isValidCnpj",
+    rows: toTextRows({
+      format: formatCnpj,
+      validate: isValidCnpj,
+      valuesByDescription: {
+        Numérico: "12345678000195",
+        Alfanumérico: "12abc34501de35",
+        "Dígito errado": "12ABC34501DE34",
+        Vazio: "",
+      },
+    }),
+  },
+  {
+    title: "Telefone",
+    usage: "formatPhone, isValidPhone",
+    rows: toTextRows({
+      format: formatPhone,
+      validate: isValidPhone,
+      valuesByDescription: {
+        Celular: "81900001234",
+        "Fixo com +55": "+558130000000",
+        "Sem DDD": "900001234",
+        Vazio: "",
+      },
+    }),
+  },
+];
