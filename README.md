@@ -155,16 +155,17 @@ Não coloque `owner/repo` no campo `registries` do `components.json`: a CLI reje
 
 ## Manter este repo
 
-Para criar um item: código em `registry/<item>/`, entrada em `registry.json` (`description` começa com "Usar quando", `categories`, `meta.version` e `meta.requirements`), demo em `src/demos/<item>.demo.tsx` e linha nas tabelas deste README. A página do item, o cartão no índice e a busca saem do `registry.json`. Nota de adaptação na instrução copiada é opcional: `ADAPTATION_NOTES`, em `src/features/gallery/gallery.constant.ts`.
+Para criar um item: código em `registry/<item>/`, entrada em `registry.json` (`description` começa com "Usar quando", `categories`, `meta.version` e `meta.requirements`), demo em `src/demos/<item>.demo.tsx`, alias em `paths` do `tsconfig.json` e linha nas tabelas deste README. Sem o alias, o `tsc` e o build falham, e o `npm run check` não avisa. A página do item, o cartão no índice e a busca saem do `registry.json`. Nota de adaptação na instrução copiada é opcional: `ADAPTATION_NOTES`, em `src/features/gallery/gallery.constant.ts`.
 
 Para publicar uma versão nova dos itens:
 
 1. Troque a versão em `package.json`, `registry.json`, na linha `// ui-registry:` dos arquivos e nos comandos deste README. `npm run check` aponta o que faltou.
 2. Faça o commit. O próximo passo recusa mudança sem commit, porque a tag não a levaria.
 3. Rode `npm run release -- v0.3.0`, com a tag nova. O script não cria nem envia a tag. Ele valida git, versão, demos, `registry validate`, `tsc`, testes, build e a instalação de cada item em projeto `new-york` vazio, com lib ES2020 e ES2023.
-4. Crie a tag, envie e leve o branch `release` para o commit da tag. A Vercel publica a galeria a partir dele.
-5. Confira a publicação, como no passo 5 da lista abaixo.
-6. Instale `form-example` pela tag publicada em um projeto vazio. Antes da tag, o script só consegue testar por JSON local.
+4. Crie a tag e envie.
+5. Instale `form-example` e `form-currency-field` pela tag, em um projeto vazio, e rode o `tsc`. Antes da tag, o script só consegue testar por JSON local. Se falhar, corrija em uma versão nova: tag publicada não se move.
+6. Só então leve o branch `release` para o commit da tag. A Vercel publica a galeria a partir dele.
+7. Confira a publicação, como no passo 5 da lista abaixo.
 
 Para publicar só a galeria, sem tag nova:
 
@@ -180,4 +181,5 @@ Vercel: `vercel.json` desliga o deploy da `main`. O branch de produção não po
 
 - Atualização de um item cujo código mudou entre duas tags.
 - Next.js.
-- Publicação automática pelo branch `release`. O único deploy até aqui foi manual, pela CLI da Vercel.
+- Teclado do iPhone em aparelho físico, na máscara e na moeda.
+- Firefox, Safari e leitor de tela.
