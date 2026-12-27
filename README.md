@@ -12,6 +12,7 @@ Galeria: https://ui-registry-ten.vercel.app. O índice tem busca e filtro por ca
 | O mesmo, com máscara a cada tecla: CPF, CNPJ, telefone | `form-text-field` com `mask`, mais `format-br` |
 | Valor em reais digitado pela pessoa | `form-currency-field` |
 | Texto longo, com mais de uma linha | `form-textarea-field` |
+| Ligar ou desligar uma opção | `form-switch-field` |
 | Escolha de uma opção em lista fechada | `form-select-field` |
 | Exibir moeda, data, CPF, CNPJ ou telefone no formato brasileiro | `format-br` |
 | Validar CPF, CNPJ (numérico ou alfanumérico), telefone com DDD ou data ISO | `format-br` |
@@ -55,13 +56,14 @@ O comando da tabela instala só aquele item. `< <(yes n)` faz o mesmo que `yes n
 | `form-select-field` | `control`, `name`, `label`, `options` (obrigatórias; cada opção é `{ label, value, disabled? }`); `description`, `placeholder`, `disabled`, `className` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-select-field#v0.3.0 --yes < <(yes n)` | `<FormSelectField control={form.control} name="state" label="Estado" placeholder="Selecione" options={[{ label: "Pernambuco", value: "PE" }]} />` |
 | `form-currency-field` | `control`, `name`, `label` (obrigatórias); `description`, `disabled` e demais props do `Input`. Instala também o `format-br` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-currency-field#v0.3.0 --yes < <(yes n)` | `<FormCurrencyField control={form.control} name="price" label="Preço" />` |
 | `form-textarea-field` | `control`, `name`, `label` (obrigatórias); `description`, `rows`, `disabled` e demais props do `Textarea` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-textarea-field#v0.3.0 --yes < <(yes n)` | `<FormTextareaField control={form.control} name="notes" label="Observações" />` |
+| `form-switch-field` | `control`, `name`, `label` (obrigatórias); `description`, `size` (`sm`, `default`), `disabled` e demais props do `Switch` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-switch-field#v0.3.0 --yes < <(yes n)` | `<FormSwitchField control={form.control} name="isActive" label="Cliente ativo" />` |
 | `format-br` | `formatCurrency`, `formatDate`, `formatCpf`, `formatCnpj`, `formatPhone`; `isValidDate`, `isValidCpf`, `isValidCnpj`, `isValidPhone`; `maskCpf`, `maskCnpj`, `maskDocument`, `maskPhone`; `normalizeDocument`, `normalizePhone` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/format-br#v0.3.0 --yes < <(yes n)` | `formatCpf("11144477735")` |
 | `form-example` | `onSubmit`, que recebe os dados validados e sem máscara e devolve uma Promise. Instala `form-text-field`, `form-select-field`, `format-br`, o zod e os resolvers | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-example#v0.3.0 --yes < <(yes n)` | `<FormExample onSubmit={saveCustomer} />` |
 
 ### Campos
 
 - Dê `defaultValues` a todo campo. No select, `""` mostra o placeholder, e nenhuma opção pode ter `value: ""`.
-- `name` só aceita campo string (ou string opcional). Para número, use `z.string().trim().min(1, "Informe a idade").transform(Number).pipe(z.number("Idade inválida"))`: sem o `min`, vazio vira 0, e sem o `pipe`, texto vira `NaN`. O `tsc` rejeita `z.coerce.number()`, porque a entrada dele é `unknown`. `z.coerce.number<string>()` compila, mas vazio vira 0.
+- No texto, na área de texto e no select, `name` só aceita campo string (ou string opcional). Na moeda, `number`, `null` ou `undefined`. No switch, `boolean` ou `undefined`. Para número que não é dinheiro, use `z.string().trim().min(1, "Informe a idade").transform(Number).pipe(z.number("Idade inválida"))`: sem o `min`, vazio vira 0, e sem o `pipe`, texto vira `NaN`. O `tsc` rejeita `z.coerce.number()`, porque a entrada dele é `unknown`. `z.coerce.number<string>()` compila, mas vazio vira 0.
 - Label, descrição, erro, ids e atributos `aria-*` já vêm prontos. Não repita no projeto.
 - Altura do select: `className="data-[size=default]:h-10"`. `h-10` sozinho não muda nada, porque o `SelectTrigger` do shadcn define a altura por `data-size`.
 

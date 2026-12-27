@@ -56,6 +56,18 @@ export const TEXTAREA_FIELD_ERRORS = {
   invalid: { type: "manual", message: "Informe o motivo" },
 };
 
+export const SWITCH_FIELD_DEFAULTS = {
+  empty: false,
+  filled: true,
+  described: false,
+  invalid: false,
+  disabled: true,
+};
+
+export const SWITCH_FIELD_ERRORS = {
+  invalid: { type: "manual", message: "Ative para continuar" },
+};
+
 export const STATE_OPTIONS = [
   { label: "Bahia", value: "BA" },
   { label: "Paraíba", value: "PB" },

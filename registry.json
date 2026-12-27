@@ -136,6 +136,33 @@
       }
     },
     {
+      "name": "form-switch-field",
+      "type": "registry:component",
+      "title": "Form Switch Field",
+      "description": "Usar quando o formulário pedir ligar ou desligar uma opção: ativo, receber avisos, aceitar entregas. Switch para React Hook Form + zod 4 (shadcn Radix), com label clicável, descrição, erro e aria prontos, e valor `boolean`. Não serve para aceite de termos nem para marcar vários itens: esses casos pedem checkbox. Uso: `<FormSwitchField control={form.control} name=\"isActive\" label=\"Cliente ativo\" />`. Instale no Bash com `yes n |` antes do comando add: sem isso, a CLI pode parar numa pergunta e não instalar.",
+      "dependencies": ["react-hook-form@^7.55.0"],
+      "registryDependencies": ["field", "switch"],
+      "files": [
+        {
+          "path": "registry/form-switch-field/form-switch-field.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-switch-field.tsx"
+        },
+        {
+          "path": "registry/form-switch-field/form-switch-field.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-switch-field.interface.ts"
+        }
+      ],
+      "docs": "**Uso:** `<FormSwitchField control={form.control} name=\"isActive\" label=\"Cliente ativo\" />`, importado de `<components>/form/form-switch-field`.\n\n**Props:** `control`, `name` e `label` obrigatórias; `description`, `size` (`sm` ou `default`), `disabled` e demais props do `Switch` opcionais.\n\n**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `z.boolean()` e dê `false` ou `true` em `defaultValues`. `undefined` aparece desligado, e `z.boolean()` o recusa no envio. `name` só aceita campo boolean.",
+      "categories": ["form"],
+      "meta": {
+        "version": "0.3.0",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+        "setup": "npm install zod@^4 @hookform/resolvers"
+      }
+    },
+    {
       "name": "format-br",
       "type": "registry:lib",
       "title": "Format BR",

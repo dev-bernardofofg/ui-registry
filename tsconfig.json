@@ -29,6 +29,9 @@
       "@/components/form/form-currency-field*": [
         "./registry/form-currency-field/form-currency-field*"
       ],
+      "@/components/form/form-switch-field*": [
+        "./registry/form-switch-field/form-switch-field*"
+      ],
       "@/components/form-example/*": ["./registry/form-example/*"],
       "@/lib/format-br*": ["./registry/format-br/format-br*"],
       "@/*": ["./src/*"]
