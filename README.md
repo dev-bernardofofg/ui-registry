@@ -9,6 +9,7 @@ Galeria: https://ui-registry-ten.vercel.app. O índice tem busca e filtro por ca
 | Preciso de | Item |
 |---|---|
 | Texto digitado em uma linha: nome, e-mail, senha, busca, telefone, URL | `form-text-field` |
+| O mesmo, com máscara a cada tecla: CPF, CNPJ, telefone | `form-text-field` com `mask`, mais `format-br` |
 | Escolha de uma opção em lista fechada | `form-select-field` |
 | Exibir moeda, data, CPF, CNPJ ou telefone no formato brasileiro | `format-br` |
 | Validar CPF, CNPJ (numérico ou alfanumérico), telefone com DDD ou data ISO | `format-br` |
@@ -48,7 +49,7 @@ O comando da tabela instala só aquele item. `< <(yes n)` faz o mesmo que `yes n
 
 | Item | Uso principal | Comando | Exemplo mínimo |
 |---|---|---|---|
-| `form-text-field` | `control`, `name`, `label` (obrigatórias); `description`, `type` (`text`, `email`, `password`, `search`, `tel`, `url`), `disabled` e demais props do `Input` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.3.0 --yes < <(yes n)` | `<FormTextField control={form.control} name="email" label="E-mail" type="email" />` |
+| `form-text-field` | `control`, `name`, `label` (obrigatórias); `description`, `type` (`text`, `email`, `password`, `search`, `tel`, `url`), `mask`, `disabled` e demais props do `Input` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.3.0 --yes < <(yes n)` | `<FormTextField control={form.control} name="email" label="E-mail" type="email" />` |
 | `form-select-field` | `control`, `name`, `label`, `options` (obrigatórias; cada opção é `{ label, value, disabled? }`); `description`, `placeholder`, `disabled` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-select-field#v0.3.0 --yes < <(yes n)` | `<FormSelectField control={form.control} name="state" label="Estado" placeholder="Selecione" options={[{ label: "Pernambuco", value: "PE" }]} />` |
 | `format-br` | `formatCurrency`, `formatDate`, `formatCpf`, `formatCnpj`, `formatPhone`; `isValidDate`, `isValidCpf`, `isValidCnpj`, `isValidPhone`; `maskCpf`, `maskCnpj`, `maskDocument`, `maskPhone`; `normalizeDocument`, `normalizePhone` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/format-br#v0.3.0 --yes < <(yes n)` | `formatCpf("11144477735")` |
 | `form-example` | `onSubmit`, que recebe os dados validados e sem máscara e devolve uma Promise. Instala os outros três itens, o zod e os resolvers | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-example#v0.3.0 --yes < <(yes n)` | `<FormExample onSubmit={saveCustomer} />` |
@@ -58,6 +59,29 @@ O comando da tabela instala só aquele item. `< <(yes n)` faz o mesmo que `yes n
 - Dê `defaultValues` a todo campo. No select, `""` mostra o placeholder, e nenhuma opção pode ter `value: ""`.
 - `name` só aceita campo string (ou string opcional). Para número, use `z.string().trim().min(1, "Informe a idade").transform(Number).pipe(z.number("Idade inválida"))`: sem o `min`, vazio vira 0, e sem o `pipe`, texto vira `NaN`. O `tsc` rejeita `z.coerce.number()`, porque a entrada dele é `unknown`. `z.coerce.number<string>()` compila, mas vazio vira 0.
 - Label, descrição, erro, ids e atributos `aria-*` já vêm prontos. Não repita no projeto.
+
+### Máscara
+
+```tsx
+<FormTextField control={form.control} name="document" label="CPF ou CNPJ" mask={maskDocument} />
+```
+
+- `mask` é `(value: string) => string`. O campo não conhece CPF nem telefone: as funções vêm do `format-br` ou do projeto. Função própria recebe valor parcial, só acrescenta pontuação e, aplicada duas vezes, dá o mesmo resultado.
+- Valor da API sem máscara aparece formatado, e passar pelo campo com `Tab` não o marca como alterado.
+- As funções do `format-br` não vêm com o `form-text-field`: instale os dois.
+- A máscara não valida, e o formulário guarda o texto com pontuação depois da edição. Valide e limpe no schema:
+
+  ```ts
+  document: z.string().refine((value) => isValidCpf(value) || isValidCnpj(value), "Informe um CPF ou CNPJ válido").transform(normalizeDocument),
+  phone: z.string().refine(isValidPhone, "Telefone inválido").transform(normalizePhone),
+  ```
+
+- Dígito a mais não é cortado: fica no fim, e o `refine` acusa. Só com o `transform`, ele passa. Cortar faria um dado colado errado parecer certo.
+- `maskDocument` usa o formato de CPF até 11 dígitos. Com letra ou mais dígitos, usa o de CNPJ.
+- Campo que aceita letras abre o teclado comum no celular. Nele, a máscara aparece quando a composição da palavra termina.
+- Com `maskPhone`, `5581987654321` digitado tecla a tecla, sem `+`, vira `(55) 8198-7654321` e o validador recusa. Colado, ou digitado com `+`, o código do país sai.
+- Com só a pontuação selecionada, `Backspace` e `Delete` apagam o caractere vizinho.
+- `Ctrl+Z` não desfaz.
 
 ### `format-br`
 

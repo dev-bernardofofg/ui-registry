@@ -28,6 +28,7 @@ export const ALL_CATEGORIES = "todas";
 // Entra na instrução do item, no passo de adaptação. Item sem nota não ganha o passo.
 export const ADAPTATION_NOTES: Record<string, string[]> = {
   "form-text-field": [
+    'Campo com `mask`: instale também o `format-br`. A máscara não valida nem corta dígito a mais, e o formulário guarda o texto com pontuação. Valide e limpe no schema: `.refine(isValidCpf, "CPF inválido").transform(normalizeDocument)`. Telefone: `isValidPhone` e `normalizePhone`.',
     "Se o formulário também tem campos do projeto tipados `Control<T>`, converta texto em número no mapper, não no schema: com `.transform()` no schema, o `tsc` falha neles.",
   ],
   "form-example": [

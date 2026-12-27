@@ -1,7 +1,12 @@
 "use client";
 
 // ui-registry: form-text-field v0.3.0
-import { useId } from "react";
+import {
+  type ChangeEvent,
+  type CompositionEvent,
+  useId,
+  useState,
+} from "react";
 import {
   Controller,
   type FieldPathByValue,
@@ -17,6 +22,12 @@ import {
 import { Input } from "@/components/ui/input";
 
 import type { IFormTextFieldProps } from "./form-text-field.interface";
+import {
+  readCaret,
+  readInputDetails,
+  toMaskEdit,
+  writeInput,
+} from "./form-text-field.util";
 
 export function FormTextField<
   TFieldValues extends FieldValues,
@@ -28,12 +39,15 @@ export function FormTextField<
   label,
   description,
   disabled,
+  mask,
+  onCompositionEnd,
   type = "text",
   ...inputProps
 }: IFormTextFieldProps<TFieldValues, TName, TTransformedValues>) {
   const inputId = useId();
   const descriptionId = `${inputId}-description`;
   const errorId = `${inputId}-error`;
+  const [composingText, setComposingText] = useState<string | null>(null);
 
   return (
     <Controller
@@ -46,12 +60,59 @@ export function FormTextField<
         if (description) describedBy.push(descriptionId);
         if (errorMessage) describedBy.push(errorId);
 
+        const value: string | undefined = field.value;
+        let displayText = value;
+        // Reescrever durante a composição faz o teclado do Android repetir caracteres.
+        if (mask && value && value !== composingText) displayText = mask(value);
+
+        const commitMask = (input: HTMLInputElement, inputType: string) => {
+          if (!mask) return;
+          const edit = toMaskEdit({
+            text: input.value,
+            caret: readCaret(input),
+            previousText: displayText || "",
+            inputType,
+            mask,
+          });
+          writeInput(input, edit);
+          field.onChange(edit.text);
+        };
+
+        const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+          if (!mask) {
+            field.onChange(event);
+            return;
+          }
+          const { inputType, isComposing } = readInputDetails(
+            event.nativeEvent,
+          );
+          if (isComposing) {
+            setComposingText(event.target.value);
+            field.onChange(event.target.value);
+            return;
+          }
+          commitMask(event.target, inputType);
+        };
+
+        const handleCompositionEnd = (
+          event: CompositionEvent<HTMLInputElement>,
+        ) => {
+          onCompositionEnd?.(event);
+          // Tocar no texto pode abrir e fechar uma composição sem mudar nada.
+          if (composingText === null) return;
+          setComposingText(null);
+          commitMask(event.currentTarget, "");
+        };
+
         return (
           <Field data-invalid={fieldState.invalid} data-disabled={isDisabled}>
             <FieldLabel htmlFor={inputId}>{label}</FieldLabel>
             <Input
               {...inputProps}
               {...field}
+              value={displayText}
+              onChange={handleChange}
+              onCompositionEnd={handleCompositionEnd}
               id={inputId}
               type={type}
               disabled={isDisabled}

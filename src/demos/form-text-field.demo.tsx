@@ -1,6 +1,7 @@
 import { useForm } from "react-hook-form";
 
 import { FormTextField } from "@/components/form/form-text-field";
+import { maskCpf, maskDocument, maskPhone } from "@/lib/format-br";
 
 import { TEXT_FIELD_DEFAULTS, TEXT_FIELD_ERRORS } from "./demo.constant";
 import { DemoState } from "./demo-state";
@@ -42,6 +43,34 @@ export function Demo() {
           label="Senha"
           type="password"
           autoComplete="new-password"
+        />
+      </DemoState>
+      <DemoState title="Com máscara: CPF ou CNPJ, que pode ter letras">
+        <FormTextField
+          control={control}
+          name="document"
+          label="CPF ou CNPJ"
+          mask={maskDocument}
+          autoCapitalize="characters"
+          spellCheck={false}
+        />
+      </DemoState>
+      <DemoState title="Com máscara: CPF que veio da API sem pontuação">
+        <FormTextField
+          control={control}
+          name="cpf"
+          label="CPF"
+          inputMode="numeric"
+          mask={maskCpf}
+        />
+      </DemoState>
+      <DemoState title="Com máscara: telefone">
+        <FormTextField
+          control={control}
+          name="phone"
+          label="Telefone"
+          type="tel"
+          mask={maskPhone}
         />
       </DemoState>
       <DemoState title="Com erro">

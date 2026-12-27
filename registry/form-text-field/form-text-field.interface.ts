@@ -7,6 +7,8 @@ import type { Input } from "@/components/ui/input";
 export type FormTextFieldType =
   "text" | "email" | "password" | "search" | "tel" | "url";
 
+export type TextMask = (value: string) => string;
+
 type InputProps = Omit<
   ComponentProps<typeof Input>,
   | "aria-describedby"
@@ -31,4 +33,24 @@ export interface IFormTextFieldProps<
   label: ReactNode;
   description?: ReactNode;
   type?: FormTextFieldType;
+  // Recebe também valor parcial. Aplicar duas vezes deve dar o mesmo resultado.
+  mask?: TextMask;
+}
+
+export interface IInputDetails {
+  inputType: string;
+  isComposing: boolean;
+}
+
+export interface IMaskEditInput {
+  text: string;
+  caret: number;
+  previousText: string;
+  inputType: string;
+  mask: TextMask;
+}
+
+export interface IMaskEdit {
+  text: string;
+  caret: number;
 }
