@@ -80,6 +80,57 @@
         "version": "0.2.0",
         "requirements": "components.json na raiz e TypeScript com lib ES2020 ou superior"
       }
+    },
+    {
+      "name": "form-example",
+      "type": "registry:block",
+      "title": "Form Example",
+      "description": "Usar quando for criar um formulário do zero e quiser um ponto de partida completo: `form-text-field`, `form-select-field`, zod 4 e `format-br` juntos, com validação de CPF, CNPJ e telefone. Instala os três itens. É um exemplo para adaptar: troque os campos, o schema e os textos. Uso: `<FormExample onSubmit={saveCustomer} />`. Instale no Bash com `yes n |` antes do comando add: sem isso, a CLI pode parar numa pergunta e não instalar.",
+      "dependencies": [
+        "react-hook-form@^7.55.0",
+        "zod@^4",
+        "@hookform/resolvers"
+      ],
+      "registryDependencies": [
+        "button",
+        "field",
+        "dev-bernardofofg/ui-registry/form-text-field#v0.2.0",
+        "dev-bernardofofg/ui-registry/form-select-field#v0.2.0",
+        "dev-bernardofofg/ui-registry/format-br#v0.2.0"
+      ],
+      "files": [
+        {
+          "path": "registry/form-example/form-example.tsx",
+          "type": "registry:component",
+          "target": "@components/form-example/form-example.tsx"
+        },
+        {
+          "path": "registry/form-example/form-example.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form-example/form-example.interface.ts"
+        },
+        {
+          "path": "registry/form-example/form-example.constant.ts",
+          "type": "registry:component",
+          "target": "@components/form-example/form-example.constant.ts"
+        },
+        {
+          "path": "registry/form-example/form-example.schema.ts",
+          "type": "registry:component",
+          "target": "@components/form-example/form-example.schema.ts"
+        },
+        {
+          "path": "registry/form-example/form-example.mapper.ts",
+          "type": "registry:component",
+          "target": "@components/form-example/form-example.mapper.ts"
+        }
+      ],
+      "docs": "**Uso:** `<FormExample onSubmit={saveCustomer} />`, importado de `<components>/form-example/form-example`.\n\n**Fluxo:** o schema valida e tira a máscara, `onSubmit` recebe o dado limpo e o mapper formata para exibir.\n\n**Envio:** `onSubmit` devolve uma Promise que rejeita em caso de falha. Com TanStack Query, passe `mutateAsync`, não `mutate`. Na falha, o formulário mostra um alerta e mantém o que foi digitado. Se você capturar o erro para registrar, lance de novo.\n\n**Regras:** adapte `form-example.schema.ts`, `form-example.constant.ts` e `form-example.mapper.ts` juntos.",
+      "categories": ["example"],
+      "meta": {
+        "version": "0.2.0",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior"
+      }
     }
   ]
 }
