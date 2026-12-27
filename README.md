@@ -15,9 +15,7 @@ Radix, Tailwind v4, React 19, zod 4 e React Hook Form 7 (7.55 ou superior). Proj
 
 Os arquivos caem em `<components>/form/`, conforme os aliases do `components.json` do projeto.
 
-## Instalar (ainda não testado)
-
-> A tag `v0.1.0` ainda não existe. A instalação direto do GitHub e o acesso ao repo privado pelo `gh` só foram conferidos na doc oficial. Remova este aviso depois de publicar a tag e testar. O que já foi testado: instalar os itens a partir de JSON local.
+## Instalar
 
 O repo é privado: rode `gh auth login` uma vez na máquina. Sempre fixe a tag.
 
@@ -34,7 +32,9 @@ npx shadcn@latest add dev-bernardofofg/ui-registry/form-text-field#v0.1.0 dev-be
 
 Em projeto com `"rsc": false` (Vite), instalar o segundo item depois faz a CLI 4.24.1 perguntar se sobrescreve `ui/field.tsx`, mesmo com `--yes`. A única diferença é a linha `"use client"`. Responda `n`: o resto do item é instalado. Sem terminal interativo a instalação para no meio; nesse caso use `yes n | npx shadcn@latest add ...`.
 
-## Atualizar (ainda não testado com tag)
+## Atualizar
+
+> O `--diff` com tag foi testado na `v0.1.0`. Atualizar de uma versão para outra ainda não foi testado: a `v0.2.0` não existe.
 
 **Nunca use `--overwrite`**: ele apaga as alterações locais do projeto, inclusive em `components/ui`. Veja a diferença antes e aplique à mão o que interessa. Exemplo de quem está na `v0.1.0` e quer a `v0.2.0`:
 
@@ -68,9 +68,7 @@ const form = useForm({
 - Todo campo precisa de `defaultValues`. No select, `""` mostra o placeholder.
 - O valor dos dois campos é sempre string: `name` só aceita campo string (ou string opcional). Para número, use `z.string().transform(Number)`. `z.coerce` não serve: a entrada dele é `unknown` e o `tsc` rejeita.
 
-## MCP do shadcn (ainda não testado neste repo)
-
-> A busca por `owner/repo` funcionou com um repo público do shadcn. Neste repo, privado e sem commit publicado, falta testar.
+## MCP do shadcn
 
 No projeto que vai consumir (precisa ter `components.json`):
 
