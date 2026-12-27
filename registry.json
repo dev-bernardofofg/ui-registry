@@ -1,0 +1,53 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "ui-registry",
+  "homepage": "https://github.com/dev-bernardofofg/ui-registry",
+  "items": [
+    {
+      "name": "form-text-field",
+      "type": "registry:component",
+      "title": "Form Text Field",
+      "description": "Campo de texto ligado ao React Hook Form via Controller, com label, descrição e erro do Field do shadcn (Radix).",
+      "dependencies": ["react-hook-form@^7.55.0"],
+      "registryDependencies": ["field", "input"],
+      "files": [
+        {
+          "path": "registry/form-text-field/form-text-field.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-text-field.tsx"
+        },
+        {
+          "path": "registry/form-text-field/form-text-field.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-text-field.interface.ts"
+        }
+      ],
+      "docs": "Validação com zod 4: npm install zod@^4 @hookform/resolvers. Todo campo precisa de defaultValues no useForm.",
+      "categories": ["form"],
+      "meta": { "version": "0.1.0" }
+    },
+    {
+      "name": "form-select-field",
+      "type": "registry:component",
+      "title": "Form Select Field",
+      "description": "Select do shadcn (Radix) ligado ao React Hook Form via Controller, com label, descrição e erro do Field. O valor do campo é sempre string.",
+      "dependencies": ["react-hook-form@^7.55.0"],
+      "registryDependencies": ["field", "select"],
+      "files": [
+        {
+          "path": "registry/form-select-field/form-select-field.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-select-field.tsx"
+        },
+        {
+          "path": "registry/form-select-field/form-select-field.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-select-field.interface.ts"
+        }
+      ],
+      "docs": "Validação com zod 4: npm install zod@^4 @hookform/resolvers. Use \"\" em defaultValues para mostrar o placeholder.",
+      "categories": ["form"],
+      "meta": { "version": "0.1.0" }
+    }
+  ]
+}
