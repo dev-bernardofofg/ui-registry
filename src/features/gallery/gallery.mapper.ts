@@ -5,7 +5,11 @@ import {
 } from "@/constants/registry.constant";
 import type { IRegistryItem } from "@/types/registry.interface";
 
-import { CATEGORY_LABELS, TARGET_LABELS } from "./gallery.constant";
+import {
+  ADAPTATION_NOTES,
+  CATEGORY_LABELS,
+  TARGET_LABELS,
+} from "./gallery.constant";
 import type {
   IGalleryCategory,
   IGalleryItem,
@@ -63,34 +67,81 @@ function toAgentInstruction(
   item: IRegistryItem,
   registryItems: IRegistryItem[],
 ) {
-  const installedFiles = withOwnDependencies(item, registryItems).flatMap(
-    ({ name, files }) =>
-      files.map((file) => `   - ${toInstalledPath(file.target)} (${name})`),
+  const { version, requirements, setup } = item.meta;
+  const files = withOwnDependencies(item, registryItems).flatMap((entry) =>
+    entry.files.map(
+      (file) => `- ${toInstalledPath(file.target)} (${entry.name})`,
+    ),
   );
-  const commands = [toInstallCommand(item)];
-  if (item.meta.setup) commands.push(item.meta.setup);
 
-  return `Instale o item \`${item.name}\` do ui-registry neste projeto e use-o em vez de escrever do zero.
+  const { dependencies, officialItems } = toPackageChanges(item, registryItems);
+  const hasPackages = dependencies.length > 0 || officialItems.length > 0;
 
-${item.description}
+  const check = [
+    "Confira se o item serve:",
+    item.description,
+    `Props e regras de uso: npx ${SHADCN_CLI} view ${toItemReference(item)}`,
+    `Requisitos: ${requirements}.`,
+    "Se o projeto não atende a um requisito, pare e avise, sem mudar nada.",
+  ];
+  const preview = [
+    "Veja o que vai entrar, sem gravar nada:",
+    toDryRunCommand(item),
+  ];
+  const install = [
+    "Instale na raiz do projeto, pelo Bash (no Windows, Git Bash: no PowerShell o `n` não chega à CLI). O `yes n |` impede a CLI de sobrescrever arquivos do projeto. Nunca use `--overwrite`.",
+    toInstallCommand(item),
+  ];
+  if (hasPackages) {
+    check.push(
+      "Não atualize zod, React nem Tailwind para atender. Exceção: pacote que o projeto ainda não tem não impede, porque entra na instalação.",
+    );
+    preview.push(
+      "Compare com as versões do `package.json`: a lista não avisa quando troca uma. Se a versão principal de um pacote mudaria, pare e avise.",
+    );
+    install.unshift(
+      "Copie o `package.json` e o lockfile para uma pasta fora do projeto, para poder restaurar depois.",
+    );
+  }
+  if (setup) {
+    install.push(
+      `Se faltar no projeto, com o gerenciador dele no lugar do npm: ${setup}`,
+    );
+  }
 
-Requisitos do projeto: ${item.meta.requirements}.
+  const steps = [
+    [
+      "Antes de tudo, procure campos de formulário e formatadores próprios do projeto (os componentes de `ui/` do shadcn não contam). Se eles atendem, use os do projeto e pare aqui: não instale nada.",
+    ],
+    check,
+    preview,
+    install,
+    [
+      `Não confie no código de saída. Confira se cada arquivo existe, nos caminhos dos aliases do components.json, e se tem a linha \`// ui-registry: <item> v${version}\`, com o item entre parênteses:`,
+      ...files,
+      `Outra versão na linha: o projeto já tinha o arquivo. Compare com \`npx ${SHADCN_CLI} add ${REGISTRY_SOURCE}/<item>#v${version} --diff <caminho do arquivo>\` e aplique à mão.`,
+    ],
+  ];
+  if (hasPackages) {
+    steps.push([
+      "Compare o `package.json` com a cópia: a CLI instala e atualiza dependências mesmo quando recusa o arquivo. Se o projeto já tinha os componentes de `ui/` e as dependências do item, restaure o `package.json` e o lockfile a partir da cópia e reinstale com o gerenciador do projeto. Não use `git checkout`, `git restore` nem `git stash`: eles apagam alteração local.",
+    ]);
+  }
+  const notes = ADAPTATION_NOTES[item.name];
+  if (notes) steps.push(["Ao adaptar:", ...notes.map((note) => `- ${note}`)]);
+  steps.push([
+    "Rode o formatador do projeto nos arquivos novos e depois o `tsc`.",
+  ]);
 
-Comando, na raiz do projeto:
+  const text = steps
+    .map((lines, index) => `${index + 1}. ${lines.join("\n   ")}`)
+    .join("\n");
 
-${commands.join("\n")}
+  return `Use o item \`${item.name}\` do ui-registry neste projeto. Siga os passos em ordem.
 
-Regras:
-1. Rode no Bash (no Windows, Git Bash). No PowerShell, o \`n\` não chega à CLI.
-2. Mantenha o \`yes n |\`: ele responde "não" quando a CLI pergunta se sobrescreve um arquivo do projeto.
-3. Nunca use \`--overwrite\`: ele apaga as alterações locais.
-4. Não confie no código de saída. Confira se cada arquivo existe, nos caminhos dos aliases do components.json, e se tem a linha \`// ui-registry: <item> v${item.meta.version}\`, com o item entre parênteses:
-${installedFiles.join("\n")}
-   Linha com outra versão: o projeto já tinha o arquivo, e o \`yes n |\` manteve o antigo. Veja a diferença com \`npx ${SHADCN_CLI} add ${REGISTRY_SOURCE}/<item>#v${item.meta.version} --diff <caminho do arquivo>\` e aplique à mão.
-5. Rode o \`tsc\` do projeto.
-6. Props e regras de uso: npx ${SHADCN_CLI} view ${toItemReference(item)}
+${text}
 
-Preview e código: ${GALLERY_URL}${toItemPath(item.name)}`;
+Preview (para pessoas): ${GALLERY_URL}${toItemPath(item.name)}`;
 }
 
 export function toGalleryItem({

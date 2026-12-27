@@ -24,3 +24,16 @@ export const FILTER_PARAMS = {
 } as const;
 // Valor do botão "Todas": o ToggleGroup do Radix usa "" para "nada marcado".
 export const ALL_CATEGORIES = "todas";
+
+// Entra na instrução do item, no passo de adaptação. Item sem nota não ganha o passo.
+export const ADAPTATION_NOTES: Record<string, string[]> = {
+  "form-text-field": [
+    "Se o formulário também tem campos do projeto tipados `Control<T>`, converta texto em número no mapper, não no schema: com `.transform()` no schema, o `tsc` falha neles.",
+  ],
+  "form-example": [
+    "Copie `form-example/` para a pasta da feature e renomeie. Mantenha `form/` e `format-br` como estão.",
+    "Campo do projeto que usa `FormLabel` ou `useFormContext`: envolva o formulário em `<Form {...form}>`. Sem isso a tela quebra, e o `tsc` não avisa.",
+    "Campo do projeto tipado `Control<T>`: converta texto em número no mapper, não no schema. Com `.transform()` no schema, o `tsc` falha.",
+    "Formulário de edição: receba os valores iniciais por prop e, depois de salvar, chame `reset(valores salvos)`. O `reset()` do exemplo volta aos valores iniciais.",
+  ],
+};
