@@ -14,6 +14,17 @@ export const toTextRows = ({
     isValid: validate(value),
   }));
 
+export const toMaskRow = (
+  description: string,
+  value: string,
+  mask: (value: string) => string,
+): IFormatRow => ({
+  description,
+  input: JSON.stringify(value),
+  output: mask(value),
+  isValid: null,
+});
+
 export const toCurrencyRow = (
   description: string,
   value: number,

@@ -10,6 +10,10 @@ import {
   isValidCpf,
   isValidDate,
   isValidPhone,
+  maskCnpj,
+  maskCpf,
+  maskDocument,
+  maskPhone,
   normalizeDocument,
   normalizePhone,
 } from "@/lib/format-br";
@@ -290,6 +294,7 @@ describe("código do Brasil", () => {
     expect(normalizePhone(value)).toBe("81987654321");
     expect(isValidPhone(value)).toBe(true);
     expect(formatPhone(value)).toBe("(81) 98765-4321");
+    expect(maskPhone(value)).toBe("(81) 98765-4321");
   });
 
   it("fica quando é o DDD", () => {
@@ -305,8 +310,13 @@ describe("rótulo do documento", () => {
       expect(normalizeDocument(value)).toBe("62110678100");
       expect(isValidCpf(value)).toBe(true);
       expect(isValidCnpj(value)).toBe(false);
+      expect(maskDocument(value)).toBe("621.106.781-00");
     },
   );
+
+  it("sai do CNPJ", () => {
+    expect(maskDocument("CNPJ: 12.ABC.345/01DE-35")).toBe("12.ABC.345/01DE-35");
+  });
 
   // CNPJ válido que começa por "CPF".
   it.each(["CPF62110678100", "CP.F62.110/6781-00"])(
@@ -314,6 +324,7 @@ describe("rótulo do documento", () => {
     (value) => {
       expect(normalizeDocument(value)).toBe("CPF62110678100");
       expect(isValidCnpj(value)).toBe(true);
+      expect(maskDocument(value)).toBe("CP.F62.110/6781-00");
     },
   );
 });
@@ -325,5 +336,116 @@ describe("normalização", () => {
 
   it("tira a máscara e o código do Brasil do telefone", () => {
     expect(normalizePhone("+55 (81) 90000-1234")).toBe("81900001234");
+  });
+});
+
+describe("máscara parcial", () => {
+  it.each([
+    ["", ""],
+    ["1", "1"],
+    ["111", "111"],
+    ["1114", "111.4"],
+    ["111444777", "111.444.777"],
+    ["1114447773", "111.444.777-3"],
+    ["11144477735", "111.444.777-35"],
+    ["111.", "111"],
+  ])("maskCpf: %j vira %j", (value, expected) => {
+    expect(maskCpf(value)).toBe(expected);
+  });
+
+  it.each([
+    ["12", "12"],
+    ["12a", "12.A"],
+    ["12abc345", "12.ABC.345"],
+    ["12ABC34501DE", "12.ABC.345/01DE"],
+    ["12abc34501de35", "12.ABC.345/01DE-35"],
+    ["12345678000195", "12.345.678/0001-95"],
+  ])("maskCnpj: %j vira %j", (value, expected) => {
+    expect(maskCnpj(value)).toBe(expected);
+  });
+
+  it.each([
+    ["11144477735", "111.444.777-35"],
+    ["111.444.777-351", "11.144.477/7351"],
+    ["12a", "12.A"],
+    ["12.345.678/0001", "12.345.678/0001"],
+    ["12.345.678/000", "123.456.780-00"],
+  ])("maskDocument: %j vira %j", (value, expected) => {
+    expect(maskDocument(value)).toBe(expected);
+  });
+
+  it.each([
+    ["8", "(8"],
+    ["81", "(81"],
+    ["819", "(81) 9"],
+    ["819000", "(81) 9000"],
+    ["8190000123", "(81) 90000-123"],
+    ["81900001234", "(81) 90000-1234"],
+    ["8130000000", "(81) 3000-0000"],
+    ["55900001234", "(55) 90000-1234"],
+    ["+55 81 90000-1234", "(81) 90000-1234"],
+    ["5581900001234", "(81) 90000-1234"],
+  ])("maskPhone: %j vira %j", (value, expected) => {
+    expect(maskPhone(value)).toBe(expected);
+  });
+
+  it.each([
+    "+51 987 654 321",
+    "+51987654321",
+    "+55 90000-1234",
+    "+",
+    "ramal 12",
+  ])("maskPhone devolve %j sem mudança", (value) => {
+    expect(maskPhone(value)).toBe(value);
+  });
+
+  it.each([
+    [maskCpf, "RG 11144477735"],
+    [maskCnpj, "12ÁBC345"],
+    [maskDocument, "111,444"],
+  ])("%o devolve %j sem mudança", (mask, value) => {
+    expect(mask(value)).toBe(value);
+  });
+
+  it("mantém o dígito a mais, e o validador acusa", () => {
+    expect(maskCpf("111444777351")).toBe("111.444.777-351");
+    expect(isValidCpf("111.444.777-351")).toBe(false);
+    expect(maskCnpj("123456780001951")).toBe("12.345.678/0001-951");
+    expect(isValidCnpj("12.345.678/0001-951")).toBe(false);
+    expect(maskPhone("819000012345")).toBe("(81) 90000-12345");
+    expect(isValidPhone("(81) 90000-12345")).toBe(false);
+  });
+
+  // Lido como código do Brasil, o 55 sairia e sobraria outro telefone válido.
+  it.each([
+    ["(55) 99321-12345", "(55) 99321-12345"],
+    ["5(51) 92282-3174", "(55) 1922-823174"],
+    ["(55) (99321-12345", "(55) 99321-12345"],
+    ["(55) 81 98765-4321", "(55) 8198-7654321"],
+  ])("%s, com dígito a mais, continua inválido", (value, expected) => {
+    expect(maskPhone(value)).toBe(expected);
+    expect(isValidPhone(value)).toBe(false);
+    expect(isValidPhone(expected)).toBe(false);
+  });
+
+  it.each([
+    [maskCpf, "111444777351"],
+    [maskCnpj, "12abc34501de357"],
+    [maskDocument, "12abc34501de357"],
+    [maskDocument, "111444777351"],
+    [maskPhone, "559000012345678"],
+    [maskPhone, "+5581900001234"],
+    [maskPhone, "+519876543210"],
+  ])("%o dá o mesmo resultado quando aplicada de novo em %j", (mask, value) => {
+    for (let length = 0; length <= value.length; length++) {
+      const masked = mask(value.slice(0, length));
+      expect(mask(masked)).toBe(masked);
+    }
+  });
+
+  it("dá o mesmo resultado das funções format* no dado completo", () => {
+    expect(maskCpf("11144477735")).toBe(formatCpf("11144477735"));
+    expect(maskCnpj("12abc34501de35")).toBe(formatCnpj("12abc34501de35"));
+    expect(maskPhone("8130000000")).toBe(formatPhone("8130000000"));
   });
 });

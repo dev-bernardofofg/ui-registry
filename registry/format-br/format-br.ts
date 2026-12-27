@@ -5,20 +5,29 @@ import {
   CHECK_DIGIT_FIRST_WEIGHT,
   CHECK_DIGIT_MODULO,
   CHECK_DIGITS_LENGTH,
+  CNPJ_MASK,
   CNPJ_PATTERN,
   CNPJ_WEIGHT_CYCLE,
   COUNTRY_PREFIX_PATTERN,
+  CPF_LENGTH,
+  CPF_MASK,
   CPF_PATTERN,
   CPF_WEIGHT_CYCLE,
   CURRENCY_FORMATTER,
   DEFAULT_TIME_ZONE,
+  DIGITS_PATTERN,
   DOCUMENT_LABEL_PATTERN,
   DOCUMENT_MASK_PATTERN,
   ISO_DATE_PATTERN,
   ISO_INSTANT_PATTERN,
+  LANDLINE_MASK,
   LANDLINE_PATTERN,
+  MASK_SLOT,
+  MOBILE_FIRST_DIGIT,
+  MOBILE_MASK,
   MOBILE_PATTERN,
   NEGATIVE_ZERO_CURRENCY,
+  PARTIAL_DOCUMENT_PATTERN,
   PHONE_COUNTRY_CODE_PATTERN,
   PHONE_MASK_PATTERN,
   REPEATED_CHARACTER_PATTERN,
@@ -65,6 +74,22 @@ function hasValidCheckDigits(document: string, weightCycle: number) {
   const firstDigit = calculateCheckDigit(base, weightCycle);
   const secondDigit = calculateCheckDigit(`${base}${firstDigit}`, weightCycle);
   return document === `${base}${firstDigit}${secondDigit}`;
+}
+
+// O que passa do tamanho fica no fim: cortar faria um dado inválido parecer válido.
+function fillMask(characters: string, mask: string) {
+  let filled = "";
+  let used = 0;
+  for (const symbol of mask) {
+    if (used === characters.length) break;
+    if (symbol === MASK_SLOT) {
+      filled += characters.charAt(used);
+      used++;
+    } else {
+      filled += symbol;
+    }
+  }
+  return filled + characters.slice(used);
 }
 
 export function normalizeDocument(value: string) {
@@ -159,4 +184,34 @@ export function isValidPhone(value: string) {
   const phone = normalizePhone(value);
   if (!AREA_CODES.includes(phone.slice(0, AREA_CODE_LENGTH))) return false;
   return MOBILE_PATTERN.test(phone) || LANDLINE_PATTERN.test(phone);
+}
+
+// As funções mask* aceitam valor parcial, para usar a cada tecla. Texto com caractere que o dado
+// não tem volta sem mudança, como nas format*: o schema acusa.
+export function maskCpf(value: string) {
+  const document = normalizeDocument(value);
+  if (!DIGITS_PATTERN.test(document)) return value;
+  return fillMask(document, CPF_MASK);
+}
+
+export function maskCnpj(value: string) {
+  const document = normalizeDocument(value);
+  if (!PARTIAL_DOCUMENT_PATTERN.test(document)) return value;
+  return fillMask(document, CNPJ_MASK);
+}
+
+export function maskDocument(value: string) {
+  const document = normalizeDocument(value);
+  const isCpf = DIGITS_PATTERN.test(document) && document.length <= CPF_LENGTH;
+  if (isCpf) return maskCpf(value);
+  return maskCnpj(value);
+}
+
+export function maskPhone(value: string) {
+  const phone = normalizePhone(value);
+  if (!DIGITS_PATTERN.test(phone)) return value;
+  if (phone.charAt(AREA_CODE_LENGTH) === MOBILE_FIRST_DIGIT) {
+    return fillMask(phone, MOBILE_MASK);
+  }
+  return fillMask(phone, LANDLINE_MASK);
 }

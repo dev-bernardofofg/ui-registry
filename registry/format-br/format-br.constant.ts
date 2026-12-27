@@ -21,6 +21,16 @@ export const CPF_PATTERN = /^(\d{3})(\d{3})(\d{3})(\d{2})$/;
 // CNPJ alfanumérico, emitido desde 31/07/2026: 12 posições de 0-9 ou A-Z e 2 dígitos verificadores.
 export const CNPJ_PATTERN =
   /^([\dA-Z]{2})([\dA-Z]{3})([\dA-Z]{3})([\dA-Z]{4})(\d{2})$/;
+// Valor parcial: só o que já foi digitado, sem exigir o tamanho.
+export const PARTIAL_DOCUMENT_PATTERN = /^[\dA-Z]*$/;
+export const DIGITS_PATTERN = /^\d*$/;
+export const CPF_LENGTH = 11;
+// No desenho da máscara, "0" é a posição de um caractere.
+export const MASK_SLOT = "0";
+export const CPF_MASK = "000.000.000-00";
+export const CNPJ_MASK = "00.000.000/0000-00";
+export const MOBILE_MASK = "(00) 00000-0000";
+export const LANDLINE_MASK = "(00) 0000-0000";
 export const REPEATED_CHARACTER_PATTERN = /^(.)\1+$/;
 
 export const CHECK_DIGITS_LENGTH = 2;
@@ -39,6 +49,7 @@ export const PHONE_COUNTRY_CODE_PATTERN = /^\+?55(?=\d{10,11}$)/;
 // Sem isto, um dígito a mais em (55) 99321-1234 ou (51) 92282-3174 daria outro telefone válido.
 export const COUNTRY_PREFIX_PATTERN =
   /^\s*(?:\(?\+|55(?!\))|\(55\)\s*\(\d{2}\))/;
+export const MOBILE_FIRST_DIGIT = "9";
 export const MOBILE_PATTERN = /^([1-9]{2})(9\d{4})(\d{4})$/;
 export const LANDLINE_PATTERN = /^([1-9]{2})([2-5]\d{3})(\d{4})$/;
 export const AREA_CODE_LENGTH = 2;

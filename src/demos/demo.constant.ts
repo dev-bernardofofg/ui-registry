@@ -7,10 +7,13 @@ import {
   isValidCpf,
   isValidDate,
   isValidPhone,
+  maskCnpj,
+  maskCpf,
+  maskPhone,
 } from "@/lib/format-br";
 
 import type { IFormatGroup } from "./demo.interface";
-import { toCurrencyRow, toTextRows } from "./demo.mapper";
+import { toCurrencyRow, toMaskRow, toTextRows } from "./demo.mapper";
 
 export const TEXT_FIELD_DEFAULTS = {
   empty: "",
@@ -110,5 +113,15 @@ export const FORMAT_GROUPS: IFormatGroup[] = [
         Vazio: "",
       },
     }),
+  },
+  {
+    title: "Máscara parcial",
+    usage: "maskCpf, maskCnpj, maskPhone, maskDocument",
+    rows: [
+      toMaskRow("CPF pela metade", "1114447", maskCpf),
+      toMaskRow("CNPJ com letras", "12abc345", maskCnpj),
+      toMaskRow("Celular pela metade", "819000", maskPhone),
+      toMaskRow("Telefone de outro país", "+51 987 654 321", maskPhone),
+    ],
   },
 ];
