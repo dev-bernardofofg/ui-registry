@@ -1,6 +1,6 @@
 export const DEFAULT_TIME_ZONE = "America/Sao_Paulo";
 
-// ui-registry: format-br v0.2.0
+// ui-registry: format-br v0.3.0
 export const CURRENCY_FORMATTER = new Intl.NumberFormat("pt-BR", {
   style: "currency",
   currency: "BRL",

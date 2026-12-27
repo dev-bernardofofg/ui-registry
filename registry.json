@@ -25,7 +25,7 @@
       "docs": "**Uso:** `<FormTextField control={form.control} name=\"email\" label=\"E-mail\" type=\"email\" />`, importado de `<components>/form/form-text-field`.\n\n**Props:** `control`, `name` e `label` obrigatórias; `description`, `type` (text, email, password, search, tel, url), `disabled` e demais props do `Input` opcionais.\n\n**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Dê `defaultValues` a todo campo. `name` só aceita campo string. Para número, use `z.string().trim().min(1, \"Informe a idade\").transform(Number).pipe(z.number(\"Idade inválida\"))`: sem o `min`, vazio vira 0, e sem o `pipe`, texto vira `NaN`.",
       "categories": ["form"],
       "meta": {
-        "version": "0.2.0",
+        "version": "0.3.0",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "setup": "npm install zod@^4 @hookform/resolvers"
       }
@@ -52,7 +52,7 @@
       "docs": "**Uso:** `<FormSelectField control={form.control} name=\"state\" label=\"Estado\" placeholder=\"Selecione\" options={[{ label: \"Pernambuco\", value: \"PE\" }]} />`, importado de `<components>/form/form-select-field`.\n\n**Props:** `control`, `name`, `label` e `options` (`{ label, value, disabled? }[]`) obrigatórias; `description`, `placeholder` e `disabled` opcionais.\n\n**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `\"\"` em `defaultValues` para mostrar o placeholder. Nenhuma opção pode ter `value` vazio. `name` só aceita campo string.",
       "categories": ["form"],
       "meta": {
-        "version": "0.2.0",
+        "version": "0.3.0",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "setup": "npm install zod@^4 @hookform/resolvers"
       }
@@ -77,7 +77,7 @@
       "docs": "**Uso:** `import { formatCpf, isValidCpf } from \"<lib>/format-br\"`.\n\n**Formatar:** `formatCurrency(number)`, `formatDate(string | Date, timeZone?)`, `formatCpf`, `formatCnpj`, `formatPhone`. Valor vazio devolve `\"\"`. Texto que não dá para formatar volta sem mudança.\n\n**Validar:** `isValidDate`, `isValidCpf`, `isValidCnpj`, `isValidPhone`.\n\n**Tirar a máscara:** `normalizeDocument`, `normalizePhone`.\n\n**Regras:** guarde CNPJ como texto, porque ele pode ter letras. `formatDate` aceita data ISO (`2026-03-10`) ou instante com `Z` ou deslocamento. O fuso padrão é `America/Sao_Paulo`. Data pura que a API manda como meia-noite UTC (`1990-05-20T00:00:00.000Z`) pede `formatDate(value, \"UTC\")`: no fuso padrão, sai o dia anterior. Telefone com código de outro país é inválido e volta sem mudança. `formatCurrency` recebe reais, não centavos, e usa espaço inquebrável depois de `R$`.",
       "categories": ["format"],
       "meta": {
-        "version": "0.2.0",
+        "version": "0.3.0",
         "requirements": "components.json na raiz e TypeScript com lib ES2020 ou superior"
       }
     },
@@ -94,9 +94,9 @@
       "registryDependencies": [
         "button",
         "field",
-        "dev-bernardofofg/ui-registry/form-text-field#v0.2.0",
-        "dev-bernardofofg/ui-registry/form-select-field#v0.2.0",
-        "dev-bernardofofg/ui-registry/format-br#v0.2.0"
+        "dev-bernardofofg/ui-registry/form-text-field#v0.3.0",
+        "dev-bernardofofg/ui-registry/form-select-field#v0.3.0",
+        "dev-bernardofofg/ui-registry/format-br#v0.3.0"
       ],
       "files": [
         {
@@ -128,7 +128,7 @@
       "docs": "**Uso:** `<FormExample onSubmit={saveCustomer} />`, importado de `<components>/form-example/form-example`.\n\n**Fluxo:** o schema valida e tira a máscara, `onSubmit` recebe o dado limpo e o mapper formata para exibir.\n\n**Envio:** `onSubmit` devolve uma Promise que rejeita em caso de falha. Com TanStack Query, passe `mutateAsync`, não `mutate`. Na falha, o formulário mostra um alerta e mantém o que foi digitado. Se você capturar o erro para registrar, lance de novo.\n\n**Regras:** adapte `form-example.schema.ts`, `form-example.constant.ts` e `form-example.mapper.ts` juntos.",
       "categories": ["example"],
       "meta": {
-        "version": "0.2.0",
+        "version": "0.3.0",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior"
       }
     }

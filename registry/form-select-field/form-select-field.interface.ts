@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Control, FieldPathByValue, FieldValues } from "react-hook-form";
 
-// ui-registry: form-select-field v0.2.0
+// ui-registry: form-select-field v0.3.0
 export interface IFormSelectOption {
   label: string;
   // O Radix lança erro se um item tiver value "": vazio é reservado ao placeholder.

@@ -22,16 +22,16 @@ Galeria: https://ui-registry-ten.vercel.app. O índice tem busca e filtro por ca
 2. Rode no Bash (no Windows, Git Bash), na raiz do projeto. Antes de instalar campo ou `form-example`, veja a versão do zod: se for a 3, pare e avise, sem atualizar. Instale os itens juntos, no mesmo comando e com a tag fixa:
 
    ```bash
-   yes n | npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.2.0 dev-bernardofofg/ui-registry/form-select-field#v0.2.0 --yes
+   yes n | npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.3.0 dev-bernardofofg/ui-registry/form-select-field#v0.3.0 --yes
    ```
 
    Os campos também precisam de `zod@^4` e `@hookform/resolvers`. Instale só o que faltar, com o gerenciador do projeto (npm, pnpm, Yarn ou Bun).
 
 3. Mantenha o `yes n |`. Ele responde "não" quando a CLI pergunta se sobrescreve um arquivo que já existe. Sem ele e sem terminal interativo, a CLI para na pergunta, não instala o item e ainda sai com código 0.
-4. Confira se os arquivos existem: campos em `<components>/form/`, exemplo em `<components>/form-example/`, `format-br` em `<lib>/`. Não confie no código de saída. Confira também a linha `// ui-registry: <item> v0.2.0` em cada um: outra versão significa que o projeto já tinha o arquivo e o `yes n |` manteve o antigo (veja a regra 6). Depois rode o `tsc` do projeto.
+4. Confira se os arquivos existem: campos em `<components>/form/`, exemplo em `<components>/form-example/`, `format-br` em `<lib>/`. Não confie no código de saída. Confira também a linha `// ui-registry: <item> v0.3.0` em cada um: outra versão significa que o projeto já tinha o arquivo e o `yes n |` manteve o antigo (veja a regra 6). Depois rode o `tsc` do projeto.
 5. Nunca use `--overwrite`: ele apaga as alterações locais do projeto.
 6. Antes de aplicar mudança de uma tag nova, veja a diferença arquivo por arquivo com `--diff <caminho>` e aplique à mão.
-7. No MCP do shadcn, passe `dev-bernardofofg/ui-registry#v0.2.0` em `registries`. Sem a tag, o MCP devolve o comando `add` sem tag. O MCP não mostra o campo `docs` e devolve o comando sem `yes n |` e com a CLI em outra versão: use o comando da tabela abaixo. Para ler o `docs`, use `npx shadcn@4.24.1 view dev-bernardofofg/ui-registry/<item>#v0.2.0`.
+7. No MCP do shadcn, passe `dev-bernardofofg/ui-registry#v0.3.0` em `registries`. Sem a tag, o MCP devolve o comando `add` sem tag. O MCP não mostra o campo `docs` e devolve o comando sem `yes n |` e com a CLI em outra versão: use o comando da tabela abaixo. Para ler o `docs`, use `npx shadcn@4.24.1 view dev-bernardofofg/ui-registry/<item>#v0.3.0`.
 8. Não edite este registry a partir de outro projeto. Campo que não existe aqui: escreva no próprio projeto com `Controller` + `Field`, conforme https://ui.shadcn.com/docs/forms/react-hook-form.
 
 ## Requisitos do projeto
@@ -48,10 +48,10 @@ O comando da tabela instala só aquele item. `< <(yes n)` faz o mesmo que `yes n
 
 | Item | Uso principal | Comando | Exemplo mínimo |
 |---|---|---|---|
-| `form-text-field` | `control`, `name`, `label` (obrigatórias); `description`, `type` (`text`, `email`, `password`, `search`, `tel`, `url`), `disabled` e demais props do `Input` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.2.0 --yes < <(yes n)` | `<FormTextField control={form.control} name="email" label="E-mail" type="email" />` |
-| `form-select-field` | `control`, `name`, `label`, `options` (obrigatórias; cada opção é `{ label, value, disabled? }`); `description`, `placeholder`, `disabled` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-select-field#v0.2.0 --yes < <(yes n)` | `<FormSelectField control={form.control} name="state" label="Estado" placeholder="Selecione" options={[{ label: "Pernambuco", value: "PE" }]} />` |
-| `format-br` | `formatCurrency`, `formatDate`, `formatCpf`, `formatCnpj`, `formatPhone`; `isValidDate`, `isValidCpf`, `isValidCnpj`, `isValidPhone`; `normalizeDocument`, `normalizePhone` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/format-br#v0.2.0 --yes < <(yes n)` | `formatCpf("11144477735")` |
-| `form-example` | `onSubmit`, que recebe os dados validados e sem máscara e devolve uma Promise. Instala os outros três itens, o zod e os resolvers | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-example#v0.2.0 --yes < <(yes n)` | `<FormExample onSubmit={saveCustomer} />` |
+| `form-text-field` | `control`, `name`, `label` (obrigatórias); `description`, `type` (`text`, `email`, `password`, `search`, `tel`, `url`), `disabled` e demais props do `Input` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.3.0 --yes < <(yes n)` | `<FormTextField control={form.control} name="email" label="E-mail" type="email" />` |
+| `form-select-field` | `control`, `name`, `label`, `options` (obrigatórias; cada opção é `{ label, value, disabled? }`); `description`, `placeholder`, `disabled` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-select-field#v0.3.0 --yes < <(yes n)` | `<FormSelectField control={form.control} name="state" label="Estado" placeholder="Selecione" options={[{ label: "Pernambuco", value: "PE" }]} />` |
+| `format-br` | `formatCurrency`, `formatDate`, `formatCpf`, `formatCnpj`, `formatPhone`; `isValidDate`, `isValidCpf`, `isValidCnpj`, `isValidPhone`; `normalizeDocument`, `normalizePhone` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/format-br#v0.3.0 --yes < <(yes n)` | `formatCpf("11144477735")` |
+| `form-example` | `onSubmit`, que recebe os dados validados e sem máscara e devolve uma Promise. Instala os outros três itens, o zod e os resolvers | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-example#v0.3.0 --yes < <(yes n)` | `<FormExample onSubmit={saveCustomer} />` |
 
 ### Campos
 
@@ -83,7 +83,7 @@ Os itens usam só tokens semânticos (`primary`, `border`, `destructive`...) e h
 ## Atualizar
 
 ```bash
-npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.2.0 --diff src/components/form/form-text-field.tsx
+npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.3.0 --diff src/components/form/form-text-field.tsx
 ```
 
 - Troque a tag pela nova. `--diff` não grava nada. Sem caminho, ele pode omitir arquivos.
@@ -94,7 +94,7 @@ npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.2.0 --diff
 Para configurar num projeto: `npx shadcn@4.24.1 mcp init --client claude`. Parâmetros da busca:
 
 ```json
-{ "registries": ["dev-bernardofofg/ui-registry#v0.2.0"], "query": "form" }
+{ "registries": ["dev-bernardofofg/ui-registry#v0.3.0"], "query": "form" }
 ```
 
 Não coloque `owner/repo` no campo `registries` do `components.json`: a CLI rejeita. Esse campo só aceita chave `@nome` com URL contendo `{name}`.
@@ -114,7 +114,7 @@ Para publicar uma versão nova dos itens:
 
 1. Troque a versão em `package.json`, `registry.json`, na linha `// ui-registry:` dos arquivos e nos comandos deste README. `npm run check` aponta o que faltou.
 2. Faça o commit. O próximo passo recusa mudança sem commit, porque a tag não a levaria.
-3. Rode `npm run release -- v0.2.0`, com a tag nova. O script não cria nem envia a tag. Ele valida git, versão, demos, `registry validate`, `tsc`, testes, build e a instalação de cada item em projeto `new-york` vazio, com lib ES2020 e ES2023.
+3. Rode `npm run release -- v0.3.0`, com a tag nova. O script não cria nem envia a tag. Ele valida git, versão, demos, `registry validate`, `tsc`, testes, build e a instalação de cada item em projeto `new-york` vazio, com lib ES2020 e ES2023.
 4. Crie a tag, envie e leve o branch `release` para o commit da tag. A Vercel publica a galeria a partir dele.
 5. Confira a publicação, como no passo 5 da lista abaixo.
 6. Instale `form-example` pela tag publicada em um projeto vazio. Antes da tag, o script só consegue testar por JSON local.
@@ -122,7 +122,7 @@ Para publicar uma versão nova dos itens:
 Para publicar só a galeria, sem tag nova:
 
 1. Faça o commit e rode `git status --porcelain`. Ele não pode mostrar nada: a Vercel publica o commit, e as checagens abaixo leem a pasta de trabalho.
-2. Rode `git diff --exit-code v0.2.0 HEAD -- registry registry.json`, com a última tag. Com diferença, a galeria mostraria código que a tag não tem: publique uma versão nova.
+2. Rode `git diff --exit-code v0.3.0 HEAD -- registry registry.json`, com a última tag. Com diferença, a galeria mostraria código que a tag não tem: publique uma versão nova.
 3. Rode `npm run build` e `npm test`. O `npm run release` não serve aqui: ele recusa tag que já existe.
 4. Leve o branch `release` para o commit da galeria e envie. Ele pode ficar à frente da tag.
 5. Confira na Vercel que o deploy é de produção, e não preview. Depois, que `/itens/form-example` responde 200 e `/itens/nao-existe` responde 404.

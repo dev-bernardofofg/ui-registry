@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-text-field v0.2.0
+// ui-registry: form-text-field v0.3.0
 import { useId } from "react";
 import {
   Controller,

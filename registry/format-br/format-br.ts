@@ -23,7 +23,7 @@ import {
   ZERO_CURRENCY,
 } from "./format-br.constant";
 
-// ui-registry: format-br v0.2.0
+// ui-registry: format-br v0.3.0
 function formatInTimeZone(value: number | Date, timeZone: string) {
   return new Intl.DateTimeFormat("pt-BR", {
     day: "2-digit",

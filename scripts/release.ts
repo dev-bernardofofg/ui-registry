@@ -11,7 +11,7 @@ import type { IReleaseStep, IReleaseStepResult } from "./registry.interface.ts";
 
 const [tag = ""] = process.argv.slice(2);
 if (!TAG_PATTERN.test(tag)) {
-  console.error("Informe a tag que será criada: npm run release -- v0.2.0");
+  console.error("Informe a tag que será criada: npm run release -- v0.3.0");
   process.exit(1);
 }
 
