@@ -10,6 +10,7 @@ Galeria: https://ui-registry-ten.vercel.app. O índice tem busca e filtro por ca
 |---|---|
 | Texto digitado em uma linha: nome, e-mail, senha, busca, telefone, URL | `form-text-field` |
 | O mesmo, com máscara a cada tecla: CPF, CNPJ, telefone | `form-text-field` com `mask`, mais `format-br` |
+| Valor em reais digitado pela pessoa | `form-currency-field` |
 | Escolha de uma opção em lista fechada | `form-select-field` |
 | Exibir moeda, data, CPF, CNPJ ou telefone no formato brasileiro | `format-br` |
 | Validar CPF, CNPJ (numérico ou alfanumérico), telefone com DDD ou data ISO | `format-br` |
@@ -51,6 +52,7 @@ O comando da tabela instala só aquele item. `< <(yes n)` faz o mesmo que `yes n
 |---|---|---|---|
 | `form-text-field` | `control`, `name`, `label` (obrigatórias); `description`, `type` (`text`, `email`, `password`, `search`, `tel`, `url`), `mask`, `disabled` e demais props do `Input` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.3.0 --yes < <(yes n)` | `<FormTextField control={form.control} name="email" label="E-mail" type="email" />` |
 | `form-select-field` | `control`, `name`, `label`, `options` (obrigatórias; cada opção é `{ label, value, disabled? }`); `description`, `placeholder`, `disabled`, `className` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-select-field#v0.3.0 --yes < <(yes n)` | `<FormSelectField control={form.control} name="state" label="Estado" placeholder="Selecione" options={[{ label: "Pernambuco", value: "PE" }]} />` |
+| `form-currency-field` | `control`, `name`, `label` (obrigatórias); `description`, `disabled` e demais props do `Input`. Instala também o `format-br` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-currency-field#v0.3.0 --yes < <(yes n)` | `<FormCurrencyField control={form.control} name="price" label="Preço" />` |
 | `format-br` | `formatCurrency`, `formatDate`, `formatCpf`, `formatCnpj`, `formatPhone`; `isValidDate`, `isValidCpf`, `isValidCnpj`, `isValidPhone`; `maskCpf`, `maskCnpj`, `maskDocument`, `maskPhone`; `normalizeDocument`, `normalizePhone` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/format-br#v0.3.0 --yes < <(yes n)` | `formatCpf("11144477735")` |
 | `form-example` | `onSubmit`, que recebe os dados validados e sem máscara e devolve uma Promise. Instala `form-text-field`, `form-select-field`, `format-br`, o zod e os resolvers | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-example#v0.3.0 --yes < <(yes n)` | `<FormExample onSubmit={saveCustomer} />` |
 
@@ -83,6 +85,18 @@ O comando da tabela instala só aquele item. `< <(yes n)` faz o mesmo que `yes n
 - Com `maskPhone`, `5581987654321` digitado tecla a tecla, sem `+`, vira `(55) 8198-7654321` e o validador recusa. Colado, ou digitado com `+`, o código do país sai.
 - Com só a pontuação selecionada, `Backspace` e `Delete` apagam o caractere vizinho.
 - `Ctrl+Z` não desfaz.
+
+### Moeda
+
+- O valor é `number` em reais, e vazio é `null`. A digitação entra pela direita: `50` vira R$ 0,50.
+- Colar substitui o campo inteiro e lê reais: `1.234` vira R$ 1.234,00. Texto ambíguo (`1,234`) ou negativo é ignorado.
+- Schema de campo obrigatório: `z.number().nullable().pipe(z.number("Informe o valor").positive("Informe um valor maior que zero"))`, com `null` em `defaultValues`.
+- Em edição, anote o valor inicial com `z.input<typeof schema>`: um ternário pode fazer o `tsc` inferir `number` e recusar o `null`.
+- Se a API usa centavos, converta com `Math.round(value * 100)`. Sem o `Math.round`, alguns valores perdem 1 centavo.
+- Valor da API com mais de 2 casas aparece arredondado, mas o formulário guarda o original: `0.145` mostra R$ 0,15 e vira 14 centavos. Arredonde ao carregar: `Math.round(value * 100) / 100`.
+- Para trocar o primeiro dígito, selecione-o e digite por cima. Apagar antes perde os zeros seguintes: `R$ 1.050,00` sem o `1` é `R$ 50,00`.
+- Com só a pontuação ou o `R$` selecionado, `Backspace` e `Delete` apagam o dígito vizinho.
+- Não serve para valor negativo: o sinal some na primeira tecla. `Ctrl+Z` não desfaz.
 
 ### `format-br`
 

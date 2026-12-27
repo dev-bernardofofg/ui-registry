@@ -68,6 +68,47 @@
       }
     },
     {
+      "name": "form-currency-field",
+      "type": "registry:component",
+      "title": "Form Currency Field",
+      "description": "Usar quando o formulário pedir um valor em reais: preço, salário, limite, desconto em R$. Campo de moeda para React Hook Form + zod 4 (shadcn Radix), com label, descrição, erro e aria prontos. Guarda `number` em reais, e vazio é `null`. A digitação entra pela direita: `50` vira R$ 0,50. Colar `1.234,56` ou `1.234` lê o valor em reais. Não serve para valor negativo, porcentagem, quantidade nem outra moeda. Uso: `<FormCurrencyField control={form.control} name=\"price\" label=\"Preço\" />`. Instale no Bash com `yes n |` antes do comando add: sem isso, a CLI pode parar numa pergunta e não instalar.",
+      "dependencies": ["react-hook-form@^7.55.0"],
+      "registryDependencies": [
+        "field",
+        "input",
+        "dev-bernardofofg/ui-registry/format-br#v0.3.0"
+      ],
+      "files": [
+        {
+          "path": "registry/form-currency-field/form-currency-field.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-currency-field.tsx"
+        },
+        {
+          "path": "registry/form-currency-field/form-currency-field.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-currency-field.interface.ts"
+        },
+        {
+          "path": "registry/form-currency-field/form-currency-field.util.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-currency-field.util.ts"
+        },
+        {
+          "path": "registry/form-currency-field/form-currency-field.constant.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-currency-field.constant.ts"
+        }
+      ],
+      "docs": "**Uso:** `<FormCurrencyField control={form.control} name=\"price\" label=\"Preço\" />`, importado de `<components>/form/form-currency-field`.\n\n**Props:** `control`, `name` e `label` obrigatórias; `description`, `disabled` e demais props do `Input` opcionais.\n\n**Schema:** requer `npm install zod@^4 @hookform/resolvers`. Obrigatório: `z.number().nullable().pipe(z.number(\"Informe o valor\").positive(\"Informe um valor maior que zero\"))`, com `null` em `defaultValues`. `z.number()` puro não aceita `null` no início, e o `tsc` falha. Opcional: `z.number().nullable()`.\n\n**Edição:** anote o valor inicial com `z.input<typeof schema>`. Sem isso, um ternário (`product ? product : EMPTY`) pode fazer o `tsc` inferir `number` e recusar o `null`.\n\n**Centavos:** o valor é em reais. Se a API usa centavos, converta com `Math.round(value * 100)` no envio e `cents / 100` na leitura. Sem o `Math.round`, alguns valores perdem 1 centavo. Valor da API com mais de 2 casas aparece arredondado, mas o formulário guarda o original: arredonde ao carregar, com `Math.round(value * 100) / 100`.\n\n**Regras:** `name` só aceita campo `number`, `null` ou `undefined`. Até 15 dígitos, com os centavos: o que passar é ignorado. Colagem substitui o campo inteiro, e texto ambíguo (`1,234`) ou negativo é ignorado. Não serve para valor negativo.",
+      "categories": ["form"],
+      "meta": {
+        "version": "0.3.0",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+        "setup": "npm install zod@^4 @hookform/resolvers"
+      }
+    },
+    {
       "name": "format-br",
       "type": "registry:lib",
       "title": "Format BR",

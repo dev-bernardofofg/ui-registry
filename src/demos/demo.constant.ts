@@ -12,7 +12,7 @@ import {
   maskPhone,
 } from "@/lib/format-br";
 
-import type { IFormatGroup } from "./demo.interface";
+import type { ICurrencyFieldValues, IFormatGroup } from "./demo.interface";
 import { toCurrencyRow, toMaskRow, toTextRows } from "./demo.mapper";
 
 export const TEXT_FIELD_DEFAULTS = {
@@ -30,6 +30,18 @@ export const TEXT_FIELD_DEFAULTS = {
 
 export const TEXT_FIELD_ERRORS = {
   invalid: { type: "manual", message: "Informe um e-mail válido" },
+};
+
+export const CURRENCY_FIELD_DEFAULTS: ICurrencyFieldValues = {
+  empty: null,
+  filled: 4350.5,
+  described: null,
+  invalid: null,
+  disabled: 1234567.89,
+};
+
+export const CURRENCY_FIELD_ERRORS = {
+  invalid: { type: "manual", message: "Informe o valor" },
 };
 
 export const STATE_OPTIONS = [

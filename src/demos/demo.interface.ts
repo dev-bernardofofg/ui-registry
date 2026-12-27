@@ -6,6 +6,14 @@ export interface IFormatRow {
   isValid: boolean | null;
 }
 
+export interface ICurrencyFieldValues {
+  empty: number | null;
+  filled: number | null;
+  described: number | null;
+  invalid: number | null;
+  disabled: number | null;
+}
+
 export interface ITextRowsInput {
   format: (value: string) => string;
   validate: (value: string) => boolean;

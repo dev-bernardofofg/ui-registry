@@ -23,6 +23,9 @@
       "@/components/form/form-select-field*": [
         "./registry/form-select-field/form-select-field*"
       ],
+      "@/components/form/form-currency-field*": [
+        "./registry/form-currency-field/form-currency-field*"
+      ],
       "@/components/form-example/*": ["./registry/form-example/*"],
       "@/lib/format-br*": ["./registry/format-br/format-br*"],
       "@/*": ["./src/*"]
