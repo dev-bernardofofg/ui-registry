@@ -56,6 +56,30 @@
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "setup": "npm install zod@^4 @hookform/resolvers"
       }
+    },
+    {
+      "name": "format-br",
+      "type": "registry:lib",
+      "title": "Format BR",
+      "description": "Usar quando precisar exibir ou validar dado brasileiro: moeda em real, data, CPF, CNPJ (numérico e alfanumérico) ou telefone. Funções puras, sem dependência. Formatar e validar são separados: `formatCpf` não valida, `isValidCpf` não formata. Não serve para máscara durante a digitação nem para data com hora. Uso: `formatCurrency(1234.5)`, `formatDate(\"2026-03-10\")`, `isValidCnpj(value)`. Instale no Bash com `yes n |` antes do comando add: sem isso, a CLI pode parar numa pergunta e não instalar.",
+      "files": [
+        {
+          "path": "registry/format-br/format-br.ts",
+          "type": "registry:lib",
+          "target": "@lib/format-br.ts"
+        },
+        {
+          "path": "registry/format-br/format-br.constant.ts",
+          "type": "registry:lib",
+          "target": "@lib/format-br.constant.ts"
+        }
+      ],
+      "docs": "**Uso:** `import { formatCpf, isValidCpf } from \"<lib>/format-br\"`.\n\n**Formatar:** `formatCurrency(number)`, `formatDate(string | Date, timeZone?)`, `formatCpf`, `formatCnpj`, `formatPhone`. Valor vazio devolve `\"\"`. Texto que não dá para formatar volta sem mudança.\n\n**Validar:** `isValidDate`, `isValidCpf`, `isValidCnpj`, `isValidPhone`.\n\n**Tirar a máscara:** `normalizeDocument`, `normalizePhone`.\n\n**Regras:** guarde CNPJ como texto, porque ele pode ter letras. `formatDate` aceita data ISO (`2026-03-10`) ou instante com `Z` ou deslocamento. O fuso padrão é `America/Sao_Paulo`. Data pura que a API manda como meia-noite UTC (`1990-05-20T00:00:00.000Z`) pede `formatDate(value, \"UTC\")`: no fuso padrão, sai o dia anterior. Telefone com código de outro país é inválido e volta sem mudança. `formatCurrency` recebe reais, não centavos, e usa espaço inquebrável depois de `R$`.",
+      "categories": ["format"],
+      "meta": {
+        "version": "0.2.0",
+        "requirements": "components.json na raiz e TypeScript com lib ES2020 ou superior"
+      }
     }
   ]
 }
