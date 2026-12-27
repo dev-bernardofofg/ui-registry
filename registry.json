@@ -95,7 +95,7 @@
       "name": "form-example",
       "type": "registry:block",
       "title": "Form Example",
-      "description": "Usar quando for criar um formulário do zero e quiser um ponto de partida completo: `form-text-field`, `form-select-field`, zod 4 e `format-br` juntos, com validação de CPF, CNPJ e telefone. Instala os três itens. É um exemplo para adaptar: troque os campos, o schema e os textos. Uso: `<FormExample onSubmit={saveCustomer} />`. Instale no Bash com `yes n |` antes do comando add: sem isso, a CLI pode parar numa pergunta e não instalar.",
+      "description": "Usar quando for criar um formulário do zero e quiser um ponto de partida completo: `form-text-field`, `form-select-field`, zod 4 e `format-br` juntos, com máscara e validação de CPF, CNPJ e telefone. Instala os três itens. É um exemplo para adaptar: troque os campos, o schema e os textos. Uso: `<FormExample onSubmit={saveCustomer} />`. Instale no Bash com `yes n |` antes do comando add: sem isso, a CLI pode parar numa pergunta e não instalar.",
       "dependencies": [
         "react-hook-form@^7.55.0",
         "zod@^4",
@@ -135,7 +135,7 @@
           "target": "@components/form-example/form-example.mapper.ts"
         }
       ],
-      "docs": "**Uso:** `<FormExample onSubmit={saveCustomer} />`, importado de `<components>/form-example/form-example`.\n\n**Fluxo:** o schema valida e tira a máscara, `onSubmit` recebe o dado limpo e o mapper formata para exibir.\n\n**Envio:** `onSubmit` devolve uma Promise que rejeita em caso de falha. Com TanStack Query, passe `mutateAsync`, não `mutate`. Na falha, o formulário mostra um alerta e mantém o que foi digitado. Se você capturar o erro para registrar, lance de novo.\n\n**Regras:** adapte `form-example.schema.ts`, `form-example.constant.ts` e `form-example.mapper.ts` juntos.",
+      "docs": "**Uso:** `<FormExample onSubmit={saveCustomer} />`, importado de `<components>/form-example/form-example`.\n\n**Fluxo:** o schema valida e tira a máscara, `onSubmit` recebe o dado limpo e o mapper formata para exibir. O formulário fica dentro do `FormProvider`, então campo que usa `useFormContext`, como o `FormField` do shadcn, funciona junto.\n\n**Envio:** `onSubmit` devolve uma Promise que rejeita em caso de falha. Com TanStack Query, passe `mutateAsync`, não `mutate`. Na falha, o formulário mostra um alerta e mantém o que foi digitado. Se você capturar o erro para registrar, lance de novo.\n\n**Regras:** no telefone, `55` digitado sem `+` conta como DDD. Adapte `form-example.schema.ts`, `form-example.constant.ts` e `form-example.mapper.ts` juntos.",
       "categories": ["example"],
       "meta": {
         "version": "0.3.0",

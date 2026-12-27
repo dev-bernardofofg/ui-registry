@@ -33,7 +33,7 @@ export const ADAPTATION_NOTES: Record<string, string[]> = {
   ],
   "form-example": [
     "Copie `form-example/` para a pasta da feature e renomeie. Mantenha `form/` e `format-br` como estão.",
-    "Campo do projeto que usa `FormLabel` ou `useFormContext`: envolva o formulário em `<Form {...form}>`. Sem isso a tela quebra, e o `tsc` não avisa.",
+    "A máscara não valida nem corta dígito a mais, e o formulário guarda o texto com pontuação: mantenha no schema o `.refine()` e o `.transform()` de cada campo com `mask`.",
     "Campo do projeto tipado `Control<T>`: converta texto em número no mapper, não no schema. Com `.transform()` no schema, o `tsc` falha.",
     "Formulário de edição: receba os valores iniciais por prop e, depois de salvar, chame `reset(valores salvos)`. O `reset()` do exemplo volta aos valores iniciais.",
   ],

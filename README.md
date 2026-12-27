@@ -14,7 +14,7 @@ Galeria: https://ui-registry-ten.vercel.app. O índice tem busca e filtro por ca
 | Exibir moeda, data, CPF, CNPJ ou telefone no formato brasileiro | `format-br` |
 | Validar CPF, CNPJ (numérico ou alfanumérico), telefone com DDD ou data ISO | `format-br` |
 | Tirar a máscara de documento ou telefone antes de enviar | `format-br` |
-| Formulário novo, com validação e formatação já ligadas | `form-example` |
+| Formulário novo, com máscara, validação e formatação já ligadas | `form-example` |
 | Textarea, data, arquivo, checkbox, múltipla escolha, busca na lista ou máscara durante a digitação | Não existe aqui: veja a regra 8 |
 
 ## Regras
@@ -52,7 +52,7 @@ O comando da tabela instala só aquele item. `< <(yes n)` faz o mesmo que `yes n
 | `form-text-field` | `control`, `name`, `label` (obrigatórias); `description`, `type` (`text`, `email`, `password`, `search`, `tel`, `url`), `mask`, `disabled` e demais props do `Input` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.3.0 --yes < <(yes n)` | `<FormTextField control={form.control} name="email" label="E-mail" type="email" />` |
 | `form-select-field` | `control`, `name`, `label`, `options` (obrigatórias; cada opção é `{ label, value, disabled? }`); `description`, `placeholder`, `disabled`, `className` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-select-field#v0.3.0 --yes < <(yes n)` | `<FormSelectField control={form.control} name="state" label="Estado" placeholder="Selecione" options={[{ label: "Pernambuco", value: "PE" }]} />` |
 | `format-br` | `formatCurrency`, `formatDate`, `formatCpf`, `formatCnpj`, `formatPhone`; `isValidDate`, `isValidCpf`, `isValidCnpj`, `isValidPhone`; `maskCpf`, `maskCnpj`, `maskDocument`, `maskPhone`; `normalizeDocument`, `normalizePhone` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/format-br#v0.3.0 --yes < <(yes n)` | `formatCpf("11144477735")` |
-| `form-example` | `onSubmit`, que recebe os dados validados e sem máscara e devolve uma Promise. Instala os outros três itens, o zod e os resolvers | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-example#v0.3.0 --yes < <(yes n)` | `<FormExample onSubmit={saveCustomer} />` |
+| `form-example` | `onSubmit`, que recebe os dados validados e sem máscara e devolve uma Promise. Instala `form-text-field`, `form-select-field`, `format-br`, o zod e os resolvers | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-example#v0.3.0 --yes < <(yes n)` | `<FormExample onSubmit={saveCustomer} />` |
 
 ### Campos
 
@@ -100,6 +100,8 @@ O comando da tabela instala só aquele item. `< <(yes n)` faz o mesmo que `yes n
 ### `form-example`
 
 Fluxo: o schema valida e tira a máscara, `onSubmit` recebe o dado limpo e o mapper formata para exibir. Adapte `form-example.schema.ts`, `form-example.constant.ts` e `form-example.mapper.ts` juntos. O código está em `registry/form-example/`.
+
+O formulário fica dentro do `FormProvider` do React Hook Form. Por isso, campo que usa `useFormContext`, como o `FormField` do shadcn, funciona junto. O `Form` do shadcn é esse mesmo provider.
 
 `onSubmit` deve rejeitar quando o envio falha: o formulário mostra um alerta e mantém o que foi digitado. Com TanStack Query, passe `mutateAsync`, não `mutate`. Se você capturar o erro para registrar, lance de novo.
 
