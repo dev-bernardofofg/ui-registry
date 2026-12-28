@@ -12,7 +12,8 @@ import type {
   IClientsScreenProps,
 } from "./crud-resource.demo.interface";
 
-export function ClientsScreen({ clients }: IClientsScreenProps) {
+export function ClientsScreen({ resource }: IClientsScreenProps) {
+  const { clients, removeElsewhere } = resource;
   const [filters, setFilters] = useState<ClientFilters>({});
   const [created, setCreated] = useState("");
   const list = useQuery(clients.list(filters));
@@ -71,6 +72,19 @@ export function ClientsScreen({ clients }: IClientsScreenProps) {
           Criar Caio Reis
         </Button>
         <DemoOutput label="onSuccess da tela" value={created} />
+        <Button
+          type="button"
+          variant="outline"
+          className="self-start"
+          onClick={() => removeElsewhere(2)}
+        >
+          Outra pessoa apaga Bia Lima
+        </Button>
+        {remove.error && (
+          <p role="alert" className="text-sm text-destructive">
+            {remove.error.message}
+          </p>
+        )}
       </DemoState>
       <DemoState title="Detalhe do cliente 1">
         <DemoOutput label="Detalhe" value={detail.data} />

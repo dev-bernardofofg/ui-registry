@@ -50,4 +50,18 @@ export const scenarios: IE2eScenario[] = [
       await expectEqual(() => readNames(demo), ["Ana Prado", "Bia Lima"]);
     },
   },
+  {
+    name: "apagar o que outra pessoa já apagou diz isso e atualiza a lista",
+    run: async ({ demo }) => {
+      await expectEqual(() => readNames(demo), ["Ana Souza", "Bia Lima"]);
+      await demo.getByRole("button", { name: "Outra pessoa apaga" }).click();
+      await expectEqual(() => readNames(demo), ["Ana Souza", "Bia Lima"]);
+      await demo.getByRole("button", { name: "Apagar Bia Lima" }).click();
+      await expectEqual(
+        () => demo.getByRole("alert").allTextContents(),
+        ["Este registro não existe mais."],
+      );
+      await expectEqual(() => readNames(demo), ["Ana Souza"]);
+    },
+  },
 ];

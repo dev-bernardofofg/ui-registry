@@ -6,8 +6,15 @@ import {
 import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { z } from "zod";
 
+import { toApiError } from "@/lib/api-client.error";
 import { createResource } from "@/lib/crud-resource";
-import { patchList } from "@/lib/crud-resource.util";
+import { GONE_MESSAGE } from "@/lib/crud-resource.constant";
+import { ResourceGoneError } from "@/lib/crud-resource.error";
+import {
+  isGoneError,
+  isNotFoundError,
+  patchList,
+} from "@/lib/crud-resource.util";
 
 const itemSchema = z.object({ id: z.number(), name: z.string() });
 const ANA = { id: 1, name: "Ana" };
@@ -429,5 +436,122 @@ describe("gravar com a primeira busca em voo", () => {
     expect(api.list).toHaveBeenCalledTimes(2);
     expect(observer.getCurrentResult().data).toEqual([ANA, created]);
     close();
+  });
+});
+
+describe("ler para editar", () => {
+  it("vai à API mesmo com o detalhe no cache, e devolve o de agora", async () => {
+    const { api, client, clients } = setup();
+    client.setQueryData(clients.detail(1).queryKey, { id: 1, name: "Antiga" });
+    await expect(run(client, clients.read(), 1)).resolves.toEqual(ANA);
+    expect(api.detail).toHaveBeenCalledWith({
+      id: 1,
+      signal: expect.any(AbortSignal),
+    });
+  });
+
+  it("registro que sumiu diz o motivo e busca a lista", async () => {
+    const { api, client, clients } = setup();
+    client.setQueryData(clients.keys.list({}), [ANA]);
+    api.detail.mockRejectedValue(
+      Object.assign(new Error("Not Found"), { status: 404 }),
+    );
+    await expect(run(client, clients.read(), 1)).rejects.toBeInstanceOf(
+      ResourceGoneError,
+    );
+    expect(isStale(client, clients.keys.list({}))).toBe(true);
+  });
+});
+
+describe("registro que já não existe", () => {
+  const input = { id: 1, data: { name: "Bia" } };
+
+  it.each([
+    ["ApiError", { status: 404 }],
+    ["axios", { response: { status: 404 } }],
+  ])(
+    "404 do %s ao editar e ao apagar busca a lista e diz o motivo",
+    async (_name, cause) => {
+      const { api, client, clients } = setup();
+      const error = Object.assign(new Error("Not Found"), cause);
+      api.update.mockRejectedValue(error);
+      api.remove.mockRejectedValue(error);
+      for (const write of [
+        () => run(client, clients.update(), input),
+        () => run(client, clients.remove(), 1),
+      ]) {
+        client.setQueryData(clients.keys.list({}), [ANA]);
+        client.setQueryData(clients.detail(1).queryKey, ANA);
+        const failure = await write().catch((reason: unknown) => reason);
+        expect(failure).toBeInstanceOf(ResourceGoneError);
+        expect(failure).toMatchObject({ status: 404, cause: error });
+        expect(toApiError(failure).message).toBe(GONE_MESSAGE);
+        expect(isStale(client, clients.keys.list({}))).toBe(true);
+        expect(client.getQueryState(clients.keys.detail(1))).toBeUndefined();
+      }
+    },
+  );
+
+  it("outro erro passa como veio, sem buscar a lista", async () => {
+    const { api, client, clients } = setup();
+    const error = Object.assign(new Error("Conflict"), { status: 409 });
+    client.setQueryData(clients.keys.list({}), [ANA]);
+    api.update.mockRejectedValue(error);
+    await expect(run(client, clients.update(), input)).rejects.toBe(error);
+    expect(isStale(client, clients.keys.list({}))).toBe(false);
+  });
+
+  it("criar com 404 não é registro que sumiu: a rota é que falta", async () => {
+    const { api, client, clients } = setup();
+    const error = Object.assign(new Error("Not Found"), { status: 404 });
+    api.create.mockRejectedValue(error);
+    const data = { name: "Ana", cents: 1 };
+    await expect(run(client, clients.create(), data)).rejects.toBe(error);
+  });
+
+  it.each([
+    ["fieldErrors", { fieldErrors: { cityId: "Cidade não encontrada" } }],
+    ["errors", { body: { errors: { cityId: ["Cidade não encontrada"] } } }],
+    [
+      "lista com campo, no axios",
+      {
+        response: {
+          status: 404,
+          data: { errors: [{ field: "cityId", message: "Não encontrada" }] },
+        },
+      },
+    ],
+    [
+      "dentro de error",
+      { body: { error: { fieldErrors: { cityId: "Não encontrada" } } } },
+    ],
+  ])("404 com erro de campo passa como veio: %s", async (_name, cause) => {
+    const { api, client, clients } = setup();
+    const error = Object.assign(new Error("Not Found"), {
+      status: 404,
+      ...cause,
+    });
+    client.setQueryData(clients.keys.list({}), [ANA]);
+    api.update.mockRejectedValue(error);
+    await expect(run(client, clients.update(), input)).rejects.toBe(error);
+    expect(isStale(client, clients.keys.list({}))).toBe(false);
+  });
+
+  it.each([
+    { status: 404 },
+    { status: 404, body: { message: "Not Found", error: "Not Found" } },
+    { status: 404, body: { errors: ["Not Found"] } },
+    { status: 404, body: { errors: [{ message: "Not Found" }] } },
+    { status: 404, body: { errors: {}, detail: "Not Found" } },
+    { status: 404, body: "Cannot PUT /clients/1", fieldErrors: undefined },
+  ])("404 sem campo é registro que sumiu: %j", (error) => {
+    expect(isGoneError(error)).toBe(true);
+  });
+
+  it("isNotFoundError lê o status dos dois formatos", () => {
+    expect(isNotFoundError({ status: 404 })).toBe(true);
+    expect(isNotFoundError({ response: { status: 404 } })).toBe(true);
+    expect(isNotFoundError({ status: 500 })).toBe(false);
+    expect(isNotFoundError(null)).toBe(false);
   });
 });

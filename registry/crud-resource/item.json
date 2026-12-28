@@ -8,10 +8,12 @@
   "files": [
     "@lib/crud-resource.ts",
     "@lib/crud-resource.interface.ts",
+    "@lib/crud-resource.constant.ts",
+    "@lib/crud-resource.error.ts",
     "@lib/crud-resource.util.ts"
   ],
   "docs": [
-    "**Uso:** `export const clients = createResource({ name: \"clients\", schemas: { item, list, filters, create, update }, api: { list, detail, create, update, remove } })`, de `<lib>/crud-resource`, uma vez por recurso, fora do componente. Leitura: `useQuery(clients.list({ status: \"active\" }))` e `useQuery(clients.detail(id))`. Escrita: `useMutation(clients.create())`, `useMutation(clients.update())` com `mutate({ id, data })` e `useMutation(clients.remove())` com `mutate(id)`.",
+    "**Uso:** `export const clients = createResource({ name: \"clients\", schemas: { item, list, filters, create, update }, api: { list, detail, create, update, remove } })`, de `<lib>/crud-resource`, uma vez por recurso, fora do componente. Leitura: `useQuery(clients.list({ status: \"active\" }))` e `useQuery(clients.detail(id))`. Abrir para editar: `useMutation(clients.read())`. Escrita: `useMutation(clients.create())`, `useMutation(clients.update())` com `mutate({ id, data })` e `useMutation(clients.remove())` com `mutate(id)`.",
     "**Funções:** em `api`, `list({ filters, signal })`, `detail({ id, signal })`, `create(data)`, `update({ id, data })` e `remove(id)`. Cada uma faz a chamada e devolve o corpo, com o cliente que o projeto já usa. Com o `api-client`: `list: ({ filters, signal }) => api.get(\"/clients\", { searchParams: filters, signal })`. Com axios: `list: async ({ filters, signal }) => (await http.get(\"/clients\", { params: filters, signal })).data`.",
     "**Schemas:** `item` e `list` conferem a resposta. `filters`, `create` e `update` só dão o tipo: passe a saída do schema, a mesma que o `handleSubmit` entrega. Eles não rodam de novo, porque um `transform` (reais em centavos) seria aplicado duas vezes. Sem filtro: `filters: z.object({})` e `clients.list({})`.",
     "**Cache:** criar e apagar invalidam todas as listas. Editar põe a resposta no detalhe, confere o detalhe se ele está na tela e invalida as listas. Em duas edições seguidas do mesmo registro, a resposta atrasada da primeira não cobre a segunda. O registro apagado sai do cache, ou assim que a tela que o mostra fechar. Outros recursos não mudam. Isso roda dentro da `mutationFn`: `useMutation({ ...clients.create(), onSuccess })` não desliga a invalidação.",

@@ -6,11 +6,11 @@ import { ClientsScreen } from "./crud-resource.demo.screen";
 
 export function Demo() {
   const [client] = useState(() => new QueryClient());
-  const [clients] = useState(createDemoResource);
+  const [resource] = useState(createDemoResource);
 
   return (
     <QueryClientProvider client={client}>
-      <ClientsScreen clients={clients} />
+      <ClientsScreen resource={resource} />
     </QueryClientProvider>
   );
 }

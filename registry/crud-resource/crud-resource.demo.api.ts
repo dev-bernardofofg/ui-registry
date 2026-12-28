@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { fakeRequest } from "@/demos/demo-api.util";
 import { createResource } from "@/lib/crud-resource";
+import type { ResourceId } from "@/lib/crud-resource.interface";
 
 import { DEMO_DELAY_MS, INITIAL_CLIENTS } from "./crud-resource.demo.constant";
 import {
@@ -9,6 +10,9 @@ import {
   clientInputSchema,
   clientSchema,
 } from "./crud-resource.demo.schema";
+
+const createNotFound = () =>
+  Object.assign(new Error("Not Found"), { status: 404 });
 
 const answer = (data: unknown, signal?: AbortSignal) =>
   fakeRequest({ data, signal, delayMs: DEMO_DELAY_MS });
@@ -18,7 +22,9 @@ export function createDemoResource() {
   let rows = INITIAL_CLIENTS;
   let nextId = rows.length + 1;
 
-  return createResource({
+  const has = (id: ResourceId) => rows.some((row) => row.id === Number(id));
+
+  const clients = createResource({
     name: "crud-resource-clients",
     schemas: {
       item: clientSchema,
@@ -46,17 +52,26 @@ export function createDemoResource() {
         rows = [...rows, client];
         return answer(client);
       },
-      update: ({ id, data }) => {
+      update: async ({ id, data }) => {
+        if (!has(id)) throw createNotFound();
         rows = rows.map((row) => {
           if (row.id !== Number(id)) return row;
           return { ...row, ...data };
         });
         return answer(rows.find((row) => row.id === Number(id)));
       },
-      remove: (id) => {
+      remove: async (id) => {
+        if (!has(id)) throw createNotFound();
         rows = rows.filter((row) => row.id !== Number(id));
         return answer(null);
       },
     },
   });
+
+  // Outra pessoa apaga direto no servidor: o cache desta tela não fica sabendo.
+  const removeElsewhere = (id: ResourceId) => {
+    rows = rows.filter((row) => row.id !== Number(id));
+  };
+
+  return { clients, removeElsewhere };
 }

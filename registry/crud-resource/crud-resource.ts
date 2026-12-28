@@ -5,12 +5,14 @@ import {
 } from "@tanstack/react-query";
 import type { z } from "zod";
 
+import { ResourceGoneError } from "./crud-resource.error";
 import type {
   IResourceOptions,
   IResourceUpdateInput,
   ResourceId,
 } from "./crud-resource.interface";
 import {
+  isGoneError,
   isLatestEdit,
   patchList,
   removeWhenUnused,
@@ -84,6 +86,18 @@ export function createResource<
     await client.invalidateQueries({ queryKey, refetchType: "none" });
   };
 
+  // 404 com o id de uma linha: outra pessoa apagou o registro, e a lista da tela ainda o mostra.
+  const toRowError = async (
+    client: QueryClient,
+    id: ResourceId,
+    error: unknown,
+  ) => {
+    if (!isGoneError(error)) return error;
+    await forgetDetail(client, id);
+    refreshLists(client);
+    return new ResourceGoneError(error);
+  };
+
   // A invalidação fica na mutationFn: em onSuccess, o da tela tomaria o lugar dela.
   return {
     keys,
@@ -98,6 +112,23 @@ export function createResource<
         queryKey: keys.detail(id),
         queryFn: async ({ signal }) =>
           schemas.item.parseAsync(await api.detail({ id, signal })),
+      }),
+    // Leitura como mutation: roda no clique, sempre vai à API, e o erro chega por onde chegam os outros.
+    read: () =>
+      mutationOptions({
+        mutationKey: [name, "read"],
+        // Sem conexão, falha na hora. Parada, abriria o dialog minutos depois.
+        networkMode: "always",
+        mutationFn: async (id: ResourceId, { client }) => {
+          const { signal } = new AbortController();
+          let answer: unknown;
+          try {
+            answer = await api.detail({ id, signal });
+          } catch (error) {
+            throw await toRowError(client, id, error);
+          }
+          return schemas.item.parseAsync(answer);
+        },
       }),
     create: () =>
       mutationOptions({
@@ -120,7 +151,12 @@ export function createResource<
           { client },
         ) => {
           const queryKey = keys.detail(input.id);
-          const answer = await api.update(input);
+          let answer: unknown;
+          try {
+            answer = await api.update(input);
+          } catch (error) {
+            throw await toRowError(client, input.id, error);
+          }
           try {
             const item = await schemas.item.parseAsync(answer);
             // Uma busca que saiu antes da edição traria o registro antigo de volta.
@@ -145,7 +181,11 @@ export function createResource<
       mutationOptions({
         mutationKey: [name, "remove"],
         mutationFn: async (id: ResourceId, { client }) => {
-          await api.remove(id);
+          try {
+            await api.remove(id);
+          } catch (error) {
+            throw await toRowError(client, id, error);
+          }
           await forgetDetail(client, id);
           refreshLists(client);
         },

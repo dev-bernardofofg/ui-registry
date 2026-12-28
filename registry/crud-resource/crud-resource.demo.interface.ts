@@ -8,10 +8,10 @@ import type {
 
 export type Client = z.output<typeof clientSchema>;
 export type ClientFilters = z.output<typeof clientFiltersSchema>;
-export type ClientResource = ReturnType<typeof createDemoResource>;
+export type DemoResource = ReturnType<typeof createDemoResource>;
 
 export interface IClientsScreenProps {
-  clients: ClientResource;
+  resource: DemoResource;
 }
 
 export interface IStatusOption {

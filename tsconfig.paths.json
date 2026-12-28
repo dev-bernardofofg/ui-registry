@@ -340,6 +340,12 @@
       "@/lib/crud-resource.interface": [
         "./registry/crud-resource/crud-resource.interface.ts"
       ],
+      "@/lib/crud-resource.constant": [
+        "./registry/crud-resource/crud-resource.constant.ts"
+      ],
+      "@/lib/crud-resource.error": [
+        "./registry/crud-resource/crud-resource.error.ts"
+      ],
       "@/lib/crud-resource.util": [
         "./registry/crud-resource/crud-resource.util.ts"
       ],

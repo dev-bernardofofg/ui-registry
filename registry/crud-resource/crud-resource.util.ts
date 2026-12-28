@@ -1,5 +1,10 @@
 import type { Mutation, QueryClient, QueryKey } from "@tanstack/react-query";
 
+import {
+  FIELD_LIST_KEYS,
+  FIELD_NAME_KEYS,
+  NOT_FOUND_STATUS,
+} from "./crud-resource.constant";
 import type {
   IListPatchInput,
   IResourceUpdateInput,
@@ -8,6 +13,41 @@ import type {
 // ui-registry: crud-resource v0.4.0
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
+
+// ApiError e Response têm status no próprio objeto. O axios, em response.
+export function isNotFoundError(error: unknown) {
+  if (!isRecord(error)) return false;
+  if (error.status === NOT_FOUND_STATUS) return true;
+  return isRecord(error.response) && error.response.status === NOT_FOUND_STATUS;
+}
+
+const isFieldEntry = (entry: unknown) =>
+  isRecord(entry) && FIELD_NAME_KEYS.some((key) => Boolean(entry[key]));
+
+// Os formatos que o api-client lê. "errors" com textos soltos não diz campo nenhum.
+const hasFieldErrors = (body: unknown): boolean => {
+  if (!isRecord(body)) return false;
+  if (hasFieldErrors(body.error)) return true;
+  const { fieldErrors, errors, fields } = body;
+  const hasFieldRecord = [fieldErrors, errors, fields].some(
+    (value) =>
+      isRecord(value) && !Array.isArray(value) && Object.keys(value).length > 0,
+  );
+  if (hasFieldRecord) return true;
+  return FIELD_LIST_KEYS.some((key) => {
+    const value = body[key];
+    return Array.isArray(value) && value.some(isFieldEntry);
+  });
+};
+
+// 404 com erro de campo fala de outro registro, como a cidade escolhida: a pessoa precisa ver o campo.
+export function isGoneError(error: unknown) {
+  if (!isNotFoundError(error) || !isRecord(error)) return false;
+  const sources = [error, error.body];
+  // O axios põe o corpo em response.data.
+  if (isRecord(error.response)) sources.push(error.response.data);
+  return !sources.some(hasFieldErrors);
+}
 
 const readEditId = (variables: unknown) => {
   if (typeof variables !== "object" || variables === null) return undefined;
