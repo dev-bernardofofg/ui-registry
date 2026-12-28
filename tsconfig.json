@@ -1,4 +1,5 @@
 {
+  "extends": "./tsconfig.paths.json",
   "compilerOptions": {
     "target": "ES2023",
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
@@ -15,27 +16,7 @@
     "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
-    "noEmit": true,
-    "paths": {
-      "@/components/form/form-text-field*": [
-        "./registry/form-text-field/form-text-field*"
-      ],
-      "@/components/form/form-select-field*": [
-        "./registry/form-select-field/form-select-field*"
-      ],
-      "@/components/form/form-textarea-field*": [
-        "./registry/form-textarea-field/form-textarea-field*"
-      ],
-      "@/components/form/form-currency-field*": [
-        "./registry/form-currency-field/form-currency-field*"
-      ],
-      "@/components/form/form-switch-field*": [
-        "./registry/form-switch-field/form-switch-field*"
-      ],
-      "@/components/form-example/*": ["./registry/form-example/*"],
-      "@/lib/format-br*": ["./registry/format-br/format-br*"],
-      "@/*": ["./src/*"]
-    }
+    "noEmit": true
   },
   "include": ["src", "registry", "scripts", "vite.config.ts"]
 }

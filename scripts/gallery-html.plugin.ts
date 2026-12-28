@@ -1,13 +1,12 @@
 import type { Plugin } from "vite";
 
 import { GALLERY_URL, INDEX_PATH } from "../src/constants/registry.constant.ts";
-import { readRegistrySources } from "./check-registry.util.ts";
+import { readRegistry } from "./check-registry.util.ts";
 import { toHtmlPages, toPageHtml } from "./gallery-html.mapper.ts";
 import { INDEX_FILE, NOT_FOUND_FILE } from "./registry.constant.ts";
 
 async function readHtmlPages() {
-  const { registry } = await readRegistrySources();
-  return toHtmlPages(registry);
+  return toHtmlPages(await readRegistry());
 }
 
 // Plugin, e não passo do npm: a validação de release roda `vite build` direto.

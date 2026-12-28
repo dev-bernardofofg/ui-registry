@@ -38,6 +38,15 @@ export interface IGalleryCategory {
   items: IGalleryCard[];
 }
 
+export interface IGalleryPageData {
+  // No índice: a frase que a pessoa cola no agente.
+  agentRequest: string;
+  // No índice.
+  categories: IGalleryCategory[];
+  // Na página de um item: ele e tudo daqui que ele instala, em todos os níveis.
+  items: IRegistryItem[];
+}
+
 export interface IGalleryFilters {
   search: string;
   categoryId: string;
@@ -69,22 +78,32 @@ export interface IDemoModule {
 }
 
 export interface IGalleryItemInput {
-  item: IRegistryItem;
-  registryItems: IRegistryItem[];
+  // O item e as dependências dele daqui, em todos os níveis.
+  chain: [IRegistryItem, ...IRegistryItem[]];
   sourceFiles: Promise<ISourceFile[] | null>;
   Demo: ComponentType;
 }
 
 export interface IGalleryAppProps {
   pathname: string;
+  data: IGalleryPageData;
+}
+
+export interface IGalleryIndexProps {
+  agentRequest: string;
+  categories: IGalleryCategory[];
 }
 
 export interface IGalleryLayoutProps {
   children: ReactNode;
 }
 
+export interface IGalleryItemPageProps {
+  items: IRegistryItem[];
+}
+
 export interface IGalleryItemProps {
-  name: string;
+  item: IGalleryItem;
 }
 
 export interface IGalleryCardProps {
@@ -130,9 +149,4 @@ export interface ITextBlockProps {
 
 export interface IInlineCodeTextProps {
   text: string;
-}
-
-export interface IDemoStateProps {
-  title: string;
-  children: ReactNode;
 }

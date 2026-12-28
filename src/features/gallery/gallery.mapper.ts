@@ -1,17 +1,13 @@
 import {
+  CATEGORY_LABELS,
   GALLERY_URL,
   REGISTRY_SOURCE,
   SHADCN_CLI,
 } from "@/constants/registry.constant";
 import type { IRegistryItem } from "@/types/registry.interface";
 
-import {
-  ADAPTATION_NOTES,
-  CATEGORY_LABELS,
-  TARGET_LABELS,
-} from "./gallery.constant";
+import { SETUP_COMMAND_PREFIX, TARGET_LABELS } from "./gallery.constant";
 import type {
-  IGalleryCategory,
   IGalleryItem,
   IGalleryItemInput,
   IPackageChanges,
@@ -34,47 +30,44 @@ const toInstalledPath = (target: string) => {
 const toDryRunCommand = (item: IRegistryItem) =>
   `npx ${SHADCN_CLI} add ${toItemReference(item)} --dry-run`;
 
-const toCategoryLabel = (id: string) => CATEGORY_LABELS[id] || id;
+const toPackageName = (spec: string) => spec.replace(/(?<=.)@.*$/, "");
 
-const withOwnDependencies = (
-  item: IRegistryItem,
-  registryItems: IRegistryItem[],
-) => [
-  item,
-  ...registryItems.filter((candidate) =>
-    item.registryDependencies?.includes(toItemReference(candidate)),
-  ),
-];
+// Item que instala zod dispensa o comando do campo que ele usa.
+function toPendingSetup(chain: IRegistryItem[], dependencies: string[]) {
+  const installed = dependencies.map(toPackageName);
+  const packages = chain
+    .flatMap(({ meta }) => (meta.setup || "").split(" "))
+    .filter((word) => word && !SETUP_COMMAND_PREFIX.includes(word))
+    .filter((spec) => !installed.includes(toPackageName(spec)));
+  if (packages.length === 0) return "";
+  return [...SETUP_COMMAND_PREFIX, ...new Set(packages)].join(" ");
+}
 
-function toPackageChanges(
-  item: IRegistryItem,
-  registryItems: IRegistryItem[],
-): IPackageChanges {
-  const items = withOwnDependencies(item, registryItems);
-  const dependencies = items.flatMap((entry) => entry.dependencies || []);
-  const officialItems = items
+function toPackageChanges(chain: IRegistryItem[]): IPackageChanges {
+  const dependencies = [
+    ...new Set(chain.flatMap((entry) => entry.dependencies || [])),
+  ];
+  const officialItems = chain
     .flatMap((entry) => entry.registryDependencies || [])
     .filter((dependency) => !dependency.startsWith(`${REGISTRY_SOURCE}/`));
 
   return {
-    dependencies: [...new Set(dependencies)],
+    dependencies,
     officialItems: [...new Set(officialItems)],
-    setup: item.meta.setup || "",
+    setup: toPendingSetup(chain, dependencies),
   };
 }
 
-function toAgentInstruction(
-  item: IRegistryItem,
-  registryItems: IRegistryItem[],
-) {
-  const { version, requirements, setup } = item.meta;
-  const files = withOwnDependencies(item, registryItems).flatMap((entry) =>
+function toAgentInstruction(chain: IGalleryItemInput["chain"]) {
+  const [item] = chain;
+  const { version, requirements, notes } = item.meta;
+  const files = chain.flatMap((entry) =>
     entry.files.map(
       (file) => `- ${toInstalledPath(file.target)} (${entry.name})`,
     ),
   );
 
-  const { dependencies, officialItems } = toPackageChanges(item, registryItems);
+  const { dependencies, officialItems, setup } = toPackageChanges(chain);
   const hasPackages = dependencies.length > 0 || officialItems.length > 0;
 
   const check = [
@@ -111,7 +104,7 @@ function toAgentInstruction(
 
   const steps = [
     [
-      "Antes de tudo, procure campos de formulário e formatadores próprios do projeto (os componentes de `ui/` do shadcn não contam). Se eles atendem, use os do projeto e pare aqui: não instale nada.",
+      "Antes de tudo, procure no projeto um componente, hook ou função própria que já faça isto (os componentes de `ui/` do shadcn não contam). Se atende, use o do projeto e pare aqui: não instale nada.",
     ],
     check,
     preview,
@@ -127,7 +120,6 @@ function toAgentInstruction(
       "Compare o `package.json` com a cópia: a CLI instala e atualiza dependências mesmo quando recusa o arquivo. Se o projeto já tinha os componentes de `ui/` e as dependências do item, restaure o `package.json` e o lockfile a partir da cópia e reinstale com o gerenciador do projeto. Não use `git checkout`, `git restore` nem `git stash`: eles apagam alteração local.",
     ]);
   }
-  const notes = ADAPTATION_NOTES[item.name];
   if (notes) steps.push(["Ao adaptar:", ...notes.map((note) => `- ${note}`)]);
   steps.push([
     "Rode o formatador do projeto nos arquivos novos e depois o `tsc`.",
@@ -145,37 +137,22 @@ Preview (para pessoas): ${GALLERY_URL}${toItemPath(item.name)}`;
 }
 
 export function toGalleryItem({
-  item,
-  registryItems,
+  chain,
   sourceFiles,
   Demo,
 }: IGalleryItemInput): IGalleryItem {
+  const [item] = chain;
   const [categoryId = ""] = item.categories;
   return {
     name: item.name,
     description: item.description,
     version: item.meta.version,
-    categoryLabel: toCategoryLabel(categoryId),
+    categoryLabel: CATEGORY_LABELS[categoryId] || categoryId,
     command: toInstallCommand(item),
     dryRunCommand: toDryRunCommand(item),
-    instruction: toAgentInstruction(item, registryItems),
-    packageChanges: toPackageChanges(item, registryItems),
+    instruction: toAgentInstruction(chain),
+    packageChanges: toPackageChanges(chain),
     sourceFiles,
     Demo,
   };
-}
-
-export function toGalleryCategories(items: IRegistryItem[]) {
-  const categories = new Map<string, IGalleryCategory>();
-  for (const { name, description, categories: ids } of items) {
-    const [id = ""] = ids;
-    const category = categories.get(id) || {
-      id,
-      label: toCategoryLabel(id),
-      items: [],
-    };
-    category.items.push({ name, description });
-    categories.set(id, category);
-  }
-  return [...categories.values()];
 }

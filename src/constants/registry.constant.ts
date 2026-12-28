@@ -4,3 +4,18 @@ export const SHADCN_CLI = "shadcn@4.24.1";
 export const GALLERY_URL = "https://ui-registry-ten.vercel.app";
 export const INDEX_PATH = "/";
 export const ITEM_PATH_PREFIX = "/itens/";
+
+// O HTML de cada página traz só os dados dela: o JavaScript não cresce com a quantidade de itens.
+export const PAGE_DATA_ID = "gallery-data";
+
+// A ordem daqui é a da galeria, do README e do registry.json.
+export const CATEGORY_LABELS: Record<string, string> = {
+  form: "Campos de formulário",
+  "form-behavior": "Comportamento de formulário",
+  example: "Formulários e fluxos completos",
+  format: "Datas, valores e dados brasileiros",
+  api: "API e TanStack Query",
+  table: "Tabelas",
+  route: "URL, rotas e acesso",
+  ui: "Interface e estado",
+};

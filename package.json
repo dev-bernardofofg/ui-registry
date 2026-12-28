@@ -8,9 +8,15 @@
   },
   "scripts": {
     "dev": "vite",
+    "registry:build": "node scripts/registry-build.ts",
     "check": "node scripts/check-registry.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "e2e": "node scripts/e2e.ts",
+    "install:isolated": "node scripts/install-check.ts isolated",
+    "install:real": "node scripts/install-check.ts real",
+    "install:minimum": "node scripts/install-check.ts minimum",
+    "install:next": "node scripts/install-check.ts next",
     "build": "npm run check && npm run typecheck && vite build",
     "release": "node scripts/release.ts"
   },

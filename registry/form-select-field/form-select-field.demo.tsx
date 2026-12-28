@@ -1,13 +1,14 @@
 import { useForm } from "react-hook-form";
 
 import { FormSelectField } from "@/components/form/form-select-field";
+import { DemoState } from "@/demos/demo-state";
 
 import {
   SELECT_FIELD_DEFAULTS,
   SELECT_FIELD_ERRORS,
   STATE_OPTIONS,
-} from "./demo.constant";
-import { DemoState } from "./demo-state";
+} from "./form-select-field.demo.constant";
+import { SelectForm } from "./form-select-field.demo.form";
 
 export function Demo() {
   const { control } = useForm({
@@ -19,6 +20,9 @@ export function Demo() {
 
   return (
     <div className="grid gap-4 sm:grid-cols-2">
+      <DemoState title="Interativo: envie vazio para ver o erro. Nada sai do navegador.">
+        <SelectForm />
+      </DemoState>
       <DemoState title="Vazio, com placeholder">
         <FormSelectField
           control={control}

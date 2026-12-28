@@ -1,0 +1,41 @@
+{
+  "name": "form-example",
+  "type": "registry:block",
+  "title": "Form Example",
+  "description": "Formulário completo (form) de exemplo para copiar e adaptar: cadastro com React Hook Form, zod, máscara, validação (form validation), envio e erro.",
+  "categories": ["example"],
+  "dependencies": ["react-hook-form", "zod", "@hookform/resolvers"],
+  "registryDependencies": [
+    "button",
+    "field",
+    "./form-text-field",
+    "./form-select-field",
+    "./format-br"
+  ],
+  "files": [
+    "@components/form-example/form-example.tsx",
+    "@components/form-example/form-example.interface.ts",
+    "@components/form-example/form-example.constant.ts",
+    "@components/form-example/form-example.schema.ts",
+    "@components/form-example/form-example.mapper.ts"
+  ],
+  "docs": [
+    "**Uso:** `<FormExample onSubmit={saveCustomer} />`, importado de `<components>/form-example/form-example`.",
+    "**Props:** `onSubmit`, obrigatória: recebe os dados validados e sem máscara e devolve uma Promise. Instala também `form-text-field`, `form-select-field`, `format-br`, o zod e os resolvers.",
+    "**Fluxo:** o schema valida e tira a máscara, `onSubmit` recebe o dado limpo e o mapper formata para exibir. O formulário fica dentro do `FormProvider` do React Hook Form, então campo que usa `useFormContext`, como o `FormField` do shadcn, funciona junto. O `Form` do shadcn é esse mesmo provider.",
+    "**Erro por campo:** o exemplo mostra um texto só para qualquer falha. Se a API aponta o campo errado, como no 422, instale o `form-server-errors` e, no `catch`, troque o `setError` por `applyServerErrors({ error, setError, getValues: form.getValues, fields: [\"name\", \"document\", \"phone\", \"contactChannel\"] })`. O lugar da mensagem geral continua o mesmo.",
+    "**Envio:** `onSubmit` devolve uma Promise que rejeita em caso de falha. Com TanStack Query, passe `mutateAsync`, não `mutate`. Na falha, o formulário mostra um alerta e mantém o que foi digitado. Se você capturar o erro para registrar, lance de novo.",
+    "**Outros formulários:** em dialog, `form-dialog`; em etapas, `form-wizard`. Linhas que a pessoa adiciona, `form-array-field`. Edição com dado do `useQuery`, `form-query-sync`. Aviso de alteração não salva, `form-unsaved-guard`. Formulário longo, `form-error-summary`.",
+    "**Regras:** no telefone, `55` digitado sem `+` conta como DDD. Adapte `form-example.schema.ts`, `form-example.constant.ts` e `form-example.mapper.ts` juntos."
+  ],
+  "meta": {
+    "useWhen": "Formulário novo em uma tela, com máscara, validação e envio. Em dialog, `form-dialog`; em etapas, `form-wizard`.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+    "notes": [
+      "Copie `form-example/` para a pasta da feature e renomeie. Mantenha `form/` e `format-br` como estão.",
+      "A máscara não valida nem corta dígito a mais, e o formulário guarda o texto com pontuação: mantenha no schema o `.refine()` e o `.transform()` de cada campo com `mask`.",
+      "Campo do projeto tipado `Control<T>`: converta texto em número no mapper, não no schema. Com `.transform()` no schema, o `tsc` falha.",
+      "Formulário de edição: receba os valores iniciais por prop e, depois de salvar, chame `reset(valores salvos)`. O `reset()` do exemplo volta aos valores iniciais."
+    ]
+  }
+}

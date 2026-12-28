@@ -4,75 +4,13 @@
   "homepage": "https://github.com/dev-bernardofofg/ui-registry",
   "items": [
     {
-      "name": "form-text-field",
-      "type": "registry:component",
-      "title": "Form Text Field",
-      "description": "Usar quando o formulário pedir texto digitado em uma linha: nome, e-mail, senha, busca, telefone, CPF, CNPJ, URL. Aceita máscara a cada tecla, com `mask`. Campo para React Hook Form + zod 4 (shadcn Radix), com label, descrição, erro e aria prontos. Não serve para texto longo (`form-textarea-field`), moeda (`form-currency-field`), data, arquivo ou checkbox. Uso: `<FormTextField control={form.control} name=\"email\" label=\"E-mail\" type=\"email\" />`. Instale no Bash com `yes n |` antes do comando add: sem isso, a CLI pode parar numa pergunta e não instalar.",
-      "dependencies": ["react-hook-form@^7.55.0"],
-      "registryDependencies": ["field", "input"],
-      "files": [
-        {
-          "path": "registry/form-text-field/form-text-field.tsx",
-          "type": "registry:component",
-          "target": "@components/form/form-text-field.tsx"
-        },
-        {
-          "path": "registry/form-text-field/form-text-field.interface.ts",
-          "type": "registry:component",
-          "target": "@components/form/form-text-field.interface.ts"
-        },
-        {
-          "path": "registry/form-text-field/form-text-field.util.ts",
-          "type": "registry:component",
-          "target": "@components/form/form-text-field.util.ts"
-        },
-        {
-          "path": "registry/form-text-field/form-text-field.constant.ts",
-          "type": "registry:component",
-          "target": "@components/form/form-text-field.constant.ts"
-        }
-      ],
-      "docs": "**Uso:** `<FormTextField control={form.control} name=\"email\" label=\"E-mail\" type=\"email\" />`, importado de `<components>/form/form-text-field`.\n\n**Props:** `control`, `name` e `label` obrigatórias; `description`, `type` (text, email, password, search, tel, url), `mask`, `disabled` e demais props do `Input` opcionais.\n\n**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Dê `defaultValues` a todo campo. `name` só aceita campo string. Para número, use `z.string().trim().min(1, \"Informe a idade\").transform(Number).pipe(z.number(\"Idade inválida\"))`: sem o `min`, vazio vira 0, e sem o `pipe`, texto vira `NaN`.\n\n**Máscara:** `mask={maskCpf}`, com função do item `format-br`, que precisa ser instalado junto (`maskCpf`, `maskCnpj`, `maskDocument`, `maskPhone`) ou própria, no formato `(value: string) => string`. Função própria recebe valor parcial, só acrescenta pontuação e, aplicada duas vezes, dá o mesmo resultado. Valor da API sem máscara já aparece formatado, sem marcar o campo como alterado. A máscara não valida nem corta dígito a mais, e o formulário guarda o texto com pontuação depois da edição. Valide e limpe no schema: `z.string().refine(isValidCpf, \"CPF inválido\").transform(normalizeDocument)`. Telefone: `isValidPhone` e `normalizePhone`. Só com o `transform`, dígito a mais passa.",
-      "categories": ["form"],
-      "meta": {
-        "version": "0.3.0",
-        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
-        "setup": "npm install zod@^4 @hookform/resolvers"
-      }
-    },
-    {
-      "name": "form-select-field",
-      "type": "registry:component",
-      "title": "Form Select Field",
-      "description": "Usar quando o formulário pedir uma opção de uma lista fechada, com valor string. Select para React Hook Form + zod 4 (shadcn Radix), com label, descrição, erro e aria prontos. Não serve para múltipla escolha nem busca na lista. Uso: `<FormSelectField control={form.control} name=\"state\" label=\"Estado\" options={[{ label: \"Pernambuco\", value: \"PE\" }]} />`. Instale no Bash com `yes n |` antes do comando add: sem isso, a CLI pode parar numa pergunta e não instalar.",
-      "dependencies": ["react-hook-form@^7.55.0"],
-      "registryDependencies": ["field", "select"],
-      "files": [
-        {
-          "path": "registry/form-select-field/form-select-field.tsx",
-          "type": "registry:component",
-          "target": "@components/form/form-select-field.tsx"
-        },
-        {
-          "path": "registry/form-select-field/form-select-field.interface.ts",
-          "type": "registry:component",
-          "target": "@components/form/form-select-field.interface.ts"
-        }
-      ],
-      "docs": "**Uso:** `<FormSelectField control={form.control} name=\"state\" label=\"Estado\" placeholder=\"Selecione\" options={[{ label: \"Pernambuco\", value: \"PE\" }]} />`, importado de `<components>/form/form-select-field`.\n\n**Props:** `control`, `name`, `label` e `options` (`{ label, value, disabled? }[]`) obrigatórias; `description`, `placeholder`, `disabled` e `className` (vai no `SelectTrigger`) opcionais.\n\n**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `\"\"` em `defaultValues` para mostrar o placeholder. Nenhuma opção pode ter `value` vazio. `name` só aceita campo string. Para mudar a altura, use `className=\"data-[size=default]:h-10\"`: `h-10` sozinho não muda nada, porque o `SelectTrigger` define a altura por `data-size`.",
-      "categories": ["form"],
-      "meta": {
-        "version": "0.3.0",
-        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
-        "setup": "npm install zod@^4 @hookform/resolvers"
-      }
-    },
-    {
       "name": "form-currency-field",
       "type": "registry:component",
       "title": "Form Currency Field",
-      "description": "Usar quando o formulário pedir um valor em reais: preço, salário, limite, desconto em R$. Campo de moeda para React Hook Form + zod 4 (shadcn Radix), com label, descrição, erro e aria prontos. Guarda `number` em reais, e vazio é `null`. A digitação entra pela direita: `50` vira R$ 0,50. Colar `1.234,56` ou `1.234` lê o valor em reais. Não serve para valor negativo, porcentagem, quantidade nem outra moeda. Uso: `<FormCurrencyField control={form.control} name=\"price\" label=\"Preço\" />`. Instale no Bash com `yes n |` antes do comando add: sem isso, a CLI pode parar numa pergunta e não instalar.",
-      "dependencies": ["react-hook-form@^7.55.0"],
+      "description": "Campo de moeda em real (R$, currency input) para React Hook Form: preço, valor, salário, limite, desconto. Guarda number em reais, e vazio é null.",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
       "registryDependencies": [
         "field",
         "input",
@@ -100,37 +38,53 @@
           "target": "@components/form/form-currency-field.constant.ts"
         }
       ],
-      "docs": "**Uso:** `<FormCurrencyField control={form.control} name=\"price\" label=\"Preço\" />`, importado de `<components>/form/form-currency-field`.\n\n**Props:** `control`, `name` e `label` obrigatórias; `description`, `disabled` e demais props do `Input` opcionais.\n\n**Schema:** requer `npm install zod@^4 @hookform/resolvers`. Obrigatório: `z.number().nullable().pipe(z.number(\"Informe o valor\").positive(\"Informe um valor maior que zero\"))`, com `null` em `defaultValues`. `z.number()` puro não aceita `null` no início, e o `tsc` falha. Opcional: `z.number().nullable()`.\n\n**Edição:** anote o valor inicial com `z.input<typeof schema>`. Sem isso, um ternário (`product ? product : EMPTY`) pode fazer o `tsc` inferir `number` e recusar o `null`.\n\n**Centavos:** o valor é em reais. Se a API usa centavos, converta com `Math.round(value * 100)` no envio e `cents / 100` na leitura. Sem o `Math.round`, alguns valores perdem 1 centavo. Valor da API com mais de 2 casas aparece arredondado, mas o formulário guarda o original: arredonde ao carregar, com `Math.round(value * 100) / 100`.\n\n**Regras:** `name` só aceita campo `number`, `null` ou `undefined`. Até 15 dígitos, com os centavos: o que passar é ignorado. Colagem substitui o campo inteiro, e texto ambíguo (`1,234`) ou negativo é ignorado. Não serve para valor negativo.",
-      "categories": ["form"],
+      "docs": "**Uso:** `<FormCurrencyField control={form.control} name=\"price\" label=\"Preço\" />`, importado de `<components>/form/form-currency-field`.\n\n**Props:** `control`, `name` e `label` obrigatórias; `description`, `disabled` e demais props do `Input` opcionais.\n\n**Schema:** requer `npm install zod@^4 @hookform/resolvers`. Obrigatório: `z.number().nullable().pipe(z.number(\"Informe o valor\").positive(\"Informe um valor maior que zero\"))`, com `null` em `defaultValues`. `z.number()` puro não aceita `null` no início, e o `tsc` falha. Opcional: `z.number().nullable()`.\n\n**Edição:** anote o valor inicial com `z.input<typeof schema>`. Sem isso, um ternário (`product ? product : EMPTY`) pode fazer o `tsc` inferir `number` e recusar o `null`.\n\n**Centavos:** o valor é em reais. Se a API usa centavos, converta com `Math.round(value * 100)` no envio e `cents / 100` na leitura. Sem o `Math.round`, alguns valores perdem 1 centavo. Valor da API com mais de 2 casas aparece arredondado, mas o formulário guarda o original: `0.145` mostra R$ 0,15 e vira 14 centavos. Arredonde ao carregar, com `Math.round(value * 100) / 100`.\n\n**Digitação:** entra pela direita: `50` vira R$ 0,50. Colar substitui o campo inteiro e lê reais: `1.234,56` e `1.234` viram R$ 1.234,56 e R$ 1.234,00. Texto ambíguo (`1,234`) ou negativo é ignorado. Para trocar o primeiro dígito, selecione-o e digite por cima. Apagar antes perde os zeros seguintes: `R$ 1.050,00` sem o `1` é `R$ 50,00`. Com só a pontuação ou o `R$` selecionado, `Backspace` e `Delete` apagam o dígito vizinho. `Ctrl+Z` não desfaz.\n\n**Regras:** `name` só aceita campo `number`, `null` ou `undefined`. Até 15 dígitos, com os centavos: o que passar é ignorado. O `zod-br` traz o schema pronto, `currency()`, e o `money-br`, as contas em centavos. Não serve para valor negativo (o sinal some na primeira tecla), porcentagem, quantidade nem outra moeda. Número que não é dinheiro: `form-number-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.",
+      "categories": [
+        "form"
+      ],
       "meta": {
         "version": "0.3.0",
+        "useWhen": "Valor em reais digitado pela pessoa.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
-        "setup": "npm install zod@^4 @hookform/resolvers"
+        "setup": "npm install zod@^4 @hookform/resolvers",
+        "notes": [
+          "O valor é em reais, e vazio é `null`. Campo obrigatório: `z.number().nullable().pipe(z.number(\"Informe o valor\").positive(\"Informe um valor maior que zero\"))`, porque `z.number()` puro não aceita o `null` inicial.",
+          "Se a API usa centavos, converta com `Math.round(valor * 100)` no envio e `centavos / 100` na leitura. Sem o `Math.round`, alguns valores perdem 1 centavo.",
+          "Formulário de edição: anote o valor inicial com `z.input<typeof schema>`. Sem isso, o `tsc` pode inferir `number` e recusar o `null`."
+        ]
       }
     },
     {
-      "name": "form-textarea-field",
+      "name": "form-select-field",
       "type": "registry:component",
-      "title": "Form Textarea Field",
-      "description": "Usar quando o formulário pedir texto longo, com mais de uma linha: observação, descrição, mensagem, endereço completo. Textarea para React Hook Form + zod 4 (shadcn Radix), com label, descrição, erro e aria prontos. Não tem contador nem formatação de texto. Texto em uma linha: `form-text-field`. Uso: `<FormTextareaField control={form.control} name=\"notes\" label=\"Observações\" />`. Instale no Bash com `yes n |` antes do comando add: sem isso, a CLI pode parar numa pergunta e não instalar.",
-      "dependencies": ["react-hook-form@^7.55.0"],
-      "registryDependencies": ["field", "textarea"],
+      "title": "Form Select Field",
+      "description": "Select (dropdown) para React Hook Form: escolher uma opção de lista fechada, como estado, status, tipo ou categoria. Sem busca e sem múltipla escolha.",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
+      "registryDependencies": [
+        "field",
+        "select"
+      ],
       "files": [
         {
-          "path": "registry/form-textarea-field/form-textarea-field.tsx",
+          "path": "registry/form-select-field/form-select-field.tsx",
           "type": "registry:component",
-          "target": "@components/form/form-textarea-field.tsx"
+          "target": "@components/form/form-select-field.tsx"
         },
         {
-          "path": "registry/form-textarea-field/form-textarea-field.interface.ts",
+          "path": "registry/form-select-field/form-select-field.interface.ts",
           "type": "registry:component",
-          "target": "@components/form/form-textarea-field.interface.ts"
+          "target": "@components/form/form-select-field.interface.ts"
         }
       ],
-      "docs": "**Uso:** `<FormTextareaField control={form.control} name=\"notes\" label=\"Observações\" />`, importado de `<components>/form/form-textarea-field`.\n\n**Props:** `control`, `name` e `label` obrigatórias; `description`, `rows`, `disabled` e demais props do `Textarea` opcionais.\n\n**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Dê `defaultValues` a todo campo. `name` só aceita campo string. Limite de tamanho vai no schema, com `.max(500, \"Use até 500 caracteres\")`: `maxLength` corta o texto colado sem avisar.",
-      "categories": ["form"],
+      "docs": "**Uso:** `<FormSelectField control={form.control} name=\"state\" label=\"Estado\" placeholder=\"Selecione\" options={[{ label: \"Pernambuco\", value: \"PE\" }]} />`, importado de `<components>/form/form-select-field`.\n\n**Props:** `control`, `name`, `label` e `options` (`{ label, value, disabled? }[]`) obrigatórias; `description`, `placeholder`, `disabled` e `className` (vai no `SelectTrigger`) opcionais.\n\n**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `\"\"` em `defaultValues` para mostrar o placeholder. Nenhuma opção pode ter `value` vazio. `name` só aceita campo string (ou string opcional). Lista longa, com busca, pede `form-combobox-field`, e várias opções, `form-multi-select-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.\n\n**Altura:** use `className=\"data-[size=default]:h-10\"`. `h-10` sozinho não muda nada, porque o `SelectTrigger` do shadcn define a altura por `data-size`.",
+      "categories": [
+        "form"
+      ],
       "meta": {
         "version": "0.3.0",
+        "useWhen": "Escolha de uma opção em lista fechada e curta.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "setup": "npm install zod@^4 @hookform/resolvers"
       }
@@ -139,9 +93,14 @@
       "name": "form-switch-field",
       "type": "registry:component",
       "title": "Form Switch Field",
-      "description": "Usar quando o formulário pedir ligar ou desligar uma opção: ativo, receber avisos, aceitar entregas. Switch para React Hook Form + zod 4 (shadcn Radix), com label clicável, descrição, erro e aria prontos, e valor `boolean`. Não serve para aceite de termos nem para marcar vários itens: esses casos pedem checkbox. Uso: `<FormSwitchField control={form.control} name=\"isActive\" label=\"Cliente ativo\" />`. Instale no Bash com `yes n |` antes do comando add: sem isso, a CLI pode parar numa pergunta e não instalar.",
-      "dependencies": ["react-hook-form@^7.55.0"],
-      "registryDependencies": ["field", "switch"],
+      "description": "Switch para React Hook Form: ligar e desligar, ativar, ativo ou inativo, receber avisos. Valor boolean. Aceite de termos pede checkbox.",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
+      "registryDependencies": [
+        "field",
+        "switch"
+      ],
       "files": [
         {
           "path": "registry/form-switch-field/form-switch-field.tsx",
@@ -154,43 +113,106 @@
           "target": "@components/form/form-switch-field.interface.ts"
         }
       ],
-      "docs": "**Uso:** `<FormSwitchField control={form.control} name=\"isActive\" label=\"Cliente ativo\" />`, importado de `<components>/form/form-switch-field`.\n\n**Props:** `control`, `name` e `label` obrigatórias; `description`, `size` (`sm` ou `default`), `disabled` e demais props do `Switch` opcionais.\n\n**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `z.boolean()` e dê `false` ou `true` em `defaultValues`. `undefined` aparece desligado, e `z.boolean()` o recusa no envio. `name` só aceita campo boolean.",
-      "categories": ["form"],
+      "docs": "**Uso:** `<FormSwitchField control={form.control} name=\"isActive\" label=\"Cliente ativo\" />`, importado de `<components>/form/form-switch-field`.\n\n**Props:** `control`, `name` e `label` obrigatórias; `description`, `size` (`sm` ou `default`), `disabled` e demais props do `Switch` opcionais.\n\n**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `z.boolean()` e dê `false` ou `true` em `defaultValues`. `undefined` aparece desligado, e `z.boolean()` o recusa no envio. `name` só aceita campo boolean. Aceite de termos pede `form-checkbox-field`, e marcar vários itens, `form-checkbox-group-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.",
+      "categories": [
+        "form"
+      ],
       "meta": {
         "version": "0.3.0",
+        "useWhen": "Ligar ou desligar uma configuração. Aceite de termos é `form-checkbox-field`.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "setup": "npm install zod@^4 @hookform/resolvers"
       }
     },
     {
-      "name": "format-br",
-      "type": "registry:lib",
-      "title": "Format BR",
-      "description": "Usar quando precisar exibir, mascarar ou validar dado brasileiro: moeda em real, data, CPF, CNPJ (numérico e alfanumérico) ou telefone. Funções puras, sem dependência. Formatar e validar são separados: `formatCpf` não valida, `isValidCpf` não formata. Para máscara a cada tecla, passe `maskCpf`, `maskCnpj`, `maskDocument` ou `maskPhone` no `mask` do `form-text-field`. Não serve para data com hora. Uso: `formatCurrency(1234.5)`, `formatDate(\"2026-03-10\")`, `isValidCnpj(value)`. Instale no Bash com `yes n |` antes do comando add: sem isso, a CLI pode parar numa pergunta e não instalar.",
+      "name": "form-text-field",
+      "type": "registry:component",
+      "title": "Form Text Field",
+      "description": "Campo de texto (text input) em uma linha para React Hook Form: nome, e-mail, URL, telefone. Aceita máscara (input mask) de CPF, CNPJ, CEP e telefone.",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
+      "registryDependencies": [
+        "field",
+        "input"
+      ],
       "files": [
         {
-          "path": "registry/format-br/format-br.ts",
-          "type": "registry:lib",
-          "target": "@lib/format-br.ts"
+          "path": "registry/form-text-field/form-text-field.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-text-field.tsx"
         },
         {
-          "path": "registry/format-br/format-br.constant.ts",
-          "type": "registry:lib",
-          "target": "@lib/format-br.constant.ts"
+          "path": "registry/form-text-field/form-text-field.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-text-field.interface.ts"
+        },
+        {
+          "path": "registry/form-text-field/form-text-field.util.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-text-field.util.ts"
+        },
+        {
+          "path": "registry/form-text-field/form-text-field.constant.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-text-field.constant.ts"
         }
       ],
-      "docs": "**Uso:** `import { formatCpf, isValidCpf } from \"<lib>/format-br\"`.\n\n**Formatar:** `formatCurrency(number)`, `formatDate(string | Date, timeZone?)`, `formatCpf`, `formatCnpj`, `formatPhone`. Valor vazio devolve `\"\"`. Texto que não dá para formatar volta sem mudança.\n\n**Mascarar durante a digitação:** `maskCpf`, `maskCnpj`, `maskDocument` (CPF ou CNPJ, pelo que já foi digitado), `maskPhone`. Aceitam valor parcial e não cortam caractere a mais. Texto com caractere que o dado não tem volta sem mudança.\n\n**Validar:** `isValidDate`, `isValidCpf`, `isValidCnpj`, `isValidPhone`.\n\n**Tirar a máscara:** `normalizeDocument`, `normalizePhone`.\n\n**Regras:** guarde CNPJ como texto, porque ele pode ter letras. `formatDate` aceita data ISO (`2026-03-10`) ou instante com `Z` ou deslocamento. O fuso padrão é `America/Sao_Paulo`. Data pura que a API manda como meia-noite UTC (`1990-05-20T00:00:00.000Z`) pede `formatDate(value, \"UTC\")`: no fuso padrão, sai o dia anterior. Telefone com código de outro país é inválido e volta sem mudança. `(55)` é DDD, a não ser antes de outro DDD entre parênteses: `(55) (81) 98765-4321` vale, `(55) 81 98765-4321` é inválido. Rótulo `CPF` ou `CNPJ` no começo do documento, seguido de espaço ou dois-pontos, é ignorado. `formatCurrency` recebe reais, não centavos, e usa espaço inquebrável depois de `R$`.",
-      "categories": ["format"],
+      "docs": "**Uso:** `<FormTextField control={form.control} name=\"email\" label=\"E-mail\" type=\"email\" />`, importado de `<components>/form/form-text-field`.\n\n**Props:** `control`, `name` e `label` obrigatórias; `description`, `type` (text, email, password, search, tel, url), `mask`, `disabled` e demais props do `Input` opcionais.\n\n**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Dê `defaultValues` a todo campo. `name` só aceita campo string (ou string opcional). Senha pede `form-password-field`, e data, `form-date-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.\n\n**Número:** use `form-number-field`. Só se o valor precisar continuar em texto: `z.string().trim().min(1, \"Informe a idade\").transform(Number).pipe(z.number(\"Idade inválida\"))`. Sem o `min`, vazio vira 0, e sem o `pipe`, texto vira `NaN`. O `tsc` rejeita `z.coerce.number()`, porque a entrada dele é `unknown`. `z.coerce.number<string>()` compila, mas vazio vira 0.\n\n**Máscara:** `<FormTextField control={form.control} name=\"document\" label=\"CPF ou CNPJ\" mask={maskDocument} />`. `mask` é `(value: string) => string`. O campo não conhece CPF nem telefone: as funções vêm do item `format-br`, que não é instalado junto (`maskCpf`, `maskCnpj`, `maskDocument`, `maskPhone`, `maskCep`), ou do projeto. Função própria recebe valor parcial, só acrescenta pontuação e, aplicada duas vezes, dá o mesmo resultado. Valor da API sem máscara já aparece formatado, e passar pelo campo com `Tab` não o marca como alterado. Se o formulário pergunta antes de sair, passe em `defaultValues` o valor já formatado, `document: maskDocument(customer.document)`. Sem isso, redigitar o mesmo número conta como alteração.\n\n**Máscara no schema:** a máscara não valida nem corta dígito a mais, e o formulário guarda o texto com pontuação depois da edição. Valide e limpe: `z.string().refine(isValidCpf, \"CPF inválido\").transform(normalizeDocument)`. CPF ou CNPJ: `.refine((value) => isValidCpf(value) || isValidCnpj(value), \"Informe um CPF ou CNPJ válido\")`. Telefone: `isValidPhone` e `normalizePhone`. CEP: `isValidCep` e `normalizeCep`. O dígito a mais fica no fim, e o `refine` acusa. Só com o `transform`, ele passa. O `zod-br` traz esses schemas prontos: `cpf()`, `cpfOrCnpj()`, `phone()`, `cep()`. Cortar faria um dado colado errado parecer certo.\n\n**Máscara na digitação:** campo que aceita letras abre o teclado comum no celular, e nele a máscara aparece quando a composição da palavra termina. Com só a pontuação selecionada, `Backspace` e `Delete` apagam o caractere vizinho. `Ctrl+Z` não desfaz.",
+      "categories": [
+        "form"
+      ],
       "meta": {
         "version": "0.3.0",
-        "requirements": "components.json na raiz e TypeScript com lib ES2020 ou superior"
+        "useWhen": "Texto digitado em uma linha. Com `mask` do `format-br`: CPF, CNPJ, CEP e telefone.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+        "setup": "npm install zod@^4 @hookform/resolvers",
+        "notes": [
+          "Campo com `mask`: instale também o `format-br`. A máscara não valida nem corta dígito a mais, e o formulário guarda o texto com pontuação. Valide e limpe no schema: `.refine(isValidCpf, \"CPF inválido\").transform(normalizeDocument)`. Telefone: `isValidPhone` e `normalizePhone`.",
+          "Se o formulário também tem campos do projeto tipados `Control<T>`, converta texto em número no mapper, não no schema: com `.transform()` no schema, o `tsc` falha neles."
+        ]
+      }
+    },
+    {
+      "name": "form-textarea-field",
+      "type": "registry:component",
+      "title": "Form Textarea Field",
+      "description": "Textarea para React Hook Form: texto longo em várias linhas, como observação, descrição, comentário, mensagem ou motivo.",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
+      "registryDependencies": [
+        "field",
+        "textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/form-textarea-field/form-textarea-field.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-textarea-field.tsx"
+        },
+        {
+          "path": "registry/form-textarea-field/form-textarea-field.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-textarea-field.interface.ts"
+        }
+      ],
+      "docs": "**Uso:** `<FormTextareaField control={form.control} name=\"notes\" label=\"Observações\" />`, importado de `<components>/form/form-textarea-field`.\n\n**Props:** `control`, `name` e `label` obrigatórias; `description`, `rows`, `disabled` e demais props do `Textarea` opcionais.\n\n**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Dê `defaultValues` a todo campo. `name` só aceita campo string (ou string opcional). Não tem contador nem formatação de texto. Limite de tamanho vai no schema, com `.max(500, \"Use até 500 caracteres\")`: `maxLength` corta o texto colado sem avisar. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.",
+      "categories": [
+        "form"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Texto longo, com mais de uma linha.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+        "setup": "npm install zod@^4 @hookform/resolvers"
       }
     },
     {
       "name": "form-example",
       "type": "registry:block",
       "title": "Form Example",
-      "description": "Usar quando for criar um formulário do zero e quiser um ponto de partida completo: `form-text-field`, `form-select-field`, zod 4 e `format-br` juntos, com máscara e validação de CPF, CNPJ e telefone. Instala os três itens. É um exemplo para adaptar: troque os campos, o schema e os textos. Uso: `<FormExample onSubmit={saveCustomer} />`. Instale no Bash com `yes n |` antes do comando add: sem isso, a CLI pode parar numa pergunta e não instalar.",
+      "description": "Formulário completo (form) de exemplo para copiar e adaptar: cadastro com React Hook Form, zod, máscara, validação (form validation), envio e erro.",
       "dependencies": [
         "react-hook-form@^7.55.0",
         "zod@^4",
@@ -230,11 +252,47 @@
           "target": "@components/form-example/form-example.mapper.ts"
         }
       ],
-      "docs": "**Uso:** `<FormExample onSubmit={saveCustomer} />`, importado de `<components>/form-example/form-example`.\n\n**Fluxo:** o schema valida e tira a máscara, `onSubmit` recebe o dado limpo e o mapper formata para exibir. O formulário fica dentro do `FormProvider`, então campo que usa `useFormContext`, como o `FormField` do shadcn, funciona junto.\n\n**Envio:** `onSubmit` devolve uma Promise que rejeita em caso de falha. Com TanStack Query, passe `mutateAsync`, não `mutate`. Na falha, o formulário mostra um alerta e mantém o que foi digitado. Se você capturar o erro para registrar, lance de novo.\n\n**Regras:** no telefone, `55` digitado sem `+` conta como DDD. Adapte `form-example.schema.ts`, `form-example.constant.ts` e `form-example.mapper.ts` juntos.",
-      "categories": ["example"],
+      "docs": "**Uso:** `<FormExample onSubmit={saveCustomer} />`, importado de `<components>/form-example/form-example`.\n\n**Props:** `onSubmit`, obrigatória: recebe os dados validados e sem máscara e devolve uma Promise. Instala também `form-text-field`, `form-select-field`, `format-br`, o zod e os resolvers.\n\n**Fluxo:** o schema valida e tira a máscara, `onSubmit` recebe o dado limpo e o mapper formata para exibir. O formulário fica dentro do `FormProvider` do React Hook Form, então campo que usa `useFormContext`, como o `FormField` do shadcn, funciona junto. O `Form` do shadcn é esse mesmo provider.\n\n**Erro por campo:** o exemplo mostra um texto só para qualquer falha. Se a API aponta o campo errado, como no 422, instale o `form-server-errors` e, no `catch`, troque o `setError` por `applyServerErrors({ error, setError, getValues: form.getValues, fields: [\"name\", \"document\", \"phone\", \"contactChannel\"] })`. O lugar da mensagem geral continua o mesmo.\n\n**Envio:** `onSubmit` devolve uma Promise que rejeita em caso de falha. Com TanStack Query, passe `mutateAsync`, não `mutate`. Na falha, o formulário mostra um alerta e mantém o que foi digitado. Se você capturar o erro para registrar, lance de novo.\n\n**Outros formulários:** em dialog, `form-dialog`; em etapas, `form-wizard`. Linhas que a pessoa adiciona, `form-array-field`. Edição com dado do `useQuery`, `form-query-sync`. Aviso de alteração não salva, `form-unsaved-guard`. Formulário longo, `form-error-summary`.\n\n**Regras:** no telefone, `55` digitado sem `+` conta como DDD. Adapte `form-example.schema.ts`, `form-example.constant.ts` e `form-example.mapper.ts` juntos.",
+      "categories": [
+        "example"
+      ],
       "meta": {
         "version": "0.3.0",
-        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior"
+        "useWhen": "Formulário novo em uma tela, com máscara, validação e envio. Em dialog, `form-dialog`; em etapas, `form-wizard`.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+        "notes": [
+          "Copie `form-example/` para a pasta da feature e renomeie. Mantenha `form/` e `format-br` como estão.",
+          "A máscara não valida nem corta dígito a mais, e o formulário guarda o texto com pontuação: mantenha no schema o `.refine()` e o `.transform()` de cada campo com `mask`.",
+          "Campo do projeto tipado `Control<T>`: converta texto em número no mapper, não no schema. Com `.transform()` no schema, o `tsc` falha.",
+          "Formulário de edição: receba os valores iniciais por prop e, depois de salvar, chame `reset(valores salvos)`. O `reset()` do exemplo volta aos valores iniciais."
+        ]
+      }
+    },
+    {
+      "name": "format-br",
+      "type": "registry:lib",
+      "title": "Format BR",
+      "description": "Formatar, validar, mascarar e limpar dado brasileiro: moeda em real (format currency), data, CPF, CNPJ alfanumérico, CEP e telefone. Funções puras.",
+      "files": [
+        {
+          "path": "registry/format-br/format-br.ts",
+          "type": "registry:lib",
+          "target": "@lib/format-br.ts"
+        },
+        {
+          "path": "registry/format-br/format-br.constant.ts",
+          "type": "registry:lib",
+          "target": "@lib/format-br.constant.ts"
+        }
+      ],
+      "docs": "**Uso:** `import { formatCpf, isValidCpf } from \"<lib>/format-br\"`. `formatCurrency(1234.5)`, `formatDate(\"2026-03-10\")`, `formatCpf(\"11144477735\")`.\n\n**Funções:** formatar: `formatCurrency(number)`, `formatDate(string | Date, timeZone?)`, `formatCpf`, `formatCnpj`, `formatPhone`, `formatCep`. Validar: `isValidDate`, `isValidCpf`, `isValidCnpj`, `isValidPhone`, `isValidCep`. Mascarar durante a digitação: `maskCpf`, `maskCnpj`, `maskDocument` (CPF ou CNPJ, pelo que já foi digitado), `maskPhone`, `maskCep`. Tirar a máscara: `normalizeDocument`, `normalizePhone`, `normalizeCep`.\n\n**Regras:** formatar não valida, e validar não formata. `format*` espera o dado completo. `mask*` aceita dado parcial, para usar a cada tecla no `mask` do `form-text-field`, e não corta caractere a mais. Valor vazio devolve `\"\"`. Texto que não dá para formatar, ou com caractere que o dado não tem, volta sem mudança. A validação confere dígitos e formato: ela não prova que o documento, o telefone ou o CEP existe.\n\n**Moeda:** `formatCurrency` recebe reais, não centavos, e usa espaço inquebrável (U+00A0) depois de `R$`.\n\n**Data:** `formatDate` aceita data ISO (`2026-03-10`) ou instante com `Z` ou deslocamento. O fuso padrão é `America/Sao_Paulo`, igual no servidor e no navegador. Instante sem deslocamento é inválido, porque o dia mudaria de máquina para máquina. Data pura que a API manda como meia-noite UTC (`1990-05-20T00:00:00.000Z`) pede `formatDate(value, \"UTC\")`: no fuso padrão, sai o dia anterior, 19/05/1990. Não serve para data com hora.\n\n**CPF e CNPJ:** CNPJ pode ter letras desde 31/07/2026, conforme a [Receita Federal](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/julho/receita-federal-gera-o-primeiro-cnpj-em-formato-alfanumerico): guarde como texto e não filtre só dígitos. `maskDocument` usa o formato de CPF até 11 dígitos. Com letra ou mais dígitos, usa o de CNPJ. Rótulo `CPF` ou `CNPJ` no começo do documento, seguido de espaço ou dois-pontos, é ignorado. Colado sem separador, fica: um CNPJ com letras pode começar por `CPF`.\n\n**Telefone:** número com código de outro país (`+51 987 654 321`) é inválido e volta sem mudança. `(55)` é DDD, a não ser antes de outro DDD entre parênteses: `(55) (81) 98765-4321` vale, e `(55) 81 98765-4321` é inválido, porque pode ser um número do DDD 55 com dígito a mais. Com `maskPhone`, `5581987654321` digitado tecla a tecla, sem `+`, vira `(55) 8198-7654321` e o validador recusa. Colado, ou digitado com `+`, o código do país sai.\n\n**CEP:** guarde como texto, com `normalizeCep`: número perde o zero à esquerda (`01310-100`).",
+      "categories": [
+        "format"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Exibir, validar, mascarar ou limpar moeda, data, CPF, CNPJ, CEP e telefone.",
+        "requirements": "components.json na raiz e TypeScript com lib ES2020 ou superior"
       }
     }
   ]

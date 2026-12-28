@@ -1,0 +1,24 @@
+{
+  "name": "form-select-field",
+  "type": "registry:component",
+  "title": "Form Select Field",
+  "description": "Select (dropdown) para React Hook Form: escolher uma opção de lista fechada, como estado, status, tipo ou categoria. Sem busca e sem múltipla escolha.",
+  "categories": ["form"],
+  "dependencies": ["react-hook-form"],
+  "registryDependencies": ["field", "select"],
+  "files": [
+    "@components/form/form-select-field.tsx",
+    "@components/form/form-select-field.interface.ts"
+  ],
+  "docs": [
+    "**Uso:** `<FormSelectField control={form.control} name=\"state\" label=\"Estado\" placeholder=\"Selecione\" options={[{ label: \"Pernambuco\", value: \"PE\" }]} />`, importado de `<components>/form/form-select-field`.",
+    "**Props:** `control`, `name`, `label` e `options` (`{ label, value, disabled? }[]`) obrigatórias; `description`, `placeholder`, `disabled` e `className` (vai no `SelectTrigger`) opcionais.",
+    "**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `\"\"` em `defaultValues` para mostrar o placeholder. Nenhuma opção pode ter `value` vazio. `name` só aceita campo string (ou string opcional). Lista longa, com busca, pede `form-combobox-field`, e várias opções, `form-multi-select-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.",
+    "**Altura:** use `className=\"data-[size=default]:h-10\"`. `h-10` sozinho não muda nada, porque o `SelectTrigger` do shadcn define a altura por `data-size`."
+  ],
+  "meta": {
+    "useWhen": "Escolha de uma opção em lista fechada e curta.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+    "setup": "npm install zod@^4 @hookform/resolvers"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "form-currency-field",
+  "type": "registry:component",
+  "title": "Form Currency Field",
+  "description": "Campo de moeda em real (R$, currency input) para React Hook Form: preço, valor, salário, limite, desconto. Guarda number em reais, e vazio é null.",
+  "categories": ["form"],
+  "dependencies": ["react-hook-form"],
+  "registryDependencies": ["field", "input", "./format-br"],
+  "files": [
+    "@components/form/form-currency-field.tsx",
+    "@components/form/form-currency-field.interface.ts",
+    "@components/form/form-currency-field.util.ts",
+    "@components/form/form-currency-field.constant.ts"
+  ],
+  "docs": [
+    "**Uso:** `<FormCurrencyField control={form.control} name=\"price\" label=\"Preço\" />`, importado de `<components>/form/form-currency-field`.",
+    "**Props:** `control`, `name` e `label` obrigatórias; `description`, `disabled` e demais props do `Input` opcionais.",
+    "**Schema:** requer `npm install zod@^4 @hookform/resolvers`. Obrigatório: `z.number().nullable().pipe(z.number(\"Informe o valor\").positive(\"Informe um valor maior que zero\"))`, com `null` em `defaultValues`. `z.number()` puro não aceita `null` no início, e o `tsc` falha. Opcional: `z.number().nullable()`.",
+    "**Edição:** anote o valor inicial com `z.input<typeof schema>`. Sem isso, um ternário (`product ? product : EMPTY`) pode fazer o `tsc` inferir `number` e recusar o `null`.",
+    "**Centavos:** o valor é em reais. Se a API usa centavos, converta com `Math.round(value * 100)` no envio e `cents / 100` na leitura. Sem o `Math.round`, alguns valores perdem 1 centavo. Valor da API com mais de 2 casas aparece arredondado, mas o formulário guarda o original: `0.145` mostra R$ 0,15 e vira 14 centavos. Arredonde ao carregar, com `Math.round(value * 100) / 100`.",
+    "**Digitação:** entra pela direita: `50` vira R$ 0,50. Colar substitui o campo inteiro e lê reais: `1.234,56` e `1.234` viram R$ 1.234,56 e R$ 1.234,00. Texto ambíguo (`1,234`) ou negativo é ignorado. Para trocar o primeiro dígito, selecione-o e digite por cima. Apagar antes perde os zeros seguintes: `R$ 1.050,00` sem o `1` é `R$ 50,00`. Com só a pontuação ou o `R$` selecionado, `Backspace` e `Delete` apagam o dígito vizinho. `Ctrl+Z` não desfaz.",
+    "**Regras:** `name` só aceita campo `number`, `null` ou `undefined`. Até 15 dígitos, com os centavos: o que passar é ignorado. O `zod-br` traz o schema pronto, `currency()`, e o `money-br`, as contas em centavos. Não serve para valor negativo (o sinal some na primeira tecla), porcentagem, quantidade nem outra moeda. Número que não é dinheiro: `form-number-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto."
+  ],
+  "meta": {
+    "useWhen": "Valor em reais digitado pela pessoa.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+    "setup": "npm install zod@^4 @hookform/resolvers",
+    "notes": [
+      "O valor é em reais, e vazio é `null`. Campo obrigatório: `z.number().nullable().pipe(z.number(\"Informe o valor\").positive(\"Informe um valor maior que zero\"))`, porque `z.number()` puro não aceita o `null` inicial.",
+      "Se a API usa centavos, converta com `Math.round(valor * 100)` no envio e `centavos / 100` na leitura. Sem o `Math.round`, alguns valores perdem 1 centavo.",
+      "Formulário de edição: anote o valor inicial com `z.input<typeof schema>`. Sem isso, o `tsc` pode inferir `number` e recusar o `null`."
+    ]
+  }
+}

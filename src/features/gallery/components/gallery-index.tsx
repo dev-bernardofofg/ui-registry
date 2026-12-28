@@ -1,15 +1,18 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
 import { Button } from "@/components/ui/button";
 
 import { useGalleryFilters } from "../hooks/use-gallery-filters";
-import { readGalleryCategories } from "../utils/gallery-catalog.util";
+import { useHashScroll } from "../hooks/use-hash-scroll";
+import type { IGalleryIndexProps } from "../types/gallery.interface";
 import { searchCategories } from "../utils/gallery-search.util";
+import { CopyButton } from "./copy-button";
 import { GalleryCard } from "./gallery-card";
 import { GalleryFilters } from "./gallery-filters";
+import { TextBlock } from "./text-block";
 
-export function GalleryIndex() {
-  const [categories] = useState(readGalleryCategories);
+export function GalleryIndex({ agentRequest, categories }: IGalleryIndexProps) {
+  useHashScroll();
   const { filters, changeFilters } = useGalleryFilters();
   const searchRef = useRef<HTMLInputElement>(null);
 
@@ -34,8 +37,11 @@ export function GalleryIndex() {
           Itens do registry
         </h1>
         <p className="max-w-prose text-sm leading-relaxed">
-          Abra um item, copie a instrução e cole no agente do seu projeto.
+          Cole esta frase no agente do seu projeto. Para um item só, abra o item
+          e copie a instrução dele.
         </p>
+        <TextBlock text={agentRequest} label="Frase para o agente" isWrapped />
+        <CopyButton text={agentRequest} label="Copiar frase" />
       </div>
 
       <div className="flex flex-col gap-4">

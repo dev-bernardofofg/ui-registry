@@ -1,95 +1,24 @@
-import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 
+import { SHADCN_CLI } from "../src/constants/registry.constant.ts";
+import type { IRegistry } from "../src/types/registry.interface.ts";
+import { findCompilerErrors } from "./compiler-check.util.ts";
 import {
-  SHADCN_CLI,
-  REGISTRY_SOURCE,
-} from "../src/constants/registry.constant.ts";
-import type { IRegistryItem } from "../src/types/registry.interface.ts";
-import {
-  DEMOS_DIRECTORY,
-  DESCRIPTION_PREFIX,
+  README_FILE,
+  REGISTRY_FILE,
   SHADCN_CLI_PATTERN,
   SOURCE_REFERENCE_PATTERN,
   TAG_PLACEHOLDER,
-  VERSION_HEADER_PATTERN,
 } from "./registry.constant.ts";
-import type { IRegistrySources } from "./registry.interface.ts";
+import {
+  buildRegistry,
+  findStaleFiles,
+  toStaleError,
+} from "./registry-build.util.ts";
+import { findSourceErrors } from "./source-check.util.ts";
 
-export async function readRegistrySources(): Promise<IRegistrySources> {
-  const [registry, packageJson, readme] = await Promise.all([
-    readFile("registry.json", "utf8"),
-    readFile("package.json", "utf8"),
-    readFile("README.md", "utf8"),
-  ]);
-  return {
-    registry: JSON.parse(registry),
-    packageJson: JSON.parse(packageJson),
-    readme,
-  };
-}
-
-export const toVersionHeader = (name: string, version: string) =>
-  `// ui-registry: ${name} v${version}`;
-
-function findDependencyErrors(
-  item: IRegistryItem,
-  itemNames: string[],
-  tag: string,
-) {
-  const errors: string[] = [];
-  for (const dependency of item.registryDependencies || []) {
-    // `registry validate` aceita o nome solto, mas a CLI o procura no registry oficial e falha.
-    if (itemNames.includes(dependency)) {
-      errors.push(
-        `${item.name}: dependência própria "${dependency}" deve ser "${REGISTRY_SOURCE}/${dependency}#${tag}".`,
-      );
-    }
-    if (!dependency.startsWith(`${REGISTRY_SOURCE}/`)) continue;
-
-    const [name = "", reference] = dependency
-      .slice(REGISTRY_SOURCE.length + 1)
-      .split("#");
-    if (!itemNames.includes(name)) {
-      errors.push(
-        `${item.name}: dependência "${dependency}" não existe no registry.`,
-      );
-    }
-    if (reference !== tag) {
-      errors.push(
-        `${item.name}: dependência "${dependency}" deve usar a tag ${tag}.`,
-      );
-    }
-  }
-  return errors;
-}
-
-async function findFileErrors(item: IRegistryItem, version: string) {
-  const errors: string[] = [];
-  for (const file of item.files) {
-    if (!existsSync(file.path)) {
-      errors.push(`${item.name}: arquivo ${file.path} não existe.`);
-      continue;
-    }
-    const content = await readFile(file.path, "utf8");
-    const headers = [...content.matchAll(VERSION_HEADER_PATTERN)];
-    const isHeaderValid =
-      headers.length === 1 &&
-      headers[0]?.[1] === item.name &&
-      headers[0]?.[2] === version;
-    if (!isHeaderValid) {
-      errors.push(
-        `${file.path}: falta a linha "${toVersionHeader(item.name, version)}".`,
-      );
-    }
-    // A CLI apaga comentário na primeira linha, e o arquivo chegaria sem versão.
-    if (headers[0]?.index === 0) {
-      errors.push(
-        `${file.path}: a linha de versão não pode ser a primeira do arquivo.`,
-      );
-    }
-  }
-  return errors;
+export async function readRegistry(): Promise<IRegistry> {
+  return JSON.parse(await readFile(REGISTRY_FILE, "utf8"));
 }
 
 function findTextErrors(source: string, text: string, tag: string) {
@@ -110,55 +39,39 @@ function findTextErrors(source: string, text: string, tag: string) {
   return errors;
 }
 
-function findReadmeErrors({ registry, readme }: IRegistrySources, tag: string) {
-  const errors = findTextErrors("README.md", readme, tag);
-  for (const item of registry.items) {
-    if (!readme.includes(`${REGISTRY_SOURCE}/${item.name}#${tag}`)) {
-      errors.push(
-        `README.md: falta o comando de ${item.name} com a tag ${tag}.`,
-      );
-    }
+// Sem nomes, checa todos os itens. O que é gerado é conferido sempre.
+export async function findRegistryErrors(names: string[]) {
+  const { sources, registry, version, files, errors } = await buildRegistry();
+  if (errors.length > 0) return errors;
+
+  const tag = `v${version}`;
+  for (const filePath of await findStaleFiles(files)) {
+    errors.push(toStaleError(filePath));
+  }
+  const readme = await readFile(README_FILE, "utf8");
+  errors.push(...findTextErrors(README_FILE, readme, tag));
+  errors.push(...(await findCompilerErrors()));
+
+  for (const item of selectItems(registry, names)) {
+    const { notes = [] } = item.meta;
+    const { liveProps: allowedLiveProps = {} } =
+      sources.find(({ name }) => name === item.name) || {};
+    const text = [item.description, item.docs, ...notes];
+    errors.push(
+      ...findTextErrors(`${item.name}: docs`, text.join("\n"), tag),
+      ...(await findSourceErrors({ item, registry, allowedLiveProps })),
+    );
   }
   return errors;
 }
 
-export async function findRegistryErrors(sources: IRegistrySources) {
-  const { version } = sources.packageJson;
-  const tag = `v${version}`;
-  const itemNames = sources.registry.items.map((item) => item.name);
-  const errors = findReadmeErrors(sources, tag);
-
-  for (const item of sources.registry.items) {
-    if (item.meta?.version !== version) {
-      errors.push(
-        `${item.name}: meta.version é "${item.meta?.version}", mas o package.json diz "${version}".`,
-      );
+export function selectItems({ items }: IRegistry, names: string[]) {
+  if (names.length === 0) return items;
+  return names.map((name) => {
+    const item = items.find((entry) => entry.name === name);
+    if (!item) {
+      throw new Error(`O item "${name}" não está no ${REGISTRY_FILE}.`);
     }
-    if (!existsSync(`${DEMOS_DIRECTORY}/${item.name}.demo.tsx`)) {
-      errors.push(
-        `${item.name}: falta a demo em ${DEMOS_DIRECTORY}/${item.name}.demo.tsx.`,
-      );
-    }
-    if (!item.description?.startsWith(DESCRIPTION_PREFIX)) {
-      errors.push(
-        `${item.name}: description deve começar com "${DESCRIPTION_PREFIX.trim()}".`,
-      );
-    }
-    if (!item.categories?.length) {
-      errors.push(`${item.name}: falta categories.`);
-    }
-    if (!item.meta?.requirements) {
-      errors.push(`${item.name}: falta meta.requirements.`);
-    }
-    errors.push(
-      ...findTextErrors(
-        `registry.json, ${item.name}`,
-        `${item.description}\n${item.docs}`,
-        tag,
-      ),
-    );
-    errors.push(...findDependencyErrors(item, itemNames, tag));
-    errors.push(...(await findFileErrors(item, version)));
-  }
-  return errors;
+    return item;
+  });
 }

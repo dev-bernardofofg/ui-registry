@@ -1,186 +1,212 @@
-import { existsSync } from "node:fs";
-import {
-  cp,
-  mkdir,
-  mkdtemp,
-  readdir,
-  readFile,
-  rm,
-  writeFile,
-} from "node:fs/promises";
+import { mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-import {
-  REGISTRY_SOURCE,
-  SHADCN_CLI,
-} from "../src/constants/registry.constant.ts";
+import { CATEGORY_LABELS } from "../src/constants/registry.constant.ts";
 import type { IRegistryItem } from "../src/types/registry.interface.ts";
-import { toVersionHeader } from "./check-registry.util.ts";
-import { runCommand } from "./command.util.ts";
+import { runCommand, toShortOutput } from "./command.util.ts";
 import {
-  EMPTY_PROJECT_DEPENDENCIES,
-  EMPTY_PROJECT_DIRECTORY,
-  LOCAL_REGISTRY_DIRECTORY,
-  LOCAL_REGISTRY_PATH,
-  TARGET_DIRECTORIES,
-  TYPECHECK_LIBS,
-} from "./registry.constant.ts";
-import type { IPackageJson, IRegistrySources } from "./registry.interface.ts";
+  CLI_OUTPUT_MARKER,
+  INSTALL_LOGS_DIRECTORY,
+  MAX_INSTALLS,
+  ROUTER_PACKAGE,
+} from "./install-check.constant.ts";
+import {
+  createFakeGithub,
+  createFakeNpm,
+  findShadcnCli,
+} from "./install-github.util.ts";
+import { createNextProject, readDemoNeeds } from "./install-next.util.ts";
+import {
+  addItems,
+  checkDeclaredPackages,
+  checkInstalledFiles,
+  checkTypes,
+  createEmptyProject,
+} from "./install-project.util.ts";
+import type {
+  IInstallContext,
+  IInstallInput,
+  InstallRunner,
+} from "./registry.interface.ts";
+import { findNextPageErrors } from "./next-pages.util.ts";
+import { toItemChain } from "./registry-chain.util.ts";
 
-const toInstalledPath = (target: string) => {
-  for (const [alias, directory] of Object.entries(TARGET_DIRECTORIES)) {
-    if (target.startsWith(alias)) return target.replace(alias, directory);
-  }
-  throw new Error(`target "${target}" usa um alias que o script não conhece.`);
-};
-
-const toOwnDependencies = (item: IRegistryItem, items: IRegistryItem[]) =>
-  items.filter((candidate) =>
-    item.registryDependencies?.some((dependency) =>
-      dependency.startsWith(`${REGISTRY_SOURCE}/${candidate.name}#`),
-    ),
-  );
-
-// A tag ainda não existe: as dependências próprias passam a apontar para o JSON local.
-async function buildLocalRegistry(directory: string) {
-  await runCommand(`npx --yes ${SHADCN_CLI} build --output "${directory}"`);
-  const ownReference = new RegExp(
-    `${REGISTRY_SOURCE}/([a-z0-9-]+)#[\\w.-]+`,
-    "g",
-  );
-  for (const fileName of await readdir(directory)) {
-    const filePath = path.join(directory, fileName);
-    const item = JSON.parse(await readFile(filePath, "utf8"));
-    if (!item.registryDependencies) continue;
-
-    item.registryDependencies = item.registryDependencies.map(
-      (dependency: string) =>
-        dependency.replace(ownReference, `${LOCAL_REGISTRY_PATH}/$1.json`),
-    );
-    await writeFile(filePath, JSON.stringify(item));
-  }
+// A CLI imprime o docs de cada item: a saída inteira fica no arquivo, e aqui sai o motivo.
+export async function saveFailure(name: string, error: unknown) {
+  const logPath = `${INSTALL_LOGS_DIRECTORY}/${name}.log`;
+  await mkdir(INSTALL_LOGS_DIRECTORY, { recursive: true });
+  await writeFile(logPath, String(error));
+  const [reason = ""] = String(error).split(CLI_OUTPUT_MARKER);
+  return `${name}: ${toShortOutput(reason)}\nsaída inteira: ${logPath}`;
 }
 
-async function createEmptyProject(
-  directory: string,
-  packageJson: IPackageJson,
-) {
-  await mkdir(path.join(directory, "src"), { recursive: true });
-  const versions = Object.entries({
-    ...packageJson.dependencies,
-    ...packageJson.devDependencies,
-  }).filter(([name]) => EMPTY_PROJECT_DEPENDENCIES.includes(name));
-
-  await writeFile(
-    path.join(directory, "package.json"),
-    JSON.stringify({
-      name: "ui-registry-install-check",
-      private: true,
-      type: "module",
-      dependencies: Object.fromEntries(versions),
-    }),
-  );
-  await writeFile(
-    path.join(directory, "tsconfig.json"),
-    JSON.stringify({
-      compilerOptions: {
-        target: "ES2023",
-        lib: ["ES2023", "DOM", "DOM.Iterable"],
-        module: "ESNext",
-        moduleResolution: "Bundler",
-        jsx: "react-jsx",
-        strict: true,
-        skipLibCheck: true,
-        noEmit: true,
-        paths: { "@/*": ["./src/*"] },
-      },
-      include: ["src"],
-    }),
-  );
-  await writeFile(
-    path.join(directory, "src/index.css"),
-    '@import "tailwindcss";\n@import "tw-animate-css";\n',
-  );
-  await cp("components.json", path.join(directory, "components.json"));
-  await runCommand("npm install --no-audit --no-fund --prefer-offline", {
-    cwd: directory,
-  });
-}
-
-async function findInstalledFileErrors(
+export const toFullChain = (
   items: IRegistryItem[],
-  directory: string,
+  allItems: IRegistryItem[],
+) => [...new Set(items.flatMap((item) => toItemChain(item, allItems)))];
+
+async function withContext(
+  { version }: IInstallInput,
+  run: (context: IInstallContext) => Promise<string[]>,
 ) {
-  const errors: string[] = [];
-  for (const { name, files, meta } of items) {
-    for (const file of files) {
-      const filePath = toInstalledPath(file.target);
-      if (!existsSync(path.join(directory, filePath))) {
-        errors.push(`não instalou ${filePath}`);
-        continue;
-      }
-      const content = await readFile(path.join(directory, filePath), "utf8");
-      const lines = content.split(/\r?\n/);
-      if (!lines.includes(toVersionHeader(name, meta.version))) {
-        errors.push(`${filePath} chegou sem a linha de versão`);
-      }
-    }
-  }
-  return errors;
-}
-
-async function checkItemInstall(
-  item: IRegistryItem,
-  sources: IRegistrySources,
-  root: string,
-) {
-  const directory = path.join(root, item.name);
-  await cp(path.join(root, EMPTY_PROJECT_DIRECTORY), directory, {
-    recursive: true,
-  });
-  const output = await runCommand(
-    `npx --yes ${SHADCN_CLI} add ${LOCAL_REGISTRY_PATH}/${item.name}.json --yes`,
-    { cwd: directory, answerNo: true },
-  );
-
-  // A CLI pode sair com código 0 sem instalar: só o arquivo no lugar prova.
-  const fileErrors = await findInstalledFileErrors(
-    [item, ...toOwnDependencies(item, sources.registry.items)],
-    directory,
-  );
-  if (fileErrors.length > 0) {
-    throw new Error(`${item.name}: ${fileErrors.join(", ")}.\n${output}`);
-  }
-  for (const lib of TYPECHECK_LIBS) {
-    await runCommand(
-      `npx tsc --noEmit --target ${lib} --lib ${lib},DOM,DOM.Iterable`,
-      { cwd: directory },
-    );
-  }
-}
-
-export async function checkInstalls(sources: IRegistrySources) {
   const root = await mkdtemp(path.join(tmpdir(), "ui-registry-"));
   try {
-    await Promise.all([
-      buildLocalRegistry(path.join(root, LOCAL_REGISTRY_DIRECTORY)),
-      createEmptyProject(
-        path.join(root, EMPTY_PROJECT_DIRECTORY),
-        sources.packageJson,
-      ),
-    ]);
-    const results = await Promise.allSettled(
-      sources.registry.items.map((item) =>
-        checkItemInstall(item, sources, root),
-      ),
-    );
-    const errors = results.flatMap((result) => {
-      if (result.status === "fulfilled") return [];
-      return [String(result.reason)];
-    });
-    if (errors.length > 0) throw new Error(errors.join("\n"));
+    const cli = await findShadcnCli();
+    const env = await createFakeGithub(root, `v${version}`);
+    return await run({ root, cli, env });
   } finally {
     await rm(root, { recursive: true, force: true, maxRetries: 5 });
   }
 }
+
+async function installIsolated(
+  item: IRegistryItem,
+  allItems: IRegistryItem[],
+  context: IInstallContext,
+) {
+  const directory = path.join(context.root, item.name);
+  await rm(directory, { recursive: true, force: true });
+  await createEmptyProject(directory);
+  const output = await addItems({ directory, items: [item] }, context);
+  try {
+    await checkInstalledFiles(directory, toItemChain(item, allItems));
+    await checkDeclaredPackages(directory);
+    await checkTypes(directory, process.cwd());
+  } catch (error) {
+    throw new Error(`${error}${CLI_OUTPUT_MARKER}${output}`);
+  }
+}
+
+// Um projeto por item, com a CLI real e o npm falso. Prova que o item não depende de outro por acaso.
+export const checkIsolated: InstallRunner = (input) =>
+  withContext(input, async (context) => {
+    // Um node_modules para todos: cada projeto procura nas pastas de cima.
+    await symlink(
+      path.resolve("node_modules"),
+      path.join(context.root, "node_modules"),
+      "junction",
+    );
+    const env = { ...context.env, ...(await createFakeNpm(context.root)) };
+
+    const errors: string[] = [];
+    const queue = [...input.items];
+    const runQueue = async () => {
+      for (let item = queue.shift(); item; item = queue.shift()) {
+        const install = () =>
+          installIsolated(item, input.allItems, { ...context, env });
+        try {
+          await install();
+        } catch (firstError) {
+          // Rede falha às vezes. A saída da primeira fica guardada, e a repetição não passa calada.
+          const firstFailure = await saveFailure(item.name, firstError);
+          try {
+            await install();
+            console.log(`repetiu ${firstFailure}`);
+          } catch (error) {
+            errors.push(await saveFailure(item.name, error));
+            continue;
+          }
+        }
+        console.log(`ok      ${item.name}`);
+      }
+    };
+    await Promise.all(Array.from({ length: MAX_INSTALLS }, runQueue));
+    return errors;
+  });
+
+async function runSetups(directory: string, chain: IRegistryItem[]) {
+  const setups = new Set(chain.map(({ meta }) => meta.setup));
+  for (const setup of setups) {
+    if (setup) await runCommand(setup, { cwd: directory });
+  }
+}
+
+// npm de verdade, um projeto por família. Com itens pedidos, um projeto só, com todos juntos.
+export const checkReal: InstallRunner = (input) =>
+  withContext(input, async (context) => {
+    const groups = new Map<string, IRegistryItem[]>();
+    if (input.isPartial) groups.set("itens pedidos", input.items);
+    else {
+      for (const [id, label] of Object.entries(CATEGORY_LABELS)) {
+        const items = input.items.filter(({ categories }) =>
+          categories.includes(id),
+        );
+        if (items.length > 0) groups.set(label, items);
+      }
+    }
+
+    const errors: string[] = [];
+    // Um de cada vez: vários npm install juntos param a máquina.
+    for (const [label, items] of groups) {
+      const directory = path.join(context.root, "real");
+      try {
+        await createEmptyProject(directory);
+        const chain = toFullChain(items, input.allItems);
+        await addItems({ directory, items }, context);
+        await runSetups(directory, chain);
+        // Item sem dependência não chama o npm, e o projeto ficaria sem o próprio tsc.
+        await runCommand("npm install", { cwd: directory });
+        await checkInstalledFiles(directory, chain);
+        await checkTypes(directory, directory);
+        console.log(`ok      ${label}: ${items.length} itens`);
+      } catch (error) {
+        errors.push(await saveFailure(label, error));
+      }
+      await rm(directory, { recursive: true, force: true, maxRetries: 5 });
+    }
+    return errors;
+  });
+
+const dependsOnRouter = (item: IRegistryItem, allItems: IRegistryItem[]) =>
+  toItemChain(item, allItems).some(({ dependencies }) =>
+    dependencies?.some((spec) => spec.startsWith(ROUTER_PACKAGE)),
+  );
+
+// Um projeto Next com tudo: sem "use client" no lugar certo, o build falha. Depois, cada página abre no
+// Chrome, e HTML diferente entre servidor e navegador falha.
+export const checkNext: InstallRunner = (input) =>
+  withContext(input, async (context) => {
+    const directory = path.join(context.root, "next");
+    const items = input.items.filter(
+      (item) => !dependsOnRouter(item, input.allItems),
+    );
+    const skipped = input.items.filter((item) => !items.includes(item));
+    if (skipped.length > 0) {
+      const names = skipped.map(({ name }) => name).join(", ");
+      console.log(`pulado  ${names}: usa o TanStack Router, e não o do Next`);
+    }
+    if (items.length === 0) return [];
+    try {
+      const needs = await readDemoNeeds(items, input.allItems);
+      const allItems = [...new Set([...items, ...needs.items])];
+      const chain = toFullChain(allItems, input.allItems);
+      await createEmptyProject(directory);
+      await createNextProject(directory, items);
+      await addItems(
+        { directory, items: allItems, components: needs.components },
+        context,
+      );
+      await runSetups(directory, chain);
+      if (needs.packages.length > 0) {
+        await runCommand(
+          `npm install ${needs.packages.map((spec) => `"${spec}"`).join(" ")}`,
+          {
+            cwd: directory,
+          },
+        );
+      }
+      // Item sem dependência não chama o npm, e o npx usaria um Next do cache.
+      await runCommand("npm install", { cwd: directory });
+      await checkInstalledFiles(directory, chain);
+      await runCommand("npx next build", { cwd: directory });
+      console.log(`ok      next build: ${items.length} itens`);
+      const errors = await findNextPageErrors(directory, items);
+      if (errors.length === 0) {
+        console.log(`ok      next start: ${items.length} páginas no Chrome`);
+      }
+      return errors;
+    } catch (error) {
+      return [await saveFailure("next", error)];
+    }
+  });

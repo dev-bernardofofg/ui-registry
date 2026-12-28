@@ -5,9 +5,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { DemoState } from "@/demos/demo-state";
 
-import { FORMAT_GROUPS } from "./demo.constant";
-import { DemoState } from "./demo-state";
+import { FORMAT_GROUPS } from "./format-br.demo.constant";
 
 export function Demo() {
   return (

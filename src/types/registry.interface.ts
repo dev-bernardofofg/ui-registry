@@ -6,9 +6,13 @@ export interface IRegistryFile {
 
 export interface IRegistryItemMeta {
   version: string;
+  // Linha do item na tabela do README.
+  useWhen: string;
   requirements: string;
   // Comando que o projeto ainda precisa rodar, quando o item não instala tudo.
   setup?: string;
+  // Entram na instrução copiada, no passo de adaptação.
+  notes?: string[];
 }
 
 export interface IRegistryItem {
@@ -25,6 +29,7 @@ export interface IRegistryItem {
 }
 
 export interface IRegistry {
+  $schema: string;
   name: string;
   homepage: string;
   items: IRegistryItem[];

@@ -1,5 +1,3 @@
-import { useEffect } from "react";
-
 import { INDEX_PATH } from "@/constants/registry.constant";
 
 import { REPOSITORY_URL } from "../gallery.constant";
@@ -9,11 +7,6 @@ import { ThemeControls } from "./theme-controls";
 
 export function GalleryLayout({ children }: IGalleryLayoutProps) {
   const { preset, isDark, changePreset, changeDark } = useGalleryTheme();
-
-  // O navegador procura a âncora antes de o React montar a página.
-  useEffect(() => {
-    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
-  }, []);
 
   return (
     <>

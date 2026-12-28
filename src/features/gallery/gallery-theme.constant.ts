@@ -1,7 +1,34 @@
 import type {
   IThemePreset,
   IThemeStorageKeys,
+  ThemeVariables,
 } from "./types/gallery.interface";
+
+// As mesmas nos três temas: cor de série precisa ser diferente das outras, e não combinar com o tema.
+const LIGHT_CHART: ThemeVariables = {
+  "chart-1": "oklch(0.52 0.15 250)",
+  "chart-2": "oklch(0.58 0.17 45)",
+  "chart-3": "oklch(0.55 0.11 170)",
+  "chart-4": "oklch(0.5 0.19 330)",
+  "chart-5": "oklch(0.57 0.11 95)",
+};
+const DARK_CHART: ThemeVariables = {
+  "chart-1": "oklch(0.72 0.13 250)",
+  "chart-2": "oklch(0.75 0.14 55)",
+  "chart-3": "oklch(0.76 0.11 170)",
+  "chart-4": "oklch(0.72 0.16 330)",
+  "chart-5": "oklch(0.82 0.13 95)",
+};
+const SIDEBAR: ThemeVariables = {
+  sidebar: "var(--card)",
+  "sidebar-foreground": "var(--card-foreground)",
+  "sidebar-primary": "var(--primary)",
+  "sidebar-primary-foreground": "var(--primary-foreground)",
+  "sidebar-accent": "var(--accent)",
+  "sidebar-accent-foreground": "var(--accent-foreground)",
+  "sidebar-border": "var(--border)",
+  "sidebar-ring": "var(--ring)",
+};
 
 // input e ring são mais fortes que o padrão do shadcn: borda e foco precisam de contraste 3:1.
 // O foco do shadcn usa ring com 50% de opacidade: no tema claro, o tom tem de ser bem escuro.
@@ -28,6 +55,8 @@ export const NEUTRAL_PRESET: IThemePreset = {
     border: "oklch(0.922 0 0)",
     input: "oklch(0.64 0 0)",
     ring: "oklch(0.27 0 0)",
+    ...LIGHT_CHART,
+    ...SIDEBAR,
   },
   dark: {
     background: "oklch(0.145 0 0)",
@@ -48,6 +77,8 @@ export const NEUTRAL_PRESET: IThemePreset = {
     border: "oklch(0.31 0 0)",
     input: "oklch(0.53 0 0)",
     ring: "oklch(0.87 0 0)",
+    ...DARK_CHART,
+    ...SIDEBAR,
   },
 };
 
@@ -74,6 +105,8 @@ export const COLD_PRESET: IThemePreset = {
     border: "oklch(0.9 0.018 238)",
     input: "oklch(0.62 0.04 240)",
     ring: "oklch(0.28 0.08 243)",
+    ...LIGHT_CHART,
+    ...SIDEBAR,
   },
   dark: {
     background: "oklch(0.17 0.022 245)",
@@ -94,6 +127,8 @@ export const COLD_PRESET: IThemePreset = {
     border: "oklch(0.325 0.032 243)",
     input: "oklch(0.55 0.04 240)",
     ring: "oklch(0.87 0.08 230)",
+    ...DARK_CHART,
+    ...SIDEBAR,
   },
 };
 
@@ -120,6 +155,8 @@ export const WARM_PRESET: IThemePreset = {
     border: "oklch(0.905 0.018 75)",
     input: "oklch(0.62 0.04 60)",
     ring: "oklch(0.28 0.08 47)",
+    ...LIGHT_CHART,
+    ...SIDEBAR,
   },
   dark: {
     background: "oklch(0.175 0.014 55)",
@@ -140,6 +177,8 @@ export const WARM_PRESET: IThemePreset = {
     border: "oklch(0.33 0.022 55)",
     input: "oklch(0.55 0.035 60)",
     ring: "oklch(0.88 0.09 78)",
+    ...DARK_CHART,
+    ...SIDEBAR,
   },
 };
 

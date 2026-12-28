@@ -1,0 +1,33 @@
+{
+  "name": "form-text-field",
+  "type": "registry:component",
+  "title": "Form Text Field",
+  "description": "Campo de texto (text input) em uma linha para React Hook Form: nome, e-mail, URL, telefone. Aceita máscara (input mask) de CPF, CNPJ, CEP e telefone.",
+  "categories": ["form"],
+  "dependencies": ["react-hook-form"],
+  "registryDependencies": ["field", "input"],
+  "files": [
+    "@components/form/form-text-field.tsx",
+    "@components/form/form-text-field.interface.ts",
+    "@components/form/form-text-field.util.ts",
+    "@components/form/form-text-field.constant.ts"
+  ],
+  "docs": [
+    "**Uso:** `<FormTextField control={form.control} name=\"email\" label=\"E-mail\" type=\"email\" />`, importado de `<components>/form/form-text-field`.",
+    "**Props:** `control`, `name` e `label` obrigatórias; `description`, `type` (text, email, password, search, tel, url), `mask`, `disabled` e demais props do `Input` opcionais.",
+    "**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Dê `defaultValues` a todo campo. `name` só aceita campo string (ou string opcional). Senha pede `form-password-field`, e data, `form-date-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.",
+    "**Número:** use `form-number-field`. Só se o valor precisar continuar em texto: `z.string().trim().min(1, \"Informe a idade\").transform(Number).pipe(z.number(\"Idade inválida\"))`. Sem o `min`, vazio vira 0, e sem o `pipe`, texto vira `NaN`. O `tsc` rejeita `z.coerce.number()`, porque a entrada dele é `unknown`. `z.coerce.number<string>()` compila, mas vazio vira 0.",
+    "**Máscara:** `<FormTextField control={form.control} name=\"document\" label=\"CPF ou CNPJ\" mask={maskDocument} />`. `mask` é `(value: string) => string`. O campo não conhece CPF nem telefone: as funções vêm do item `format-br`, que não é instalado junto (`maskCpf`, `maskCnpj`, `maskDocument`, `maskPhone`, `maskCep`), ou do projeto. Função própria recebe valor parcial, só acrescenta pontuação e, aplicada duas vezes, dá o mesmo resultado. Valor da API sem máscara já aparece formatado, e passar pelo campo com `Tab` não o marca como alterado. Se o formulário pergunta antes de sair, passe em `defaultValues` o valor já formatado, `document: maskDocument(customer.document)`. Sem isso, redigitar o mesmo número conta como alteração.",
+    "**Máscara no schema:** a máscara não valida nem corta dígito a mais, e o formulário guarda o texto com pontuação depois da edição. Valide e limpe: `z.string().refine(isValidCpf, \"CPF inválido\").transform(normalizeDocument)`. CPF ou CNPJ: `.refine((value) => isValidCpf(value) || isValidCnpj(value), \"Informe um CPF ou CNPJ válido\")`. Telefone: `isValidPhone` e `normalizePhone`. CEP: `isValidCep` e `normalizeCep`. O dígito a mais fica no fim, e o `refine` acusa. Só com o `transform`, ele passa. O `zod-br` traz esses schemas prontos: `cpf()`, `cpfOrCnpj()`, `phone()`, `cep()`. Cortar faria um dado colado errado parecer certo.",
+    "**Máscara na digitação:** campo que aceita letras abre o teclado comum no celular, e nele a máscara aparece quando a composição da palavra termina. Com só a pontuação selecionada, `Backspace` e `Delete` apagam o caractere vizinho. `Ctrl+Z` não desfaz."
+  ],
+  "meta": {
+    "useWhen": "Texto digitado em uma linha. Com `mask` do `format-br`: CPF, CNPJ, CEP e telefone.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+    "setup": "npm install zod@^4 @hookform/resolvers",
+    "notes": [
+      "Campo com `mask`: instale também o `format-br`. A máscara não valida nem corta dígito a mais, e o formulário guarda o texto com pontuação. Valide e limpe no schema: `.refine(isValidCpf, \"CPF inválido\").transform(normalizeDocument)`. Telefone: `isValidPhone` e `normalizePhone`.",
+      "Se o formulário também tem campos do projeto tipados `Control<T>`, converta texto em número no mapper, não no schema: com `.transform()` no schema, o `tsc` falha neles."
+    ]
+  }
+}

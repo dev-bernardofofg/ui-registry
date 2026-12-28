@@ -1,6 +1,5 @@
 import { FormExample } from "@/components/form-example/form-example";
-
-import { DemoState } from "./demo-state";
+import { DemoState } from "@/demos/demo-state";
 
 export function Demo() {
   return (

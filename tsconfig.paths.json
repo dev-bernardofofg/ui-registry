@@ -1,0 +1,72 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@/components/form/form-currency-field": [
+        "./registry/form-currency-field/form-currency-field.tsx"
+      ],
+      "@/components/form/form-currency-field.interface": [
+        "./registry/form-currency-field/form-currency-field.interface.ts"
+      ],
+      "@/components/form/form-currency-field.util": [
+        "./registry/form-currency-field/form-currency-field.util.ts"
+      ],
+      "@/components/form/form-currency-field.constant": [
+        "./registry/form-currency-field/form-currency-field.constant.ts"
+      ],
+      "@/components/form/form-select-field": [
+        "./registry/form-select-field/form-select-field.tsx"
+      ],
+      "@/components/form/form-select-field.interface": [
+        "./registry/form-select-field/form-select-field.interface.ts"
+      ],
+      "@/components/form/form-switch-field": [
+        "./registry/form-switch-field/form-switch-field.tsx"
+      ],
+      "@/components/form/form-switch-field.interface": [
+        "./registry/form-switch-field/form-switch-field.interface.ts"
+      ],
+      "@/components/form/form-text-field": [
+        "./registry/form-text-field/form-text-field.tsx"
+      ],
+      "@/components/form/form-text-field.interface": [
+        "./registry/form-text-field/form-text-field.interface.ts"
+      ],
+      "@/components/form/form-text-field.util": [
+        "./registry/form-text-field/form-text-field.util.ts"
+      ],
+      "@/components/form/form-text-field.constant": [
+        "./registry/form-text-field/form-text-field.constant.ts"
+      ],
+      "@/components/form/form-textarea-field": [
+        "./registry/form-textarea-field/form-textarea-field.tsx"
+      ],
+      "@/components/form/form-textarea-field.interface": [
+        "./registry/form-textarea-field/form-textarea-field.interface.ts"
+      ],
+      "@/components/form-example/form-example": [
+        "./registry/form-example/form-example.tsx"
+      ],
+      "@/components/form-example/form-example.interface": [
+        "./registry/form-example/form-example.interface.ts"
+      ],
+      "@/components/form-example/form-example.constant": [
+        "./registry/form-example/form-example.constant.ts"
+      ],
+      "@/components/form-example/form-example.schema": [
+        "./registry/form-example/form-example.schema.ts"
+      ],
+      "@/components/form-example/form-example.mapper": [
+        "./registry/form-example/form-example.mapper.ts"
+      ],
+      "@/lib/format-br": [
+        "./registry/format-br/format-br.ts"
+      ],
+      "@/lib/format-br.constant": [
+        "./registry/format-br/format-br.constant.ts"
+      ],
+      "@/*": [
+        "./src/*"
+      ]
+    }
+  }
+}

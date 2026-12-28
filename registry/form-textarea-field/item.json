@@ -1,0 +1,23 @@
+{
+  "name": "form-textarea-field",
+  "type": "registry:component",
+  "title": "Form Textarea Field",
+  "description": "Textarea para React Hook Form: texto longo em várias linhas, como observação, descrição, comentário, mensagem ou motivo.",
+  "categories": ["form"],
+  "dependencies": ["react-hook-form"],
+  "registryDependencies": ["field", "textarea"],
+  "files": [
+    "@components/form/form-textarea-field.tsx",
+    "@components/form/form-textarea-field.interface.ts"
+  ],
+  "docs": [
+    "**Uso:** `<FormTextareaField control={form.control} name=\"notes\" label=\"Observações\" />`, importado de `<components>/form/form-textarea-field`.",
+    "**Props:** `control`, `name` e `label` obrigatórias; `description`, `rows`, `disabled` e demais props do `Textarea` opcionais.",
+    "**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Dê `defaultValues` a todo campo. `name` só aceita campo string (ou string opcional). Não tem contador nem formatação de texto. Limite de tamanho vai no schema, com `.max(500, \"Use até 500 caracteres\")`: `maxLength` corta o texto colado sem avisar. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto."
+  ],
+  "meta": {
+    "useWhen": "Texto longo, com mais de uma linha.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+    "setup": "npm install zod@^4 @hookform/resolvers"
+  }
+}

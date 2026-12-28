@@ -1,15 +1,11 @@
-import {
-  findRegistryErrors,
-  readRegistrySources,
-} from "./check-registry.util.ts";
+import { findRegistryErrors, readRegistry } from "./check-registry.util.ts";
 
-const sources = await readRegistrySources();
-const errors = await findRegistryErrors(sources);
+const names = process.argv.slice(2);
+const errors = await findRegistryErrors(names);
 
 if (errors.length > 0) {
   console.error(`registry inválido:\n- ${errors.join("\n- ")}`);
   process.exit(1);
 }
-console.log(
-  `registry ok: ${sources.registry.items.length} itens na versão ${sources.packageJson.version}.`,
-);
+const { items } = await readRegistry();
+console.log(`registry ok: ${names.length || items.length} itens.`);

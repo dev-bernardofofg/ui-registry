@@ -1,25 +1,33 @@
+import { readFile } from "node:fs/promises";
+
 import { SHADCN_CLI } from "../src/constants/registry.constant.ts";
-import {
-  findRegistryErrors,
-  readRegistrySources,
-} from "./check-registry.util.ts";
-import { runCommand } from "./command.util.ts";
+import { findRegistryErrors, readRegistry } from "./check-registry.util.ts";
+import { runCommand, toShortOutput } from "./command.util.ts";
 import { findGitErrors } from "./git-check.util.ts";
-import { checkInstalls } from "./install-check.util.ts";
-import { TAG_PATTERN } from "./registry.constant.ts";
-import type { IReleaseStep, IReleaseStepResult } from "./registry.interface.ts";
+import { checkIsolated, checkNext, checkReal } from "./install-check.util.ts";
+import { checkMinimum } from "./install-minimum.util.ts";
+import { PACKAGE_FILE, TAG_PATTERN } from "./registry.constant.ts";
+import type {
+  IInstallInput,
+  InstallRunner,
+  IPackageJson,
+  IReleaseStep,
+  IReleaseStepResult,
+} from "./registry.interface.ts";
 
 const [tag = ""] = process.argv.slice(2);
 if (!TAG_PATTERN.test(tag)) {
-  console.error("Informe a tag que será criada: npm run release -- v0.3.0");
+  console.error("Informe a tag que será criada: npm run release -- v0.4.0");
   process.exit(1);
 }
 
-const sources = await readRegistrySources();
-const errors = await findRegistryErrors(sources);
-if (tag !== `v${sources.packageJson.version}`) {
+const { version }: IPackageJson = JSON.parse(
+  await readFile(PACKAGE_FILE, "utf8"),
+);
+const errors = await findRegistryErrors([]);
+if (tag !== `v${version}`) {
   errors.unshift(
-    `a tag pedida é ${tag}, mas o package.json está na versão ${sources.packageJson.version}.`,
+    `a tag pedida é ${tag}, mas o package.json está na versão ${version}.`,
   );
 }
 errors.unshift(...(await findGitErrors(tag)));
@@ -30,7 +38,19 @@ if (errors.length > 0) {
 }
 console.log("ok      git, versão, demos e README");
 
-const steps: IReleaseStep[] = [
+const { items } = await readRegistry();
+const installInput: IInstallInput = {
+  items,
+  allItems: items,
+  version,
+  isPartial: false,
+};
+const runInstall = async (runner: InstallRunner) => {
+  const installErrors = await runner(installInput);
+  if (installErrors.length > 0) throw new Error(installErrors.join("\n\n"));
+};
+
+const quickSteps: IReleaseStep[] = [
   {
     name: "registry validate",
     run: async () => {
@@ -49,16 +69,20 @@ const steps: IReleaseStep[] = [
       await runCommand("npm test");
     },
   },
+];
+// Uma de cada vez e por último: cada uma ocupa a máquina inteira.
+const heavySteps: IReleaseStep[] = [
   {
-    name: "build da galeria",
+    // Refaz o build da galeria.
+    name: "roteiro de navegador",
     run: async () => {
-      await runCommand("npx vite build");
+      await runCommand("npm run e2e");
     },
   },
-  {
-    name: "instalação em projeto new-york vazio",
-    run: () => checkInstalls(sources),
-  },
+  { name: "instalação isolada", run: () => runInstall(checkIsolated) },
+  { name: "instalação real", run: () => runInstall(checkReal) },
+  { name: "versões mínimas", run: () => runInstall(checkMinimum) },
+  { name: "next build", run: () => runInstall(checkNext) },
 ];
 
 const runStep = async ({
@@ -71,15 +95,21 @@ const runStep = async ({
     return { name, error: "" };
   } catch (error) {
     console.log(`falhou  ${name}`);
-    return { name, error: String(error) };
+    return { name, error: toShortOutput(String(error)) };
   }
 };
 
-const results = await Promise.all(steps.map(runStep));
-const failures = results.filter((result) => result.error);
-if (failures.length > 0) {
+const stopOnFailure = (results: IReleaseStepResult[]) => {
+  const failures = results.filter((result) => result.error);
+  if (failures.length === 0) return;
   const details = failures.map(({ name, error }) => `## ${name}\n${error}`);
   console.error(`\nRelease ${tag} barrada:\n\n${details.join("\n\n")}`);
   process.exit(1);
-}
+};
+
+// Com tipo ou teste quebrado, as provas pesadas só gastariam minutos.
+stopOnFailure(await Promise.all(quickSteps.map(runStep)));
+const heavyResults: IReleaseStepResult[] = [];
+for (const step of heavySteps) heavyResults.push(await runStep(step));
+stopOnFailure(heavyResults);
 console.log(`\nTudo certo para criar a tag ${tag}.`);

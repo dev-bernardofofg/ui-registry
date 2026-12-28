@@ -1,18 +1,18 @@
-import { Suspense, useState } from "react";
+import { Suspense } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { INDEX_PATH } from "@/constants/registry.constant";
 
+import { useHashScroll } from "../hooks/use-hash-scroll";
 import type { IGalleryItemProps } from "../types/gallery.interface";
-import { readGalleryItem } from "../utils/gallery-catalog.util";
 import { CopyButton } from "./copy-button";
 import { InlineCodeText } from "./inline-code-text";
 import { PackageChanges } from "./package-changes";
 import { SourceFiles } from "./source-files";
 import { TextBlock } from "./text-block";
 
-export function GalleryItem({ name }: IGalleryItemProps) {
-  const [item] = useState(() => readGalleryItem(name));
+export function GalleryItem({ item }: IGalleryItemProps) {
+  useHashScroll();
   const { Demo } = item;
 
   return (
@@ -45,15 +45,10 @@ export function GalleryItem({ name }: IGalleryItemProps) {
         <h2 id="preview" className="text-lg font-semibold tracking-tight">
           Preview
         </h2>
-        <Suspense
-          fallback={
-            <p role="status" className="text-sm text-muted-foreground">
-              Carregando preview...
-            </p>
-          }
-        >
+        {/* O roteiro de navegador espera e procura por data-demo. */}
+        <div data-demo={item.name} className="min-w-0">
           <Demo />
-        </Suspense>
+        </div>
       </section>
 
       <section aria-labelledby="comando" className="flex flex-col gap-3">

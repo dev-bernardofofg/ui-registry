@@ -1,0 +1,23 @@
+{
+  "name": "form-switch-field",
+  "type": "registry:component",
+  "title": "Form Switch Field",
+  "description": "Switch para React Hook Form: ligar e desligar, ativar, ativo ou inativo, receber avisos. Valor boolean. Aceite de termos pede checkbox.",
+  "categories": ["form"],
+  "dependencies": ["react-hook-form"],
+  "registryDependencies": ["field", "switch"],
+  "files": [
+    "@components/form/form-switch-field.tsx",
+    "@components/form/form-switch-field.interface.ts"
+  ],
+  "docs": [
+    "**Uso:** `<FormSwitchField control={form.control} name=\"isActive\" label=\"Cliente ativo\" />`, importado de `<components>/form/form-switch-field`.",
+    "**Props:** `control`, `name` e `label` obrigatórias; `description`, `size` (`sm` ou `default`), `disabled` e demais props do `Switch` opcionais.",
+    "**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `z.boolean()` e dê `false` ou `true` em `defaultValues`. `undefined` aparece desligado, e `z.boolean()` o recusa no envio. `name` só aceita campo boolean. Aceite de termos pede `form-checkbox-field`, e marcar vários itens, `form-checkbox-group-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto."
+  ],
+  "meta": {
+    "useWhen": "Ligar ou desligar uma configuração. Aceite de termos é `form-checkbox-field`.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+    "setup": "npm install zod@^4 @hookform/resolvers"
+  }
+}

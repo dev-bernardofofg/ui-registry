@@ -1,17 +1,17 @@
 import { useForm } from "react-hook-form";
 
-import { FormTextareaField } from "@/components/form/form-textarea-field";
+import { FormCurrencyField } from "@/components/form/form-currency-field";
+import { DemoState } from "@/demos/demo-state";
 
 import {
-  TEXTAREA_FIELD_DEFAULTS,
-  TEXTAREA_FIELD_ERRORS,
-} from "./demo.constant";
-import { DemoState } from "./demo-state";
+  CURRENCY_FIELD_DEFAULTS,
+  CURRENCY_FIELD_ERRORS,
+} from "./form-currency-field.demo.constant";
 
 export function Demo() {
   const { control } = useForm({
-    defaultValues: TEXTAREA_FIELD_DEFAULTS,
-    errors: TEXTAREA_FIELD_ERRORS,
+    defaultValues: CURRENCY_FIELD_DEFAULTS,
+    errors: CURRENCY_FIELD_ERRORS,
     // Com `errors`, o React Hook Form foca o campo ao montar: a página abriria rolada até aqui.
     shouldFocusError: false,
   });
@@ -19,37 +19,36 @@ export function Demo() {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <DemoState title="Vazio, com placeholder">
-        <FormTextareaField
+        <FormCurrencyField
           control={control}
           name="empty"
-          label="Observações"
-          placeholder="Escreva aqui"
+          label="Preço"
+          placeholder="R$ 0,00"
         />
       </DemoState>
       <DemoState title="Preenchido">
-        <FormTextareaField control={control} name="filled" label="Descrição" />
+        <FormCurrencyField control={control} name="filled" label="Salário" />
       </DemoState>
       <DemoState title="Com descrição">
-        <FormTextareaField
+        <FormCurrencyField
           control={control}
           name="described"
-          label="Mensagem"
-          description="A equipe responde por e-mail."
-          rows={4}
+          label="Limite de crédito"
+          description="Deixe vazio para não ter limite."
         />
       </DemoState>
       <DemoState title="Com erro">
-        <FormTextareaField
+        <FormCurrencyField
           control={control}
           name="invalid"
-          label="Motivo do cancelamento"
+          label="Valor da entrada"
         />
       </DemoState>
       <DemoState title="Desabilitado">
-        <FormTextareaField
+        <FormCurrencyField
           control={control}
           name="disabled"
-          label="Resposta"
+          label="Total"
           disabled
         />
       </DemoState>

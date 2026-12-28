@@ -1,29 +1,45 @@
 # ui-registry
 
-Catálogo público de itens shadcn para agentes: campos de formulário com React Hook Form (`Controller`) + `Field`, formatação de dados brasileiros e um formulário completo. Instale daqui em vez de escrever do zero.
+Peça ao agente: "Use o registry dev-bernardofofg/ui-registry#v0.3.0. Leia o README da tag antes de instalar."
+
+Catálogo público de itens shadcn para agentes, em React 19: formulários com React Hook Form, dados brasileiros, TanStack Query, tabelas, rotas e interface. Instale daqui em vez de escrever do zero. Para usar um item, leia até "MCP do shadcn". O resto é para quem mantém o registry.
 
 Galeria: https://ui-registry-ten.vercel.app. O índice tem busca e filtro por categoria. Cada item tem uma página em `/itens/<item>`, por exemplo https://ui-registry-ten.vercel.app/itens/form-text-field, com estados, código, comando, dependências e um botão que copia a instrução para o agente. Para abrir na sua máquina: `npm ci` e `npm run dev`.
 
 ## Qual item usar
 
-| Preciso de | Item |
+<!-- itens:inicio (gerado: npm run registry:build) -->
+
+### Campos de formulário
+
+| Item | Usar quando |
 |---|---|
-| Texto digitado em uma linha: nome, e-mail, senha, busca, telefone, URL | `form-text-field` |
-| O mesmo, com máscara a cada tecla: CPF, CNPJ, telefone | `form-text-field` com `mask`, mais `format-br` |
-| Valor em reais digitado pela pessoa | `form-currency-field` |
-| Texto longo, com mais de uma linha | `form-textarea-field` |
-| Ligar ou desligar uma opção | `form-switch-field` |
-| Escolha de uma opção em lista fechada | `form-select-field` |
-| Exibir moeda, data, CPF, CNPJ ou telefone no formato brasileiro | `format-br` |
-| Validar CPF, CNPJ (numérico ou alfanumérico), telefone com DDD ou data ISO | `format-br` |
-| Tirar a máscara de documento ou telefone antes de enviar | `format-br` |
-| Formulário novo, com máscara, validação e formatação já ligadas | `form-example` |
-| Data, número que não é dinheiro, arquivo, checkbox, múltipla escolha ou busca na lista | Não existe aqui: veja a regra 8 |
+| `form-currency-field` | Valor em reais digitado pela pessoa. |
+| `form-select-field` | Escolha de uma opção em lista fechada e curta. |
+| `form-switch-field` | Ligar ou desligar uma configuração. Aceite de termos é `form-checkbox-field`. |
+| `form-text-field` | Texto digitado em uma linha. Com `mask` do `format-br`: CPF, CNPJ, CEP e telefone. |
+| `form-textarea-field` | Texto longo, com mais de uma linha. |
+
+### Formulários e fluxos completos
+
+| Item | Usar quando |
+|---|---|
+| `form-example` | Formulário novo em uma tela, com máscara, validação e envio. Em dialog, `form-dialog`; em etapas, `form-wizard`. |
+
+### Datas, valores e dados brasileiros
+
+| Item | Usar quando |
+|---|---|
+| `format-br` | Exibir, validar, mascarar ou limpar moeda, data, CPF, CNPJ, CEP e telefone. |
+
+<!-- itens:fim -->
+
+Se nada na tabela atende (outra moeda, outro país, editor de texto), veja a regra 8.
 
 ## Regras
 
-1. Se o projeto já tem campos de formulário ou formatadores próprios que atendem, use os dele e pare: não instale nada daqui. Os componentes de `ui/` do shadcn não contam como próprios.
-2. Rode no Bash (no Windows, Git Bash), na raiz do projeto. Antes de instalar campo ou `form-example`, veja a versão do zod: se for a 3, pare e avise, sem atualizar. Instale os itens juntos, no mesmo comando e com a tag fixa:
+1. Se o projeto já tem componente, hook ou função própria que atende, use a dele e pare: não instale o item daqui. Os componentes de `ui/` do shadcn não contam como próprios.
+2. Rode no Bash (no Windows, Git Bash), na raiz do projeto. Antes de instalar, compare os requisitos do item com o `package.json`. Item que usa zod, como todo item de formulário, com zod 3 no projeto, ou tabela com TanStack Table 8: pare e avise, sem atualizar. Instale os itens juntos, no mesmo comando e com a tag fixa. O modelo serve para todos, trocando o nome do item:
 
    ```bash
    yes n | npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.3.0 dev-bernardofofg/ui-registry/form-select-field#v0.3.0 --yes
@@ -31,97 +47,32 @@ Galeria: https://ui-registry-ten.vercel.app. O índice tem busca e filtro por ca
 
    Os campos também precisam de `zod@^4` e `@hookform/resolvers`. Instale só o que faltar, com o gerenciador do projeto (npm, pnpm, Yarn ou Bun).
 
-3. Mantenha o `yes n |`. Ele responde "não" quando a CLI pergunta se sobrescreve um arquivo que já existe. Sem ele e sem terminal interativo, a CLI para na pergunta, não instala o item e ainda sai com código 0.
-4. Confira se os arquivos existem: campos em `<components>/form/`, exemplo em `<components>/form-example/`, `format-br` em `<lib>/`. Não confie no código de saída. Confira também a linha `// ui-registry: <item> v0.3.0` em cada um: outra versão significa que o projeto já tinha o arquivo e o `yes n |` manteve o antigo (veja a regra 6). Depois rode o `tsc` do projeto.
+3. Mantenha o `yes n |`. Ele responde "não" quando a CLI pergunta se sobrescreve um arquivo que já existe. Sem ele e sem terminal interativo, a CLI para na pergunta, não instala o item e ainda sai com código 0. `< <(yes n)` no fim do comando faz o mesmo.
+4. Confira se os arquivos existem: a página do item lista cada um. Não confie no código de saída. Confira também a linha `// ui-registry: <item> v<versão>` em cada um: outra versão significa que o projeto já tinha o arquivo e o `yes n |` manteve o antigo (veja a regra 6). Depois rode o `tsc` do projeto.
 5. Nunca use `--overwrite`: ele apaga as alterações locais do projeto.
 6. Antes de aplicar mudança de uma tag nova, veja a diferença arquivo por arquivo com `--diff <caminho>` e aplique à mão.
-7. No MCP do shadcn, passe `dev-bernardofofg/ui-registry#v0.3.0` em `registries`. Sem a tag, o MCP devolve o comando `add` sem tag. O MCP não mostra o campo `docs` e devolve o comando sem `yes n |` e com a CLI em outra versão: use o comando da tabela abaixo. Para ler o `docs`, use `npx shadcn@4.24.1 view dev-bernardofofg/ui-registry/<item>#v0.3.0`.
-8. Não edite este registry a partir de outro projeto. Campo que não existe aqui: escreva no próprio projeto com `Controller` + `Field`, conforme https://ui.shadcn.com/docs/forms/react-hook-form.
+7. Antes de usar um item, leia o `docs` dele: props, schema, regras e limites. Ele aparece no fim da instalação, na página do item e em:
+
+   ```bash
+   npx shadcn@4.24.1 view dev-bernardofofg/ui-registry/form-text-field#v0.3.0
+   ```
+
+8. Não edite este registry a partir de outro projeto. O que não existe aqui, escreva no próprio projeto. Campo de formulário: `Controller` + `Field`, conforme https://ui.shadcn.com/docs/forms/react-hook-form.
 
 ## Requisitos do projeto
 
 - shadcn com base Radix e `components.json` na raiz. Base UI não serve.
-- React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior.
-- `format-br` só precisa de `components.json` na raiz e TypeScript com lib ES2020 ou superior.
+- React 19 e Tailwind v4. Formulário: zod 4 e React Hook Form 7.55 ou superior. Tabela: TanStack Table 9.
+- TypeScript com lib ES2020 ou superior. `format-br`, `date-br` e `money-br` só precisam disso e do `components.json`.
+- Item que pede outra biblioteca diz isso no `docs`, e a CLI a instala.
+
+Label, descrição, erro, ids e atributos `aria-*` já vêm prontos nos campos: não repita no projeto. Dê `defaultValues` a todo campo. `disabled` no campo só bloqueia a tela, e o valor vai no envio. `useForm({ disabled: true })` é outra coisa: o React Hook Form tira os campos do envio.
 
 O repo é público: não precisa de login no GitHub.
 
-## Itens
+## Versão 0.x
 
-O comando da tabela instala só aquele item. `< <(yes n)` faz o mesmo que `yes n |`, também no Bash.
-
-| Item | Uso principal | Comando | Exemplo mínimo |
-|---|---|---|---|
-| `form-text-field` | `control`, `name`, `label` (obrigatórias); `description`, `type` (`text`, `email`, `password`, `search`, `tel`, `url`), `mask`, `disabled` e demais props do `Input` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.3.0 --yes < <(yes n)` | `<FormTextField control={form.control} name="email" label="E-mail" type="email" />` |
-| `form-select-field` | `control`, `name`, `label`, `options` (obrigatórias; cada opção é `{ label, value, disabled? }`); `description`, `placeholder`, `disabled`, `className` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-select-field#v0.3.0 --yes < <(yes n)` | `<FormSelectField control={form.control} name="state" label="Estado" placeholder="Selecione" options={[{ label: "Pernambuco", value: "PE" }]} />` |
-| `form-currency-field` | `control`, `name`, `label` (obrigatórias); `description`, `disabled` e demais props do `Input`. Instala também o `format-br` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-currency-field#v0.3.0 --yes < <(yes n)` | `<FormCurrencyField control={form.control} name="price" label="Preço" />` |
-| `form-textarea-field` | `control`, `name`, `label` (obrigatórias); `description`, `rows`, `disabled` e demais props do `Textarea` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-textarea-field#v0.3.0 --yes < <(yes n)` | `<FormTextareaField control={form.control} name="notes" label="Observações" />` |
-| `form-switch-field` | `control`, `name`, `label` (obrigatórias); `description`, `size` (`sm`, `default`), `disabled` e demais props do `Switch` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-switch-field#v0.3.0 --yes < <(yes n)` | `<FormSwitchField control={form.control} name="isActive" label="Cliente ativo" />` |
-| `format-br` | `formatCurrency`, `formatDate`, `formatCpf`, `formatCnpj`, `formatPhone`; `isValidDate`, `isValidCpf`, `isValidCnpj`, `isValidPhone`; `maskCpf`, `maskCnpj`, `maskDocument`, `maskPhone`; `normalizeDocument`, `normalizePhone` | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/format-br#v0.3.0 --yes < <(yes n)` | `formatCpf("11144477735")` |
-| `form-example` | `onSubmit`, que recebe os dados validados e sem máscara e devolve uma Promise. Instala `form-text-field`, `form-select-field`, `format-br`, o zod e os resolvers | `npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-example#v0.3.0 --yes < <(yes n)` | `<FormExample onSubmit={saveCustomer} />` |
-
-### Campos
-
-- Dê `defaultValues` a todo campo. No select, `""` mostra o placeholder, e nenhuma opção pode ter `value: ""`.
-- No texto, na área de texto e no select, `name` só aceita campo string (ou string opcional). Na moeda, `number`, `null` ou `undefined`. No switch, `boolean` ou `undefined`. Para número que não é dinheiro, use `z.string().trim().min(1, "Informe a idade").transform(Number).pipe(z.number("Idade inválida"))`: sem o `min`, vazio vira 0, e sem o `pipe`, texto vira `NaN`. O `tsc` rejeita `z.coerce.number()`, porque a entrada dele é `unknown`. `z.coerce.number<string>()` compila, mas vazio vira 0.
-- Label, descrição, erro, ids e atributos `aria-*` já vêm prontos. Não repita no projeto.
-- Altura do select: `className="data-[size=default]:h-10"`. `h-10` sozinho não muda nada, porque o `SelectTrigger` do shadcn define a altura por `data-size`.
-
-### Máscara
-
-```tsx
-<FormTextField control={form.control} name="document" label="CPF ou CNPJ" mask={maskDocument} />
-```
-
-- `mask` é `(value: string) => string`. O campo não conhece CPF nem telefone: as funções vêm do `format-br` ou do projeto. Função própria recebe valor parcial, só acrescenta pontuação e, aplicada duas vezes, dá o mesmo resultado.
-- Valor da API sem máscara aparece formatado, e passar pelo campo com `Tab` não o marca como alterado.
-- As funções do `format-br` não vêm com o `form-text-field`: instale os dois.
-- A máscara não valida, e o formulário guarda o texto com pontuação depois da edição. Valide e limpe no schema:
-
-  ```ts
-  document: z.string().refine((value) => isValidCpf(value) || isValidCnpj(value), "Informe um CPF ou CNPJ válido").transform(normalizeDocument),
-  phone: z.string().refine(isValidPhone, "Telefone inválido").transform(normalizePhone),
-  ```
-
-- Dígito a mais não é cortado: fica no fim, e o `refine` acusa. Só com o `transform`, ele passa. Cortar faria um dado colado errado parecer certo.
-- `maskDocument` usa o formato de CPF até 11 dígitos. Com letra ou mais dígitos, usa o de CNPJ.
-- Campo que aceita letras abre o teclado comum no celular. Nele, a máscara aparece quando a composição da palavra termina.
-- Com `maskPhone`, `5581987654321` digitado tecla a tecla, sem `+`, vira `(55) 8198-7654321` e o validador recusa. Colado, ou digitado com `+`, o código do país sai.
-- Com só a pontuação selecionada, `Backspace` e `Delete` apagam o caractere vizinho.
-- `Ctrl+Z` não desfaz.
-
-### Moeda
-
-- O valor é `number` em reais, e vazio é `null`. A digitação entra pela direita: `50` vira R$ 0,50.
-- Colar substitui o campo inteiro e lê reais: `1.234` vira R$ 1.234,00. Texto ambíguo (`1,234`) ou negativo é ignorado.
-- Schema de campo obrigatório: `z.number().nullable().pipe(z.number("Informe o valor").positive("Informe um valor maior que zero"))`, com `null` em `defaultValues`.
-- Em edição, anote o valor inicial com `z.input<typeof schema>`: um ternário pode fazer o `tsc` inferir `number` e recusar o `null`.
-- Se a API usa centavos, converta com `Math.round(value * 100)`. Sem o `Math.round`, alguns valores perdem 1 centavo.
-- Valor da API com mais de 2 casas aparece arredondado, mas o formulário guarda o original: `0.145` mostra R$ 0,15 e vira 14 centavos. Arredonde ao carregar: `Math.round(value * 100) / 100`.
-- Para trocar o primeiro dígito, selecione-o e digite por cima. Apagar antes perde os zeros seguintes: `R$ 1.050,00` sem o `1` é `R$ 50,00`.
-- Com só a pontuação ou o `R$` selecionado, `Backspace` e `Delete` apagam o dígito vizinho.
-- Não serve para valor negativo: o sinal some na primeira tecla. `Ctrl+Z` não desfaz.
-
-### `format-br`
-
-- Formatar não valida. Validar não formata.
-- `format*` espera o dado completo. `mask*` aceita dado parcial, para usar a cada tecla.
-- Valor vazio devolve `""`. Texto que não dá para formatar volta sem mudança.
-- CNPJ pode ter letras desde 31/07/2026, conforme a [Receita Federal](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/julho/receita-federal-gera-o-primeiro-cnpj-em-formato-alfanumerico). Guarde como texto e não filtre só dígitos.
-- `formatDate` aceita data ISO (`2026-03-10`) ou instante com `Z` ou deslocamento. O fuso padrão é `America/Sao_Paulo`, igual no servidor e no navegador. Instante sem deslocamento é inválido, porque o dia mudaria de máquina para máquina.
-- Data pura que a API manda como meia-noite UTC (`1990-05-20T00:00:00.000Z`) pede `formatDate(value, "UTC")`. No fuso padrão, sai o dia anterior: 19/05/1990.
-- Telefone com código de outro país (`+51 987 654 321`) é inválido e volta sem mudança. `(55)` é DDD, a não ser antes de outro DDD entre parênteses: `(55) (81) 98765-4321` vale, e `(55) 81 98765-4321` é inválido, porque pode ser um número do DDD 55 com dígito a mais.
-- `formatCurrency` recebe reais, não centavos, e usa espaço inquebrável (U+00A0) depois de `R$`.
-- Rótulo `CPF` ou `CNPJ` no começo do documento, seguido de espaço ou dois-pontos, é ignorado. Colado sem separador, fica: um CNPJ com letras pode começar por `CPF`.
-- A validação confere dígitos e formato. Ela não prova que o documento ou o telefone existe.
-
-### `form-example`
-
-Fluxo: o schema valida e tira a máscara, `onSubmit` recebe o dado limpo e o mapper formata para exibir. Adapte `form-example.schema.ts`, `form-example.constant.ts` e `form-example.mapper.ts` juntos. O código está em `registry/form-example/`.
-
-O formulário fica dentro do `FormProvider` do React Hook Form. Por isso, campo que usa `useFormContext`, como o `FormField` do shadcn, funciona junto. O `Form` do shadcn é esse mesmo provider.
-
-`onSubmit` deve rejeitar quando o envio falha: o formulário mostra um alerta e mantém o que foi digitado. Com TanStack Query, passe `mutateAsync`, não `mutate`. Se você capturar o erro para registrar, lance de novo.
+Uma versão nova pode mudar props e comportamento. A tag fixa protege o projeto: nada muda até alguém trocar a tag e aplicar a diferença.
 
 ## Cores
 
@@ -141,36 +92,97 @@ npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.3.0 --diff
 Para configurar num projeto: `npx shadcn@4.24.1 mcp init --client claude`. Parâmetros da busca:
 
 ```json
-{ "registries": ["dev-bernardofofg/ui-registry#v0.3.0"], "query": "form" }
+{ "registries": ["dev-bernardofofg/ui-registry#v0.3.0"], "query": "cpf", "limit": 5 }
 ```
 
-Não coloque `owner/repo` no campo `registries` do `components.json`: a CLI rejeita. Esse campo só aceita chave `@nome` com URL contendo `{name}`.
+- Busque em português, pelo assunto: `cpf`, `moeda`, `tabela`. Sem o `limit`, a resposta traz itens demais.
+- A busca compara letras, e não sentido: sem a palavra certa, ela devolve itens que não têm relação. Resultado estranho não quer dizer que o item não existe: leia a tabela acima.
+- Sem a tag em `registries`, o MCP devolve o comando `add` sem tag.
+- O MCP não mostra o campo `docs` e devolve o comando sem `yes n |` e com a CLI em outra versão. Use o comando da regra 2 e leia o `docs` pela regra 7.
+- Não coloque `owner/repo` no campo `registries` do `components.json`: a CLI rejeita. Esse campo só aceita chave `@nome` com URL contendo `{name}`.
 
 ## Comportamento conhecido da CLI 4.24.1
 
 - Em projeto com `"rsc": false` (Vite), a CLI pode perguntar se sobrescreve `ui/field.tsx` mesmo sem edição local. A diferença é só a linha `"use client"`. O `yes n |` já resolve.
 - No PowerShell, enviar `n` pelo pipe não funciona: a CLI para na segunda pergunta e não instala. Use o Bash.
 - A CLI apaga comentário na primeira linha do arquivo. Por isso a linha de versão nunca é a primeira: vem depois de `"use client"`, dos imports ou da primeira declaração.
-- Dependência entre itens daqui precisa ser `dev-bernardofofg/ui-registry/<item>#<tag>`. Com o nome solto, `registry validate` passa e a instalação falha.
+- Dependência entre itens daqui precisa ser `dev-bernardofofg/ui-registry/<item>#<tag>`. Com o nome solto, `registry validate` passa e a instalação falha. O gerador escreve o endereço a partir de `./<item>`.
 
-## Manter este repo
+## Criar um item
 
-Para criar um item: código em `registry/<item>/`, entrada em `registry.json` (`description` começa com "Usar quando", `categories`, `meta.version` e `meta.requirements`), demo em `src/demos/<item>.demo.tsx`, alias em `paths` do `tsconfig.json` e linha nas tabelas deste README. Sem o alias, o `tsc` e o build falham, e o `npm run check` não avisa. A página do item, o cartão no índice e a busca saem do `registry.json`. Nota de adaptação na instrução copiada é opcional: `ADAPTATION_NOTES`, em `src/features/gallery/gallery.constant.ts`.
+Um item é uma pasta, `registry/<item>/`. Nada fora dela é editado à mão: `registry.json`, `tsconfig.paths.json`, a tabela acima e a linha de versão saem de `npm run registry:build`. Copie `registry/form-number-field/`, que é a referência.
+
+| Arquivo | O que é |
+|---|---|
+| `item.json` | Nome, descrição, dependências, arquivos e `docs`. O gerador recusa campo faltando ou sobrando, e diz o conserto. |
+| `<item>.tsx` ou `.ts`, `.interface.ts`, `.constant.ts`, `.util.ts`, `.mapper.ts` | O que é instalado. Só cria os que usa. |
+| `<item>.demo.tsx` e `<item>.demo.<parte>.ts(x)` | Demo da galeria. Exporta `function Demo()`. |
+| `<item>.test.ts` | Vitest das funções puras. Obrigatório em `registry:lib` e quando há `.util.ts` ou `.mapper.ts`. |
+| `<item>.e2e.ts` | Roteiro de navegador. Exporta `scenarios`. Obrigatório. |
+
+### `item.json`
+
+- `type`: `registry:component`, `registry:lib`, `registry:hook` ou `registry:block`.
+- `description`: de 40 a 160 caracteres, com as palavras que alguém buscaria. `meta.useWhen`: a frase da tabela, até 120.
+- `categories`: um id de `CATEGORY_LABELS`, em `src/constants/registry.constant.ts`.
+- `files`: só o destino, com `@components/`, `@lib/` ou `@hooks/`. O nome do arquivo no destino é o mesmo da pasta.
+- `registryDependencies`: componente do shadcn pelo nome (`"field"`) e item daqui com `./` (`"./format-br"`). Até 3 níveis, sem ciclo.
+- `dependencies`: só o nome do pacote. A faixa de versão vem de `ITEM_PACKAGE_RANGES`, em `scripts/registry.constant.ts`. Não declare `react`, `lucide-react` nem pacote que já vem com um componente do shadcn (`cmdk`, `sonner`, `vaul`, `react-day-picker`, `input-otp`): declare o componente.
+- `docs`: um parágrafo por posição, com `**Uso:**`, `**Props:**` (ou `**Funções:**`) e `**Regras:**`. Diga o que o item não faz e qual item usar no lugar.
+- `liveProps`: opcional. Libera um filho que recebe `form`, `table`, `row` ou `virtualizer`, com o motivo: `{ "BulkActions.table": "lê a seleção com table.Subscribe" }`. Sem isso, o `check` recusa. O roteiro precisa provar que a tela muda.
+- `meta.setup`: `npm install ...` do que o projeto precisa e a CLI não instala. `meta.notes`: o que o agente precisa saber ao adaptar.
+
+### Código
+
+- `"use client"` na primeira linha de todo arquivo com hook, contexto ou evento. Em `.ts` sem hook, não.
+- Importe pelo destino: `@/components/form/<arquivo>`, `@/components/ui/field`, `@/lib/format-br`.
+- Escreva para ES2020: sem `replaceAll`, `.at()` nem `Object.hasOwn`.
+- O React Compiler está ligado. Render puro, sem `useMemo` e `useCallback` por hábito. `useWatch({ control })` no lugar de `form.watch()`, e filho recebe `control`, nunca `form`.
+- Só tokens de cor (`primary`, `muted`, `destructive`, `var(--chart-1)`).
+- Interface com prefixo `I`, só em `.interface.ts`. Constante em `.constant.ts`. Comentário só para armadilha real.
+
+### Demo
+
+- Cada estado dentro de `<DemoState title="...">`: vazio, preenchido, erro e desabilitado, no mínimo, quando existem.
+- `<DemoValues control={control} />` mostra o valor do formulário, e `<DemoOutput value={...} />`, qualquer outro. Dois na mesma demo pedem `label` diferente.
+- API lenta, com erro ou fora de ordem: `fakeRequest` e `createFakeFetch`, de `@/demos/demo-api.util`. A demo não usa rede.
+- `useForm` com `errors` pede `shouldFocusError: false`, para a página não abrir rolada.
+
+### Roteiro
+
+- Todo item já passa por 375 e 1280 px, claro e escuro, console sem erro, sem rolagem lateral, sem id repetido e sem rede externa. Em `scenarios` vão os erros prováveis do item: teclado, foco, colar, resposta atrasada. Lista vazia falha.
+- Cada cenário roda duas vezes, no build de produção e com o React de desenvolvimento, e a tela que ele deixa passa pelas mesmas checagens. Termine com o menu, o dialog ou o erro ainda aberto.
+- `expectEqual` repete a leitura até bater. Leia o valor com `readOutput(demo)` e ache um estado com `findState(demo, "título")`. Não use espera fixa. `timeZone: "Asia/Tokyo"` no cenário troca o fuso do navegador.
+
+### Comandos
+
+```bash
+npm run registry:build
+npm run check -- <item>
+npm run typecheck
+npm test -- <item>
+npm run e2e -- <item>
+npm run install:isolated -- <item>
+```
+
+`install:isolated` simula a tag em um projeto vazio. `install:real` usa npm de verdade, e `install:next` roda `next build` e abre cada demo no Chrome com `next start`: HTML diferente entre servidor e navegador falha. Item do TanStack Router fica fora do Next. `install:minimum` roda o `tsc` com a versão mais antiga de cada faixa aceita: tipo que só existe em versão nova falha. Os quatro aceitam nomes de itens, e sem nome rodam todos.
+
+## Publicar
 
 Para publicar uma versão nova dos itens:
 
-1. Troque a versão em `package.json`, `registry.json`, na linha `// ui-registry:` dos arquivos e nos comandos deste README. `npm run check` aponta o que faltou.
+1. Troque a versão em `package.json` e rode `npm run registry:build`. Ele leva a versão para `registry.json`, para os arquivos e para os endereços deste README.
 2. Faça o commit. O próximo passo recusa mudança sem commit, porque a tag não a levaria.
-3. Rode `npm run release -- v0.3.0`, com a tag nova. O script não cria nem envia a tag. Ele valida git, versão, demos, `registry validate`, `tsc`, testes, build e a instalação de cada item em projeto `new-york` vazio, com lib ES2020 e ES2023.
+3. Rode `npm run release -- vX.Y.Z`, com a tag nova. O script não cria nem envia a tag. Ele valida git, versão, demos, `registry validate`, `tsc`, testes, roteiro de navegador e build, e por último a instalação: isolada (lib ES2020 e ES2023), real por categoria, com as versões mínimas e em Next.js. Se tipo ou teste falha, para antes das provas demoradas.
 4. Crie a tag e envie.
-5. Instale `form-example` e `form-currency-field` pela tag, em um projeto vazio, e rode o `tsc`. Antes da tag, o script só consegue testar por JSON local. Se falhar, corrija em uma versão nova: tag publicada não se move.
+5. Instale `form-example` e `form-currency-field` pela tag, em um projeto vazio, e rode o `tsc`. Antes da tag, o script só consegue testar com uma tag simulada. Se falhar, corrija em uma versão nova: tag publicada não se move.
 6. Só então leve o branch `release` para o commit da tag. A Vercel publica a galeria a partir dele.
 7. Confira a publicação, como no passo 5 da lista abaixo.
 
 Para publicar só a galeria, sem tag nova:
 
 1. Faça o commit e rode `git status --porcelain`. Ele não pode mostrar nada: a Vercel publica o commit, e as checagens abaixo leem a pasta de trabalho.
-2. Rode `git diff --exit-code v0.3.0 HEAD -- registry registry.json`, com a última tag. Com diferença, a galeria mostraria código que a tag não tem: publique uma versão nova.
+2. Rode `git diff --exit-code vX.Y.Z HEAD -- registry registry.json ':!*.demo.*' ':!*.test.ts' ':!*.e2e.ts'`, com a última tag. Com diferença, a galeria mostraria código que a tag não tem: publique uma versão nova.
 3. Rode `npm run build` e `npm test`. O `npm run release` não serve aqui: ele recusa tag que já existe.
 4. Leve o branch `release` para o commit da galeria e envie. Ele pode ficar à frente da tag.
 5. Confira na Vercel que o deploy é de produção, e não preview. Depois, que `/itens/form-example` responde 200 e `/itens/nao-existe` responde 404.
@@ -180,6 +192,6 @@ Vercel: `vercel.json` desliga o deploy da `main`. O branch de produção não po
 ## Ainda não testado
 
 - Atualização de um item cujo código mudou entre duas tags.
-- Next.js.
+- Troca de página no Next.js: o `release` abre cada demo direto pelo endereço.
 - Teclado do iPhone em aparelho físico, na máscara e na moeda.
 - Firefox, Safari e leitor de tela.

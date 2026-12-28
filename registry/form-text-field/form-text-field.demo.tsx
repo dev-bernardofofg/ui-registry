@@ -2,9 +2,12 @@ import { useForm } from "react-hook-form";
 
 import { FormTextField } from "@/components/form/form-text-field";
 import { maskCpf, maskDocument, maskPhone } from "@/lib/format-br";
+import { DemoState } from "@/demos/demo-state";
 
-import { TEXT_FIELD_DEFAULTS, TEXT_FIELD_ERRORS } from "./demo.constant";
-import { DemoState } from "./demo-state";
+import {
+  TEXT_FIELD_DEFAULTS,
+  TEXT_FIELD_ERRORS,
+} from "./form-text-field.demo.constant";
 
 export function Demo() {
   const { control } = useForm({

@@ -1,6 +1,6 @@
 import { formatCurrency } from "@/lib/format-br";
 
-import type { IFormatRow, ITextRowsInput } from "./demo.interface";
+import type { IFormatRow, ITextRowsInput } from "./format-br.demo.interface";
 
 export const toTextRows = ({
   format,
