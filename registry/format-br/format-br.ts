@@ -2,6 +2,10 @@ import {
   AREA_CODES,
   AREA_CODE_LENGTH,
   ASCII_ZERO,
+  CEP_LABEL_PATTERN,
+  CEP_MASK,
+  CEP_PATTERN,
+  CEP_SEPARATOR_PATTERN,
   CHECK_DIGIT_FIRST_WEIGHT,
   CHECK_DIGIT_MODULO,
   CHECK_DIGITS_LENGTH,
@@ -19,6 +23,7 @@ import {
   DIGITS_PATTERN,
   DOCUMENT_LABEL_PATTERN,
   DOCUMENT_MASK_PATTERN,
+  INVALID_CEP_START,
   ISO_DATE_PATTERN,
   ISO_INSTANT_PATTERN,
   LANDLINE_MASK,
@@ -113,6 +118,12 @@ export function normalizePhone(value: string) {
   return phone.replace(PHONE_COUNTRY_CODE_PATTERN, "");
 }
 
+export function normalizeCep(value: string) {
+  return value
+    .replace(CEP_LABEL_PATTERN, "")
+    .replace(CEP_SEPARATOR_PATTERN, "");
+}
+
 // O Intl separa "R$" do número com espaço inquebrável (U+00A0), não com espaço comum.
 export function formatCurrency(value: number | null | undefined) {
   if (typeof value !== "number" || !Number.isFinite(value)) return "";
@@ -194,6 +205,18 @@ export function isValidPhone(value: string) {
   return MOBILE_PATTERN.test(phone) || LANDLINE_PATTERN.test(phone);
 }
 
+export function formatCep(value: string | null | undefined) {
+  if (!value) return "";
+  const cep = normalizeCep(value);
+  if (!CEP_PATTERN.test(cep)) return value;
+  return cep.replace(CEP_PATTERN, "$1-$2");
+}
+
+export function isValidCep(value: string) {
+  const cep = normalizeCep(value);
+  return CEP_PATTERN.test(cep) && !cep.startsWith(INVALID_CEP_START);
+}
+
 // As funções mask* aceitam valor parcial, para usar a cada tecla. Texto com caractere que o dado
 // não tem volta sem mudança, como nas format*: o schema acusa.
 export function maskCpf(value: string) {
@@ -222,4 +245,10 @@ export function maskPhone(value: string) {
     return fillMask(phone, MOBILE_MASK);
   }
   return fillMask(phone, LANDLINE_MASK);
+}
+
+export function maskCep(value: string) {
+  const cep = normalizeCep(value);
+  if (!DIGITS_PATTERN.test(cep)) return value;
+  return fillMask(cep, CEP_MASK);
 }

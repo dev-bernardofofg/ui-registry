@@ -124,3 +124,10 @@ export const AREA_CODES: readonly string[] = [
   "98",
   "99",
 ];
+
+export const CEP_SEPARATOR_PATTERN = /[.\-\s]/g;
+export const CEP_LABEL_PATTERN = /^\s*CEP[\s:]+/i;
+export const CEP_PATTERN = /^(\d{5})(\d{3})$/;
+export const CEP_MASK = "00000-000";
+// A numeração começa em 01000-000.
+export const INVALID_CEP_START = "00";

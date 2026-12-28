@@ -1,19 +1,23 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
+  formatCep,
   formatCnpj,
   formatCpf,
   formatCurrency,
   formatDate,
   formatPhone,
+  isValidCep,
   isValidCnpj,
   isValidCpf,
   isValidDate,
   isValidPhone,
+  maskCep,
   maskCnpj,
   maskCpf,
   maskDocument,
   maskPhone,
+  normalizeCep,
   normalizeDocument,
   normalizePhone,
 } from "@/lib/format-br";
@@ -447,5 +451,50 @@ describe("máscara parcial", () => {
     expect(maskCpf("11144477735")).toBe(formatCpf("11144477735"));
     expect(maskCnpj("12abc34501de35")).toBe(formatCnpj("12abc34501de35"));
     expect(maskPhone("8130000000")).toBe(formatPhone("8130000000"));
+  });
+});
+
+describe("CEP", () => {
+  it.each([
+    ["01310100", "01310-100"],
+    ["01310-100", "01310-100"],
+    ["01.310-100", "01310-100"],
+    ["CEP: 01310 100", "01310-100"],
+  ])("formata %j", (value, expected) => {
+    expect(formatCep(value)).toBe(expected);
+    expect(isValidCep(value)).toBe(true);
+    expect(maskCep(value)).toBe(expected);
+  });
+
+  it.each([null, undefined, ""])("devolve vazio para %s", (value) => {
+    expect(formatCep(value)).toBe("");
+  });
+
+  it.each(["1310100", "013101000", "0131010a"])(
+    "devolve %j sem mudança e rejeita",
+    (value) => {
+      expect(formatCep(value)).toBe(value);
+      expect(isValidCep(value)).toBe(false);
+    },
+  );
+
+  it.each(["", "00000-000", "00310100"])("rejeita %j", (value) => {
+    expect(isValidCep(value)).toBe(false);
+  });
+
+  it("mantém o zero à esquerda ao tirar a máscara", () => {
+    expect(normalizeCep("01310-100")).toBe("01310100");
+  });
+
+  it.each([
+    ["", ""],
+    ["01310", "01310"],
+    ["013101", "01310-1"],
+    ["01310-", "01310"],
+    ["01310-1009", "01310-1009"],
+    ["0131a", "0131a"],
+  ])("maskCep: %j vira %j", (value, expected) => {
+    expect(maskCep(value)).toBe(expected);
+    expect(maskCep(maskCep(value))).toBe(expected);
   });
 });
