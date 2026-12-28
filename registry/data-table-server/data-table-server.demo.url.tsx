@@ -17,10 +17,11 @@ import {
   FAULT_OPTIONS,
   LINK_PAGES,
   NO_FAULT,
+  NOT_FOUND_STATUS,
 } from "./data-table-server.demo.constant";
 import type { DemoFault } from "./data-table-server.demo.interface";
 import { ordersSearchSchema } from "./data-table-server.demo.schema";
-import { fetchFaultyOrders } from "./data-table-server.demo.util";
+import { fetchFaultyOrders, readStatus } from "./data-table-server.demo.util";
 
 export function UrlOrderList() {
   const [search, setSearch] = useUrlState(
@@ -79,6 +80,7 @@ export function UrlOrderList() {
           setSearch(toTableSearch(next), options)
         }
         isPlaceholderData={query.isPlaceholderData}
+        isPageNotFound={readStatus(query.error) === NOT_FOUND_STATUS}
         isError={query.isError}
         onRetry={query.refetch}
       />

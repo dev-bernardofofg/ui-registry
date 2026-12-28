@@ -3,7 +3,10 @@ import { fakeRequest } from "@/demos/demo-api.util";
 
 import type { IDemoOrder } from "../data-table/data-table.demo.interface";
 import { createDemoOrders } from "../data-table/data-table.demo.util";
-import { REQUEST_DELAY_MS } from "./data-table-server.demo.constant";
+import {
+  NOT_FOUND_STATUS,
+  REQUEST_DELAY_MS,
+} from "./data-table-server.demo.constant";
 import type {
   IFetchFaultyInput,
   IFetchOrdersInput,
@@ -46,9 +49,20 @@ export function fetchDemoOrders({
   });
 }
 
-export const fetchFaultyOrders = ({
+export const readStatus = (error: unknown): unknown => Object(error).status;
+
+export async function fetchFaultyOrders({
   state,
   signal,
   fault,
-}: IFetchFaultyInput) =>
-  fetchDemoOrders({ state, signal, shouldFail: fault === "offline" });
+}: IFetchFaultyInput) {
+  const shouldFail = fault === "offline";
+  const page = await fetchDemoOrders({ state, signal, shouldFail });
+  const isPastEnd = page.items.length === 0 && state.page > 1;
+  if (fault === "not-found" || (fault === "past-end" && isPastEnd)) {
+    throw Object.assign(new Error("404 de exemplo"), {
+      status: NOT_FOUND_STATUS,
+    });
+  }
+  return page;
+}

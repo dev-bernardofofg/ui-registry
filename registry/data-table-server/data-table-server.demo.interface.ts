@@ -12,7 +12,7 @@ export interface IOrderListResponse {
   total: number;
 }
 
-export type DemoFault = "none" | "offline";
+export type DemoFault = "none" | "offline" | "past-end" | "not-found";
 
 export interface IFaultOption {
   value: DemoFault;

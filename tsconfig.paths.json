@@ -496,6 +496,9 @@
       "@/components/data-table-server/data-table-server.interface": [
         "./registry/data-table-server/data-table-server.interface.ts"
       ],
+      "@/components/data-table-server/use-missing-page": [
+        "./registry/data-table-server/use-missing-page.ts"
+      ],
       "@/components/data-table-server/data-table-server.util": [
         "./registry/data-table-server/data-table-server.util.ts"
       ],

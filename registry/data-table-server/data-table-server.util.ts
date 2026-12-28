@@ -46,3 +46,10 @@ export const toTableSearch = ({
   sortBy: sort?.id || "",
   isDesc: Boolean(sort?.desc),
 });
+
+// A primeira página que falta volta uma. A segunda seguida vai para a 1: link com a página 99 não pode
+// pedir noventa páginas.
+export function toExistingPage(page: number, lastMissing: number | undefined) {
+  if (lastMissing === page + 1) return FIRST_PAGE;
+  return page - 1;
+}

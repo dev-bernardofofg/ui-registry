@@ -6,6 +6,7 @@ import { useState } from "react";
 
 import { DataTableView } from "@/components/data-table/data-table-view";
 import { PaginationBar } from "@/components/pagination-bar/pagination-bar";
+import { FIRST_PAGE } from "@/components/pagination-bar/pagination-bar.constant";
 import type { IPaginationChangeOptions } from "@/components/pagination-bar/pagination-bar.interface";
 
 import type {
@@ -14,6 +15,7 @@ import type {
   IServerTableState,
 } from "./data-table-server.interface";
 import { patchTableState, toFilterText } from "./data-table-server.util";
+import { useMissingPage } from "./use-missing-page";
 
 export function DataTableServer<
   TData extends RowData,
@@ -24,9 +26,13 @@ export function DataTableServer<
   state,
   onStateChange,
   isPlaceholderData = false,
-  isError = false,
+  isPageNotFound = false,
+  isError: hasQueryFailed = false,
   ...viewProps
 }: IDataTableServerProps<TData, TState>) {
+  // A página 1 não tem para onde voltar: ali, 404 é erro.
+  const isMissing = isPageNotFound && state.page > FIRST_PAGE;
+  const isError = hasQueryFailed && !isMissing;
   const filterText = toFilterText(state);
   const [known, setKnown] = useState<IKnownTotal>({
     filterText,
@@ -50,13 +56,20 @@ export function DataTableServer<
     options: IPaginationChangeOptions,
   ) => onStateChange(patchTableState(state, patch), options);
 
+  useMissingPage({
+    page: state.page,
+    isPageNotFound: isMissing,
+    hasLoaded: rowCount !== undefined && !isPlaceholderData && !isMissing,
+    onChange: change,
+  });
+
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <DataTableView
         {...viewProps}
         isServer
         isError={isError}
-        isStale={isPlaceholderData}
+        isStale={isPlaceholderData || isMissing}
         data={rows}
         sort={state.sort}
         onSortChange={(sort) => change({ sort }, { replace: true })}
@@ -69,7 +82,9 @@ export function DataTableServer<
           total={total}
           // Total de outra busca não serve para corrigir a página.
           isPending={
-            isPlaceholderData || (rowCount === undefined && !hasFailed)
+            isPlaceholderData ||
+            isMissing ||
+            (rowCount === undefined && !hasFailed)
           }
           isError={hasFailed}
           onChange={change}

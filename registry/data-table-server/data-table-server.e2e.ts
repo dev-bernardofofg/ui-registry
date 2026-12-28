@@ -205,4 +205,37 @@ export const scenarios: IE2eScenario[] = [
       await expectEqual(() => bar.count(), 0);
     },
   },
+  {
+    name: "404 depois do fim volta uma página, e o link muito longe vai à 1",
+    run: async ({ page, ...context }) => {
+      const demo = findUrlList(context.demo);
+      await click(demo, "404 depois da última página");
+      await expectEqual(() => readRange(demo), "Mostrando 1 a 10 de 135");
+      const start = await readHistory(page);
+      await click(demo, "Link para a página 15");
+      await expectEqual(() => readRange(demo), "Mostrando 131 a 135 de 135");
+      await expectEqual(() => readAddress(page), "?page=14");
+      await expectEqual(() => readHistory(page), start + 1);
+      await expectEqual(() => demo.getByRole("alert").count(), 0);
+
+      await click(demo, "Link para a página 99");
+      await expectEqual(() => readRange(demo), "Mostrando 1 a 10 de 135");
+      await expectEqual(() => readAddress(page), "");
+    },
+  },
+  {
+    name: "404 na página 1 mostra o erro, sem laço",
+    width: 375,
+    run: async ({ page, ...context }) => {
+      const demo = findUrlList(context.demo);
+      await expectEqual(() => readRange(demo), "Mostrando 1 a 10 de 135");
+      await click(demo, "404 em tudo");
+      await expectEqual(
+        () => demo.getByRole("alert").textContent(),
+        "Não foi possível carregar a lista.",
+      );
+      await expectEqual(() => readAddress(page), "");
+      await expectEqual(() => readRange(demo), "Página 1 não carregou");
+    },
+  },
 ];

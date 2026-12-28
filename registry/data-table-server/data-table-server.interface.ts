@@ -44,3 +44,13 @@ export interface IDataTableServerProps<
   // A API respondeu 404 à página pedida: volta uma página, em vez de mostrar erro.
   isPageNotFound?: boolean;
 }
+
+export interface IMissingPageInput {
+  page: number;
+  isPageNotFound: boolean;
+  hasLoaded: boolean;
+  onChange: (
+    patch: Partial<IServerTableState>,
+    options: IPaginationChangeOptions,
+  ) => void;
+}

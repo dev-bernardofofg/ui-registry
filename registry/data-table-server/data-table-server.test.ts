@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { IOrderListState } from "./data-table-server.demo.interface";
 import {
   patchTableState,
+  toExistingPage,
   toFilterText,
   toTableSearch,
   toTableState,
@@ -97,4 +98,10 @@ describe("estado na URL", () => {
       isDesc: false,
     });
   });
+});
+
+it("página que falta volta uma, e a segunda seguida vai para a 1", () => {
+  expect(toExistingPage(4, undefined)).toBe(3);
+  expect(toExistingPage(98, 99)).toBe(1);
+  expect(toExistingPage(4, 9)).toBe(3);
 });
