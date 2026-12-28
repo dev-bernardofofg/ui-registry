@@ -3,7 +3,7 @@ import { z } from "zod";
 import { HIDDEN_COLUMNS_VERSION } from "@/components/data-table-toolbar/data-table-toolbar.constant";
 import { createSafeStorage } from "@/lib/safe-storage";
 
-// ui-registry: data-table-toolbar v0.4.0
+// ui-registry: data-table-toolbar v0.5.0
 export const createHiddenColumnsStorage = (key: string) =>
   createSafeStorage<string[]>({
     key,

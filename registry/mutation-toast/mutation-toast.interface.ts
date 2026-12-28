@@ -1,6 +1,6 @@
 import type { QueryKey } from "@tanstack/react-query";
 
-// ui-registry: mutation-toast v0.4.0
+// ui-registry: mutation-toast v0.5.0
 export interface IMutationToastMeta {
   successMessage?: string;
   // false: a tela mostra o erro de outro jeito.

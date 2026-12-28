@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-file-field v0.4.0
+// ui-registry: form-file-field v0.5.0
 import { FileIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 

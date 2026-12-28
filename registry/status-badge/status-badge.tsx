@@ -7,7 +7,7 @@ import type {
 } from "./status-badge.interface";
 import { findStatusOption } from "./status-badge.util";
 
-// ui-registry: status-badge v0.4.0
+// ui-registry: status-badge v0.5.0
 export function createStatusBadge<TStatus extends string>(
   options: Record<TStatus, IStatusOption>,
   unknownLabel = UNKNOWN_STATUS.label,

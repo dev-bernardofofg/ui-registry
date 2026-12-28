@@ -1,6 +1,6 @@
 import type { QueryState } from "@tanstack/react-query";
 
-// ui-registry: pix-payment v0.4.0
+// ui-registry: pix-payment v0.5.0
 export type PixChargeStatus = "pending" | "paid" | "expired";
 
 // checking: o prazo acabou, e o banco ainda pode confirmar. error: não deu para saber.

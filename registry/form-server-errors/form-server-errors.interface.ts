@@ -7,7 +7,7 @@ import type {
 
 import type { FieldPattern } from "@/lib/field-pattern.interface";
 
-// ui-registry: form-server-errors v0.4.0
+// ui-registry: form-server-errors v0.5.0
 export interface IApplyServerErrorsInput<TFieldValues extends FieldValues> {
   error: unknown;
   setError: UseFormSetError<TFieldValues>;

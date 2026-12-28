@@ -1,6 +1,6 @@
 import type { IConfirmState } from "./confirm.interface";
 
-// ui-registry: confirm-dialog v0.4.0
+// ui-registry: confirm-dialog v0.5.0
 export const CLOSED_STATE: IConfirmState = {
   request: null,
   isOpen: false,

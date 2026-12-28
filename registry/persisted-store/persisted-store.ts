@@ -10,7 +10,7 @@ import {
   toStoredState,
 } from "./persisted-store.util";
 
-// ui-registry: persisted-store v0.4.0
+// ui-registry: persisted-store v0.5.0
 export function createPersistedStore<TState extends object>(
   options: IPersistedStoreOptions<TState>,
 ) {

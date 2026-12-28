@@ -10,7 +10,7 @@ import { isDefaultValue, readDefault } from "@/lib/url-state.util";
 
 import type { RouteSearchMiddleware } from "./router-search.interface";
 
-// ui-registry: router-search v0.4.0
+// ui-registry: router-search v0.5.0
 function parseExactValue(text: string): unknown {
   const value: unknown = JSON.parse(text);
   if (typeof value === "number" && String(value) !== text) return text;

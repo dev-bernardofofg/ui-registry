@@ -1,7 +1,7 @@
 import { EMPTY_TEXTS } from "./filter-panel.constant";
 import type { FilterDefaults } from "./filter-panel.interface";
 
-// ui-registry: filter-panel v0.4.0
+// ui-registry: filter-panel v0.5.0
 // "", null, [] e { from: "", to: "" } querem dizer a mesma coisa: sem filtro.
 function toComparable(_key: string, value: unknown) {
   if (typeof value !== "object" || value === null || Array.isArray(value)) {

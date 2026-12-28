@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: responsive-dialog v0.4.0
+// ui-registry: responsive-dialog v0.5.0
 import { XIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";

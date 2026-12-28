@@ -9,7 +9,7 @@ import { RadioGroupItem } from "@/components/ui/radio-group";
 
 import type { IFormRadioOptionProps } from "./form-radio-group-field.interface";
 
-// ui-registry: form-radio-group-field v0.4.0
+// ui-registry: form-radio-group-field v0.5.0
 export function FormRadioOption({
   id,
   option,

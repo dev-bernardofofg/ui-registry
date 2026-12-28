@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import type { PermissionAccess } from "@/lib/permissions.interface";
 
-// ui-registry: permission-gate v0.4.0
+// ui-registry: permission-gate v0.5.0
 export interface IPermissionGateProps {
   // O resultado de getAccess(user, action).
   access: PermissionAccess;

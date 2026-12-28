@@ -2,7 +2,7 @@ import type { IPaginationValue } from "@/components/pagination-bar/pagination-ba
 
 import type { IDataTableSort } from "./data-table.interface";
 
-// ui-registry: data-table v0.4.0
+// ui-registry: data-table v0.5.0
 // O único lugar em que a página muda de base: 1 na tela, na URL e na API, 0 na TanStack Table.
 export const toTablePagination = ({ page, pageSize }: IPaginationValue) => ({
   pageIndex: page - 1,

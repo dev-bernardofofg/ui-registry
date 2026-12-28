@@ -5,7 +5,7 @@ import type {
   IToggleOptionInput,
 } from "./form-checkbox-group-field.interface";
 
-// ui-registry: form-checkbox-group-field v0.4.0
+// ui-registry: form-checkbox-group-field v0.5.0
 function hasSameItems(value: readonly string[], other: readonly unknown[]) {
   if (value.length !== other.length) return false;
   return value.every((item) => other.includes(item));

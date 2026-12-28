@@ -11,7 +11,7 @@ import {
   writeText,
 } from "./safe-storage.util";
 
-// ui-registry: safe-storage v0.4.0
+// ui-registry: safe-storage v0.5.0
 export function createSafeStorage<TValue>(
   options: ISafeStorageOptions<TValue>,
 ): ISafeStorage<TValue> {

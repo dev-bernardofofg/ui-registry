@@ -9,7 +9,7 @@ import type {
   IMaskEditInput,
 } from "./form-text-field.interface";
 
-// ui-registry: form-text-field v0.4.0
+// ui-registry: form-text-field v0.5.0
 const toContent = (text: string) =>
   text.replace(MASK_PUNCTUATION_PATTERN, "").toLowerCase();
 

@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: pix-payment v0.4.0
+// ui-registry: pix-payment v0.5.0
 import { cn } from "cn";
 import {
   type FocusEvent,

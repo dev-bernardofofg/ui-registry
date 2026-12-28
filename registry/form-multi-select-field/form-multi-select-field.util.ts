@@ -3,7 +3,7 @@ import type {
   IToggleValueInput,
 } from "./form-multi-select-field.interface";
 
-// ui-registry: form-multi-select-field v0.4.0
+// ui-registry: form-multi-select-field v0.5.0
 function hasSameItems(value: readonly string[], other: readonly unknown[]) {
   if (value.length !== other.length) return false;
   return value.every((item) => other.includes(item));

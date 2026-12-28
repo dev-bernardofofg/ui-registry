@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: error-boundary v0.4.0
+// ui-registry: error-boundary v0.5.0
 import type { FallbackProps } from "react-error-boundary";
 
 import { Button } from "@/components/ui/button";

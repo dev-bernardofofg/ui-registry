@@ -2,7 +2,7 @@ const INDEX_PATTERN = /^\d+$/;
 const ANY_INDEX = "*";
 const BRACKET_PATTERN = /\[["']?([^\]"']+)["']?\]/g;
 
-// ui-registry: form-error-summary v0.4.0
+// ui-registry: form-error-summary v0.5.0
 // Há API que responde "items[0].name".
 export const normalizeFieldName = (name: string) =>
   name.replace(BRACKET_PATTERN, ".$1").replace(/^\./, "");

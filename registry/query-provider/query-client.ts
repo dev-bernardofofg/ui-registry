@@ -6,7 +6,7 @@ import type {
 } from "./query-client.interface";
 import { shouldRetryRequest } from "./query-client.util";
 
-// ui-registry: query-provider v0.4.0
+// ui-registry: query-provider v0.5.0
 let browserHolder: IQueryClientHolder | undefined;
 
 function createHolder(): IQueryClientHolder {

@@ -5,7 +5,7 @@ import type { z } from "zod";
 import type { IDialogState } from "@/hooks/use-dialog-state.interface";
 import type { FieldPattern } from "@/lib/field-pattern.interface";
 
-// ui-registry: form-dialog v0.4.0
+// ui-registry: form-dialog v0.5.0
 export type FormDialogState = Pick<
   IDialogState<unknown>,
   "open" | "close" | "contentKey" | "onCloseAutoFocus"

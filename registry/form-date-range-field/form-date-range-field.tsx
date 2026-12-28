@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-date-range-field v0.4.0
+// ui-registry: form-date-range-field v0.5.0
 import { cn } from "cn";
 import { useId } from "react";
 import {

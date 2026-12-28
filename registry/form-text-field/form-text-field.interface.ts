@@ -3,7 +3,7 @@ import type { Control, FieldPathByValue, FieldValues } from "react-hook-form";
 
 import type { Input } from "@/components/ui/input";
 
-// ui-registry: form-text-field v0.4.0
+// ui-registry: form-text-field v0.5.0
 export type FormTextFieldType =
   "text" | "email" | "password" | "search" | "tel" | "url";
 

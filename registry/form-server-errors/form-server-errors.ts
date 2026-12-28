@@ -12,7 +12,7 @@ import {
   sortServerErrors,
 } from "./form-server-errors.util";
 
-// ui-registry: form-server-errors v0.4.0
+// ui-registry: form-server-errors v0.5.0
 // Devolve os campos marcados, na ordem da tela.
 export function applyServerErrors<TFieldValues extends FieldValues>({
   error,

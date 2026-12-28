@@ -2,14 +2,14 @@
 
 **Usar quando:** preferências em abas. Uma rota por aba e um formulário por rota.
 
-**Pare antes de instalar se** o projeto usa zod 3 (avise, sem atualizar) ou já tem peça própria que atende: use a dele, conforme a regra 1 do [README](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.4.0/README.md), e aproveite daqui só a ligação.
+**Pare antes de instalar se** o projeto usa zod 3 (avise, sem atualizar) ou já tem peça própria que atende: use a dele, conforme a regra 1 do [README](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.5.0/README.md), e aproveite daqui só a ligação.
 
-**Antes de tudo,** deixe pronta a [raiz do projeto](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.4.0/recipes/project-root.md): consulta, API, avisos e roteador. É a mesma para todas as telas.
+**Antes de tudo,** deixe pronta a [raiz do projeto](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.5.0/recipes/project-root.md): consulta, API, avisos e roteador. É a mesma para todas as telas.
 
 ## Instalar
 
 ```bash
-yes n | npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.4.0 dev-bernardofofg/ui-registry/form-submit-button#v0.4.0 dev-bernardofofg/ui-registry/form-server-errors#v0.4.0 dev-bernardofofg/ui-registry/form-query-sync#v0.4.0 dev-bernardofofg/ui-registry/form-unsaved-guard#v0.4.0 dev-bernardofofg/ui-registry/query-state#v0.4.0 --yes
+yes n | npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.5.0 dev-bernardofofg/ui-registry/form-submit-button#v0.5.0 dev-bernardofofg/ui-registry/form-server-errors#v0.5.0 dev-bernardofofg/ui-registry/form-query-sync#v0.5.0 dev-bernardofofg/ui-registry/form-unsaved-guard#v0.5.0 dev-bernardofofg/ui-registry/query-state#v0.5.0 --yes
 npm install zod@^4 @hookform/resolvers
 ```
 

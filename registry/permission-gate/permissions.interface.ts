@@ -1,7 +1,7 @@
 // undefined: a sessão ainda está carregando. null: ninguém entrou.
 export type SessionUser<TUser> = TUser | null | undefined;
 
-// ui-registry: permission-gate v0.4.0
+// ui-registry: permission-gate v0.5.0
 export type PermissionAccess = "loading" | "allowed" | "denied";
 
 export interface IPermissionsInput<TUser, TAction extends string> {

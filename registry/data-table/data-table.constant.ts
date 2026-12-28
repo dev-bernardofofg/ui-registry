@@ -11,7 +11,7 @@ import {
 import type { IDataTableColumnMeta } from "./data-table.interface";
 import { compareRows } from "./data-table-sort.util";
 
-// ui-registry: data-table v0.4.0
+// ui-registry: data-table v0.5.0
 export const DATA_TABLE_FEATURES = tableFeatures({
   columnVisibilityFeature,
   rowPaginationFeature,

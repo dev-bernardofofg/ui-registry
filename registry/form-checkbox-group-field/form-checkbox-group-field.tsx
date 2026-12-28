@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-checkbox-group-field v0.4.0
+// ui-registry: form-checkbox-group-field v0.5.0
 import { type FocusEvent, useId } from "react";
 import {
   Controller,

@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-// ui-registry: countdown v0.4.0
+// ui-registry: countdown v0.5.0
 export interface ICountdownInput {
   // Instante ISO, com Z ou deslocamento. Vazio enquanto o dado não chegou.
   expiresAt: string | null | undefined;

@@ -7,4 +7,4 @@ export const DATE_PART_LENGTH = 11;
 export const FIRST_DAY = "1000-01-02";
 export const LAST_DAY = "9999-12-30";
 
-// ui-registry: form-datetime-field v0.4.0
+// ui-registry: form-datetime-field v0.5.0

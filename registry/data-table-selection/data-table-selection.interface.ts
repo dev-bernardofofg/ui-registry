@@ -3,7 +3,7 @@ import type { LucideIcon } from "lucide-react";
 
 import type { SelectedIdsSetter } from "@/components/data-table/data-table.interface";
 
-// ui-registry: data-table-selection v0.4.0
+// ui-registry: data-table-selection v0.5.0
 export interface ISelectionColumnOptions<TData extends RowData> {
   // Como o leitor de tela chama a linha: "pedido PED-1001".
   getRowLabel: (record: TData) => string;

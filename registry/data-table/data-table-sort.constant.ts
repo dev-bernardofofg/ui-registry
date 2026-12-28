@@ -3,4 +3,4 @@ export const TEXT_COLLATOR = new Intl.Collator("pt-BR", {
   sensitivity: "base",
 });
 
-// ui-registry: data-table v0.4.0
+// ui-registry: data-table v0.5.0

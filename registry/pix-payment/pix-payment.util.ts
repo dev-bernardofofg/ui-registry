@@ -17,7 +17,7 @@ import type {
   PixPaymentView,
 } from "./pix-payment.interface";
 
-// ui-registry: pix-payment v0.4.0
+// ui-registry: pix-payment v0.5.0
 // Pela hora, e não pelo status: sem resposta anterior, ele volta a "pending" a cada nova tentativa, e o aviso piscaria.
 export function hasFailed(times: PixCheckTimes | undefined) {
   if (!times) return false;

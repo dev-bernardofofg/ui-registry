@@ -6,7 +6,7 @@ export interface IDialogStateValue<TData> {
   isLoading: boolean;
 }
 
-// ui-registry: dialog-state v0.4.0
+// ui-registry: dialog-state v0.5.0
 export type DialogOpening<TData> = Pick<
   IDialogStateValue<TData>,
   "data" | "isLoading"

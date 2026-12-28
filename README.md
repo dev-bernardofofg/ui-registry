@@ -1,6 +1,6 @@
 # ui-registry
 
-Peça ao agente: "Use o registry dev-bernardofofg/ui-registry#v0.4.0. Leia o README da tag antes de instalar."
+Peça ao agente: "Use o registry dev-bernardofofg/ui-registry#v0.5.0. Leia o README da tag antes de instalar."
 
 Catálogo público de itens shadcn para agentes, em React 19: formulários com React Hook Form, dados brasileiros, TanStack Query, tabelas, rotas e interface. Instale daqui em vez de escrever do zero. Para usar um item, leia até "MCP do shadcn". O resto é para quem mantém o registry.
 
@@ -131,12 +131,12 @@ Vai montar uma destas telas inteira? Abra a receita antes de instalar: ela traz 
 
 | Receita | Usar quando | Itens |
 |---|---|---|
-| [Listagem com CRUD](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.4.0/recipes/crud-list.md) | lista paginada pela API, com busca, filtro, ordem, criar, editar e excluir. | `crud-resource`, `data-table-server`, `data-table-toolbar`, `data-table-row-actions`, `form-dialog`, `form-text-field`, `form-select-field`, `status-badge` |
-| [Painel](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.4.0/recipes/dashboard.md) | mostrar números de um período, em cartões, com cada bloco vindo da própria consulta. | `period-filter`, `stat-card`, `format-br` |
-| [Detalhe](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.4.0/recipes/detail.md) | ver um registro inteiro, com ações como excluir, conforme a permissão. | `crud-resource`, `query-state`, `detail-list`, `status-badge`, `permission-gate` |
-| [Login](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.4.0/recipes/login.md) | entrar com e-mail e senha, fechar rotas e voltar à página pedida depois de entrar. | `form-text-field`, `form-password-field`, `form-submit-button`, `form-server-errors`, `session-expired`, `router-guard` |
-| [Configurações](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.4.0/recipes/settings.md) | preferências em abas. Uma rota por aba e um formulário por rota. | `form-text-field`, `form-submit-button`, `form-server-errors`, `form-query-sync`, `form-unsaved-guard`, `query-state` |
-| [Formulário em etapas](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.4.0/recipes/wizard.md) | cadastro longo, dividido em etapas, com um envio no fim e aviso ao sair sem salvar. | `form-wizard`, `form-unsaved-guard`, `form-text-field`, `form-number-field` |
+| [Listagem com CRUD](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.5.0/recipes/crud-list.md) | lista paginada pela API, com busca, filtro, ordem, criar, editar e excluir. | `crud-resource`, `data-table-server`, `data-table-toolbar`, `data-table-row-actions`, `form-dialog`, `form-text-field`, `form-select-field`, `status-badge` |
+| [Painel](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.5.0/recipes/dashboard.md) | mostrar números de um período, em cartões, com cada bloco vindo da própria consulta. | `period-filter`, `stat-card`, `format-br` |
+| [Detalhe](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.5.0/recipes/detail.md) | ver um registro inteiro, com ações como excluir, conforme a permissão. | `crud-resource`, `query-state`, `detail-list`, `status-badge`, `permission-gate` |
+| [Login](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.5.0/recipes/login.md) | entrar com e-mail e senha, fechar rotas e voltar à página pedida depois de entrar. | `form-text-field`, `form-password-field`, `form-submit-button`, `form-server-errors`, `session-expired`, `router-guard` |
+| [Configurações](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.5.0/recipes/settings.md) | preferências em abas. Uma rota por aba e um formulário por rota. | `form-text-field`, `form-submit-button`, `form-server-errors`, `form-query-sync`, `form-unsaved-guard`, `query-state` |
+| [Formulário em etapas](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.5.0/recipes/wizard.md) | cadastro longo, dividido em etapas, com um envio no fim e aviso ao sair sem salvar. | `form-wizard`, `form-unsaved-guard`, `form-text-field`, `form-number-field` |
 
 <!-- telas:fim -->
 
@@ -148,7 +148,7 @@ Tela com zod 3, TanStack Table 8 ou peças próprias do projeto: pare ou use as 
 2. Rode no Bash (no Windows, Git Bash), na raiz do projeto. Antes de instalar, compare os requisitos do item com o `package.json`. Item que usa zod, como todo item de formulário, com zod 3 no projeto, ou tabela com TanStack Table 8: pare e avise, sem atualizar. Instale os itens juntos, no mesmo comando e com a tag fixa. O modelo serve para todos, trocando o nome do item:
 
    ```bash
-   yes n | npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.4.0 dev-bernardofofg/ui-registry/form-select-field#v0.4.0 --yes
+   yes n | npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.5.0 dev-bernardofofg/ui-registry/form-select-field#v0.5.0 --yes
    ```
 
    Os campos também precisam de `zod@^4` e `@hookform/resolvers`. Instale só o que faltar, com o gerenciador do projeto (npm, pnpm, Yarn ou Bun).
@@ -160,7 +160,7 @@ Tela com zod 3, TanStack Table 8 ou peças próprias do projeto: pare ou use as 
 7. Antes de usar um item, leia o `docs` dele: props, schema, regras e limites. Ele aparece no fim da instalação, na página do item e em:
 
    ```bash
-   npx shadcn@4.24.1 view dev-bernardofofg/ui-registry/form-text-field#v0.4.0
+   npx shadcn@4.24.1 view dev-bernardofofg/ui-registry/form-text-field#v0.5.0
    ```
 
 8. Não edite este registry a partir de outro projeto. O que não existe aqui, escreva no próprio projeto. Campo de formulário: `Controller` + `Field`, conforme https://ui.shadcn.com/docs/forms/react-hook-form.
@@ -212,7 +212,7 @@ Rodar só o `add` com a tag nova não atualiza: ele põe os arquivos novos, mant
 Para configurar num projeto: `npx shadcn@4.24.1 mcp init --client claude`. Parâmetros da busca:
 
 ```json
-{ "registries": ["dev-bernardofofg/ui-registry#v0.4.0"], "query": "cpf", "limit": 5 }
+{ "registries": ["dev-bernardofofg/ui-registry#v0.5.0"], "query": "cpf", "limit": 5 }
 ```
 
 - Busque em português, pelo assunto: `cpf`, `moeda`, `tabela`. Sem o `limit`, a resposta traz itens demais.

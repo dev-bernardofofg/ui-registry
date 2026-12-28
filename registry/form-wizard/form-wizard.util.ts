@@ -6,7 +6,7 @@ import {
 } from "@/components/form/form-error-summary.util";
 import { compareFieldNames, isCoveredBy } from "@/lib/field-pattern.util";
 
-// ui-registry: form-wizard v0.4.0
+// ui-registry: form-wizard v0.5.0
 const ROW_PATTERN = /\.\*.*$/;
 
 // "items.*.name" valida a lista inteira: o React Hook Form não conhece o *.

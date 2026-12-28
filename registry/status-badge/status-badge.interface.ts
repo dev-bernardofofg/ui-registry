@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 
 import type { Badge } from "@/components/ui/badge";
 
-// ui-registry: status-badge v0.4.0
+// ui-registry: status-badge v0.5.0
 export type StatusTone = "neutral" | "info" | "success" | "warning" | "danger";
 
 export interface IStatusOption {

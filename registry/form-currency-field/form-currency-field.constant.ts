@@ -1,6 +1,6 @@
 export const CENTS_PER_REAL = 100;
 
-// ui-registry: form-currency-field v0.4.0
+// ui-registry: form-currency-field v0.5.0
 // Em centavos, 15 dígitos ainda cabem em number sem perder precisão.
 export const MAX_CURRENCY_DIGITS = 15;
 export const NON_DIGIT_PATTERN = /\D/g;

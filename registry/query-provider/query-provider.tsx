@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: query-provider v0.4.0
+// ui-registry: query-provider v0.5.0
 import { QueryClientProvider } from "@tanstack/react-query";
 import { useLayoutEffect, useState } from "react";
 

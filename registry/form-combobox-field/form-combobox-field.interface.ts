@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Control, FieldPathByValue, FieldValues } from "react-hook-form";
 
-// ui-registry: form-combobox-field v0.4.0
+// ui-registry: form-combobox-field v0.5.0
 export interface IFormComboboxOption {
   // Texto que aparece e em que a busca procura.
   label: string;

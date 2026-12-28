@@ -18,7 +18,7 @@ import {
 } from "./api-client.constant";
 import type { FieldErrors, SearchParams } from "./api-client.interface";
 
-// ui-registry: api-client v0.4.0
+// ui-registry: api-client v0.5.0
 export const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 

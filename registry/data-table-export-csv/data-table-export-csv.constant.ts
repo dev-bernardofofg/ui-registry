@@ -14,4 +14,4 @@ export const SAFE_TEXT_PATTERN =
 // O download já começou, mas o navegador ainda pode estar lendo o endereço.
 export const REVOKE_DELAY_MS = 1000;
 
-// ui-registry: data-table-export-csv v0.4.0
+// ui-registry: data-table-export-csv v0.5.0

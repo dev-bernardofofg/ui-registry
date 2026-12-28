@@ -23,7 +23,7 @@ export function isNavigationSignal(error: unknown) {
   return error.digest.startsWith(NEXT_DIGEST_PREFIX);
 }
 
-// ui-registry: form-server-errors v0.4.0
+// ui-registry: form-server-errors v0.5.0
 const isFieldOnScreen = <TFieldValues extends FieldValues>(
   fields: readonly string[],
   name: string,

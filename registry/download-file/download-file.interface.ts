@@ -1,6 +1,6 @@
 import type { ApiError } from "@/lib/api-client.error";
 
-// ui-registry: download-file v0.4.0
+// ui-registry: download-file v0.5.0
 // A resposta do axios com responseType: "blob".
 export interface IBlobResponse {
   status: number;

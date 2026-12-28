@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: filter-panel v0.4.0
+// ui-registry: filter-panel v0.5.0
 import { ListFilterIcon, XIcon } from "lucide-react";
 import { type FormEvent, useCallback, useRef, useState } from "react";
 

@@ -1,6 +1,6 @@
 import type { IPermissions, IPermissionsInput } from "./permissions.interface";
 
-// ui-registry: permission-gate v0.4.0
+// ui-registry: permission-gate v0.5.0
 export function createPermissions<TUser, TAction extends string>({
   rules,
 }: IPermissionsInput<TUser, TAction>): IPermissions<TUser, TAction> {

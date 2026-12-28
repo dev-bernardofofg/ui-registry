@@ -5,7 +5,7 @@ export interface IStatTrend {
   comparedTo?: string;
 }
 
-// ui-registry: stat-card v0.4.0
+// ui-registry: stat-card v0.5.0
 export interface IStatCardProps {
   title: string;
   value: number | null | undefined;

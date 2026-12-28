@@ -9,7 +9,7 @@ import {
 } from "./url-state.constant";
 import type { SearchSource } from "./url-state.interface";
 
-// ui-registry: url-state v0.4.0
+// ui-registry: url-state v0.5.0
 function unwrap(field: z.core.$ZodType): z.core.$ZodType {
   for (const Wrapper of WRAPPERS) {
     if (field instanceof Wrapper) return unwrap(field._zod.def.innerType);

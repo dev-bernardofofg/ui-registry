@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-otp-field v0.4.0
+// ui-registry: form-otp-field v0.5.0
 import { REGEXP_ONLY_DIGITS } from "input-otp";
 import { type ClipboardEvent, type KeyboardEvent, useId } from "react";
 import {

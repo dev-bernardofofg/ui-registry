@@ -15,7 +15,7 @@ export interface IPaginationTotal extends IPaginationValue {
   total: number;
 }
 
-// ui-registry: pagination-bar v0.4.0
+// ui-registry: pagination-bar v0.5.0
 export interface IPaginationBarProps extends IPaginationTotal {
   onChange: (
     value: IPaginationValue,

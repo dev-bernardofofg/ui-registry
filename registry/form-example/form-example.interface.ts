@@ -2,7 +2,7 @@ import type { z } from "zod";
 
 import type { customerSchema } from "./form-example.schema";
 
-// ui-registry: form-example v0.4.0
+// ui-registry: form-example v0.5.0
 export type CustomerFormInput = z.input<typeof customerSchema>;
 export type Customer = z.output<typeof customerSchema>;
 

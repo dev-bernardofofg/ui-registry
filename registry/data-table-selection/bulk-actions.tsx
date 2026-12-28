@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: data-table-selection v0.4.0
+// ui-registry: data-table-selection v0.5.0
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";

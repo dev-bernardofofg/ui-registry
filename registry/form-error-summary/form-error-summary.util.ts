@@ -14,7 +14,7 @@ import type {
   IErrorLinesInput,
 } from "./form-error-summary.interface";
 
-// ui-registry: form-error-summary v0.4.0
+// ui-registry: form-error-summary v0.5.0
 // Dentro de um erro, estas chaves não são campos.
 const ERROR_KEYS = ["message", "ref", "root", "type", "types"];
 const ROOT_NAME_PATTERN = /^root(?:\.|$)/;

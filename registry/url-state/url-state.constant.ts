@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-// ui-registry: url-state v0.4.0
+// ui-registry: url-state v0.5.0
 export const PAGE_KEY = "page";
 
 export const NUMBER_PATTERN = /^-?\d+(?:\.\d+)?$/;

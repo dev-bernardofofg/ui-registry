@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-date-field v0.4.0
+// ui-registry: form-date-field v0.5.0
 import { CalendarIcon } from "lucide-react";
 import { type ChangeEvent, type ClipboardEvent, useRef, useState } from "react";
 import type { Matcher } from "react-day-picker";

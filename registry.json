@@ -13,7 +13,7 @@
         "@tanstack/react-query@^5.100.0"
       ],
       "registryDependencies": [
-        "dev-bernardofofg/ui-registry/form-combobox-field#v0.4.0",
+        "dev-bernardofofg/ui-registry/form-combobox-field#v0.5.0",
         "button",
         "command",
         "field",
@@ -42,7 +42,7 @@
         "form"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Uma opção buscada na API enquanto a pessoa digita: cliente, produto.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior. TanStack Query 5, com QueryClientProvider",
         "setup": "npm install zod@^4 @hookform/resolvers",
@@ -82,7 +82,7 @@
         "form"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Uma caixa só: aceite de termos, confirmação, declaração.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "setup": "npm install zod@^4 @hookform/resolvers",
@@ -125,7 +125,7 @@
         "form"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Várias opções entre poucas, todas à vista: canais, permissões, dias.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "setup": "npm install zod@^4 @hookform/resolvers",
@@ -180,7 +180,7 @@
         "form"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Uma opção em lista longa que já está carregada, com busca.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "setup": "npm install zod@^4 @hookform/resolvers",
@@ -201,7 +201,7 @@
       "registryDependencies": [
         "field",
         "input",
-        "dev-bernardofofg/ui-registry/format-br#v0.4.0"
+        "dev-bernardofofg/ui-registry/format-br#v0.5.0"
       ],
       "files": [
         {
@@ -230,7 +230,7 @@
         "form"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Valor em reais digitado pela pessoa.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "setup": "npm install zod@^4 @hookform/resolvers",
@@ -254,9 +254,9 @@
         "input-group",
         "popover",
         "calendar",
-        "dev-bernardofofg/ui-registry/date-br#v0.4.0",
-        "dev-bernardofofg/ui-registry/format-br#v0.4.0",
-        "dev-bernardofofg/ui-registry/form-text-field#v0.4.0"
+        "dev-bernardofofg/ui-registry/date-br#v0.5.0",
+        "dev-bernardofofg/ui-registry/format-br#v0.5.0",
+        "dev-bernardofofg/ui-registry/form-text-field#v0.5.0"
       ],
       "files": [
         {
@@ -290,7 +290,7 @@
         "form"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Data sem hora em formulário: vencimento, nascimento, admissão.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "setup": "npm install zod@^4 @hookform/resolvers",
@@ -311,7 +311,7 @@
       ],
       "registryDependencies": [
         "field",
-        "dev-bernardofofg/ui-registry/period-filter#v0.4.0"
+        "dev-bernardofofg/ui-registry/period-filter#v0.5.0"
       ],
       "files": [
         {
@@ -335,7 +335,7 @@
         "form"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Período com início e fim em formulário: férias, vigência, hospedagem. Em filtro de lista, `period-filter`.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "setup": "npm install zod@^4 @hookform/resolvers",
@@ -356,8 +356,8 @@
       ],
       "registryDependencies": [
         "field",
-        "dev-bernardofofg/ui-registry/date-br#v0.4.0",
-        "dev-bernardofofg/ui-registry/form-date-field#v0.4.0"
+        "dev-bernardofofg/ui-registry/date-br#v0.5.0",
+        "dev-bernardofofg/ui-registry/form-date-field#v0.5.0"
       ],
       "files": [
         {
@@ -386,7 +386,7 @@
         "form"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Data com hora em formulário: agendamento, prazo, início e fim de evento.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "setup": "npm install zod@^4 @hookform/resolvers",
@@ -440,7 +440,7 @@
         "form"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Anexo, foto ou documento, com arrastar e soltar e prévia de imagem.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "setup": "npm install zod@^4 @hookform/resolvers",
@@ -459,7 +459,7 @@
         "react-hook-form@^7.55.0"
       ],
       "registryDependencies": [
-        "dev-bernardofofg/ui-registry/form-combobox-field#v0.4.0",
+        "dev-bernardofofg/ui-registry/form-combobox-field#v0.5.0",
         "badge",
         "button",
         "command",
@@ -488,7 +488,7 @@
         "form"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Várias opções em lista longa, com busca e etiquetas.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "setup": "npm install zod@^4 @hookform/resolvers",
@@ -538,7 +538,7 @@
         "form"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Número que não é dinheiro: quantidade, idade, peso, porcentagem.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "setup": "npm install zod@^4 @hookform/resolvers",
@@ -588,7 +588,7 @@
         "form"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Código de verificação por SMS, e-mail ou aplicativo, e PIN.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "setup": "npm install zod@^4 @hookform/resolvers",
@@ -627,7 +627,7 @@
         "form"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Senha: login, cadastro, senha nova, com botão de mostrar e regras.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "setup": "npm install zod@^4 @hookform/resolvers",
@@ -671,7 +671,7 @@
         "form"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Uma opção entre poucas, todas à vista, em lista ou em cartões.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "setup": "npm install zod@^4 @hookform/resolvers",
@@ -709,7 +709,7 @@
         "form"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Escolha de uma opção em lista fechada e curta.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "setup": "npm install zod@^4 @hookform/resolvers"
@@ -744,7 +744,7 @@
         "form"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Ligar ou desligar uma configuração. Aceite de termos é `form-checkbox-field`.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "setup": "npm install zod@^4 @hookform/resolvers"
@@ -789,7 +789,7 @@
         "form"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Texto digitado em uma linha. Com `mask` do `format-br`: CPF, CNPJ, CEP e telefone.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "setup": "npm install zod@^4 @hookform/resolvers",
@@ -828,7 +828,7 @@
         "form"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Texto longo, com mais de uma linha.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "setup": "npm install zod@^4 @hookform/resolvers"
@@ -868,7 +868,7 @@
         "form-behavior"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "A pessoa adiciona e remove linhas de campos: itens, parcelas, contatos.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4 e React Hook Form 7.55 ou superior",
         "notes": [
@@ -899,7 +899,7 @@
         "form-behavior"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Avisar ao fechar ou recarregar a aba com formulário alterado, no Next.js ou sem roteador.",
         "requirements": "React 19 e React Hook Form 7.55 ou superior",
         "notes": [
@@ -922,12 +922,12 @@
         "button",
         "field",
         "spinner",
-        "dev-bernardofofg/ui-registry/confirm-dialog#v0.4.0",
-        "dev-bernardofofg/ui-registry/dialog-state#v0.4.0",
-        "dev-bernardofofg/ui-registry/form-error-summary#v0.4.0",
-        "dev-bernardofofg/ui-registry/form-server-errors#v0.4.0",
-        "dev-bernardofofg/ui-registry/form-submit-button#v0.4.0",
-        "dev-bernardofofg/ui-registry/responsive-dialog#v0.4.0"
+        "dev-bernardofofg/ui-registry/confirm-dialog#v0.5.0",
+        "dev-bernardofofg/ui-registry/dialog-state#v0.5.0",
+        "dev-bernardofofg/ui-registry/form-error-summary#v0.5.0",
+        "dev-bernardofofg/ui-registry/form-server-errors#v0.5.0",
+        "dev-bernardofofg/ui-registry/form-submit-button#v0.5.0",
+        "dev-bernardofofg/ui-registry/responsive-dialog#v0.5.0"
       ],
       "files": [
         {
@@ -966,7 +966,7 @@
         "form-behavior"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Formulário em dialog, para criar ou editar um registro. Já inclui `dialog-state` e `responsive-dialog`.",
         "requirements": "shadcn com base Radix, com showCloseButton no DialogContent, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "notes": [
@@ -1019,7 +1019,7 @@
         "form-behavior"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Formulário longo, em que o erro pode ficar fora da tela depois do envio.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4 e React Hook Form 7.55 ou superior",
         "notes": [
@@ -1063,7 +1063,7 @@
         "form-behavior"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Editar em tela, fora de dialog, um registro que vem do TanStack Query e atualiza sozinho.",
         "requirements": "React 19 e React Hook Form 7.55 ou superior",
         "notes": [
@@ -1082,8 +1082,8 @@
         "react-hook-form@^7.55.0"
       ],
       "registryDependencies": [
-        "dev-bernardofofg/ui-registry/api-client#v0.4.0",
-        "dev-bernardofofg/ui-registry/form-error-summary#v0.4.0"
+        "dev-bernardofofg/ui-registry/api-client#v0.5.0",
+        "dev-bernardofofg/ui-registry/form-error-summary#v0.5.0"
       ],
       "files": [
         {
@@ -1112,7 +1112,7 @@
         "form-behavior"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Pôr nos campos o erro que a API devolveu ao salvar. Já vem no `form-dialog` e no `form-wizard`.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "notes": [
@@ -1151,7 +1151,7 @@
         "form-behavior"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Botão de enviar de qualquer formulário com React Hook Form.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4 e React Hook Form 7.55 ou superior",
         "notes": [
@@ -1170,7 +1170,7 @@
         "react-hook-form@^7.55.0"
       ],
       "registryDependencies": [
-        "dev-bernardofofg/ui-registry/confirm-dialog#v0.4.0"
+        "dev-bernardofofg/ui-registry/confirm-dialog#v0.5.0"
       ],
       "files": [
         {
@@ -1189,7 +1189,7 @@
         "form-behavior"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Avisar quem sai de um formulário sem salvar, com TanStack Router. Em Next.js, `form-before-unload-guard`.",
         "requirements": "shadcn com base Radix, React 19, React Hook Form 7.55 ou superior e TanStack Router",
         "framework": "tanstack-router",
@@ -1213,9 +1213,9 @@
       "registryDependencies": [
         "button",
         "field",
-        "dev-bernardofofg/ui-registry/form-error-summary#v0.4.0",
-        "dev-bernardofofg/ui-registry/form-server-errors#v0.4.0",
-        "dev-bernardofofg/ui-registry/form-submit-button#v0.4.0"
+        "dev-bernardofofg/ui-registry/form-error-summary#v0.5.0",
+        "dev-bernardofofg/ui-registry/form-server-errors#v0.5.0",
+        "dev-bernardofofg/ui-registry/form-submit-button#v0.5.0"
       ],
       "files": [
         {
@@ -1239,7 +1239,7 @@
         "form-behavior"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Formulário longo dividido em etapas, com um envio no fim.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "notes": [
@@ -1261,10 +1261,10 @@
       ],
       "registryDependencies": [
         "field",
-        "dev-bernardofofg/ui-registry/form-text-field#v0.4.0",
-        "dev-bernardofofg/ui-registry/form-select-field#v0.4.0",
-        "dev-bernardofofg/ui-registry/form-submit-button#v0.4.0",
-        "dev-bernardofofg/ui-registry/format-br#v0.4.0"
+        "dev-bernardofofg/ui-registry/form-text-field#v0.5.0",
+        "dev-bernardofofg/ui-registry/form-select-field#v0.5.0",
+        "dev-bernardofofg/ui-registry/form-submit-button#v0.5.0",
+        "dev-bernardofofg/ui-registry/format-br#v0.5.0"
       ],
       "files": [
         {
@@ -1298,7 +1298,7 @@
         "example"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Formulário novo em uma tela, com máscara, validação e envio. Em dialog, `form-dialog`; em etapas, `form-wizard`.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
         "notes": [
@@ -1336,7 +1336,7 @@
         "format"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Saber o dia certo no Brasil, filtrar a API por dia inteiro ou somar dias e meses.",
         "requirements": "components.json na raiz e TypeScript com lib ES2020 ou superior",
         "notes": [
@@ -1367,7 +1367,7 @@
         "format"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Exibir, validar, mascarar ou limpar moeda, data, CPF, CNPJ, CEP e telefone.",
         "requirements": "components.json na raiz e TypeScript com lib ES2020 ou superior"
       }
@@ -1394,7 +1394,7 @@
         "format"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Somar, dividir em parcelas ou converter dinheiro entre reais e centavos.",
         "requirements": "components.json na raiz e TypeScript com lib ES2020 ou superior",
         "notes": [
@@ -1409,7 +1409,7 @@
       "title": "Pix Key",
       "description": "Chave Pix: descobrir o tipo (CPF, CNPJ, celular, e-mail, aleatória), validar, formatar e preparar para a API. Avisa se 11 dígitos servem a dois tipos.",
       "registryDependencies": [
-        "dev-bernardofofg/ui-registry/format-br#v0.4.0"
+        "dev-bernardofofg/ui-registry/format-br#v0.5.0"
       ],
       "files": [
         {
@@ -1433,7 +1433,7 @@
         "format"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Campo ou exibição de chave Pix, com o tipo descoberto pelo texto.",
         "requirements": "components.json na raiz e TypeScript com lib ES2020 ou superior",
         "notes": [
@@ -1451,7 +1451,7 @@
         "zod@^4"
       ],
       "registryDependencies": [
-        "dev-bernardofofg/ui-registry/format-br#v0.4.0"
+        "dev-bernardofofg/ui-registry/format-br#v0.5.0"
       ],
       "files": [
         {
@@ -1475,7 +1475,7 @@
         "format"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Schema zod com CPF, CNPJ, telefone, CEP ou valor em real.",
         "requirements": "components.json na raiz, TypeScript com lib ES2020 ou superior e zod 4",
         "notes": [
@@ -1524,7 +1524,7 @@
         "api"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Falar com a API por fetch, ou normalizar erro de API, também o do axios.",
         "requirements": "components.json na raiz, TypeScript com lib ES2020 e DOM, e zod 4",
         "notes": [
@@ -1575,7 +1575,7 @@
         "api"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Chaves, consultas e mutations de um cadastro no TanStack Query: listar, ver, criar, editar e apagar. Não traz tela.",
         "requirements": "TanStack Query 5.100 ou superior e zod 4",
         "notes": [
@@ -1590,7 +1590,7 @@
       "title": "Download File",
       "description": "Baixar arquivo da API (PDF, planilha, CSV, blob) com fetch ou axios: nome do Content-Disposition com acento, erro em JSON lido e estado de carregando.",
       "registryDependencies": [
-        "dev-bernardofofg/ui-registry/api-client#v0.4.0"
+        "dev-bernardofofg/ui-registry/api-client#v0.5.0"
       ],
       "files": [
         {
@@ -1624,7 +1624,7 @@
         "api"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Botão que baixa PDF, planilha ou CSV de uma rota que exige login.",
         "requirements": "React 19, TypeScript com lib ES2020 e DOM, e zod 4 (vem com o api-client)",
         "notes": [
@@ -1645,7 +1645,7 @@
         "alert",
         "button",
         "spinner",
-        "dev-bernardofofg/ui-registry/query-state#v0.4.0"
+        "dev-bernardofofg/ui-registry/query-state#v0.5.0"
       ],
       "files": [
         {
@@ -1674,7 +1674,7 @@
         "api"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Lista que carrega mais ao rolar, com useInfiniteQuery: extrato, feed, histórico.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Query 5.100 ou superior",
         "notes": [
@@ -1716,7 +1716,7 @@
         "api"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Avisar sucesso e erro de mutation sem repetir toast e invalidateQueries em cada tela.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Query 5.100 ou superior",
         "notes": [
@@ -1755,7 +1755,7 @@
         "api"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Esperar um status mudar no servidor: importação, geração de arquivo. Pix é `pix-payment`.",
         "requirements": "React 19 e TanStack Query 5.100 ou superior",
         "notes": [
@@ -1809,7 +1809,7 @@
         "api"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Começar a usar TanStack Query, ou tratar erro de query e mutation num lugar só.",
         "requirements": "React 19 e TanStack Query 5.100 ou superior",
         "notes": [
@@ -1860,7 +1860,7 @@
         "api"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Mostrar carregando, erro, vazio e dados de um useQuery sem confundir falha com lista vazia.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Query 5.100 ou superior",
         "notes": [
@@ -1904,7 +1904,7 @@
         "api"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Levar para o login quando a API responde 401, uma vez só, e voltar para a página certa.",
         "requirements": "TanStack Query 5.100 ou superior e TypeScript com lib ES2020 e DOM",
         "notes": [
@@ -1925,7 +1925,7 @@
         "button",
         "skeleton",
         "table",
-        "dev-bernardofofg/ui-registry/pagination-bar#v0.4.0"
+        "dev-bernardofofg/ui-registry/pagination-bar#v0.5.0"
       ],
       "files": [
         {
@@ -1979,7 +1979,7 @@
         "table"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Tabela com a lista inteira no navegador. Se a API devolve uma página por vez, `data-table-server`.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Table 9",
         "notes": [
@@ -2016,7 +2016,7 @@
         "table"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Baixar em CSV, para o Excel em português, uma lista que está no navegador.",
         "requirements": "TypeScript com lib ES2020 e DOM",
         "notes": [
@@ -2037,7 +2037,7 @@
       "registryDependencies": [
         "button",
         "dropdown-menu",
-        "dev-bernardofofg/ui-registry/data-table#v0.4.0"
+        "dev-bernardofofg/ui-registry/data-table#v0.5.0"
       ],
       "files": [
         {
@@ -2061,7 +2061,7 @@
         "table"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Editar, excluir ou outra ação em uma linha da tabela, por menu.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Table 9",
         "notes": [
@@ -2083,7 +2083,7 @@
         "button",
         "checkbox",
         "spinner",
-        "dev-bernardofofg/ui-registry/data-table#v0.4.0"
+        "dev-bernardofofg/ui-registry/data-table#v0.5.0"
       ],
       "files": [
         {
@@ -2117,7 +2117,7 @@
         "table"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Marcar várias linhas da tabela e agir em todas de uma vez.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Table 9",
         "notes": [
@@ -2136,8 +2136,8 @@
         "@tanstack/react-table@^9.3.1"
       ],
       "registryDependencies": [
-        "dev-bernardofofg/ui-registry/data-table#v0.4.0",
-        "dev-bernardofofg/ui-registry/pagination-bar#v0.4.0"
+        "dev-bernardofofg/ui-registry/data-table#v0.5.0",
+        "dev-bernardofofg/ui-registry/pagination-bar#v0.5.0"
       ],
       "files": [
         {
@@ -2166,7 +2166,7 @@
         "table"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Tabela em que a API devolve uma página por vez, com total. Lista inteira, `data-table`.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Table 9",
         "notes": [
@@ -2189,8 +2189,8 @@
         "button",
         "dropdown-menu",
         "select",
-        "dev-bernardofofg/ui-registry/safe-storage#v0.4.0",
-        "dev-bernardofofg/ui-registry/search-input#v0.4.0"
+        "dev-bernardofofg/ui-registry/safe-storage#v0.5.0",
+        "dev-bernardofofg/ui-registry/search-input#v0.5.0"
       ],
       "files": [
         {
@@ -2229,7 +2229,7 @@
         "table"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Buscar, filtrar por opção e escolher colunas acima de uma tabela.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4 e zod 4",
         "setup": "npm install zod@^4",
@@ -2276,7 +2276,7 @@
         "table"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Paginar tabela, lista ou cards quando o total é conhecido.",
         "requirements": "shadcn com base Radix, React 19 e Tailwind v4",
         "notes": [
@@ -2323,7 +2323,7 @@
         "route"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Três ou mais filtros, ou período, aplicados de uma vez, em painel lateral. Até dois, `data-table-toolbar`.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TypeScript 5.4 ou superior",
         "notes": [
@@ -2364,7 +2364,7 @@
         "route"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Mostrar ou esconder rota, menu e botão conforme o perfil de quem entrou.",
         "requirements": "React 19 e TypeScript com lib ES2020",
         "notes": [
@@ -2386,10 +2386,10 @@
         "button",
         "input",
         "spinner",
-        "dev-bernardofofg/ui-registry/copy-button#v0.4.0",
-        "dev-bernardofofg/ui-registry/countdown#v0.4.0",
-        "dev-bernardofofg/ui-registry/date-br#v0.4.0",
-        "dev-bernardofofg/ui-registry/format-br#v0.4.0"
+        "dev-bernardofofg/ui-registry/copy-button#v0.5.0",
+        "dev-bernardofofg/ui-registry/countdown#v0.5.0",
+        "dev-bernardofofg/ui-registry/date-br#v0.5.0",
+        "dev-bernardofofg/ui-registry/format-br#v0.5.0"
       ],
       "files": [
         {
@@ -2428,7 +2428,7 @@
         "route"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Receber por Pix: mostrar QR code e copia e cola, contar o prazo e confirmar o pagamento.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Query 5.100 ou superior",
         "notes": [
@@ -2448,7 +2448,7 @@
         "@tanstack/react-router@^1.170.0"
       ],
       "registryDependencies": [
-        "dev-bernardofofg/ui-registry/session-expired#v0.4.0"
+        "dev-bernardofofg/ui-registry/session-expired#v0.5.0"
       ],
       "files": [
         {
@@ -2472,7 +2472,7 @@
         "route"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Fechar rotas do TanStack Router para quem não entrou e voltar à página pedida depois do login.",
         "requirements": "React 19 e TanStack Router 1.170 ou superior",
         "framework": "tanstack-router",
@@ -2492,7 +2492,7 @@
         "zod@^4"
       ],
       "registryDependencies": [
-        "dev-bernardofofg/ui-registry/url-state#v0.4.0"
+        "dev-bernardofofg/ui-registry/url-state#v0.5.0"
       ],
       "files": [
         {
@@ -2516,7 +2516,7 @@
         "route"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Filtro, busca, ordenação e página na URL com TanStack Router. Em Next.js, `url-state`.",
         "requirements": "React 19, TanStack Router 1.170 ou superior, com o router registrado em Register, e zod 4",
         "framework": "tanstack-router",
@@ -2557,7 +2557,7 @@
         "route"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Buscar por texto em lista ou cards, com espera na digitação. Em tabela, a `data-table-toolbar` já traz.",
         "requirements": "shadcn com base Radix, React 19 e Tailwind v4",
         "notes": [
@@ -2606,7 +2606,7 @@
         "route"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Filtro, busca e página na URL em Next.js ou sem roteador. Com TanStack Router, `router-search`.",
         "requirements": "zod 4 e TypeScript com lib ES2020 e DOM. `useUrlState`: React 19 e Next.js 14.1 ou superior, App Router",
         "notes": [
@@ -2625,7 +2625,7 @@
         "alert-dialog",
         "button",
         "spinner",
-        "dev-bernardofofg/ui-registry/dialog-state#v0.4.0"
+        "dev-bernardofofg/ui-registry/dialog-state#v0.5.0"
       ],
       "files": [
         {
@@ -2654,7 +2654,7 @@
         "ui"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Pedir confirmação antes de excluir ou de outra ação sem volta.",
         "requirements": "shadcn com base Radix, React 19 e Tailwind v4",
         "notes": [
@@ -2695,7 +2695,7 @@
         "ui"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Copiar código, link, chave Pix ou id, com aviso quando a cópia falha.",
         "requirements": "shadcn com base Radix, React 19 e Tailwind v4",
         "notes": [
@@ -2710,7 +2710,7 @@
       "title": "Countdown",
       "description": "Contagem regressiva (countdown, timer) até um prazo: expiração de Pix, código OTP, oferta, sessão. Hook e componente que não atrasam em segundo plano.",
       "registryDependencies": [
-        "dev-bernardofofg/ui-registry/date-br#v0.4.0"
+        "dev-bernardofofg/ui-registry/date-br#v0.5.0"
       ],
       "files": [
         {
@@ -2744,7 +2744,7 @@
         "ui"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Mostrar o tempo que falta para um prazo: Pix, código, oferta, sessão.",
         "requirements": "shadcn, React 19 e Tailwind v4",
         "notes": [
@@ -2786,7 +2786,7 @@
         "ui"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Tela de detalhe ou resumo com pares de rótulo e valor.",
         "requirements": "React 19, Tailwind v4 com os tokens do shadcn e TypeScript 5.0 ou superior",
         "notes": [
@@ -2822,7 +2822,7 @@
         "ui"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Abrir dialog sem formulário com o registro escolhido, como um detalhe. Com formulário, `form-dialog`.",
         "requirements": "shadcn com base Radix e React 19",
         "notes": [
@@ -2876,7 +2876,7 @@
         "ui"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Evitar tela em branco quando um componente ou consulta falha, com tentar de novo.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Query 5",
         "notes": [
@@ -2895,8 +2895,8 @@
         "button",
         "calendar",
         "popover",
-        "dev-bernardofofg/ui-registry/date-br#v0.4.0",
-        "dev-bernardofofg/ui-registry/format-br#v0.4.0"
+        "dev-bernardofofg/ui-registry/date-br#v0.5.0",
+        "dev-bernardofofg/ui-registry/format-br#v0.5.0"
       ],
       "files": [
         {
@@ -2925,7 +2925,7 @@
         "ui"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Filtrar lista, relatório ou painel por período. Em formulário, `form-date-range-field`.",
         "requirements": "shadcn com base Radix, React 19 e Tailwind v4",
         "notes": [
@@ -2944,7 +2944,7 @@
         "zustand@^5.0.0"
       ],
       "registryDependencies": [
-        "dev-bernardofofg/ui-registry/safe-storage#v0.4.0"
+        "dev-bernardofofg/ui-registry/safe-storage#v0.5.0"
       ],
       "files": [
         {
@@ -2973,7 +2973,7 @@
         "ui"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Guardar no navegador um estado do Zustand usado em várias telas, sem perder a escolha quando o formato muda.",
         "requirements": "React 19, Zustand 5, zod 4 e TypeScript com lib ES2020 ou superior",
         "notes": [
@@ -3014,7 +3014,7 @@
         "ui"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Dialog sem formulário que no celular vira painel embaixo. Com formulário, `form-dialog`.",
         "requirements": "shadcn com base Radix, com showCloseButton no DialogContent, React 19 e Tailwind v4",
         "notes": [
@@ -3063,7 +3063,7 @@
         "ui"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Guardar uma preferência no navegador, sem quebrar com dado velho. Com Zustand, `persisted-store`.",
         "requirements": "React 19, zod 4 e TypeScript com lib ES2020 ou superior",
         "notes": [
@@ -3110,7 +3110,7 @@
         "ui"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Mostrar um número de painel, com carregando, erro, sem dado e tendência.",
         "requirements": "shadcn com base Radix, React 19 e Tailwind v4",
         "notes": [
@@ -3154,7 +3154,7 @@
         "ui"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Mostrar o status de um registro, com texto e tom, a partir do enum da API.",
         "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TypeScript 4.9 ou superior",
         "notes": [
@@ -3214,7 +3214,7 @@
         "ui"
       ],
       "meta": {
-        "version": "0.4.0",
+        "version": "0.5.0",
         "useWhen": "Trocar entre tema claro, escuro e do sistema, sem piscar ao carregar.",
         "requirements": "shadcn com base Radix, React 19 e Tailwind v4 com a classe dark no html",
         "notes": [

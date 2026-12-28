@@ -22,7 +22,7 @@ import {
   saveBlob,
 } from "./download-file.util";
 
-// ui-registry: download-file v0.4.0
+// ui-registry: download-file v0.5.0
 async function readBlobBody(blob: Blob): Promise<unknown> {
   const text = await blob.text();
   try {
