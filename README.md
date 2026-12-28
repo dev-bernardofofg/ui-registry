@@ -156,7 +156,7 @@ Tela com zod 3, TanStack Table 8 ou peças próprias do projeto: pare ou use as 
 3. Mantenha o `yes n |`. Ele responde "não" quando a CLI pergunta se sobrescreve um arquivo que já existe. Sem ele e sem terminal interativo, a CLI para na pergunta, não instala o item e ainda sai com código 0. `< <(yes n)` no fim do comando faz o mesmo.
 4. Confira se os arquivos existem: a página do item lista cada um. Não confie no código de saída. Confira também a linha `// ui-registry: <item> v<versão>` em cada um: outra versão significa que o projeto já tinha o arquivo e o `yes n |` manteve o antigo (veja a regra 6). Depois rode o `tsc` do projeto.
 5. Nunca use `--overwrite`: ele apaga as alterações locais do projeto.
-6. Antes de aplicar mudança de uma tag nova, veja a diferença arquivo por arquivo com `--diff <caminho>` e aplique à mão.
+6. Antes de aplicar mudança de uma tag nova, veja a diferença arquivo por arquivo com `--diff <caminho>` e aplique à mão. O passo a passo está em [Atualizar](#atualizar).
 7. Antes de usar um item, leia o `docs` dele: props, schema, regras e limites. Ele aparece no fim da instalação, na página do item e em:
 
    ```bash
@@ -186,12 +186,26 @@ Os itens usam só tokens semânticos (`primary`, `border`, `destructive`...) e h
 
 ## Atualizar
 
-```bash
-npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.4.0 --diff src/components/form/form-text-field.tsx
-```
+Rodar só o `add` com a tag nova não atualiza: ele põe os arquivos novos, mantém os antigos, e o projeto para de compilar. Atualize todos os itens juntos, com o git sem mudança pendente. Sem git, faça uma cópia da pasta antes:
 
-- Troque a tag pela nova. `--diff` não grava nada. Sem caminho, ele pode omitir arquivos.
-- A linha `// ui-registry: <item> v<versão>` em cada arquivo diz de qual tag ele veio. Todos os itens têm a mesma versão da tag, mesmo quando o código não mudou.
+1. Guarde a lista de itens em um arquivo, porque o passo 3 apaga parte das linhas: `grep -rhoE "// ui-registry: [a-z0-9-]+ v[0-9.]+" src | sort -u > itens.txt`. Se parar no meio, continue com esse arquivo, sem refazer a lista. A linha diz de qual tag cada arquivo veio. Todos os itens têm a versão da tag, mesmo quando o código não mudou.
+2. Com a tag **antiga** e todos os itens da lista no mesmo comando, veja o que o projeto alterou. Nada é gravado:
+
+   ```bash
+   npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/<item>#<tag> dev-bernardofofg/ui-registry/<item>#<tag> --dry-run --yes
+   ```
+
+3. Apague os arquivos que saíram com `skip (identical)` e têm a linha `// ui-registry:`. Não apague os `overwrite`, que o projeto alterou, nem os de `ui/`.
+4. Instale todos com a tag **nova**, pelo comando da regra 2. Os apagados voltam na versão nova. Arquivo que não voltou (`git status`) deixou de existir: não o restaure.
+5. Em cada `overwrite` fora de `ui/`, leve para o arquivo só o que mudou entre as tags e mantenha a linha do projeto. `--diff <caminho>` com a tag antiga mostra o que o projeto mudou; com a nova, isso e o que mudou entre as tags. Sem caminho, o `--diff` pode omitir arquivos. Os de `ui/` são do projeto: deixe como estão.
+6. O `grep` do passo 1 só pode mostrar a tag nova. A exceção é cópia que o projeto fez de um arquivo daqui. Rode o `tsc` do projeto e apague o `itens.txt`.
+
+**Vindo da v0.4.0:**
+
+- `setSearch`, do `router-search`, substitui o registro do histórico quando a mudança não traz `page`. Para o Voltar desfazer um filtro, passe `{ replace: false }`.
+- Gravar com o `crud-resource` não espera mais a lista: o dialog fecha quando a API confirma. Abra a edição com `dialog.openLoading(edit.mutateAsync(row.id))`, com `edit` de `useMutation(clients.read())`, e não com a linha da tabela.
+- O `search-input` envia o texto também ao sair do campo.
+- `useBeforeUnloadGuard` saiu do `form-unsaved-guard`: quem o usa instala o `form-before-unload-guard`.
 
 ## MCP do shadcn
 
@@ -307,7 +321,6 @@ Vercel: `vercel.json` desliga o deploy da `main`. O branch de produção não po
 
 ## Ainda não testado
 
-- Atualização de um item cujo código mudou entre duas tags.
-- Troca de página no Next.js: o `release` abre cada demo direto pelo endereço.
+- Troca de página no Next.js, item por item: o `release` abre cada demo direto pelo endereço. Só as receitas de listagem e login navegam por link e Voltar.
 - Teclado do iPhone em aparelho físico, na máscara e na moeda.
 - Firefox, Safari e leitor de tela.
