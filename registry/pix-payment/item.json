@@ -1,0 +1,44 @@
+{
+  "name": "pix-payment",
+  "type": "registry:component",
+  "title": "Pix Payment",
+  "description": "Receber Pix: tela de pagamento com QR code, copia e cola, prazo e consulta até confirmar. Pago vence expirado, mesmo se o banco confirma depois do prazo.",
+  "categories": ["route"],
+  "dependencies": ["@tanstack/react-query", "uqr"],
+  "registryDependencies": [
+    "button",
+    "input",
+    "spinner",
+    "./copy-button",
+    "./countdown",
+    "./date-br",
+    "./format-br"
+  ],
+  "files": [
+    "@components/pix-payment/pix-payment.tsx",
+    "@components/pix-payment/pix-qr-code.tsx",
+    "@components/pix-payment/use-pix-status.ts",
+    "@components/pix-payment/pix-payment.interface.ts",
+    "@components/pix-payment/pix-payment.constant.ts",
+    "@components/pix-payment/pix-payment.util.ts"
+  ],
+  "docs": [
+    "**Uso:** `<PixPayment charge={charge} checkStatus={(id, signal) => getPixStatus(id, signal)} onRenew={() => createCharge.mutate()} isRenewing={createCharge.isPending} onPaid={() => navigate(\"/pedidos\")} />`, importado de `<components>/pix-payment/pix-payment`. Precisa do `QueryClientProvider` do TanStack Query.",
+    "**Props:** `charge`, `checkStatus(id, signal)` e `onRenew` obrigatórias; `isRenewing`, `onPaid`, `interval` (padrão 3000 ms) e `className` opcionais. `charge` é `{ id, code, amount, expiresAt, serverNow?, receivedAt? }`: `code` é o copia e cola pronto da API, `amount` é em reais, e `expiresAt` é instante ISO com `Z` ou deslocamento. Sem um dos dois, a contagem some, o console avisa, e só o `\"expired\"` da API encerra: se a API manda a hora de Brasília, use `fromBrDateTime(expiresAt.slice(0, 16))`, do `date-br`.",
+    "**Status:** `checkStatus` devolve `\"pending\"`, `\"paid\"` ou `\"expired\"`. Converta o status da sua API aqui: cancelado, recusado e devolvido viram `\"expired\"`. Nome que não é um dos três conta como falha, com aviso no console: a tela nunca diz expirado sem saber.",
+    "**Prazo:** quando o relógio da tela zera, ainda não é expirado. Por até 1 minuto, a tela diz que está conferindo e segue consultando no mesmo intervalo. Só depois disso, com mais uma resposta pendente, diz que expirou, ou antes, se a API responder `\"expired\"`. A consulta não para no expirado: continua a cada 10 segundos, e a confirmação que chega minutos depois vira pago.",
+    "**API fora:** 3 falhas seguidas mostram que não deu para conferir. A tela continua tentando sozinha a cada 10 segundos e ao voltar para a aba, com o código na tela enquanto há prazo. `Verificar de novo` aparece no erro e no expirado.",
+    "**Gerar outro:** `onRenew` pede outra cobrança à API. Antes de criar, o servidor confere no banco se a anterior foi paga, e cancela a que não foi: a tela só acompanha a cobrança que está em `charge`. Quando ela chega em `charge`, com outro `id` ou outro prazo, a tela recomeça sozinha: não use `key`. Clique duplo gera uma cobrança só, e a que falha deixa tentar de novo. Passe `isRenewing`: sem ele, um segundo clique depois de meio segundo pede outra. Aviso de erro ao gerar é da sua mutation.",
+    "**Regras:** o item não monta nem valida cobrança: `code` vem do banco, pelo servidor. Mande `serverNow` na resposta: com o relógio da máquina adiantado, o prazo acabaria antes. O cabeçalho `Date` serve, mas é em segundos inteiros: a contagem pode abrir 1 s a mais. API em centavos: `amount: cents / 100`. `onPaid` roda uma vez a cada vez que a tela abre: voltar a uma cobrança paga chama de novo, então a ação precisa aceitar repetição. Serve para navegar ou invalidar; liberar o pedido é do servidor, pelo aviso do banco. O QR code é sempre preto no branco, também no tema escuro, para os bancos lerem. Status na tela: aguardando, conferindo, pago, expirado e erro, todos anunciados."
+  ],
+  "meta": {
+    "useWhen": "Receber por Pix: mostrar QR code e copia e cola, contar o prazo e confirmar o pagamento.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Query 5.100 ou superior",
+    "notes": [
+      "Com TanStack Query na cobrança, passe `receivedAt: query.dataUpdatedAt`: sem ele, voltar à tela recomeça a contagem.",
+      "Consulta por WebSocket ou SSE: este item não serve, porque ele pergunta à API de tempos em tempos.",
+      "`interval` abaixo de 2000 costuma esbarrar no limite de chamadas da API.",
+      "O aviso global de erro do `QueryCache` roda a cada tentativa que falha: deixe a chave `pix-payment` fora do toast."
+    ]
+  }
+}

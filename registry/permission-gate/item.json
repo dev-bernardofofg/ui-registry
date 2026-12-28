@@ -1,0 +1,29 @@
+{
+  "name": "permission-gate",
+  "type": "registry:component",
+  "title": "Permission Gate",
+  "description": "Permissão e controle de acesso por perfil (papel, role, RBAC): uma regra só para rota, menu e botão, sem piscar \"sem permissão\" enquanto a sessão carrega.",
+  "categories": ["route"],
+  "files": [
+    "@components/permission-gate/permission-gate.tsx",
+    "@components/permission-gate/permission-gate.interface.ts",
+    "@lib/permissions.ts",
+    "@lib/permissions.interface.ts"
+  ],
+  "docs": [
+    "**Uso:** as regras ficam em um arquivo do projeto, como `src/lib/access.ts`: `export const { can, getAccess } = createPermissions({ rules: { \"order:read\": () => true, \"order:cancel\": (user: IUser) => user.role === \"manager\" } })`, com `createPermissions` de `<lib>/permissions`. Botão: `<PermissionGate access={getAccess(user, \"order:cancel\")}><CancelButton /></PermissionGate>`, de `<components>/permission-gate/permission-gate`.",
+    "**Funções:** `can(user, action)` devolve `true` ou `false`. `getAccess(user, action)` devolve `\"loading\"`, `\"allowed\"` ou `\"denied\"`. Nome de ação que não está em `rules` não compila.",
+    "**Props:** `access` e `children` obrigatórias; `fallback` (para quem não pode) e `loading` (enquanto a sessão carrega) opcionais. As duas começam vazias.",
+    "**Usuário:** `undefined` é sessão carregando, e `null` é ninguém entrou. Com TanStack Query, `data` já é `undefined` até a resposta. Se a busca da sessão falhar, passe `null` ou mostre o erro: `undefined` ficaria carregando para sempre.",
+    "**Menu e rota:** no menu, `items.filter(({ action }) => can(user, action))`. No TanStack Router, espere a sessão antes: `beforeLoad: async ({ context }) => { const user = await context.getUser(); if (!can(user, \"report:read\")) throw redirect({ to: \"/sem-acesso\" }) }`. Em página de servidor do Next.js: `if (!can(user, \"report:read\")) notFound()`.",
+    "**Regras:** isto é só interface: esconde o que a pessoa não pode usar, e não protege nada. O servidor continua obrigado a checar a permissão em toda chamada. Não escreva `user.role === ...` na tela: crie a ação. `can` devolve `false` enquanto carrega: na tela, use `getAccess`, para não mostrar \"sem permissão\" antes da hora. Regra que lança erro nega o acesso e avisa no console. Regra que depende do registro (só quem criou edita) fica fora: confira o registro à parte. Ação que a pessoa pode ver mas não usar agora: `disabled` no botão, com o motivo escrito."
+  ],
+  "meta": {
+    "useWhen": "Mostrar ou esconder rota, menu e botão conforme o perfil de quem entrou.",
+    "requirements": "React 19 e TypeScript com lib ES2020",
+    "notes": [
+      "Projeto que já tem um `can` ou hook de permissão: use o dele e instale só se faltar o estado carregando.",
+      "Se as permissões vêm prontas da API, a regra é `(user) => user.permissions.includes(\"order:cancel\")`."
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "router-guard",
+  "type": "registry:lib",
+  "title": "Router Guard",
+  "description": "Rota protegida (auth guard, protected route) no TanStack Router: sem sessão, redirect para o login e volta à página pedida, nunca para outro site.",
+  "categories": ["route"],
+  "dependencies": ["@tanstack/react-router"],
+  "registryDependencies": ["./session-expired"],
+  "files": [
+    "@lib/router-guard.ts",
+    "@lib/router-guard.interface.ts",
+    "@lib/router-guard.constant.ts"
+  ],
+  "docs": [
+    "**Uso:** na rota de layout das páginas fechadas (`_app.tsx`): `beforeLoad: ({ context, location }) => requireAuth({ isAuthenticated: context.auth().isLogged, location, loginPath: \"/login\" })`, de `<lib>/router-guard`. As rotas filhas ficam protegidas, e o `loader` delas não roda.",
+    "**Funções:** `requireAuth({ isAuthenticated, location, loginPath })` não faz nada com sessão. Sem sessão, lança o `redirect` para `loginPath?returnTo=<página pedida>`, com busca e hash. `getReturnPath(value, { loginPath, fallback? })` devolve o caminho se ele for deste site e não for o login; se não, `fallback` (padrão `/`).",
+    "**No login:** depois de entrar, `await navigate({ href: getReturnPath(search.returnTo, { loginPath: \"/login\" }), replace: true })`. A rota de login precisa ler o parâmetro: `...createRouteSearch(z.object({ returnTo: z.string().optional() }))`, do `router-search`. Ao sair, `router.invalidate()` roda as guardas de novo e leva ao login.",
+    "**Sessão:** `isAuthenticated` é `true` ou `false`. Se a sessão vem da rede, espere por ela: `beforeLoad: async ({ context, location }) => { const user = await context.getUser(); requireAuth({ isAuthenticated: user !== null, location, loginPath }) }`. No `context`, passe uma função, e não o valor: o valor ficaria velho depois do login.",
+    "**Regras:** só navegue para `returnTo` pelo `getReturnPath`: `//site.com`, `/\\site.com`, `javascript:` e endereço completo são recusados. Não ponha a guarda em `useEffect` nem no render: a página fechada apareceria antes. Não engula o erro que `requireAuth` lança: em `try/catch`, repasse o que `isRedirect(error)` reconhece. A guarda é só interface: a API continua obrigada a recusar quem não tem sessão. Permissão por perfil: `permission-gate`. Sessão que cai com a tela aberta: `session-expired`, que já vem junto. Só para TanStack Router: em Next.js, a checagem é no servidor."
+  ],
+  "meta": {
+    "useWhen": "Fechar rotas para quem não entrou e voltar à página pedida depois do login.",
+    "requirements": "React 19 e TanStack Router 1.170 ou superior",
+    "notes": [
+      "`returnTo` daqui sai sem o basepath, e `navigate({ href })` o põe de volta. O do `session-expired` sai de `window.location`, com o basepath.",
+      "Com rota de login em grupo aberto, a guarda fica na rota de layout, e não na raiz."
+    ]
+  }
+}

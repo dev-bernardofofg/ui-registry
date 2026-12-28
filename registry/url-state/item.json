@@ -1,0 +1,31 @@
+{
+  "name": "url-state",
+  "type": "registry:lib",
+  "title": "URL State",
+  "description": "Filtro, busca, aba e página na URL (query string, search params) com schema zod: lê com padrão por campo e escreve sem repetir o que é padrão.",
+  "categories": ["route"],
+  "dependencies": ["zod"],
+  "files": [
+    "@lib/url-state.ts",
+    "@lib/url-state.interface.ts",
+    "@lib/url-state.constant.ts",
+    "@lib/url-state.util.ts"
+  ],
+  "docs": [
+    "**Uso:** `const ordersSearch = z.object({ q: z.string().default(\"\"), page: z.number().int().min(1).default(1), status: z.array(z.enum(ORDER_STATUS)).default([]), late: z.boolean().default(false), from: z.iso.date().optional() })`. Ler: `const values = parseSearch(ordersSearch, params)`. Escrever: `toSearch(ordersSearch, { ...values, q, page: 1 }, params)`. As duas vêm de `<lib>/url-state` e não conhecem roteador.",
+    "**Funções:** `parseSearch(schema, params)` devolve os valores tipados. `params` é um `URLSearchParams` ou um objeto. `toSearch(schema, values, current?)` devolve `\"?page=2\"`, ou `\"\"` quando tudo está no padrão. Passe em `current` os parâmetros de agora para preservar os que o schema não conhece, como `utm_source`.",
+    "**Next.js (App Router):** em componente com `\"use client\"`: `const params = useSearchParams()`, `const pathname = usePathname()` e `router.push(pathname + toSearch(schema, next, params))`; na digitação, `router.replace(..., { scroll: false })`. Quem chama `useSearchParams` precisa de um `<Suspense>` por fora, ou o `next build` falha em página estática. Em página do servidor não precisa: `parseSearch(schema, await searchParams)`.",
+    "**TanStack Router:** use o item `router-search`, que já liga este ao `validateSearch`, ao histórico e à página 1. Só para ler: `validateSearch: (search: Record<string, unknown>) => parseSearch(schema, search)`.",
+    "**Sem roteador:** leia com `parseSearch(schema, new URLSearchParams(window.location.search))` e escreva com `window.history.pushState(null, \"\", window.location.pathname + toSearch(schema, next, params))`. O `pushState` não avisa ninguém: guarde os valores em estado e leia de novo no evento `popstate`, para o Voltar funcionar.",
+    "**Schema:** todo campo precisa de `.default()` ou `.optional()`; sem isso, a função lança erro na primeira leitura, com o nome do campo. Use `z.number()` e `z.boolean()`, sem `coerce`: a conversão do texto é daqui. `transform`, `preprocess`, `pipe` e `z.stringbool()` também lançam erro, porque a URL guarda o valor já convertido, e ele mudaria a cada leitura: converta depois do `parseSearch`. `trim()` e `toLowerCase()` podem. `.nullable()` só com padrão `null`: para \"todos\", use um valor próprio, como `z.enum([\"all\", \"open\"]).default(\"open\")`. Data é `z.iso.date()`, com o valor em `AAAA-MM-DD`. Lista repete o parâmetro: `?status=paid&status=late`.",
+    "**Regras:** valor inválido vira o padrão só daquele campo; numa lista, só o item inválido sai. `true`, `false`, `1` e `0` são booleanos. `z.number()` recusa vazio, `abc` e `1e5`. Em campo opcional, `\"\"` é sem filtro e volta como `undefined`; lista só com um texto vazio volta como `[]`. `toSearch` recebe todos os valores, e não só o que mudou: campo opcional que faltar sai da URL. Filtro novo leva `page: 1` junto. `refine` do objeto não roda: confira início e fim de período à parte. Só texto, número, booleano, data e lista deles: objeto lança erro, e vira dois campos, como `sortBy` e `isDesc`. Não guarde na URL senha, token nem CPF: ela fica no histórico e nos registros do servidor."
+  ],
+  "meta": {
+    "useWhen": "Filtro, busca e página na URL em Next.js ou sem roteador. Com TanStack Router, `router-search`.",
+    "requirements": "zod 4 e TypeScript com lib ES2020 e DOM",
+    "notes": [
+      "O valor da tela sai de `parseSearch` a cada render: não copie para `useState`.",
+      "Em TanStack Router, instale `router-search`, que já traz este item."
+    ]
+  }
+}

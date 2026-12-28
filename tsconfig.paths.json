@@ -430,6 +430,93 @@
       "@/lib/session-expired.util": [
         "./registry/session-expired/session-expired.util.ts"
       ],
+      "@/components/filter-panel/filter-panel": [
+        "./registry/filter-panel/filter-panel.tsx"
+      ],
+      "@/components/filter-panel/filter-panel.interface": [
+        "./registry/filter-panel/filter-panel.interface.ts"
+      ],
+      "@/components/filter-panel/filter-panel.constant": [
+        "./registry/filter-panel/filter-panel.constant.ts"
+      ],
+      "@/components/filter-panel/filter-panel.util": [
+        "./registry/filter-panel/filter-panel.util.ts"
+      ],
+      "@/components/permission-gate/permission-gate": [
+        "./registry/permission-gate/permission-gate.tsx"
+      ],
+      "@/components/permission-gate/permission-gate.interface": [
+        "./registry/permission-gate/permission-gate.interface.ts"
+      ],
+      "@/lib/permissions": [
+        "./registry/permission-gate/permissions.ts"
+      ],
+      "@/lib/permissions.interface": [
+        "./registry/permission-gate/permissions.interface.ts"
+      ],
+      "@/components/pix-payment/pix-payment": [
+        "./registry/pix-payment/pix-payment.tsx"
+      ],
+      "@/components/pix-payment/pix-qr-code": [
+        "./registry/pix-payment/pix-qr-code.tsx"
+      ],
+      "@/components/pix-payment/use-pix-status": [
+        "./registry/pix-payment/use-pix-status.ts"
+      ],
+      "@/components/pix-payment/pix-payment.interface": [
+        "./registry/pix-payment/pix-payment.interface.ts"
+      ],
+      "@/components/pix-payment/pix-payment.constant": [
+        "./registry/pix-payment/pix-payment.constant.ts"
+      ],
+      "@/components/pix-payment/pix-payment.util": [
+        "./registry/pix-payment/pix-payment.util.ts"
+      ],
+      "@/lib/router-guard": [
+        "./registry/router-guard/router-guard.ts"
+      ],
+      "@/lib/router-guard.interface": [
+        "./registry/router-guard/router-guard.interface.ts"
+      ],
+      "@/lib/router-guard.constant": [
+        "./registry/router-guard/router-guard.constant.ts"
+      ],
+      "@/hooks/use-search-state": [
+        "./registry/router-search/use-search-state.ts"
+      ],
+      "@/lib/router-search": [
+        "./registry/router-search/router-search.ts"
+      ],
+      "@/lib/router-search.interface": [
+        "./registry/router-search/router-search.interface.ts"
+      ],
+      "@/lib/router-search.constant": [
+        "./registry/router-search/router-search.constant.ts"
+      ],
+      "@/lib/router-search.util": [
+        "./registry/router-search/router-search.util.ts"
+      ],
+      "@/components/search-input/search-input": [
+        "./registry/search-input/search-input.tsx"
+      ],
+      "@/components/search-input/search-input.interface": [
+        "./registry/search-input/search-input.interface.ts"
+      ],
+      "@/components/search-input/search-input.constant": [
+        "./registry/search-input/search-input.constant.ts"
+      ],
+      "@/lib/url-state": [
+        "./registry/url-state/url-state.ts"
+      ],
+      "@/lib/url-state.interface": [
+        "./registry/url-state/url-state.interface.ts"
+      ],
+      "@/lib/url-state.constant": [
+        "./registry/url-state/url-state.constant.ts"
+      ],
+      "@/lib/url-state.util": [
+        "./registry/url-state/url-state.util.ts"
+      ],
       "@/components/confirm-dialog/confirm-dialog": [
         "./registry/confirm-dialog/confirm-dialog.tsx"
       ],

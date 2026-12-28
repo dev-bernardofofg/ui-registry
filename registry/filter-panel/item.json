@@ -1,0 +1,30 @@
+{
+  "name": "filter-panel",
+  "type": "registry:component",
+  "title": "Filter Panel",
+  "description": "Painel lateral de filtros (drawer, sheet) para lista ou tabela: rascunho, aplicar, limpar e quantidade de filtros ativos, no celular e no desktop.",
+  "categories": ["route"],
+  "registryDependencies": ["badge", "button", "sheet"],
+  "files": [
+    "@components/filter-panel/filter-panel.tsx",
+    "@components/filter-panel/filter-panel.interface.ts",
+    "@components/filter-panel/filter-panel.constant.ts",
+    "@components/filter-panel/filter-panel.util.ts"
+  ],
+  "docs": [
+    "**Uso:** `<FilterPanel value={search} defaults={DEFAULT_FILTERS} onApply={setSearch}>{({ draft, update }) => <Input aria-label=\"Cidade\" value={draft.city} onChange={(event) => update({ city: event.target.value })} />}</FilterPanel>`, importado de `<components>/filter-panel/filter-panel`. O botão que abre já vem junto.",
+    "**Props:** `value` (o que está aplicado), `defaults` (o valor de cada campo sem filtro), `onApply(filters)` e `children({ draft, update })` obrigatórias; `title` (padrão `Filtros`, no botão e no painel), `description` e `className` (vai no botão) opcionais.",
+    "**Campos:** os do projeto, ligados a `draft` e `update`, e não a `value`. `update({ city })` muda só o rascunho. Servem `Input`, `Select`, `Switch`, `period-filter` e qualquer campo com valor e aviso de mudança. Muitos campos: passe `draft` e `update` para um componente, tipado com `IFilterDraft<Filters>`.",
+    "**Funcionamento:** nada muda na tela até Aplicar ou `Enter`. Fechar com `Esc`, no X ou por fora descarta o rascunho. Limpar aplica `defaults` na hora e fecha. Os dois devolvem todos os campos de `defaults`. Se `value` muda com o painel aberto (Voltar do navegador), o rascunho acompanha, a não ser que a pessoa já tenha mexido nele.",
+    "**URL:** com o `router-search`, `onApply={setSearch}` já volta à página 1 e tira da URL o que está no padrão. Com o `url-state`: `onApply={(filters) => router.push(pathname + toSearch(schema, { ...values, ...filters, page: 1 }, params))}`.",
+    "**Regras:** `value` pode ser o search inteiro, com busca e página: só os campos de `defaults` contam e voltam em `onApply`. Tipe a constante com `const DEFAULT_FILTERS: FilterDefaults<IOrderFilters> = { status: \"all\", from: undefined }`, com `FilterDefaults` de `<components>/filter-panel/filter-panel.interface`. Campo opcional entra com `undefined`: se faltar, o `tsc` acusa, porque Limpar o deixaria na URL. O número do botão conta campos, e não valores: período e lista contam um. `\"\"`, `null`, `[]` e `{ from: \"\", to: \"\" }` são sem filtro; `0` e `false` são valores. Não ponha outro `<form>` dentro. Filtro que age na hora, como a busca, fica fora do painel: use `search-input`."
+  ],
+  "meta": {
+    "useWhen": "Três ou mais filtros, ou período, aplicados de uma vez, em painel lateral. Até dois, `data-table-toolbar`.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TypeScript 5.4 ou superior",
+    "notes": [
+      "O `sheet` do projeto precisa aceitar `showCloseButton`. Se o `tsc` acusar a prop, atualize o `sheet` do shadcn: sem ela, aparecem dois botões de fechar.",
+      "`value` vem da URL. Não guarde o rascunho na tela: ele já é do painel."
+    ]
+  }
+}

@@ -76,6 +76,18 @@ Galeria: https://ui-registry-ten.vercel.app. O índice tem busca e filtro por ca
 | `query-state` | Mostrar carregando, erro, vazio e dados de um useQuery sem confundir falha com lista vazia. |
 | `session-expired` | Levar para o login quando a API responde 401, uma vez só, e voltar para a página certa. |
 
+### URL, rotas e acesso
+
+| Item | Usar quando |
+|---|---|
+| `filter-panel` | Três ou mais filtros, ou período, aplicados de uma vez, em painel lateral. Até dois, `data-table-toolbar`. |
+| `permission-gate` | Mostrar ou esconder rota, menu e botão conforme o perfil de quem entrou. |
+| `pix-payment` | Receber por Pix: mostrar QR code e copia e cola, contar o prazo e confirmar o pagamento. |
+| `router-guard` | Fechar rotas para quem não entrou e voltar à página pedida depois do login. |
+| `router-search` | Filtro, busca, ordenação e página na URL com TanStack Router. Em Next.js, `url-state`. |
+| `search-input` | Buscar por texto em lista ou cards, com espera na digitação. Em tabela, a `data-table-toolbar` já traz. |
+| `url-state` | Filtro, busca e página na URL em Next.js ou sem roteador. Com TanStack Router, `router-search`. |
+
 ### Interface e estado
 
 | Item | Usar quando |
