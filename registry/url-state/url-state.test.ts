@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
-import { parseSearch, toSearch } from "@/lib/url-state";
+import { parseSearch, patchSearch, toSearch } from "@/lib/url-state";
+import { isHistoryReplaced, mergeSearch } from "@/lib/url-state.util";
 
 const schema = z.object({
   q: z.string().default(""),
@@ -256,4 +257,44 @@ describe("toSearch", () => {
     expect(search).toBe("?since=2026-03-10T12%3A30%3A15.250Z");
     expect(parseSearch(dated, new URLSearchParams(search))).toEqual({ since });
   });
+});
+
+describe("mergeSearch", () => {
+  const current = { q: "ana", page: 9, utm: "a" };
+
+  it("filtro novo volta à página 1", () => {
+    expect(mergeSearch(current, { q: "bia" })).toEqual({ q: "bia", utm: "a" });
+    expect(mergeSearch(current, { pageSize: 50 })).toEqual({
+      q: "ana",
+      utm: "a",
+      pageSize: 50,
+    });
+  });
+
+  it("trocar a página mantém os filtros", () => {
+    expect(mergeSearch(current, { page: 2 })).toEqual({ ...current, page: 2 });
+  });
+});
+
+describe("patchSearch", () => {
+  const current = new URLSearchParams("utm=a&page=9&q=ana&late=true");
+
+  it("muda só o campo do patch, e volta à página 1", () => {
+    expect(patchSearch(schema, { status: ["paid"] }, current)).toBe(
+      "?utm=a&q=ana&late=true&status=paid",
+    );
+    expect(patchSearch(schema, { q: "" }, current)).toBe("?utm=a&late=true");
+  });
+
+  it("patch com page fica nela", () => {
+    expect(patchSearch(schema, { page: 10 }, current)).toBe(
+      "?utm=a&q=ana&page=10&late=true",
+    );
+  });
+});
+
+it("só patch com page cria registro no histórico", () => {
+  expect(isHistoryReplaced({ page: 2 })).toBe(false);
+  expect(isHistoryReplaced({ q: "ana" })).toBe(true);
+  expect(isHistoryReplaced({ pageSize: 50 })).toBe(true);
 });

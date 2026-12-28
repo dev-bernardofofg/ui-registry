@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { SearchSchema, SearchSource } from "./url-state.interface";
 import {
   isDefaultValue,
+  mergeSearch,
   readDefault,
   readField,
   readTexts,
@@ -45,3 +46,15 @@ export function toSearch<TSchema extends SearchSchema>(
   if (!search) return "";
   return `?${search}`;
 }
+
+// Muda só os campos de patch. Sem page no patch, volta à página 1.
+export const patchSearch = <TSchema extends SearchSchema>(
+  schema: TSchema,
+  patch: Partial<z.output<TSchema>>,
+  current: SearchSource,
+) =>
+  toSearch(
+    schema,
+    parseSearch(schema, mergeSearch(parseSearch(schema, current), patch)),
+    current,
+  );

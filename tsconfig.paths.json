@@ -616,6 +616,9 @@
       "@/lib/url-state.util": [
         "./registry/url-state/url-state.util.ts"
       ],
+      "@/hooks/use-url-state": [
+        "./registry/url-state/use-url-state.ts"
+      ],
       "@/components/confirm-dialog/confirm-dialog": [
         "./registry/confirm-dialog/confirm-dialog.tsx"
       ],

@@ -4,6 +4,7 @@ import {
   BOOLEAN_TEXTS,
   NUMBER_PATTERN,
   OBJECT_TYPES,
+  PAGE_KEY,
   WRAPPERS,
 } from "./url-state.constant";
 import type { SearchSource } from "./url-state.interface";
@@ -144,3 +145,13 @@ export function toParams(source: SearchSource) {
   }
   return params;
 }
+
+// Filtro, ordem ou tamanho novo na página 9 abriria uma lista vazia.
+export function mergeSearch(current: object, patch: object) {
+  const next: Record<string, unknown> = { ...current, ...patch };
+  if (!(PAGE_KEY in patch)) delete next[PAGE_KEY];
+  return next;
+}
+
+// Só o clique de página cria registro no histórico: Voltar anda pelas páginas, e não por cada filtro.
+export const isHistoryReplaced = (patch: object) => !(PAGE_KEY in patch);

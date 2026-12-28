@@ -9,6 +9,7 @@ import { DemoState } from "@/demos/demo-state";
 import { parseSearch, toSearch } from "@/lib/url-state";
 
 import { INITIAL_URL, STATUS_OPTIONS } from "./url-state.demo.constant";
+import { PageUrlList } from "./url-state.demo.list";
 import { demoSearchSchema } from "./url-state.demo.schema";
 
 export function Demo() {
@@ -79,6 +80,7 @@ export function Demo() {
           Próxima página
         </Button>
       </DemoState>
+      <PageUrlList />
     </div>
   );
 }
