@@ -21,6 +21,8 @@ export interface IFormWizardProps<TInput extends FieldValues, TOutput> {
   // Se lançar, o erro vai para o campo, na etapa dele.
   onSubmit: (values: TOutput) => unknown;
   submitLabel?: string;
+  // Desenhado uma vez, fora das etapas: trocar de etapa não o desmonta.
+  guard?: (control: Control<TInput, unknown, TOutput>) => ReactNode;
 }
 
 // O tipo do subscribe no React Hook Form 7.55 não tem name nem type, que já chegam.

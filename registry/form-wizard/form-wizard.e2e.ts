@@ -290,4 +290,27 @@ export const scenarios: IE2eScenario[] = [
       );
     },
   },
+  {
+    name: "trocar de etapa não desmonta o guard, e ele protege em qualquer uma",
+    run: async ({ page, demo }) => {
+      const readCount = () => readOutput(demo, "Vezes que o guard montou");
+      // O modo estrito, só em desenvolvimento, monta duas vezes ao abrir.
+      const initialCount = await readCount();
+      await fillEvent(demo);
+      await addGuest(page, demo, "Bruno");
+      await findNext(demo).click();
+      await findTitle(demo, "Etapa 3 de 3 Detalhes").waitFor();
+      await demo.getByRole("button", { name: "Voltar" }).click();
+      await findTitle(demo, "Etapa 2 de 3 Convidados").waitFor();
+      await expectEqual(readCount, initialCount);
+      await expectEqual(async () => initialCount > 0, true);
+      const opened = page.waitForEvent("dialog");
+      await page.evaluate(() => {
+        setTimeout(() => window.location.reload());
+      });
+      const dialog = await opened;
+      await expectEqual(async () => dialog.type(), "beforeunload");
+      await dialog.dismiss();
+    },
+  },
 ];

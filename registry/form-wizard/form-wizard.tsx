@@ -26,6 +26,7 @@ export function FormWizard<TInput extends FieldValues, TOutput>({
   steps,
   onSubmit,
   submitLabel = "Enviar",
+  guard,
 }: IFormWizardProps<TInput, TOutput>) {
   // Há versão do React Hook Form que muda `errors` sem trocar o objeto, e o React Compiler
   // guardaria a lista de erros antiga.
@@ -150,6 +151,7 @@ export function FormWizard<TInput extends FieldValues, TOutput>({
 
   return (
     <FormProvider {...form}>
+      {guard?.(control)}
       <form
         noValidate
         onSubmit={handleFormSubmit}
