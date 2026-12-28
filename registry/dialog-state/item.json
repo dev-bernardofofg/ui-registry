@@ -1,0 +1,28 @@
+{
+  "name": "dialog-state",
+  "type": "registry:hook",
+  "title": "Dialog State",
+  "description": "Hook para abrir Dialog, Sheet ou modal com o registro escolhido: criar e editar no mesmo dialog. O conteúdo não some ao fechar, e o foco volta.",
+  "categories": ["ui"],
+  "files": [
+    "@hooks/use-dialog-state.ts",
+    "@hooks/use-dialog-state.interface.ts",
+    "@lib/focus-origin.util.ts"
+  ],
+  "docs": [
+    "**Uso:** `const dialog = useDialogState<ICustomer>();`. Criar: `dialog.openWith()`. Editar: `dialog.openWith(customer)`. No JSX: `<Dialog open={dialog.open} onOpenChange={dialog.onOpenChange}><DialogContent onCloseAutoFocus={dialog.onCloseAutoFocus}><CustomerForm key={dialog.contentKey} customer={dialog.data} /></DialogContent></Dialog>`. Importe de `<hooks>/use-dialog-state`.",
+    "**Funções:** `open`, `data` (`undefined` ao criar), `openWith(data?)`, `close()`, `onOpenChange`, `contentKey` e `onCloseAutoFocus`. Serve para `Dialog`, `AlertDialog` e `Sheet` do shadcn.",
+    "**`contentKey`:** muda a cada abertura. Ponha como `key` no formulário: sem ela, abrir outro registro antes de a animação de saída acabar mantém o que foi digitado no anterior.",
+    "**`onCloseAutoFocus`:** ponha no `DialogContent`. Dialog aberto por estado, sem `DialogTrigger`, devolve o foco para o `body`. Com ele, o foco volta para o botão que abriu ou, se foi um item de menu, para o botão do menu. Se quem abriu saiu da tela, como a linha excluída, leve o foco você mesmo. Menu de contexto (botão direito) não tem botão para receber o foco.",
+    "**Regras:** o `data` continua depois de fechar, até a próxima abertura: use `open` para saber se está aberto, e não `data`. Não monte o dialog com `{dialog.open && <Dialog ... />}`: a animação de saída não roda. Para abrir em `useEffect`, separe a função e use só ela nas dependências: `const { openWith } = dialog`. O objeto `dialog` inteiro muda a cada abertura, e o efeito entraria em laço. Um hook por dialog, no componente que tem a lista, e não um por linha. Só para perguntar sim ou não, use `confirm-dialog`. Formulário com React Hook Form, use `form-dialog`: ele recebe este hook e já cuida do envio, do erro da API e do descarte."
+  ],
+  "meta": {
+    "useWhen": "Abrir dialog sem formulário com o registro escolhido, como um detalhe. Com formulário, `form-dialog`.",
+    "requirements": "shadcn com base Radix e React 19",
+    "notes": [
+      "Ligue os quatro pontos: `open`, `onOpenChange`, `onCloseAutoFocus` no conteúdo e `contentKey` como `key` do formulário.",
+      "Não condicione a montagem do dialog a `open`.",
+      "Em `useEffect`, dependa de `openWith`, e não do objeto `dialog`."
+    ]
+  }
+}

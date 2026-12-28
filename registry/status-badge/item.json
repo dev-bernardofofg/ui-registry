@@ -1,0 +1,29 @@
+{
+  "name": "status-badge",
+  "type": "registry:component",
+  "title": "Status Badge",
+  "description": "Etiqueta de status com texto, ícone e tom: pedido, pagamento, usuário, situação. Faltar um status falha no tsc, e status novo da API não quebra a tela.",
+  "categories": ["ui"],
+  "registryDependencies": ["badge"],
+  "files": [
+    "@components/status-badge/status-badge.tsx",
+    "@components/status-badge/status-badge.interface.ts",
+    "@components/status-badge/status-badge.constant.ts",
+    "@components/status-badge/status-badge.util.ts"
+  ],
+  "docs": [
+    "**Uso:** no arquivo de constantes da feature: `export const ORDER_STATUS = { paid: { label: \"Pago\", tone: \"success\" }, canceled: { label: \"Cancelado\", tone: \"danger\" } } satisfies Record<OrderStatus, IStatusOption>;` e `export const OrderStatusBadge = createStatusBadge(ORDER_STATUS);`. Na tela: `<OrderStatusBadge status={order.status} />`. `createStatusBadge` vem de `<components>/status-badge/status-badge`, e `IStatusOption`, de `status-badge.interface`, na mesma pasta.",
+    "**Funções:** `createStatusBadge(mapa, textoDesconhecido?)` devolve o componente. O componente recebe `status` e `className`. Tons: `neutral`, `info`, `success`, `warning` e `danger`.",
+    "**Tipo do status:** use a união ou o enum que vem da API (`z.infer` do schema serve). É o `satisfies Record<OrderStatus, IStatusOption>` que faz o `tsc` falhar quando falta um status: sem ele, o mapa incompleto passa.",
+    "**Status desconhecido:** valor fora do mapa, `null` e `undefined` mostram `Status desconhecido`, no tom neutro, sem o código cru. Se o schema da API usa `z.enum`, o status novo falha antes, na leitura: use `z.enum([...]).or(z.string())` para ele chegar à tela.",
+    "**Regras:** chame `createStatusBadge` fora de componente. O `label` é obrigatório, porque cor sozinha não informa. O tema do shadcn não tem verde nem amarelo, então os tons usam os tokens que existem e se diferenciam pelo ícone. Se o projeto tem token de sucesso ou de alerta, troque em `STATUS_TONES`. O mesmo mapa serve para as opções do filtro por status."
+  ],
+  "meta": {
+    "useWhen": "Mostrar o status de um registro, com texto e tom, a partir do enum da API.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TypeScript 4.9 ou superior",
+    "notes": [
+      "Mantenha o `satisfies Record<Status, IStatusOption>`: sem ele, faltar um status não dá erro.",
+      "Projeto com token de sucesso ou alerta: ajuste `STATUS_TONES`, e não cada uso."
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "safe-storage",
+  "type": "registry:lib",
+  "title": "Safe Storage",
+  "description": "localStorage seguro com zod e versão: guardar preferência, filtro, coluna. JSON corrompido, cota cheia ou aba privada não derrubam a tela.",
+  "categories": ["ui"],
+  "dependencies": ["zod"],
+  "files": [
+    "@lib/safe-storage.ts",
+    "@lib/safe-storage.interface.ts",
+    "@lib/safe-storage.constant.ts",
+    "@lib/safe-storage.util.ts",
+    "@hooks/use-safe-storage.ts"
+  ],
+  "docs": [
+    "**Uso:** crie uma vez, fora de componente: `export const listStorage = createSafeStorage({ key: \"app:list\", version: 1, schema: z.object({ pageSize: z.number() }), fallback: { pageSize: 10 } })`. No componente: `const list = useSafeStorage(listStorage)`. No evento: `listStorage.set({ ...listStorage.get(), pageSize: 50 })`. `createSafeStorage` vem de `<lib>/safe-storage`, e `useSafeStorage`, de `<hooks>/use-safe-storage`.",
+    "**Funções:** `get()` devolve o valor validado ou o `fallback`. `set(valor)` devolve `true` se gravou. `remove()` apaga e volta ao `fallback`. `useSafeStorage(storage)` lê e acompanha mudança, desta aba e das outras.",
+    "**Versão:** mudou o formato do dado, suba `version`. Sem `migrate`, valor de outra versão vira o `fallback`. `migrate(value, version)` recebe o valor antigo e a versão dele, e o `schema` confere o resultado. Valor gravado antes deste item, sem versão, chega com `version` 0, desde que seja JSON válido. Campo novo no `schema`: preencha no `migrate`, e não com `.default()`, que deixa entrada e saída diferentes. Se o `migrate` lança ou devolve algo que o `schema` recusa, vale o `fallback`, e o próximo `set` grava por cima do valor antigo. Versão mais nova que a do código, de outra aba depois de um deploy, vira o `fallback`, e `set` não grava por cima: devolve `false`, e o valor vale só nesta página. `remove()` apaga sempre.",
+    "**Falha:** com a cota cheia ou o armazenamento bloqueado, `set` devolve `false`, e o valor vale até a página fechar: avise a pessoa se isso importar. Valor que o `schema` recusa, ou que não volta do JSON (`undefined`, `z.date()`, `BigInt`), não é gravado, e `set` também devolve `false`.",
+    "**Regras:** não guarde token, senha, CPF, e-mail nem outro dado pessoal: qualquer script da página lê o `localStorage`. Só dado que o JSON representa: `Date`, `Map` e `File` não voltam iguais. O `schema` não pode mudar o tipo com `transform` ou `coerce`. O `tsc` não acusa `z.coerce` dentro de objeto: o campo vira `unknown`. Não altere o objeto que `get()` ou o hook devolve, que pode ser o próprio `fallback`: copie, como no exemplo do `set`. Primeiro HTML igual ao do servidor: o hook começa no `fallback` e troca logo depois, então não use `storage.get()` durante a renderização. Tema tem de valer antes da primeira pintura: use `theme-toggle`. Estado que deve ir no link fica na URL."
+  ],
+  "meta": {
+    "useWhen": "Guardar uma preferência no navegador, sem quebrar com dado velho. Com Zustand, `persisted-store`.",
+    "requirements": "React 19, zod 4 e TypeScript com lib ES2020 ou superior",
+    "notes": [
+      "Crie o storage fora do componente: um por render perde os avisos entre componentes.",
+      "Não guarde token nem dado pessoal.",
+      "`useSafeStorage` no componente, `storage.get()` só em evento: na renderização, o HTML do servidor sairia diferente.",
+      "Não altere o objeto lido: copie e passe ao `set`."
+    ]
+  }
+}

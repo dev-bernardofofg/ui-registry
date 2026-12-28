@@ -1,0 +1,37 @@
+{
+  "name": "period-filter",
+  "type": "registry:component",
+  "title": "Period Filter",
+  "description": "Filtro de período (date range picker) para lista, relatório e painel: hoje, últimos 7 e 30 dias, mês passado ou intervalo no calendário em português.",
+  "categories": ["ui"],
+  "registryDependencies": [
+    "button",
+    "calendar",
+    "popover",
+    "./date-br",
+    "./format-br"
+  ],
+  "files": [
+    "@components/period-filter/period-filter.tsx",
+    "@components/period-filter/period-filter.interface.ts",
+    "@components/period-filter/period-filter.constant.ts",
+    "@components/period-filter/period-filter.util.ts"
+  ],
+  "docs": [
+    "**Uso:** `<PeriodFilter value={period} onChange={setPeriod} />`, importado de `<components>/period-filter/period-filter`. O estado fica com quem usa: `useState(EMPTY_PERIOD)` ou a URL.",
+    "**Props:** `value` (`{ from, to }`) e `onChange` obrigatórias; `label` (nome lido pelo leitor de tela, padrão `Período`), `placeholder`, `presets` (padrão `PERIOD_PRESETS`, e `[]` tira os atalhos), `min`, `max`, `timeZone` (padrão `America/Sao_Paulo`), `onBlur` (sem argumento: ao sair do botão e ao fechar a lista) e demais props do `Button` opcionais.",
+    "**Valor:** dois dias em texto, `AAAA-MM-DD`, com o início e o fim dentro do período. Vazio é `{ from: \"\", to: \"\" }`. `onChange` só é chamado com o período inteiro, em ordem, ou vazio. O primeiro clique não muda nada, e fechar no meio mantém o valor anterior. Na URL, valide os dois juntos: período com uma ponta só, ou invertido, vira `EMPTY_PERIOD`. O botão mostra pela metade como vazio, mas quem monta a busca ainda recebe a ponta que sobrou.",
+    "**API:** o fim é inclusivo. Para mandar o último dia inteiro: `{ from: startOfBrDay(from), to: endOfBrDay(to) }`, do `date-br`. Se a API trata o fim como exclusivo: `to: startOfBrDay(addDays(to, 1))`. Com o período vazio, não chame essas funções: elas lançam erro. Se a API recebe só a data, mande `from` e `to` como estão.",
+    "**Atalhos:** `Últimos 7 dias` devolve 7 datas, contando hoje. `Este mês até hoje` para em hoje. Para outro: `{ label: \"Últimos 90 dias\", getRange: getLastDays(90) }`, com `getLastDays` do `period-filter.util`. `getRange` recebe o dia de hoje. Atalho que passa de `min` ou `max` fica desabilitado.",
+    "**Regras:** `Limpar` manda o período vazio. Se a tela exige período, volte ao padrão: `onChange={(range) => setPeriod(range.from ? range : DEFAULT_PERIOD)}`. Mudou o período em lista paginada, volte à página 1. Em formulário, use `form-date-range-field`, que já liga label e erro.",
+    "**Calendário:** testado com `react-day-picker` 9.14 e 10. Projeto sem ele recebe a 10, pelo `calendar` do shadcn. Antes da 9.12 funciona, mas o leitor de tela ouve os botões de mês e \"hoje\" em inglês."
+  ],
+  "meta": {
+    "useWhen": "Filtrar lista, relatório ou painel por período. Em formulário, `form-date-range-field`.",
+    "requirements": "shadcn com base Radix, React 19 e Tailwind v4",
+    "notes": [
+      "O fim é inclusivo: `endOfBrDay(to)` manda o último dia inteiro para a API.",
+      "`Limpar` manda `{ from: \"\", to: \"\" }`: trate o vazio antes de montar os parâmetros."
+    ]
+  }
+}

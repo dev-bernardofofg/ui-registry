@@ -1,0 +1,33 @@
+{
+  "name": "persisted-store",
+  "type": "registry:lib",
+  "title": "Persisted Store",
+  "description": "Store Zustand que fica no localStorage (persist) com versão, migração e schema zod. Campo novo nasce com o padrão, e o primeiro HTML é igual em Next.js.",
+  "categories": ["ui"],
+  "dependencies": ["zod", "zustand"],
+  "registryDependencies": ["./safe-storage"],
+  "files": [
+    "@lib/persisted-store.ts",
+    "@lib/persisted-store.interface.ts",
+    "@lib/persisted-store.schema.ts",
+    "@lib/persisted-store.util.ts"
+  ],
+  "docs": [
+    "**Uso:** crie uma vez, fora de componente: `export const useOrderView = createPersistedStore({ name: \"app:order-view\", version: 1, schema: z.object({ pageSize: z.number(), hidden: z.array(z.string()) }), defaults: { pageSize: 10, hidden: [] } })`, com `createPersistedStore` de `<lib>/persisted-store`. No componente: `const pageSize = useOrderView((state) => state.pageSize)`. Ação é função fora do store: `export const setPageSize = (pageSize: number) => useOrderView.setState({ pageSize })`.",
+    "**Funções:** o retorno é um store comum do Zustand: hook com seletor, `getState`, `setState` e `subscribe`. Voltar ao padrão: `useOrderView.setState(useOrderView.getInitialState(), true)`.",
+    "**Opções:** `name` (a chave), `version`, `schema` (`z.object`) e `defaults` obrigatórias; `migrate` e `onSaveError` opcionais.",
+    "**Versão:** campo novo não precisa de versão nova nem de `migrate`: ponha o padrão em `defaults`, e quem já usava continua com o resto. Suba `version` quando um campo muda de nome ou de sentido, e converta em `migrate(value, version)`, que recebe o valor antigo e a versão dele. O que ela não devolver nasce com o padrão. Se ela lançar erro, a tela abre no padrão, e a próxima mudança apaga o valor antigo: teste com dado de verdade. Vindo do `persist` do Zustand com o mesmo `name`, o valor chega com `version` 0, em `value.state`.",
+    "**Leitura:** cada campo é conferido sozinho: um inválido volta ao padrão, e os outros ficam. `refine` no objeto inteiro que falha volta tudo ao padrão.",
+    "**Falha:** com a cota cheia, o armazenamento bloqueado ou um valor que não voltaria igual, a mudança vale até a página fechar, e `onSaveError()` é chamado.",
+    "**Regras:** não guarde token, senha, CPF nem outro dado pessoal: qualquer script da página lê o `localStorage`. Só entra no store o que deve ser guardado: diálogo aberto e carregando ficam em outro. Só dado que o JSON representa, sem `transform`, `coerce` nem `.default()` no `schema`. Para \"nenhum\", use `null` com `.nullable()`, e não `undefined`. O padrão aparece no primeiro HTML e troca logo depois: o que não pode piscar vai em cookie. No servidor, não chame `setState`: o store é o mesmo para todas as pessoas."
+  ],
+  "meta": {
+    "useWhen": "Guardar no navegador um estado do Zustand usado em várias telas, sem perder a escolha quando o formato muda.",
+    "requirements": "React 19, Zustand 5, zod 4 e TypeScript com lib ES2020 ou superior",
+    "notes": [
+      "Um valor só, sem Zustand no projeto: use `safe-storage`.",
+      "Filtro, página e busca que devem ir no link ficam na URL: use `url-state`.",
+      "Em Next.js, o arquivo do store é importado por componente com `\"use client\"`."
+    ]
+  }
+}

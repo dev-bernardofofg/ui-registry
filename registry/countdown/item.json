@@ -1,0 +1,32 @@
+{
+  "name": "countdown",
+  "type": "registry:component",
+  "title": "Countdown",
+  "description": "Contagem regressiva (countdown, timer) até um prazo: expiração de Pix, código OTP, oferta, sessão. Hook e componente que não atrasam em segundo plano.",
+  "categories": ["ui"],
+  "registryDependencies": ["./date-br"],
+  "files": [
+    "@components/countdown/countdown.tsx",
+    "@components/countdown/use-countdown.ts",
+    "@components/countdown/countdown.util.ts",
+    "@components/countdown/countdown.constant.ts",
+    "@components/countdown/countdown.interface.ts"
+  ],
+  "docs": [
+    "**Uso:** `<Countdown expiresAt={charge.expiresAt} serverNow={charge.serverNow} onExpire={() => refetch()} />`, importado de `<components>/countdown/countdown`. Só o número: `const { remainingSeconds, isExpired } = useCountdown({ expiresAt, onExpire })`, de `use-countdown`.",
+    "**Props:** `expiresAt` obrigatória: instante ISO com `Z` ou deslocamento, ou vazio enquanto o dado não chega. Opcionais: `serverNow` (hora do servidor na mesma resposta), `receivedAt` (quando a resposta chegou, em ms), `onExpire`, `expiredText` (padrão `Tempo esgotado`) e as props do `span`. O hook recebe as quatro primeiras.",
+    "**Relógio:** sem `serverNow`, vale o relógio da máquina: se ele estiver adiantado, o prazo acaba antes. Mande a hora do servidor sempre que puder. Com TanStack Query, passe também `receivedAt={query.dataUpdatedAt}`: sem ele, uma resposta que estava no cache recomeça a contagem quando o componente monta de novo. Com `serverNow`, atrasar o relógio da máquina durante a contagem não muda nada, mas adiantar tira tempo: não dá para separar isso de máquina suspensa.",
+    "**Funcionamento:** o tempo é a diferença entre o prazo e a hora atual, refeita a cada segundo e ao voltar para a aba. `onExpire` roda uma vez por `expiresAt`, também quando o prazo já chegou vencido. Prazo novo conta de novo, e o mesmo prazo também, se a resposta seguinte disser que ainda falta tempo. Prazo estendido com o mesmo `serverNow` segue no mesmo relógio.",
+    "**Acessibilidade:** o número tem `role=\"timer\"`, que o leitor de tela não anuncia sozinho. Os avisos falados são menos de 5 minutos, de 1 minuto, de 10 segundos e o fim. Se usar só o hook, repita esse cuidado: não ponha o número em `aria-live`.",
+    "**Regras:** o servidor é quem decide se o prazo acabou: em `onExpire`, consulte de novo antes de dizer que não foi pago. Prazo sem fuso (`2026-03-10T15:05:00`) lança erro. No servidor, sem `serverNow`, o primeiro HTML mostra `--:--`, e o número aparece no navegador. O item não para nem pausa: para sumir com ele, deixe de renderizar."
+  ],
+  "meta": {
+    "useWhen": "Mostrar o tempo que falta para um prazo: Pix, código, oferta, sessão.",
+    "requirements": "shadcn, React 19 e Tailwind v4",
+    "notes": [
+      "Prazo sem fuso (`2026-03-10T15:05:00`) lança erro no render e derruba a página se não houver `ErrorBoundary`: peça `Z` ou deslocamento à API.",
+      "Mande `serverNow` junto do prazo. Com TanStack Query, passe também `receivedAt={query.dataUpdatedAt}`.",
+      "`onExpire` avisa que o tempo passou na tela. Confirme no servidor antes de dizer que expirou."
+    ]
+  }
+}

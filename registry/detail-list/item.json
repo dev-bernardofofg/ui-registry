@@ -1,0 +1,28 @@
+{
+  "name": "detail-list",
+  "type": "registry:component",
+  "title": "Detail List",
+  "description": "Lista de rótulo e valor (description list) para tela de detalhe, resumo e ficha de cadastro. Vazio vira traço, com texto para leitor de tela, e zero fica.",
+  "categories": ["ui"],
+  "files": [
+    "@components/detail-list/detail-list.tsx",
+    "@components/detail-list/detail-list.interface.ts",
+    "@components/detail-list/detail-list.constant.ts",
+    "@components/detail-list/detail-list.util.ts"
+  ],
+  "docs": [
+    "**Uso:** `<DetailList items={[{ label: \"Nome\", value: customer.name }, { label: \"Saldo\", value: customer.balance, format: formatCurrency }]} />`, importado de `<components>/detail-list/detail-list`. `formatCurrency`, `formatDate` e `formatCpf` vêm do item `format-br`.",
+    "**Props:** `items` obrigatória; `columns` (1, 2 ou 3, padrão 2; no celular é sempre 1) e `emptyText` (padrão `Não informado`) opcionais. Cada item tem `label`, `value` e `format?`. `value` aceita texto, número, booleano ou elemento, como um link ou uma etiqueta.",
+    "**Vazio:** `null`, `undefined`, texto só com espaço, lista vazia e `NaN` mostram `—`, com `emptyText` para o leitor de tela. `format` não é chamado nesses casos, então não trate `null` nele e não escreva `value ?? \"-\"`. Zero e `false` são dado: `false` aparece como `Não`, e `true`, como `Sim`.",
+    "**Lista com item condicional:** anote o tipo: `const items: IDetailItem[] = [...]`, e chame o formatador no `value` (`value: formatCpf(customer.document)`). Texto vazio devolvido pelo formatador também vira traço.",
+    "**Regras:** `label` é único na lista: ele é a `key`. Número sem `format` aparece como o JavaScript escreve (`1234.5`): use `format`. Objeto e `Date` não são aceitos em `value`. Título, cartão e botão de editar ficam por fora. Várias linhas do mesmo tipo são tabela, e não esta lista."
+  ],
+  "meta": {
+    "useWhen": "Tela de detalhe ou resumo com pares de rótulo e valor.",
+    "requirements": "React 19, Tailwind v4 com os tokens do shadcn e TypeScript 5.0 ou superior",
+    "notes": [
+      "Passe o valor cru e use `format`: o vazio é tratado antes.",
+      "Não troque zero por traço."
+    ]
+  }
+}

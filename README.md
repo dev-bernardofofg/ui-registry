@@ -37,6 +37,24 @@ Galeria: https://ui-registry-ten.vercel.app. O índice tem busca e filtro por ca
 | `pix-key` | Campo ou exibição de chave Pix, com o tipo descoberto pelo texto. |
 | `zod-br` | Schema zod com CPF, CNPJ, telefone, CEP ou valor em real. |
 
+### Interface e estado
+
+| Item | Usar quando |
+|---|---|
+| `confirm-dialog` | Pedir confirmação antes de excluir ou de outra ação sem volta. |
+| `copy-button` | Copiar código, link, chave Pix ou id, com aviso quando a cópia falha. |
+| `countdown` | Mostrar o tempo que falta para um prazo: Pix, código, oferta, sessão. |
+| `detail-list` | Tela de detalhe ou resumo com pares de rótulo e valor. |
+| `dialog-state` | Abrir dialog sem formulário com o registro escolhido, como um detalhe. Com formulário, `form-dialog`. |
+| `error-boundary` | Evitar tela em branco quando um componente ou consulta falha, com tentar de novo. |
+| `period-filter` | Filtrar lista, relatório ou painel por período. Em formulário, `form-date-range-field`. |
+| `persisted-store` | Guardar no navegador um estado do Zustand usado em várias telas, sem perder a escolha quando o formato muda. |
+| `responsive-dialog` | Dialog sem formulário que no celular vira painel embaixo. Com formulário, `form-dialog`. |
+| `safe-storage` | Guardar uma preferência no navegador, sem quebrar com dado velho. Com Zustand, `persisted-store`. |
+| `stat-card` | Mostrar um número de painel, com carregando, erro, sem dado e tendência. |
+| `status-badge` | Mostrar o status de um registro, com texto e tom, a partir do enum da API. |
+| `theme-toggle` | Trocar entre tema claro, escuro e do sistema, sem piscar ao carregar. |
+
 <!-- itens:fim -->
 
 Se nada na tabela atende (outra moeda, outro país, editor de texto), veja a regra 8.

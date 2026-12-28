@@ -493,6 +493,615 @@
           "Campo opcional pede a versão `optional...`: `cpf().optional()` recusa o `\"\"` do campo vazio."
         ]
       }
+    },
+    {
+      "name": "confirm-dialog",
+      "type": "registry:component",
+      "title": "Confirm Dialog",
+      "description": "Confirmar antes de excluir, cancelar ou publicar, com await confirm(). Espera a ação terminar, mostra a falha e devolve o foco. Troca window.confirm.",
+      "registryDependencies": [
+        "alert-dialog",
+        "button",
+        "spinner",
+        "dev-bernardofofg/ui-registry/dialog-state#v0.3.0"
+      ],
+      "files": [
+        {
+          "path": "registry/confirm-dialog/confirm-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/confirm-dialog/confirm-dialog.tsx"
+        },
+        {
+          "path": "registry/confirm-dialog/confirm.ts",
+          "type": "registry:lib",
+          "target": "@lib/confirm.ts"
+        },
+        {
+          "path": "registry/confirm-dialog/confirm.interface.ts",
+          "type": "registry:lib",
+          "target": "@lib/confirm.interface.ts"
+        },
+        {
+          "path": "registry/confirm-dialog/confirm.constant.ts",
+          "type": "registry:lib",
+          "target": "@lib/confirm.constant.ts"
+        }
+      ],
+      "docs": "**Uso:** ponha `<ConfirmDialog />` uma vez, na raiz (`App.tsx`, rota raiz ou `layout.tsx`), importado de `<components>/confirm-dialog/confirm-dialog`. Em qualquer evento: `const isConfirmed = await confirm({ title: \"Excluir o pedido?\", description: \"Esta ação não pode ser desfeita.\", confirmText: \"Excluir\", destructive: true });`, com `import { confirm } from \"<lib>/confirm\"`.\n\n**Com ação:** `await confirm({ ..., action: () => deleteOrder.mutateAsync(order.id) })`. O dialog fica aberto e ocupado até a promessa terminar: `Esc` e Cancelar não fecham, e clique repetido não roda de novo. Se a ação falha, ele continua aberto com a mensagem, e a pessoa tenta de novo ou cancela. Use `mutateAsync`: `mutate` não devolve promessa, e o dialog fecharia na hora.\n\n**Props:** `title` e `description` obrigatórias; `destructive`, `confirmText` (padrão `Confirmar`), `cancelText` (padrão `Cancelar`), `action` e `getErrorMessage(error)` opcionais. `<ConfirmDialog />` não recebe props.\n\n**Resposta:** `true` só quando a pessoa confirma e a `action`, se houver, termina. Cancelar, `Esc` e tirar o `<ConfirmDialog />` da tela dão `false`. Sem ele na tela, `confirm` falha na hora com um erro que diz o que falta.\n\n**Regras:** importe `confirm`: sem o import, o nome é o do navegador, e o `tsc` acusa o objeto. Diga no `confirmText` o que acontece (`Excluir`), e não `OK`. O foco começa em Cancelar e volta para quem abriu, inclusive quando foi item de menu. Se a ação tira esse botão da tela, como a linha excluída, leve o foco você mesmo: depois do `await`, `requestAnimationFrame(() => titleRef.current?.focus())`, com `tabIndex={-1}` no título. Pedido feito com outro aberto espera a vez: por isso, nunca chame `confirm` dentro de `action`, porque um esperaria o outro para sempre. Componente que pode sair da tela com a pergunta aberta: chame `dismissConfirm(options)`, de `<lib>/confirm`, na limpeza do efeito, com o mesmo objeto dado ao `confirm`. Duas perguntas: `if (await confirm(first)) await confirm(second)`. A mensagem de falha padrão não mostra o erro interno, e aparece também quando `getErrorMessage` lança ou não devolve texto, como a lista de mensagens do NestJS. Com o `api-client`: `getErrorMessage: (error) => toApiError(error).message`. Se o projeto já avisa erro de mutation em um toast global, desligue o aviso nessa mutation, ou a pessoa vê dois: com o `mutation-toast`, `meta: { errorMessage: false }`. Dialog com campos não é confirmação: use `form-dialog`.",
+      "categories": [
+        "ui"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Pedir confirmação antes de excluir ou de outra ação sem volta.",
+        "requirements": "shadcn com base Radix, React 19 e Tailwind v4",
+        "notes": [
+          "`<ConfirmDialog />` uma vez só, na raiz.",
+          "Ação assíncrona vai em `action`, com `mutateAsync`: assim a falha aparece no dialog.",
+          "Troque os `window.confirm` do projeto por este `confirm`, com o import.",
+          "Nunca chame `confirm` dentro de `action`: os dois ficam presos."
+        ]
+      }
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:component",
+      "title": "Copy Button",
+      "description": "Botão de copiar para a área de transferência (clipboard): código, link, chave Pix, id. Avisa quando falha, também sem HTTPS, e não abre a linha da tabela.",
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/copy-button/copy-button.tsx",
+          "type": "registry:component",
+          "target": "@components/copy-button/copy-button.tsx"
+        },
+        {
+          "path": "registry/copy-button/copy-button.interface.ts",
+          "type": "registry:component",
+          "target": "@components/copy-button/copy-button.interface.ts"
+        },
+        {
+          "path": "registry/copy-button/copy-button.constant.ts",
+          "type": "registry:component",
+          "target": "@components/copy-button/copy-button.constant.ts"
+        }
+      ],
+      "docs": "**Uso:** `<CopyButton value={order.code} label=\"Copiar código\" />`, importado de `<components>/copy-button/copy-button`. Só ícone: `<CopyButton value={order.code} label={`Copiar ${order.code}`} variant=\"ghost\" size=\"icon-sm\" />`.\n\n**Props:** `value` (texto copiado) e `label` obrigatórias; `copiedMessage` (só para leitor de tela), `errorMessage` (aparece ao lado do botão), `variant`, `size`, `disabled`, `className` e demais props do `Button` opcionais. Com `size` de ícone, `label` vira o nome acessível.\n\n**Falha:** o navegador só libera a cópia em HTTPS e em `localhost`. Em `http://`, ou com a permissão negada, a mensagem de erro aparece e fica até a próxima tentativa. Mostre o texto perto do botão, para a pessoa selecionar e copiar à mão.\n\n**Regras:** o clique, `Enter` e espaço não chegam à linha ou ao cartão clicável em volta, nem abrem o link em volta: não ponha `stopPropagation` por fora. O sucesso troca o ícone por 2 segundos e é anunciado: não some um toast. Em lista, ponha o dado no `label` (`Copiar PED-1048`), para os botões não ficarem com o mesmo nome. Não aceita `onClick`. Valor que ainda não chegou: passe `disabled`.",
+      "categories": [
+        "ui"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Copiar código, link, chave Pix ou id, com aviso quando a cópia falha.",
+        "requirements": "shadcn com base Radix, React 19 e Tailwind v4",
+        "notes": [
+          "A falha já aparece na tela: não troque por um toast só de sucesso.",
+          "Em lista, `label` com o dado da linha."
+        ]
+      }
+    },
+    {
+      "name": "countdown",
+      "type": "registry:component",
+      "title": "Countdown",
+      "description": "Contagem regressiva (countdown, timer) até um prazo: expiração de Pix, código OTP, oferta, sessão. Hook e componente que não atrasam em segundo plano.",
+      "registryDependencies": [
+        "dev-bernardofofg/ui-registry/date-br#v0.3.0"
+      ],
+      "files": [
+        {
+          "path": "registry/countdown/countdown.tsx",
+          "type": "registry:component",
+          "target": "@components/countdown/countdown.tsx"
+        },
+        {
+          "path": "registry/countdown/use-countdown.ts",
+          "type": "registry:component",
+          "target": "@components/countdown/use-countdown.ts"
+        },
+        {
+          "path": "registry/countdown/countdown.util.ts",
+          "type": "registry:component",
+          "target": "@components/countdown/countdown.util.ts"
+        },
+        {
+          "path": "registry/countdown/countdown.constant.ts",
+          "type": "registry:component",
+          "target": "@components/countdown/countdown.constant.ts"
+        },
+        {
+          "path": "registry/countdown/countdown.interface.ts",
+          "type": "registry:component",
+          "target": "@components/countdown/countdown.interface.ts"
+        }
+      ],
+      "docs": "**Uso:** `<Countdown expiresAt={charge.expiresAt} serverNow={charge.serverNow} onExpire={() => refetch()} />`, importado de `<components>/countdown/countdown`. Só o número: `const { remainingSeconds, isExpired } = useCountdown({ expiresAt, onExpire })`, de `use-countdown`.\n\n**Props:** `expiresAt` obrigatória: instante ISO com `Z` ou deslocamento, ou vazio enquanto o dado não chega. Opcionais: `serverNow` (hora do servidor na mesma resposta), `receivedAt` (quando a resposta chegou, em ms), `onExpire`, `expiredText` (padrão `Tempo esgotado`) e as props do `span`. O hook recebe as quatro primeiras.\n\n**Relógio:** sem `serverNow`, vale o relógio da máquina: se ele estiver adiantado, o prazo acaba antes. Mande a hora do servidor sempre que puder. Com TanStack Query, passe também `receivedAt={query.dataUpdatedAt}`: sem ele, uma resposta que estava no cache recomeça a contagem quando o componente monta de novo. Com `serverNow`, atrasar o relógio da máquina durante a contagem não muda nada, mas adiantar tira tempo: não dá para separar isso de máquina suspensa.\n\n**Funcionamento:** o tempo é a diferença entre o prazo e a hora atual, refeita a cada segundo e ao voltar para a aba. `onExpire` roda uma vez por `expiresAt`, também quando o prazo já chegou vencido. Prazo novo conta de novo, e o mesmo prazo também, se a resposta seguinte disser que ainda falta tempo. Prazo estendido com o mesmo `serverNow` segue no mesmo relógio.\n\n**Acessibilidade:** o número tem `role=\"timer\"`, que o leitor de tela não anuncia sozinho. Os avisos falados são menos de 5 minutos, de 1 minuto, de 10 segundos e o fim. Se usar só o hook, repita esse cuidado: não ponha o número em `aria-live`.\n\n**Regras:** o servidor é quem decide se o prazo acabou: em `onExpire`, consulte de novo antes de dizer que não foi pago. Prazo sem fuso (`2026-03-10T15:05:00`) lança erro. No servidor, sem `serverNow`, o primeiro HTML mostra `--:--`, e o número aparece no navegador. O item não para nem pausa: para sumir com ele, deixe de renderizar.",
+      "categories": [
+        "ui"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Mostrar o tempo que falta para um prazo: Pix, código, oferta, sessão.",
+        "requirements": "shadcn, React 19 e Tailwind v4",
+        "notes": [
+          "Prazo sem fuso (`2026-03-10T15:05:00`) lança erro no render e derruba a página se não houver `ErrorBoundary`: peça `Z` ou deslocamento à API.",
+          "Mande `serverNow` junto do prazo. Com TanStack Query, passe também `receivedAt={query.dataUpdatedAt}`.",
+          "`onExpire` avisa que o tempo passou na tela. Confirme no servidor antes de dizer que expirou."
+        ]
+      }
+    },
+    {
+      "name": "detail-list",
+      "type": "registry:component",
+      "title": "Detail List",
+      "description": "Lista de rótulo e valor (description list) para tela de detalhe, resumo e ficha de cadastro. Vazio vira traço, com texto para leitor de tela, e zero fica.",
+      "files": [
+        {
+          "path": "registry/detail-list/detail-list.tsx",
+          "type": "registry:component",
+          "target": "@components/detail-list/detail-list.tsx"
+        },
+        {
+          "path": "registry/detail-list/detail-list.interface.ts",
+          "type": "registry:component",
+          "target": "@components/detail-list/detail-list.interface.ts"
+        },
+        {
+          "path": "registry/detail-list/detail-list.constant.ts",
+          "type": "registry:component",
+          "target": "@components/detail-list/detail-list.constant.ts"
+        },
+        {
+          "path": "registry/detail-list/detail-list.util.ts",
+          "type": "registry:component",
+          "target": "@components/detail-list/detail-list.util.ts"
+        }
+      ],
+      "docs": "**Uso:** `<DetailList items={[{ label: \"Nome\", value: customer.name }, { label: \"Saldo\", value: customer.balance, format: formatCurrency }]} />`, importado de `<components>/detail-list/detail-list`. `formatCurrency`, `formatDate` e `formatCpf` vêm do item `format-br`.\n\n**Props:** `items` obrigatória; `columns` (1, 2 ou 3, padrão 2; no celular é sempre 1) e `emptyText` (padrão `Não informado`) opcionais. Cada item tem `label`, `value` e `format?`. `value` aceita texto, número, booleano ou elemento, como um link ou uma etiqueta.\n\n**Vazio:** `null`, `undefined`, texto só com espaço, lista vazia e `NaN` mostram `—`, com `emptyText` para o leitor de tela. `format` não é chamado nesses casos, então não trate `null` nele e não escreva `value ?? \"-\"`. Zero e `false` são dado: `false` aparece como `Não`, e `true`, como `Sim`.\n\n**Lista com item condicional:** anote o tipo: `const items: IDetailItem[] = [...]`, e chame o formatador no `value` (`value: formatCpf(customer.document)`). Texto vazio devolvido pelo formatador também vira traço.\n\n**Regras:** `label` é único na lista: ele é a `key`. Número sem `format` aparece como o JavaScript escreve (`1234.5`): use `format`. Objeto e `Date` não são aceitos em `value`. Título, cartão e botão de editar ficam por fora. Várias linhas do mesmo tipo são tabela, e não esta lista.",
+      "categories": [
+        "ui"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Tela de detalhe ou resumo com pares de rótulo e valor.",
+        "requirements": "React 19, Tailwind v4 com os tokens do shadcn e TypeScript 5.0 ou superior",
+        "notes": [
+          "Passe o valor cru e use `format`: o vazio é tratado antes.",
+          "Não troque zero por traço."
+        ]
+      }
+    },
+    {
+      "name": "dialog-state",
+      "type": "registry:hook",
+      "title": "Dialog State",
+      "description": "Hook para abrir Dialog, Sheet ou modal com o registro escolhido: criar e editar no mesmo dialog. O conteúdo não some ao fechar, e o foco volta.",
+      "files": [
+        {
+          "path": "registry/dialog-state/use-dialog-state.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-dialog-state.ts"
+        },
+        {
+          "path": "registry/dialog-state/use-dialog-state.interface.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-dialog-state.interface.ts"
+        },
+        {
+          "path": "registry/dialog-state/focus-origin.util.ts",
+          "type": "registry:lib",
+          "target": "@lib/focus-origin.util.ts"
+        }
+      ],
+      "docs": "**Uso:** `const dialog = useDialogState<ICustomer>();`. Criar: `dialog.openWith()`. Editar: `dialog.openWith(customer)`. No JSX: `<Dialog open={dialog.open} onOpenChange={dialog.onOpenChange}><DialogContent onCloseAutoFocus={dialog.onCloseAutoFocus}><CustomerForm key={dialog.contentKey} customer={dialog.data} /></DialogContent></Dialog>`. Importe de `<hooks>/use-dialog-state`.\n\n**Funções:** `open`, `data` (`undefined` ao criar), `openWith(data?)`, `close()`, `onOpenChange`, `contentKey` e `onCloseAutoFocus`. Serve para `Dialog`, `AlertDialog` e `Sheet` do shadcn.\n\n**`contentKey`:** muda a cada abertura. Ponha como `key` no formulário: sem ela, abrir outro registro antes de a animação de saída acabar mantém o que foi digitado no anterior.\n\n**`onCloseAutoFocus`:** ponha no `DialogContent`. Dialog aberto por estado, sem `DialogTrigger`, devolve o foco para o `body`. Com ele, o foco volta para o botão que abriu ou, se foi um item de menu, para o botão do menu. Se quem abriu saiu da tela, como a linha excluída, leve o foco você mesmo. Menu de contexto (botão direito) não tem botão para receber o foco.\n\n**Regras:** o `data` continua depois de fechar, até a próxima abertura: use `open` para saber se está aberto, e não `data`. Não monte o dialog com `{dialog.open && <Dialog ... />}`: a animação de saída não roda. Para abrir em `useEffect`, separe a função e use só ela nas dependências: `const { openWith } = dialog`. O objeto `dialog` inteiro muda a cada abertura, e o efeito entraria em laço. Um hook por dialog, no componente que tem a lista, e não um por linha. Só para perguntar sim ou não, use `confirm-dialog`. Formulário com React Hook Form, use `form-dialog`: ele recebe este hook e já cuida do envio, do erro da API e do descarte.",
+      "categories": [
+        "ui"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Abrir dialog sem formulário com o registro escolhido, como um detalhe. Com formulário, `form-dialog`.",
+        "requirements": "shadcn com base Radix e React 19",
+        "notes": [
+          "Ligue os quatro pontos: `open`, `onOpenChange`, `onCloseAutoFocus` no conteúdo e `contentKey` como `key` do formulário.",
+          "Não condicione a montagem do dialog a `open`.",
+          "Em `useEffect`, dependa de `openWith`, e não do objeto `dialog`."
+        ]
+      }
+    },
+    {
+      "name": "error-boundary",
+      "type": "registry:component",
+      "title": "Error Boundary",
+      "description": "Tela de erro (fallback) com tentar de novo para React e TanStack Query: evita página em branco, limpa o erro da consulta e esconde a mensagem interna.",
+      "dependencies": [
+        "react-error-boundary@^6.0.0",
+        "@tanstack/react-query@^5.100.0"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/error-boundary/error-boundary.tsx",
+          "type": "registry:component",
+          "target": "@components/error-boundary/error-boundary.tsx"
+        },
+        {
+          "path": "registry/error-boundary/error-boundary.interface.ts",
+          "type": "registry:component",
+          "target": "@components/error-boundary/error-boundary.interface.ts"
+        },
+        {
+          "path": "registry/error-boundary/error-boundary.constant.ts",
+          "type": "registry:component",
+          "target": "@components/error-boundary/error-boundary.constant.ts"
+        },
+        {
+          "path": "registry/error-boundary/error-boundary.util.ts",
+          "type": "registry:component",
+          "target": "@components/error-boundary/error-boundary.util.ts"
+        },
+        {
+          "path": "registry/error-boundary/error-fallback.tsx",
+          "type": "registry:component",
+          "target": "@components/error-boundary/error-fallback.tsx"
+        }
+      ],
+      "docs": "**Uso:** `<AppErrorBoundary resetKeys={[pathname]} onError={reportError}><Outlet /></AppErrorBoundary>`, importado de `<components>/error-boundary/error-boundary`. Ponha um em volta do conteúdo da rota, para o menu continuar na tela, e outro em volta de um painel que pode falhar sozinho.\n\n**Props:** `children` obrigatória; `onError(error, info)`, para o serviço de monitoramento, e `resetKeys` opcionais. Quando um valor de `resetKeys` muda, a tela de erro sai sozinha: passe o caminho da rota, senão a pessoa navega e continua vendo o erro.\n\n**TanStack Query:** o erro da consulta só chega aqui com `throwOnError: true` ou `useSuspenseQuery`. Tentar de novo limpa esse erro e busca outra vez. Erro de consulta comum, dentro de lista ou cartão, fica melhor no próprio lugar, com o `query-state`.\n\n**Regras:** pega erro na renderização, e não em evento, `setTimeout` ou mutation: esses pedem `try` ou `onError`. A mensagem do erro não aparece, porque pode trazer dado interno: não a acrescente. `Recarregar a página` existe porque tela carregada sob demanda que falhou, comum depois de um deploy, não volta com tentar de novo. Tentar de novo põe o foco logo antes do conteúdo, e não no começo da página. Em Next.js, use dentro de componente cliente. `notFound()` e `redirect()` chamados na renderização passam direto para o Next, sem tela de erro e sem `onError`. O `error.tsx` da rota continua valendo para erro do servidor. No TanStack Router, erro de `loader` vai para o `errorComponent` da rota, e não para cá.",
+      "categories": [
+        "ui"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Evitar tela em branco quando um componente ou consulta falha, com tentar de novo.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Query 5",
+        "notes": [
+          "Passe o caminho da rota em `resetKeys`.",
+          "Consulta só cai aqui com `throwOnError` ou `useSuspenseQuery`.",
+          "Não mostre `error.message` na tela."
+        ]
+      }
+    },
+    {
+      "name": "period-filter",
+      "type": "registry:component",
+      "title": "Period Filter",
+      "description": "Filtro de período (date range picker) para lista, relatório e painel: hoje, últimos 7 e 30 dias, mês passado ou intervalo no calendário em português.",
+      "registryDependencies": [
+        "button",
+        "calendar",
+        "popover",
+        "dev-bernardofofg/ui-registry/date-br#v0.3.0",
+        "dev-bernardofofg/ui-registry/format-br#v0.3.0"
+      ],
+      "files": [
+        {
+          "path": "registry/period-filter/period-filter.tsx",
+          "type": "registry:component",
+          "target": "@components/period-filter/period-filter.tsx"
+        },
+        {
+          "path": "registry/period-filter/period-filter.interface.ts",
+          "type": "registry:component",
+          "target": "@components/period-filter/period-filter.interface.ts"
+        },
+        {
+          "path": "registry/period-filter/period-filter.constant.ts",
+          "type": "registry:component",
+          "target": "@components/period-filter/period-filter.constant.ts"
+        },
+        {
+          "path": "registry/period-filter/period-filter.util.ts",
+          "type": "registry:component",
+          "target": "@components/period-filter/period-filter.util.ts"
+        }
+      ],
+      "docs": "**Uso:** `<PeriodFilter value={period} onChange={setPeriod} />`, importado de `<components>/period-filter/period-filter`. O estado fica com quem usa: `useState(EMPTY_PERIOD)` ou a URL.\n\n**Props:** `value` (`{ from, to }`) e `onChange` obrigatórias; `label` (nome lido pelo leitor de tela, padrão `Período`), `placeholder`, `presets` (padrão `PERIOD_PRESETS`, e `[]` tira os atalhos), `min`, `max`, `timeZone` (padrão `America/Sao_Paulo`), `onBlur` (sem argumento: ao sair do botão e ao fechar a lista) e demais props do `Button` opcionais.\n\n**Valor:** dois dias em texto, `AAAA-MM-DD`, com o início e o fim dentro do período. Vazio é `{ from: \"\", to: \"\" }`. `onChange` só é chamado com o período inteiro, em ordem, ou vazio. O primeiro clique não muda nada, e fechar no meio mantém o valor anterior. Na URL, valide os dois juntos: período com uma ponta só, ou invertido, vira `EMPTY_PERIOD`. O botão mostra pela metade como vazio, mas quem monta a busca ainda recebe a ponta que sobrou.\n\n**API:** o fim é inclusivo. Para mandar o último dia inteiro: `{ from: startOfBrDay(from), to: endOfBrDay(to) }`, do `date-br`. Se a API trata o fim como exclusivo: `to: startOfBrDay(addDays(to, 1))`. Com o período vazio, não chame essas funções: elas lançam erro. Se a API recebe só a data, mande `from` e `to` como estão.\n\n**Atalhos:** `Últimos 7 dias` devolve 7 datas, contando hoje. `Este mês até hoje` para em hoje. Para outro: `{ label: \"Últimos 90 dias\", getRange: getLastDays(90) }`, com `getLastDays` do `period-filter.util`. `getRange` recebe o dia de hoje. Atalho que passa de `min` ou `max` fica desabilitado.\n\n**Regras:** `Limpar` manda o período vazio. Se a tela exige período, volte ao padrão: `onChange={(range) => setPeriod(range.from ? range : DEFAULT_PERIOD)}`. Mudou o período em lista paginada, volte à página 1. Em formulário, use `form-date-range-field`, que já liga label e erro.\n\n**Calendário:** testado com `react-day-picker` 9.14 e 10. Projeto sem ele recebe a 10, pelo `calendar` do shadcn. Antes da 9.12 funciona, mas o leitor de tela ouve os botões de mês e \"hoje\" em inglês.",
+      "categories": [
+        "ui"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Filtrar lista, relatório ou painel por período. Em formulário, `form-date-range-field`.",
+        "requirements": "shadcn com base Radix, React 19 e Tailwind v4",
+        "notes": [
+          "O fim é inclusivo: `endOfBrDay(to)` manda o último dia inteiro para a API.",
+          "`Limpar` manda `{ from: \"\", to: \"\" }`: trate o vazio antes de montar os parâmetros."
+        ]
+      }
+    },
+    {
+      "name": "persisted-store",
+      "type": "registry:lib",
+      "title": "Persisted Store",
+      "description": "Store Zustand que fica no localStorage (persist) com versão, migração e schema zod. Campo novo nasce com o padrão, e o primeiro HTML é igual em Next.js.",
+      "dependencies": [
+        "zod@^4",
+        "zustand@^5.0.0"
+      ],
+      "registryDependencies": [
+        "dev-bernardofofg/ui-registry/safe-storage#v0.3.0"
+      ],
+      "files": [
+        {
+          "path": "registry/persisted-store/persisted-store.ts",
+          "type": "registry:lib",
+          "target": "@lib/persisted-store.ts"
+        },
+        {
+          "path": "registry/persisted-store/persisted-store.interface.ts",
+          "type": "registry:lib",
+          "target": "@lib/persisted-store.interface.ts"
+        },
+        {
+          "path": "registry/persisted-store/persisted-store.schema.ts",
+          "type": "registry:lib",
+          "target": "@lib/persisted-store.schema.ts"
+        },
+        {
+          "path": "registry/persisted-store/persisted-store.util.ts",
+          "type": "registry:lib",
+          "target": "@lib/persisted-store.util.ts"
+        }
+      ],
+      "docs": "**Uso:** crie uma vez, fora de componente: `export const useOrderView = createPersistedStore({ name: \"app:order-view\", version: 1, schema: z.object({ pageSize: z.number(), hidden: z.array(z.string()) }), defaults: { pageSize: 10, hidden: [] } })`, com `createPersistedStore` de `<lib>/persisted-store`. No componente: `const pageSize = useOrderView((state) => state.pageSize)`. Ação é função fora do store: `export const setPageSize = (pageSize: number) => useOrderView.setState({ pageSize })`.\n\n**Funções:** o retorno é um store comum do Zustand: hook com seletor, `getState`, `setState` e `subscribe`. Voltar ao padrão: `useOrderView.setState(useOrderView.getInitialState(), true)`.\n\n**Opções:** `name` (a chave), `version`, `schema` (`z.object`) e `defaults` obrigatórias; `migrate` e `onSaveError` opcionais.\n\n**Versão:** campo novo não precisa de versão nova nem de `migrate`: ponha o padrão em `defaults`, e quem já usava continua com o resto. Suba `version` quando um campo muda de nome ou de sentido, e converta em `migrate(value, version)`, que recebe o valor antigo e a versão dele. O que ela não devolver nasce com o padrão. Se ela lançar erro, a tela abre no padrão, e a próxima mudança apaga o valor antigo: teste com dado de verdade. Vindo do `persist` do Zustand com o mesmo `name`, o valor chega com `version` 0, em `value.state`.\n\n**Leitura:** cada campo é conferido sozinho: um inválido volta ao padrão, e os outros ficam. `refine` no objeto inteiro que falha volta tudo ao padrão.\n\n**Falha:** com a cota cheia, o armazenamento bloqueado ou um valor que não voltaria igual, a mudança vale até a página fechar, e `onSaveError()` é chamado.\n\n**Regras:** não guarde token, senha, CPF nem outro dado pessoal: qualquer script da página lê o `localStorage`. Só entra no store o que deve ser guardado: diálogo aberto e carregando ficam em outro. Só dado que o JSON representa, sem `transform`, `coerce` nem `.default()` no `schema`. Para \"nenhum\", use `null` com `.nullable()`, e não `undefined`. O padrão aparece no primeiro HTML e troca logo depois: o que não pode piscar vai em cookie. No servidor, não chame `setState`: o store é o mesmo para todas as pessoas.",
+      "categories": [
+        "ui"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Guardar no navegador um estado do Zustand usado em várias telas, sem perder a escolha quando o formato muda.",
+        "requirements": "React 19, Zustand 5, zod 4 e TypeScript com lib ES2020 ou superior",
+        "notes": [
+          "Um valor só, sem Zustand no projeto: use `safe-storage`.",
+          "Filtro, página e busca que devem ir no link ficam na URL: use `url-state`.",
+          "Em Next.js, o arquivo do store é importado por componente com `\"use client\"`."
+        ]
+      }
+    },
+    {
+      "name": "responsive-dialog",
+      "type": "registry:component",
+      "title": "Responsive Dialog",
+      "description": "Dialog no computador e painel embaixo no celular (bottom sheet, drawer), com um conteúdo só: girar a tela não apaga o que foi digitado.",
+      "registryDependencies": [
+        "button",
+        "dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/responsive-dialog/responsive-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/responsive-dialog/responsive-dialog.tsx"
+        },
+        {
+          "path": "registry/responsive-dialog/responsive-dialog.interface.ts",
+          "type": "registry:component",
+          "target": "@components/responsive-dialog/responsive-dialog.interface.ts"
+        },
+        {
+          "path": "registry/responsive-dialog/responsive-dialog.constant.ts",
+          "type": "registry:component",
+          "target": "@components/responsive-dialog/responsive-dialog.constant.ts"
+        }
+      ],
+      "docs": "**Uso:** `<ResponsiveDialog open={isOpen} onOpenChange={setIsOpen} title=\"Novo endereço\"><AddressForm /></ResponsiveDialog>`, importado de `<components>/responsive-dialog/responsive-dialog`.\n\n**Props:** `open`, `onOpenChange`, `title` e `children` obrigatórias; `description` e `onCloseAutoFocus` opcionais.\n\n**Com `dialog-state`:** passe `open`, `onOpenChange` e `onCloseAutoFocus` do hook, e `key={dialog.contentKey}` no formulário. Sem o `onCloseAutoFocus`, o foco vai para o `body` ao fechar, porque não há `DialogTrigger`.\n\n**Regras:** não troque `Dialog` por `Drawer` com `useMediaQuery` ou `useIsMobile`: a troca desmonta o conteúdo, e girar a tela apaga o formulário. Aqui é um `Dialog` só, e o CSS muda a posição abaixo de 640 px. Não fecha arrastando para baixo: quem precisa do gesto usa o `Drawer` do shadcn em todas as telas. O conteúdo rola por dentro, até 85% da altura, com o título fixo. O teclado do celular não foi testado em aparelho: confira um formulário com campo no fim. Os botões vão em `children`. Formulário com React Hook Form, use `form-dialog`, que já usa este dialog.",
+      "categories": [
+        "ui"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Dialog sem formulário que no celular vira painel embaixo. Com formulário, `form-dialog`.",
+        "requirements": "shadcn com base Radix, com showCloseButton no DialogContent, React 19 e Tailwind v4",
+        "notes": [
+          "Projeto com `Dialog` antigo, sem a prop `showCloseButton`: atualize o componente do shadcn ou tire essa prop e o botão Fechar daqui.",
+          "Não troque de componente pela largura da tela."
+        ]
+      }
+    },
+    {
+      "name": "safe-storage",
+      "type": "registry:lib",
+      "title": "Safe Storage",
+      "description": "localStorage seguro com zod e versão: guardar preferência, filtro, coluna. JSON corrompido, cota cheia ou aba privada não derrubam a tela.",
+      "dependencies": [
+        "zod@^4"
+      ],
+      "files": [
+        {
+          "path": "registry/safe-storage/safe-storage.ts",
+          "type": "registry:lib",
+          "target": "@lib/safe-storage.ts"
+        },
+        {
+          "path": "registry/safe-storage/safe-storage.interface.ts",
+          "type": "registry:lib",
+          "target": "@lib/safe-storage.interface.ts"
+        },
+        {
+          "path": "registry/safe-storage/safe-storage.constant.ts",
+          "type": "registry:lib",
+          "target": "@lib/safe-storage.constant.ts"
+        },
+        {
+          "path": "registry/safe-storage/safe-storage.util.ts",
+          "type": "registry:lib",
+          "target": "@lib/safe-storage.util.ts"
+        },
+        {
+          "path": "registry/safe-storage/use-safe-storage.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-safe-storage.ts"
+        }
+      ],
+      "docs": "**Uso:** crie uma vez, fora de componente: `export const listStorage = createSafeStorage({ key: \"app:list\", version: 1, schema: z.object({ pageSize: z.number() }), fallback: { pageSize: 10 } })`. No componente: `const list = useSafeStorage(listStorage)`. No evento: `listStorage.set({ ...listStorage.get(), pageSize: 50 })`. `createSafeStorage` vem de `<lib>/safe-storage`, e `useSafeStorage`, de `<hooks>/use-safe-storage`.\n\n**Funções:** `get()` devolve o valor validado ou o `fallback`. `set(valor)` devolve `true` se gravou. `remove()` apaga e volta ao `fallback`. `useSafeStorage(storage)` lê e acompanha mudança, desta aba e das outras.\n\n**Versão:** mudou o formato do dado, suba `version`. Sem `migrate`, valor de outra versão vira o `fallback`. `migrate(value, version)` recebe o valor antigo e a versão dele, e o `schema` confere o resultado. Valor gravado antes deste item, sem versão, chega com `version` 0, desde que seja JSON válido. Campo novo no `schema`: preencha no `migrate`, e não com `.default()`, que deixa entrada e saída diferentes. Se o `migrate` lança ou devolve algo que o `schema` recusa, vale o `fallback`, e o próximo `set` grava por cima do valor antigo. Versão mais nova que a do código, de outra aba depois de um deploy, vira o `fallback`, e `set` não grava por cima: devolve `false`, e o valor vale só nesta página. `remove()` apaga sempre.\n\n**Falha:** com a cota cheia ou o armazenamento bloqueado, `set` devolve `false`, e o valor vale até a página fechar: avise a pessoa se isso importar. Valor que o `schema` recusa, ou que não volta do JSON (`undefined`, `z.date()`, `BigInt`), não é gravado, e `set` também devolve `false`.\n\n**Regras:** não guarde token, senha, CPF, e-mail nem outro dado pessoal: qualquer script da página lê o `localStorage`. Só dado que o JSON representa: `Date`, `Map` e `File` não voltam iguais. O `schema` não pode mudar o tipo com `transform` ou `coerce`. O `tsc` não acusa `z.coerce` dentro de objeto: o campo vira `unknown`. Não altere o objeto que `get()` ou o hook devolve, que pode ser o próprio `fallback`: copie, como no exemplo do `set`. Primeiro HTML igual ao do servidor: o hook começa no `fallback` e troca logo depois, então não use `storage.get()` durante a renderização. Tema tem de valer antes da primeira pintura: use `theme-toggle`. Estado que deve ir no link fica na URL.",
+      "categories": [
+        "ui"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Guardar uma preferência no navegador, sem quebrar com dado velho. Com Zustand, `persisted-store`.",
+        "requirements": "React 19, zod 4 e TypeScript com lib ES2020 ou superior",
+        "notes": [
+          "Crie o storage fora do componente: um por render perde os avisos entre componentes.",
+          "Não guarde token nem dado pessoal.",
+          "`useSafeStorage` no componente, `storage.get()` só em evento: na renderização, o HTML do servidor sairia diferente.",
+          "Não altere o objeto lido: copie e passe ao `set`."
+        ]
+      }
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:component",
+      "title": "Stat Card",
+      "description": "Cartão de número para painel e dashboard: KPI, total, métrica, com tendência. Sem dado mostra traço, e não zero, com carregando e erro.",
+      "registryDependencies": [
+        "card",
+        "skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/stat-card/stat-card.tsx",
+          "type": "registry:component",
+          "target": "@components/stat-card/stat-card.tsx"
+        },
+        {
+          "path": "registry/stat-card/stat-card.interface.ts",
+          "type": "registry:component",
+          "target": "@components/stat-card/stat-card.interface.ts"
+        },
+        {
+          "path": "registry/stat-card/stat-card.constant.ts",
+          "type": "registry:component",
+          "target": "@components/stat-card/stat-card.constant.ts"
+        },
+        {
+          "path": "registry/stat-card/stat-card.util.ts",
+          "type": "registry:component",
+          "target": "@components/stat-card/stat-card.util.ts"
+        }
+      ],
+      "docs": "**Uso:** `<StatCard title=\"Vendas em novembro\" value={query.data?.total} format={formatCurrency} isLoading={query.isLoading} isError={query.isError} />`, importado de `<components>/stat-card/stat-card`. `formatCurrency` vem do item `format-br`. Contagem: `format={(value) => value.toLocaleString(\"pt-BR\")}`.\n\n**Props:** `title`, `value` (`number`, `null` ou `undefined`) e `format` obrigatórias; `trend`, `isLoading` e `isError` opcionais.\n\n**Tendência:** `trend={{ change: 12.5, isIncreaseGood: true, comparedTo: \"em relação a outubro\" }}` mostra `Subiu 12,5% em relação a outubro`. `change` é a porcentagem que aparece: se a API manda fração (`0.125`), multiplique por 100. `isIncreaseGood` é obrigatória: em cancelamento ou custo, subir é ruim, e o componente não tem como saber. Mudança ruim ganha cor e ícone de alerta. Sem período anterior, passe `null`: aparece `Sem comparação`, e o mesmo vale para `NaN` e `Infinity` da divisão por zero.\n\n**Estados:** sem dado mostra `—`. Carregando mostra o esqueleto só enquanto não há valor. Com `isError`, o valor que já estava na tela continua, com o aviso de que não atualizou.\n\n**Regras:** não escreva `value={data?.total ?? 0}`: falha e espera virariam zero. Não passe texto já formatado em `value`: use `format`, que só roda quando há número. Os cartões não têm grade: ponha em um `grid` do projeto. Gráfico e link ficam por fora.",
+      "categories": [
+        "ui"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Mostrar um número de painel, com carregando, erro, sem dado e tendência.",
+        "requirements": "shadcn com base Radix, React 19 e Tailwind v4",
+        "notes": [
+          "Passe `query.data?.campo` direto, sem `?? 0`.",
+          "Decida `isIncreaseGood` por métrica: custo e cancelamento pedem `false`."
+        ]
+      }
+    },
+    {
+      "name": "status-badge",
+      "type": "registry:component",
+      "title": "Status Badge",
+      "description": "Etiqueta de status com texto, ícone e tom: pedido, pagamento, usuário, situação. Faltar um status falha no tsc, e status novo da API não quebra a tela.",
+      "registryDependencies": [
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "registry/status-badge/status-badge.tsx",
+          "type": "registry:component",
+          "target": "@components/status-badge/status-badge.tsx"
+        },
+        {
+          "path": "registry/status-badge/status-badge.interface.ts",
+          "type": "registry:component",
+          "target": "@components/status-badge/status-badge.interface.ts"
+        },
+        {
+          "path": "registry/status-badge/status-badge.constant.ts",
+          "type": "registry:component",
+          "target": "@components/status-badge/status-badge.constant.ts"
+        },
+        {
+          "path": "registry/status-badge/status-badge.util.ts",
+          "type": "registry:component",
+          "target": "@components/status-badge/status-badge.util.ts"
+        }
+      ],
+      "docs": "**Uso:** no arquivo de constantes da feature: `export const ORDER_STATUS = { paid: { label: \"Pago\", tone: \"success\" }, canceled: { label: \"Cancelado\", tone: \"danger\" } } satisfies Record<OrderStatus, IStatusOption>;` e `export const OrderStatusBadge = createStatusBadge(ORDER_STATUS);`. Na tela: `<OrderStatusBadge status={order.status} />`. `createStatusBadge` vem de `<components>/status-badge/status-badge`, e `IStatusOption`, de `status-badge.interface`, na mesma pasta.\n\n**Funções:** `createStatusBadge(mapa, textoDesconhecido?)` devolve o componente. O componente recebe `status` e `className`. Tons: `neutral`, `info`, `success`, `warning` e `danger`.\n\n**Tipo do status:** use a união ou o enum que vem da API (`z.infer` do schema serve). É o `satisfies Record<OrderStatus, IStatusOption>` que faz o `tsc` falhar quando falta um status: sem ele, o mapa incompleto passa.\n\n**Status desconhecido:** valor fora do mapa, `null` e `undefined` mostram `Status desconhecido`, no tom neutro, sem o código cru. Se o schema da API usa `z.enum`, o status novo falha antes, na leitura: use `z.enum([...]).or(z.string())` para ele chegar à tela.\n\n**Regras:** chame `createStatusBadge` fora de componente. O `label` é obrigatório, porque cor sozinha não informa. O tema do shadcn não tem verde nem amarelo, então os tons usam os tokens que existem e se diferenciam pelo ícone. Se o projeto tem token de sucesso ou de alerta, troque em `STATUS_TONES`. O mesmo mapa serve para as opções do filtro por status.",
+      "categories": [
+        "ui"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Mostrar o status de um registro, com texto e tom, a partir do enum da API.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TypeScript 4.9 ou superior",
+        "notes": [
+          "Mantenha o `satisfies Record<Status, IStatusOption>`: sem ele, faltar um status não dá erro.",
+          "Projeto com token de sucesso ou alerta: ajuste `STATUS_TONES`, e não cada uso."
+        ]
+      }
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:component",
+      "title": "Theme Toggle",
+      "description": "Botão de tema claro, escuro e sistema (dark mode), com script para o head sem piscar, em Vite e Next.js. Funciona com sonner e next-themes.",
+      "registryDependencies": [
+        "button",
+        "dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/theme-toggle/theme-toggle.tsx",
+          "type": "registry:component",
+          "target": "@components/theme-toggle/theme-toggle.tsx"
+        },
+        {
+          "path": "registry/theme-toggle/theme-toggle.interface.ts",
+          "type": "registry:component",
+          "target": "@components/theme-toggle/theme-toggle.interface.ts"
+        },
+        {
+          "path": "registry/theme-toggle/theme-toggle.constant.ts",
+          "type": "registry:component",
+          "target": "@components/theme-toggle/theme-toggle.constant.ts"
+        },
+        {
+          "path": "registry/theme-toggle/use-theme-mode.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-theme-mode.ts"
+        },
+        {
+          "path": "registry/theme-toggle/theme-mode.ts",
+          "type": "registry:lib",
+          "target": "@lib/theme-mode.ts"
+        },
+        {
+          "path": "registry/theme-toggle/theme-mode.interface.ts",
+          "type": "registry:lib",
+          "target": "@lib/theme-mode.interface.ts"
+        },
+        {
+          "path": "registry/theme-toggle/theme-mode.constant.ts",
+          "type": "registry:lib",
+          "target": "@lib/theme-mode.constant.ts"
+        }
+      ],
+      "docs": "**Uso:** primeiro o script no `head`, como abaixo. Depois, em um componente cliente: `const { theme, setTheme } = useThemeMode();` e `<ThemeToggle theme={theme} onThemeChange={setTheme} />`. `ThemeToggle` vem de `<components>/theme-toggle/theme-toggle`, e `useThemeMode`, de `<hooks>/use-theme-mode`.\n\n**Vite:** no `index.html`, dentro do `<head>` e antes de qualquer outro script: `<script>(function(){var q=matchMedia(\"(prefers-color-scheme: dark)\"),r=document.documentElement;function a(){var t=null;try{t=localStorage.getItem(\"theme\")}catch(e){}var d=t===\"dark\"||(t!==\"light\"&&q.matches);r.classList.toggle(\"dark\",d);r.style.colorScheme=d?\"dark\":\"light\"}a();q.addEventListener(\"change\",a);addEventListener(\"storage\",a)})()</script>`.\n\n**Next.js:** no `app/layout.tsx`, que continua componente de servidor: `import { THEME_SCRIPT } from \"<lib>/theme-mode.constant\"`, `<html lang=\"pt-BR\" suppressHydrationWarning>` e, dentro dele, `<head><script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} /></head>`. O `suppressHydrationWarning` é necessário porque o script muda a classe do `<html>` antes do React. Página que chama `notFound()`, aberta direto pelo endereço, pisca clara: o Next desenha a raiz no navegador, sem rodar o script, e o tema só entra quando `useThemeMode` monta. Nas outras páginas, abrir escura e ficar clara é erro de hidratação em outro componente: corrija aquele erro.\n\n**Com CSP:** script embutido sem permissão não roda, e a página pisca. Next.js, com o `nonce` criado no `proxy.ts` ou no `middleware.ts`: no `layout.tsx` assíncrono, `const nonce = (await headers()).get(\"x-nonce\") || undefined;`, com `headers` de `next/headers`, e `<script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />`. Vite: ponha em `script-src` o hash `'sha256-+a1C6dhVL5pjm0sP6JwXe+6G7mJDdEZsOaThL6NFXtk='`. Mudou uma letra do script, o hash muda: o console do navegador mostra o novo.\n\n**Projeto com `next-themes`:** se há `ThemeProvider` do `next-themes`, use só o botão: `const { theme, setTheme } = useTheme();`, do `next-themes`, e `<ThemeToggle theme={theme} onThemeChange={setTheme} />`. Não ponha o script nem use `useThemeMode`, e pode apagar `use-theme-mode` e os arquivos `theme-mode`: dois donos da mesma classe brigam. O pacote sozinho no `package.json`, sem `ThemeProvider`, é só dependência do `sonner`.\n\n**Com o `sonner` do shadcn:** o `Toaster` lê o tema do `next-themes`. Sem o `ThemeProvider`, ele segue o sistema, e o aviso sai claro na página escura. Passe o tema: `<Toaster theme={theme} />`, com o `theme` de `useThemeMode()`. Com `next-themes`, não precisa.\n\n**Props:** `theme` e `onThemeChange` obrigatórias; `label` (nome do botão para o leitor de tela, padrão `Tema`) opcional.\n\n**Regras:** o tema escuro é a classe `dark` no `<html>`, como no shadcn: o CSS precisa de `@custom-variant dark (&:is(.dark *));`. Não aplique o tema em `useEffect`: a página pisca. Não mostre na tela o texto do tema atual vindo do servidor: lá ele é sempre `system`. A escolha fica em `localStorage`, na chave `theme`, a mesma do `next-themes`. Mudou a chave, mude também no script. Mantenha na tela um componente com `useThemeMode`: ele aplica o tema quando o script não rodou.",
+      "categories": [
+        "ui"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Trocar entre tema claro, escuro e do sistema, sem piscar ao carregar.",
+        "requirements": "shadcn com base Radix, React 19 e Tailwind v4 com a classe dark no html",
+        "notes": [
+          "Já existe `ThemeProvider` do `next-themes`? Use só o `ThemeToggle`, com o `useTheme` dele.",
+          "O script do `head` é obrigatório sem `next-themes`: é ele que evita o clarão.",
+          "Passe `theme` ao `Toaster` do `sonner`.",
+          "Com CSP, o script do `head` precisa de `nonce` (Next.js) ou do hash (Vite): veja o `docs`."
+        ]
+      }
     }
   ]
 }

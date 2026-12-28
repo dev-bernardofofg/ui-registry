@@ -109,6 +109,171 @@
       "@/lib/zod-br.interface": [
         "./registry/zod-br/zod-br.interface.ts"
       ],
+      "@/components/confirm-dialog/confirm-dialog": [
+        "./registry/confirm-dialog/confirm-dialog.tsx"
+      ],
+      "@/lib/confirm": [
+        "./registry/confirm-dialog/confirm.ts"
+      ],
+      "@/lib/confirm.interface": [
+        "./registry/confirm-dialog/confirm.interface.ts"
+      ],
+      "@/lib/confirm.constant": [
+        "./registry/confirm-dialog/confirm.constant.ts"
+      ],
+      "@/components/copy-button/copy-button": [
+        "./registry/copy-button/copy-button.tsx"
+      ],
+      "@/components/copy-button/copy-button.interface": [
+        "./registry/copy-button/copy-button.interface.ts"
+      ],
+      "@/components/copy-button/copy-button.constant": [
+        "./registry/copy-button/copy-button.constant.ts"
+      ],
+      "@/components/countdown/countdown": [
+        "./registry/countdown/countdown.tsx"
+      ],
+      "@/components/countdown/use-countdown": [
+        "./registry/countdown/use-countdown.ts"
+      ],
+      "@/components/countdown/countdown.util": [
+        "./registry/countdown/countdown.util.ts"
+      ],
+      "@/components/countdown/countdown.constant": [
+        "./registry/countdown/countdown.constant.ts"
+      ],
+      "@/components/countdown/countdown.interface": [
+        "./registry/countdown/countdown.interface.ts"
+      ],
+      "@/components/detail-list/detail-list": [
+        "./registry/detail-list/detail-list.tsx"
+      ],
+      "@/components/detail-list/detail-list.interface": [
+        "./registry/detail-list/detail-list.interface.ts"
+      ],
+      "@/components/detail-list/detail-list.constant": [
+        "./registry/detail-list/detail-list.constant.ts"
+      ],
+      "@/components/detail-list/detail-list.util": [
+        "./registry/detail-list/detail-list.util.ts"
+      ],
+      "@/hooks/use-dialog-state": [
+        "./registry/dialog-state/use-dialog-state.ts"
+      ],
+      "@/hooks/use-dialog-state.interface": [
+        "./registry/dialog-state/use-dialog-state.interface.ts"
+      ],
+      "@/lib/focus-origin.util": [
+        "./registry/dialog-state/focus-origin.util.ts"
+      ],
+      "@/components/error-boundary/error-boundary": [
+        "./registry/error-boundary/error-boundary.tsx"
+      ],
+      "@/components/error-boundary/error-boundary.interface": [
+        "./registry/error-boundary/error-boundary.interface.ts"
+      ],
+      "@/components/error-boundary/error-boundary.constant": [
+        "./registry/error-boundary/error-boundary.constant.ts"
+      ],
+      "@/components/error-boundary/error-boundary.util": [
+        "./registry/error-boundary/error-boundary.util.ts"
+      ],
+      "@/components/error-boundary/error-fallback": [
+        "./registry/error-boundary/error-fallback.tsx"
+      ],
+      "@/components/period-filter/period-filter": [
+        "./registry/period-filter/period-filter.tsx"
+      ],
+      "@/components/period-filter/period-filter.interface": [
+        "./registry/period-filter/period-filter.interface.ts"
+      ],
+      "@/components/period-filter/period-filter.constant": [
+        "./registry/period-filter/period-filter.constant.ts"
+      ],
+      "@/components/period-filter/period-filter.util": [
+        "./registry/period-filter/period-filter.util.ts"
+      ],
+      "@/lib/persisted-store": [
+        "./registry/persisted-store/persisted-store.ts"
+      ],
+      "@/lib/persisted-store.interface": [
+        "./registry/persisted-store/persisted-store.interface.ts"
+      ],
+      "@/lib/persisted-store.schema": [
+        "./registry/persisted-store/persisted-store.schema.ts"
+      ],
+      "@/lib/persisted-store.util": [
+        "./registry/persisted-store/persisted-store.util.ts"
+      ],
+      "@/components/responsive-dialog/responsive-dialog": [
+        "./registry/responsive-dialog/responsive-dialog.tsx"
+      ],
+      "@/components/responsive-dialog/responsive-dialog.interface": [
+        "./registry/responsive-dialog/responsive-dialog.interface.ts"
+      ],
+      "@/components/responsive-dialog/responsive-dialog.constant": [
+        "./registry/responsive-dialog/responsive-dialog.constant.ts"
+      ],
+      "@/lib/safe-storage": [
+        "./registry/safe-storage/safe-storage.ts"
+      ],
+      "@/lib/safe-storage.interface": [
+        "./registry/safe-storage/safe-storage.interface.ts"
+      ],
+      "@/lib/safe-storage.constant": [
+        "./registry/safe-storage/safe-storage.constant.ts"
+      ],
+      "@/lib/safe-storage.util": [
+        "./registry/safe-storage/safe-storage.util.ts"
+      ],
+      "@/hooks/use-safe-storage": [
+        "./registry/safe-storage/use-safe-storage.ts"
+      ],
+      "@/components/stat-card/stat-card": [
+        "./registry/stat-card/stat-card.tsx"
+      ],
+      "@/components/stat-card/stat-card.interface": [
+        "./registry/stat-card/stat-card.interface.ts"
+      ],
+      "@/components/stat-card/stat-card.constant": [
+        "./registry/stat-card/stat-card.constant.ts"
+      ],
+      "@/components/stat-card/stat-card.util": [
+        "./registry/stat-card/stat-card.util.ts"
+      ],
+      "@/components/status-badge/status-badge": [
+        "./registry/status-badge/status-badge.tsx"
+      ],
+      "@/components/status-badge/status-badge.interface": [
+        "./registry/status-badge/status-badge.interface.ts"
+      ],
+      "@/components/status-badge/status-badge.constant": [
+        "./registry/status-badge/status-badge.constant.ts"
+      ],
+      "@/components/status-badge/status-badge.util": [
+        "./registry/status-badge/status-badge.util.ts"
+      ],
+      "@/components/theme-toggle/theme-toggle": [
+        "./registry/theme-toggle/theme-toggle.tsx"
+      ],
+      "@/components/theme-toggle/theme-toggle.interface": [
+        "./registry/theme-toggle/theme-toggle.interface.ts"
+      ],
+      "@/components/theme-toggle/theme-toggle.constant": [
+        "./registry/theme-toggle/theme-toggle.constant.ts"
+      ],
+      "@/hooks/use-theme-mode": [
+        "./registry/theme-toggle/use-theme-mode.ts"
+      ],
+      "@/lib/theme-mode": [
+        "./registry/theme-toggle/theme-mode.ts"
+      ],
+      "@/lib/theme-mode.interface": [
+        "./registry/theme-toggle/theme-mode.interface.ts"
+      ],
+      "@/lib/theme-mode.constant": [
+        "./registry/theme-toggle/theme-mode.constant.ts"
+      ],
       "@/*": [
         "./src/*"
       ]

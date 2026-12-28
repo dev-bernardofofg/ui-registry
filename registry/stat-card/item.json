@@ -1,0 +1,29 @@
+{
+  "name": "stat-card",
+  "type": "registry:component",
+  "title": "Stat Card",
+  "description": "Cartão de número para painel e dashboard: KPI, total, métrica, com tendência. Sem dado mostra traço, e não zero, com carregando e erro.",
+  "categories": ["ui"],
+  "registryDependencies": ["card", "skeleton"],
+  "files": [
+    "@components/stat-card/stat-card.tsx",
+    "@components/stat-card/stat-card.interface.ts",
+    "@components/stat-card/stat-card.constant.ts",
+    "@components/stat-card/stat-card.util.ts"
+  ],
+  "docs": [
+    "**Uso:** `<StatCard title=\"Vendas em novembro\" value={query.data?.total} format={formatCurrency} isLoading={query.isLoading} isError={query.isError} />`, importado de `<components>/stat-card/stat-card`. `formatCurrency` vem do item `format-br`. Contagem: `format={(value) => value.toLocaleString(\"pt-BR\")}`.",
+    "**Props:** `title`, `value` (`number`, `null` ou `undefined`) e `format` obrigatórias; `trend`, `isLoading` e `isError` opcionais.",
+    "**Tendência:** `trend={{ change: 12.5, isIncreaseGood: true, comparedTo: \"em relação a outubro\" }}` mostra `Subiu 12,5% em relação a outubro`. `change` é a porcentagem que aparece: se a API manda fração (`0.125`), multiplique por 100. `isIncreaseGood` é obrigatória: em cancelamento ou custo, subir é ruim, e o componente não tem como saber. Mudança ruim ganha cor e ícone de alerta. Sem período anterior, passe `null`: aparece `Sem comparação`, e o mesmo vale para `NaN` e `Infinity` da divisão por zero.",
+    "**Estados:** sem dado mostra `—`. Carregando mostra o esqueleto só enquanto não há valor. Com `isError`, o valor que já estava na tela continua, com o aviso de que não atualizou.",
+    "**Regras:** não escreva `value={data?.total ?? 0}`: falha e espera virariam zero. Não passe texto já formatado em `value`: use `format`, que só roda quando há número. Os cartões não têm grade: ponha em um `grid` do projeto. Gráfico e link ficam por fora."
+  ],
+  "meta": {
+    "useWhen": "Mostrar um número de painel, com carregando, erro, sem dado e tendência.",
+    "requirements": "shadcn com base Radix, React 19 e Tailwind v4",
+    "notes": [
+      "Passe `query.data?.campo` direto, sem `?? 0`.",
+      "Decida `isIncreaseGood` por métrica: custo e cancelamento pedem `false`."
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "error-boundary",
+  "type": "registry:component",
+  "title": "Error Boundary",
+  "description": "Tela de erro (fallback) com tentar de novo para React e TanStack Query: evita página em branco, limpa o erro da consulta e esconde a mensagem interna.",
+  "categories": ["ui"],
+  "dependencies": ["react-error-boundary", "@tanstack/react-query"],
+  "registryDependencies": ["button"],
+  "files": [
+    "@components/error-boundary/error-boundary.tsx",
+    "@components/error-boundary/error-boundary.interface.ts",
+    "@components/error-boundary/error-boundary.constant.ts",
+    "@components/error-boundary/error-boundary.util.ts",
+    "@components/error-boundary/error-fallback.tsx"
+  ],
+  "docs": [
+    "**Uso:** `<AppErrorBoundary resetKeys={[pathname]} onError={reportError}><Outlet /></AppErrorBoundary>`, importado de `<components>/error-boundary/error-boundary`. Ponha um em volta do conteúdo da rota, para o menu continuar na tela, e outro em volta de um painel que pode falhar sozinho.",
+    "**Props:** `children` obrigatória; `onError(error, info)`, para o serviço de monitoramento, e `resetKeys` opcionais. Quando um valor de `resetKeys` muda, a tela de erro sai sozinha: passe o caminho da rota, senão a pessoa navega e continua vendo o erro.",
+    "**TanStack Query:** o erro da consulta só chega aqui com `throwOnError: true` ou `useSuspenseQuery`. Tentar de novo limpa esse erro e busca outra vez. Erro de consulta comum, dentro de lista ou cartão, fica melhor no próprio lugar, com o `query-state`.",
+    "**Regras:** pega erro na renderização, e não em evento, `setTimeout` ou mutation: esses pedem `try` ou `onError`. A mensagem do erro não aparece, porque pode trazer dado interno: não a acrescente. `Recarregar a página` existe porque tela carregada sob demanda que falhou, comum depois de um deploy, não volta com tentar de novo. Tentar de novo põe o foco logo antes do conteúdo, e não no começo da página. Em Next.js, use dentro de componente cliente. `notFound()` e `redirect()` chamados na renderização passam direto para o Next, sem tela de erro e sem `onError`. O `error.tsx` da rota continua valendo para erro do servidor. No TanStack Router, erro de `loader` vai para o `errorComponent` da rota, e não para cá."
+  ],
+  "meta": {
+    "useWhen": "Evitar tela em branco quando um componente ou consulta falha, com tentar de novo.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Query 5",
+    "notes": [
+      "Passe o caminho da rota em `resetKeys`.",
+      "Consulta só cai aqui com `throwOnError` ou `useSuspenseQuery`.",
+      "Não mostre `error.message` na tela."
+    ]
+  }
+}

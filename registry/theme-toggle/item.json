@@ -1,0 +1,37 @@
+{
+  "name": "theme-toggle",
+  "type": "registry:component",
+  "title": "Theme Toggle",
+  "description": "Botão de tema claro, escuro e sistema (dark mode), com script para o head sem piscar, em Vite e Next.js. Funciona com sonner e next-themes.",
+  "categories": ["ui"],
+  "registryDependencies": ["button", "dropdown-menu"],
+  "files": [
+    "@components/theme-toggle/theme-toggle.tsx",
+    "@components/theme-toggle/theme-toggle.interface.ts",
+    "@components/theme-toggle/theme-toggle.constant.ts",
+    "@hooks/use-theme-mode.ts",
+    "@lib/theme-mode.ts",
+    "@lib/theme-mode.interface.ts",
+    "@lib/theme-mode.constant.ts"
+  ],
+  "docs": [
+    "**Uso:** primeiro o script no `head`, como abaixo. Depois, em um componente cliente: `const { theme, setTheme } = useThemeMode();` e `<ThemeToggle theme={theme} onThemeChange={setTheme} />`. `ThemeToggle` vem de `<components>/theme-toggle/theme-toggle`, e `useThemeMode`, de `<hooks>/use-theme-mode`.",
+    "**Vite:** no `index.html`, dentro do `<head>` e antes de qualquer outro script: `<script>(function(){var q=matchMedia(\"(prefers-color-scheme: dark)\"),r=document.documentElement;function a(){var t=null;try{t=localStorage.getItem(\"theme\")}catch(e){}var d=t===\"dark\"||(t!==\"light\"&&q.matches);r.classList.toggle(\"dark\",d);r.style.colorScheme=d?\"dark\":\"light\"}a();q.addEventListener(\"change\",a);addEventListener(\"storage\",a)})()</script>`.",
+    "**Next.js:** no `app/layout.tsx`, que continua componente de servidor: `import { THEME_SCRIPT } from \"<lib>/theme-mode.constant\"`, `<html lang=\"pt-BR\" suppressHydrationWarning>` e, dentro dele, `<head><script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} /></head>`. O `suppressHydrationWarning` é necessário porque o script muda a classe do `<html>` antes do React. Página que chama `notFound()`, aberta direto pelo endereço, pisca clara: o Next desenha a raiz no navegador, sem rodar o script, e o tema só entra quando `useThemeMode` monta. Nas outras páginas, abrir escura e ficar clara é erro de hidratação em outro componente: corrija aquele erro.",
+    "**Com CSP:** script embutido sem permissão não roda, e a página pisca. Next.js, com o `nonce` criado no `proxy.ts` ou no `middleware.ts`: no `layout.tsx` assíncrono, `const nonce = (await headers()).get(\"x-nonce\") || undefined;`, com `headers` de `next/headers`, e `<script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />`. Vite: ponha em `script-src` o hash `'sha256-+a1C6dhVL5pjm0sP6JwXe+6G7mJDdEZsOaThL6NFXtk='`. Mudou uma letra do script, o hash muda: o console do navegador mostra o novo.",
+    "**Projeto com `next-themes`:** se há `ThemeProvider` do `next-themes`, use só o botão: `const { theme, setTheme } = useTheme();`, do `next-themes`, e `<ThemeToggle theme={theme} onThemeChange={setTheme} />`. Não ponha o script nem use `useThemeMode`, e pode apagar `use-theme-mode` e os arquivos `theme-mode`: dois donos da mesma classe brigam. O pacote sozinho no `package.json`, sem `ThemeProvider`, é só dependência do `sonner`.",
+    "**Com o `sonner` do shadcn:** o `Toaster` lê o tema do `next-themes`. Sem o `ThemeProvider`, ele segue o sistema, e o aviso sai claro na página escura. Passe o tema: `<Toaster theme={theme} />`, com o `theme` de `useThemeMode()`. Com `next-themes`, não precisa.",
+    "**Props:** `theme` e `onThemeChange` obrigatórias; `label` (nome do botão para o leitor de tela, padrão `Tema`) opcional.",
+    "**Regras:** o tema escuro é a classe `dark` no `<html>`, como no shadcn: o CSS precisa de `@custom-variant dark (&:is(.dark *));`. Não aplique o tema em `useEffect`: a página pisca. Não mostre na tela o texto do tema atual vindo do servidor: lá ele é sempre `system`. A escolha fica em `localStorage`, na chave `theme`, a mesma do `next-themes`. Mudou a chave, mude também no script. Mantenha na tela um componente com `useThemeMode`: ele aplica o tema quando o script não rodou."
+  ],
+  "meta": {
+    "useWhen": "Trocar entre tema claro, escuro e do sistema, sem piscar ao carregar.",
+    "requirements": "shadcn com base Radix, React 19 e Tailwind v4 com a classe dark no html",
+    "notes": [
+      "Já existe `ThemeProvider` do `next-themes`? Use só o `ThemeToggle`, com o `useTheme` dele.",
+      "O script do `head` é obrigatório sem `next-themes`: é ele que evita o clarão.",
+      "Passe `theme` ao `Toaster` do `sonner`.",
+      "Com CSP, o script do `head` precisa de `nonce` (Next.js) ou do hash (Vite): veja o `docs`."
+    ]
+  }
+}

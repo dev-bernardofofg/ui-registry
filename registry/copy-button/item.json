@@ -1,0 +1,27 @@
+{
+  "name": "copy-button",
+  "type": "registry:component",
+  "title": "Copy Button",
+  "description": "Botão de copiar para a área de transferência (clipboard): código, link, chave Pix, id. Avisa quando falha, também sem HTTPS, e não abre a linha da tabela.",
+  "categories": ["ui"],
+  "registryDependencies": ["button"],
+  "files": [
+    "@components/copy-button/copy-button.tsx",
+    "@components/copy-button/copy-button.interface.ts",
+    "@components/copy-button/copy-button.constant.ts"
+  ],
+  "docs": [
+    "**Uso:** `<CopyButton value={order.code} label=\"Copiar código\" />`, importado de `<components>/copy-button/copy-button`. Só ícone: `<CopyButton value={order.code} label={`Copiar ${order.code}`} variant=\"ghost\" size=\"icon-sm\" />`.",
+    "**Props:** `value` (texto copiado) e `label` obrigatórias; `copiedMessage` (só para leitor de tela), `errorMessage` (aparece ao lado do botão), `variant`, `size`, `disabled`, `className` e demais props do `Button` opcionais. Com `size` de ícone, `label` vira o nome acessível.",
+    "**Falha:** o navegador só libera a cópia em HTTPS e em `localhost`. Em `http://`, ou com a permissão negada, a mensagem de erro aparece e fica até a próxima tentativa. Mostre o texto perto do botão, para a pessoa selecionar e copiar à mão.",
+    "**Regras:** o clique, `Enter` e espaço não chegam à linha ou ao cartão clicável em volta, nem abrem o link em volta: não ponha `stopPropagation` por fora. O sucesso troca o ícone por 2 segundos e é anunciado: não some um toast. Em lista, ponha o dado no `label` (`Copiar PED-1048`), para os botões não ficarem com o mesmo nome. Não aceita `onClick`. Valor que ainda não chegou: passe `disabled`."
+  ],
+  "meta": {
+    "useWhen": "Copiar código, link, chave Pix ou id, com aviso quando a cópia falha.",
+    "requirements": "shadcn com base Radix, React 19 e Tailwind v4",
+    "notes": [
+      "A falha já aparece na tela: não troque por um toast só de sucesso.",
+      "Em lista, `label` com o dado da linha."
+    ]
+  }
+}
