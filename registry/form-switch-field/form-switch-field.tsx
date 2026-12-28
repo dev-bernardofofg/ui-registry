@@ -46,6 +46,13 @@ export function FormSwitchField<
         if (description) describedBy.push(descriptionId);
         if (errorMessage) describedBy.push(errorId);
 
+        const handleCheckedChange = (checked: boolean) => {
+          // O reset() do React Hook Form também limpa o <form>,
+          // e o Radix avisa como se fosse a pessoa: o erro voltaria.
+          if (window.event?.type === "reset") return;
+          field.onChange(checked);
+        };
+
         return (
           <Field
             orientation="horizontal"
@@ -69,7 +76,7 @@ export function FormSwitchField<
               id={switchId}
               name={field.name}
               checked={Boolean(field.value)}
-              onCheckedChange={field.onChange}
+              onCheckedChange={handleCheckedChange}
               onBlur={field.onBlur}
               disabled={isDisabled}
               aria-invalid={fieldState.invalid}

@@ -60,13 +60,20 @@ export function FormSelectField<
           if (!isOpen) field.onBlur();
         };
 
+        const handleValueChange = (value: string) => {
+          // O reset() do React Hook Form também limpa o <form>,
+          // e o Radix avisa como se fosse a pessoa: o erro voltaria.
+          if (window.event?.type === "reset") return;
+          field.onChange(value);
+        };
+
         return (
           <Field data-invalid={fieldState.invalid} data-disabled={isDisabled}>
             <FieldLabel htmlFor={triggerId}>{label}</FieldLabel>
             <Select
               name={field.name}
               value={field.value}
-              onValueChange={field.onChange}
+              onValueChange={handleValueChange}
               disabled={isDisabled}
             >
               <SelectTrigger
