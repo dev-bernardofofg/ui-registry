@@ -7,7 +7,7 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createSessionExpiredHandler } from "@/lib/session-expired";
-import { toInternalPath } from "@/lib/session-expired.util";
+import { isSamePath, toInternalPath } from "@/lib/session-expired.util";
 
 const UNAUTHORIZED = { status: 401, url: "/api/orders" };
 
@@ -216,4 +216,16 @@ describe("toInternalPath", () => {
   ])("%j vira %j", (value, expected) => {
     expect(toInternalPath(value)).toBe(expected);
   });
+});
+
+describe("isSamePath", () => {
+  it.each(["/login", "/login/", "/Login", "/LOGIN/", "/%6Cogin", "/%4Cogin"])(
+    "%s é o login",
+    (path) => expect(isSamePath(path, "/login")).toBe(true),
+  );
+
+  it.each(["/login2", "/a/login", "/login%2Fa", "/%", "/%256Cogin", "/"])(
+    "%s não é",
+    (path) => expect(isSamePath(path, "/login")).toBe(false),
+  );
 });

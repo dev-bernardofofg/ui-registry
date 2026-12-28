@@ -40,7 +40,16 @@ export function toInternalPath(value: unknown) {
   return path;
 }
 
-const trimPath = (path: string) => path.replace(TRAILING_SLASHES_PATTERN, "");
+const toComparablePath = (path: string) => {
+  const trimmed = path.replace(TRAILING_SLASHES_PATTERN, "");
+  try {
+    return decodeURI(trimmed).toLowerCase();
+  } catch {
+    // "%" solto não decodifica.
+    return trimmed.toLowerCase();
+  }
+};
 
+// O TanStack Router abre a mesma rota com "/Login" e com "/%6Cogin".
 export const isSamePath = (path: string, otherPath: string) =>
-  trimPath(path) === trimPath(otherPath);
+  toComparablePath(path) === toComparablePath(otherPath);
