@@ -7,6 +7,7 @@ import { describe, expect, expectTypeOf, it, vi } from "vitest";
 import { z } from "zod";
 
 import { createResource } from "@/lib/crud-resource";
+import { patchList } from "@/lib/crud-resource.util";
 
 const itemSchema = z.object({ id: z.number(), name: z.string() });
 const ANA = { id: 1, name: "Ana" };
@@ -44,6 +45,20 @@ const run = <TData, TVariables>(
 
 const isStale = (client: QueryClient, queryKey: readonly unknown[]) =>
   client.getQueryState(queryKey)?.isInvalidated;
+
+// A lista está na tela, e a API não responde a ela.
+async function setupStuckList() {
+  const context = setup();
+  const { api, client, clients } = context;
+  const observer = new QueryObserver(client, clients.list({}));
+  const close = observer.subscribe(() => {});
+  await vi.waitFor(() =>
+    expect(observer.getCurrentResult().data).toBeDefined(),
+  );
+  api.list.mockClear();
+  api.list.mockReturnValue(new Promise(() => {}));
+  return { ...context, observer, close };
+}
 
 describe("chaves", () => {
   it("o filtro faz parte da chave", async () => {
@@ -271,5 +286,148 @@ describe("escrita", () => {
     await vi.waitFor(() =>
       expect(client.getQueryState(clients.keys.detail(2))).toBeUndefined(),
     );
+  });
+});
+
+describe("lista depois de gravar", () => {
+  it("criar, editar e apagar terminam sem esperar a lista, que é buscada", async () => {
+    const { api, client, clients, close } = await setupStuckList();
+    await run(client, clients.create(), { name: "Ana", cents: 1 });
+    expect(api.list).toHaveBeenCalledTimes(1);
+    await run(client, clients.update(), { id: 1, data: { name: "Bia" } });
+    expect(api.list).toHaveBeenCalledTimes(2);
+    await run(client, clients.remove(), 1);
+    expect(api.list).toHaveBeenCalledTimes(3);
+    close();
+  });
+
+  it("lista fora do ar não vira erro de gravação, e a tela sabe que ela falhou", async () => {
+    const { api, client, clients, observer, close } = await setupStuckList();
+    api.list.mockRejectedValue(new Error("503"));
+    await expect(run(client, clients.remove(), 1)).resolves.toBeUndefined();
+    await vi.waitFor(() =>
+      expect(observer.getCurrentResult()).toMatchObject({
+        isError: true,
+        data: [ANA],
+      }),
+    );
+    close();
+  });
+});
+
+describe("linha da lista antes de a lista chegar", () => {
+  it("editar põe o registro salvo na linha, sem esperar a lista", async () => {
+    const { api, client, clients, observer, close } = await setupStuckList();
+    const other = { id: 2, name: "Caio" };
+    client.setQueryData(clients.keys.list({ status: "active" }), [other]);
+    client.setQueryData(clients.keys.list({}), [ANA, other]);
+    await run(client, clients.update(), { id: "1", data: { name: "Bia" } });
+    expect(observer.getCurrentResult().data).toEqual([
+      { id: 1, name: "Bia" },
+      other,
+    ]);
+    expect(
+      client.getQueryData(clients.keys.list({ status: "active" })),
+    ).toEqual([other]);
+    expect(api.list).toHaveBeenCalled();
+    close();
+  });
+
+  it("linha de outro formato fica como está, e a lista é buscada", async () => {
+    const { api, client } = setup();
+    const rowSchema = z.object({ id: z.number(), name: z.array(z.string()) });
+    const orders = createResource({
+      name: "orders",
+      schemas: {
+        item: itemSchema,
+        list: z.array(rowSchema),
+        filters: z.object({}),
+        create: z.object({}),
+        update: z.object({ name: z.string() }),
+      },
+      api,
+    });
+    const rows = [{ id: 1, name: ["Ana"] }];
+    client.setQueryData(orders.keys.list({}), rows);
+    await run(client, orders.update(), { id: 1, data: { name: "Bia" } });
+    expect(client.getQueryData(orders.keys.list({}))).toEqual(rows);
+    expect(isStale(client, orders.keys.list({}))).toBe(true);
+  });
+
+  it("patchList acha a linha na lista solta ou dentro do objeto", () => {
+    const input = { id: 1, changes: {}, item: { id: 1, name: "Bia" } };
+    const row = { id: 1, name: "Ana", total: 3 };
+    const patched = { id: 1, name: "Bia", total: 3 };
+    expect(patchList([row], input)).toEqual([patched]);
+    expect(patchList({ items: [row], total: 1 }, input)).toEqual({
+      items: [patched],
+      total: 1,
+    });
+    // Sem a linha, ou com duas listas: o id 1 pode ser de outra coisa.
+    expect(patchList([{ id: 2 }], input)).toBeUndefined();
+    expect(patchList({ items: [row], tags: [] }, input)).toBeUndefined();
+    expect(patchList(undefined, input)).toBeUndefined();
+  });
+
+  it("opcional preenchido entra na linha, e o esvaziado sai", () => {
+    const filled = { id: 1, phone: "81" };
+    const empty = { id: 1 };
+    expect(
+      patchList([empty], { id: 1, changes: { phone: "81" }, item: filled }),
+    ).toEqual([filled]);
+    expect(
+      patchList([filled], { id: 1, changes: { phone: "" }, item: empty }),
+    ).toEqual([empty]);
+  });
+
+  it("campo preenchido que a API não devolveu não some da linha: a lista responde", () => {
+    const row = { id: 1, name: "Ana", email: "ana@example.com" };
+    const input = {
+      id: 1,
+      changes: { name: "Bia", email: "bia@example.com" },
+      item: { id: 1, name: "Bia" },
+    };
+    expect(patchList([row], input)).toBeUndefined();
+    expect(patchList({ items: [row] }, input)).toBeUndefined();
+    // O que a linha não mostra, como a senha, não impede.
+    const changes = { name: "Bia", password: "segredo" };
+    expect(patchList([row], { ...input, changes })).toEqual([
+      { ...row, name: "Bia" },
+    ]);
+  });
+
+  it("resposta com o id de outro registro não entra na lista", () => {
+    const rows = [
+      { id: 1, name: "Ana" },
+      { id: 2, name: "Caio" },
+    ];
+    const input = { id: 1, changes: {}, item: { id: 2, name: "Bia" } };
+    expect(patchList(rows, input)).toBeUndefined();
+  });
+});
+
+describe("gravar com a primeira busca em voo", () => {
+  it("a lista é buscada de novo, e quem esperava a primeira recebe a nova", async () => {
+    const { api, client, clients } = setup();
+    const created = { id: 2, name: "Bia" };
+    let answerOld: (rows: unknown) => void = () => {};
+    api.list
+      .mockReturnValueOnce(
+        new Promise((resolve) => {
+          answerOld = resolve;
+        }),
+      )
+      .mockResolvedValue([ANA, created]);
+    const observer = new QueryObserver(client, clients.list({}));
+    const close = observer.subscribe(() => {});
+    // Como o loader de uma rota: sem tela ligada à consulta.
+    const loader = client.fetchQuery(clients.list({}));
+    api.create.mockResolvedValue(created);
+    await run(client, clients.create(), { name: "Bia", cents: 1 });
+    answerOld([ANA]);
+    await expect(loader).resolves.toEqual([ANA, created]);
+    expect(api.list).toHaveBeenCalledTimes(2);
+    expect(observer.getCurrentResult().data).toEqual([ANA, created]);
+    close();
   });
 });

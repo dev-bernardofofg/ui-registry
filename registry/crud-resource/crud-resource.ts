@@ -10,7 +10,11 @@ import type {
   IResourceUpdateInput,
   ResourceId,
 } from "./crud-resource.interface";
-import { isLatestEdit, removeWhenUnused } from "./crud-resource.util";
+import {
+  isLatestEdit,
+  patchList,
+  removeWhenUnused,
+} from "./crud-resource.util";
 
 // ui-registry: crud-resource v0.4.0
 export function createResource<
@@ -34,8 +38,51 @@ export function createResource<
 
   const updateKey = [name, "update"];
 
-  const invalidateLists = (client: QueryClient) =>
-    client.invalidateQueries({ queryKey: keys.lists() });
+  // Sem await: a API já confirmou, e a tela não espera a lista. Lista que falha marca erro só nela.
+  const refreshLists = (client: QueryClient) => {
+    const queryKey = keys.lists();
+    for (const query of client.getQueryCache().findAll({ queryKey })) {
+      const { data, fetchStatus } = query.state;
+      if (data !== undefined || fetchStatus === "idle") continue;
+      // Primeira busca ainda sem resposta: ela saiu antes da gravação, e o invalidate só esperaria por ela.
+      // Quem espera a primeira, como um loader, recebe a resposta da segunda.
+      void query.cancel({ silent: true, revert: true });
+      void query.fetch().catch(() => undefined);
+    }
+    void client.invalidateQueries({ queryKey });
+  };
+
+  // Sem isto, abrir Editar antes de a lista chegar traria a linha antiga, e salvar gravaria o dado antigo.
+  const patchLists = async (
+    client: QueryClient,
+    input: IResourceUpdateInput<z.output<TUpdate>>,
+    item: z.output<TItem>,
+  ) => {
+    const { id, data } = input;
+    const entries = client.getQueriesData({ queryKey: keys.lists() });
+    await Promise.all(
+      entries.map(async ([queryKey, list]) => {
+        const patched = patchList(list, {
+          id,
+          changes: { ...Object(data) },
+          item: { ...Object(item) },
+        });
+        if (!patched) return;
+        // A linha da lista pode ter outro formato: na dúvida, ela fica como está.
+        const { success } = await schemas.list.safeParseAsync(patched);
+        if (!success || client.getQueryData(queryKey) !== list) return;
+        client.setQueryData(queryKey, patched);
+      }),
+    );
+  };
+
+  const forgetDetail = async (client: QueryClient, id: ResourceId) => {
+    const queryKey = keys.detail(id);
+    await client.cancelQueries({ queryKey });
+    removeWhenUnused(client, queryKey);
+    // Com o detalhe ainda na tela, buscar de novo daria 404.
+    await client.invalidateQueries({ queryKey, refetchType: "none" });
+  };
 
   // A invalidação fica na mutationFn: em onSuccess, o da tela tomaria o lugar dela.
   return {
@@ -61,7 +108,7 @@ export function createResource<
           try {
             return await schemas.item.parseAsync(answer);
           } finally {
-            await invalidateLists(client);
+            refreshLists(client);
           }
         },
       }),
@@ -82,14 +129,15 @@ export function createResource<
               .getMutationCache()
               .findAll({ mutationKey: updateKey });
             // A resposta atrasada de uma edição não cobre a edição seguinte.
-            if (isLatestEdit(edits, input)) client.setQueryData(queryKey, item);
+            if (isLatestEdit(edits, input)) {
+              client.setQueryData(queryKey, item);
+              await patchLists(client, input, item);
+            }
             return item;
           } finally {
             // Duas edições podem chegar à API fora de ordem: ela dá a versão final.
-            await Promise.all([
-              client.invalidateQueries({ queryKey }),
-              invalidateLists(client),
-            ]);
+            void client.invalidateQueries({ queryKey });
+            refreshLists(client);
           }
         },
       }),
@@ -97,13 +145,9 @@ export function createResource<
       mutationOptions({
         mutationKey: [name, "remove"],
         mutationFn: async (id: ResourceId, { client }) => {
-          const queryKey = keys.detail(id);
           await api.remove(id);
-          await client.cancelQueries({ queryKey });
-          removeWhenUnused(client, queryKey);
-          // Com o detalhe ainda na tela, buscar de novo daria 404.
-          await client.invalidateQueries({ queryKey, refetchType: "none" });
-          await invalidateLists(client);
+          await forgetDetail(client, id);
+          refreshLists(client);
         },
       }),
   };

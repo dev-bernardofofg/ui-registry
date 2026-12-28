@@ -34,6 +34,13 @@ export interface IResourceUpdateInput<TUpdate> {
   data: TUpdate;
 }
 
+export interface IListPatchInput {
+  id: ResourceId;
+  // O que a tela mandou, e o que a API devolveu.
+  changes: Record<string, unknown>;
+  item: Record<string, unknown>;
+}
+
 export interface IResourceApi<TFilters, TCreate, TUpdate> {
   list: (request: IResourceListRequest<TFilters>) => Promise<unknown>;
   detail: (request: IResourceDetailRequest) => Promise<unknown>;
