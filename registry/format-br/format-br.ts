@@ -14,6 +14,7 @@ import {
   CPF_PATTERN,
   CPF_WEIGHT_CYCLE,
   CURRENCY_FORMATTER,
+  DATE_FORMATTERS,
   DEFAULT_TIME_ZONE,
   DIGITS_PATTERN,
   DOCUMENT_LABEL_PATTERN,
@@ -35,14 +36,21 @@ import {
 } from "./format-br.constant";
 
 // ui-registry: format-br v0.3.0
-function formatInTimeZone(value: number | Date, timeZone: string) {
-  return new Intl.DateTimeFormat("pt-BR", {
+function readDateFormatter(timeZone: string) {
+  const cached = DATE_FORMATTERS.get(timeZone);
+  if (cached) return cached;
+  const formatter = new Intl.DateTimeFormat("pt-BR", {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
     timeZone,
-  }).format(value);
+  });
+  DATE_FORMATTERS.set(timeZone, formatter);
+  return formatter;
 }
+
+const formatInTimeZone = (value: number | Date, timeZone: string) =>
+  readDateFormatter(timeZone).format(value);
 
 function isRealIsoDate(value: string) {
   const parts = ISO_DATE_PATTERN.exec(value);
