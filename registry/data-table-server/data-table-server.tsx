@@ -6,6 +6,7 @@ import { useState } from "react";
 
 import { DataTableView } from "@/components/data-table/data-table-view";
 import { PaginationBar } from "@/components/pagination-bar/pagination-bar";
+import type { IPaginationChangeOptions } from "@/components/pagination-bar/pagination-bar.interface";
 
 import type {
   IDataTableServerProps,
@@ -44,8 +45,10 @@ export function DataTableServer<
   }
   const total = rowCount === undefined ? known.total : rowCount;
 
-  const change = (patch: Partial<IServerTableState>) =>
-    onStateChange(patchTableState(state, patch));
+  const change = (
+    patch: Partial<IServerTableState>,
+    options: IPaginationChangeOptions,
+  ) => onStateChange(patchTableState(state, patch), options);
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
@@ -56,7 +59,7 @@ export function DataTableServer<
         isStale={isPlaceholderData}
         data={rows}
         sort={state.sort}
-        onSortChange={(sort) => change({ sort })}
+        onSortChange={(sort) => change({ sort }, { replace: true })}
         pagination={{ page: state.page, pageSize: state.pageSize }}
       />
       {total !== undefined && (

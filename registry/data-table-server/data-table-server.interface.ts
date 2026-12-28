@@ -4,12 +4,22 @@ import type {
   IDataTableBaseProps,
   IDataTableSort,
 } from "@/components/data-table/data-table.interface";
-import type { IPaginationValue } from "@/components/pagination-bar/pagination-bar.interface";
+import type {
+  IPaginationChangeOptions,
+  IPaginationValue,
+} from "@/components/pagination-bar/pagination-bar.interface";
 
 // ui-registry: data-table-server v0.4.0
 // O que vai para a API e para a URL. Some os filtros da tela: interface IOrderListState extends IServerTableState.
 export interface IServerTableState extends IPaginationValue {
   sort: IDataTableSort | null;
+}
+
+// O mesmo estado na URL, que não guarda objeto: a ordem ocupa dois campos.
+export interface ITableSearch extends IPaginationValue {
+  // "" é sem ordem.
+  sortBy: string;
+  isDesc: boolean;
 }
 
 export interface IKnownTotal {
@@ -27,7 +37,10 @@ export interface IDataTableServerProps<
   // Total de registros da busca, em todas as páginas.
   rowCount: number | undefined;
   state: TState;
-  onStateChange: (state: TState) => void;
+  // options.replace: troque o registro do histórico, em vez de criar outro.
+  onStateChange: (state: TState, options: IPaginationChangeOptions) => void;
   // query.isPlaceholderData: as linhas na tela são da busca anterior.
   isPlaceholderData?: boolean;
+  // A API respondeu 404 à página pedida: volta uma página, em vez de mostrar erro.
+  isPageNotFound?: boolean;
 }

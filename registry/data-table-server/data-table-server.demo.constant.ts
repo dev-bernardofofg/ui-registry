@@ -1,4 +1,8 @@
-import type { IOrderListState } from "./data-table-server.demo.interface";
+import type {
+  DemoFault,
+  IFaultOption,
+  IOrderListState,
+} from "./data-table-server.demo.interface";
 
 export const FIRST_STATE: IOrderListState = {
   page: 1,
@@ -9,3 +13,11 @@ export const FIRST_STATE: IOrderListState = {
 };
 export const FAILING_PAGE = 3;
 export const REQUEST_DELAY_MS = 600;
+
+export const NO_FAULT: DemoFault = "none";
+export const FAULT_OPTIONS: IFaultOption[] = [
+  { value: "none", label: "API normal" },
+  { value: "offline", label: "API fora" },
+];
+// 135 pedidos, 10 por página: a última é a 14.
+export const LINK_PAGES = [15, 99];

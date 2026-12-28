@@ -91,12 +91,14 @@ export function PaginationBar({
   });
 
   // Quem busca os dados precisa saber da correção: sem ela, a API responderia vazio à página 99.
+  // Sem o replace, o Voltar cairia na página errada, que se corrigiria de novo.
   useEffect(() => {
     if (currentPage === page && pageSize === givenPageSize) return;
-    onChangeRef.current({ page: currentPage, pageSize });
+    onChangeRef.current({ page: currentPage, pageSize }, { replace: true });
   }, [currentPage, page, pageSize, givenPageSize]);
 
-  const goTo = (nextPage: number) => onChange({ page: nextPage, pageSize });
+  const goTo = (nextPage: number) =>
+    onChange({ page: nextPage, pageSize }, { replace: false });
 
   return (
     <nav
@@ -114,7 +116,10 @@ export function PaginationBar({
           <Select
             value={String(pageSize)}
             onValueChange={(value) =>
-              onChange({ page: FIRST_PAGE, pageSize: Number(value) })
+              onChange(
+                { page: FIRST_PAGE, pageSize: Number(value) },
+                { replace: true },
+              )
             }
           >
             <SelectTrigger size="sm" aria-label={PAGE_SIZE_LABEL}>

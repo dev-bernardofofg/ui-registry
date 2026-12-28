@@ -12,6 +12,19 @@ export interface IOrderListResponse {
   total: number;
 }
 
+export type DemoFault = "none" | "offline";
+
+export interface IFaultOption {
+  value: DemoFault;
+  label: string;
+}
+
+export interface IFetchFaultyInput {
+  state: IOrderListState;
+  signal: AbortSignal;
+  fault: DemoFault;
+}
+
 export interface IFetchOrdersInput {
   state: IOrderListState;
   signal: AbortSignal;

@@ -6,13 +6,21 @@ export interface IPaginationValue {
   pageSize: number;
 }
 
+export interface IPaginationChangeOptions {
+  // Para a página na URL: false cria um registro no histórico, e true troca o atual.
+  replace: boolean;
+}
+
 export interface IPaginationTotal extends IPaginationValue {
   total: number;
 }
 
 // ui-registry: pagination-bar v0.4.0
 export interface IPaginationBarProps extends IPaginationTotal {
-  onChange: (value: IPaginationValue) => void;
+  onChange: (
+    value: IPaginationValue,
+    options: IPaginationChangeOptions,
+  ) => void;
   pageSizeOptions?: number[];
   // O total ainda é o da busca anterior: a página pedida não é corrigida por ele.
   isPending?: boolean;

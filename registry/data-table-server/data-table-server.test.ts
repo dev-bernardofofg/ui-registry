@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import type { IOrderListState } from "./data-table-server.demo.interface";
-import { patchTableState, toFilterText } from "./data-table-server.util";
+import {
+  patchTableState,
+  toFilterText,
+  toTableSearch,
+  toTableState,
+} from "./data-table-server.util";
 
 const state: IOrderListState = {
   page: 9,
@@ -50,5 +55,46 @@ describe("patchTableState", () => {
   it("não muda o estado recebido", () => {
     patchTableState(state, { search: "bia" });
     expect(state.page).toBe(9);
+  });
+});
+
+describe("estado na URL", () => {
+  const search = {
+    q: "ana",
+    page: 2,
+    pageSize: 20,
+    sortBy: "total",
+    isDesc: true,
+  };
+
+  it("a busca entra no estado: sem ela, o total da busca anterior voltaria", () => {
+    const table = toTableState(search);
+    expect(table).toEqual({
+      q: "ana",
+      page: 2,
+      pageSize: 20,
+      sort: { id: "total", desc: true },
+    });
+    expect(toFilterText(table)).not.toBe(
+      toFilterText(toTableState({ ...search, q: "bia" })),
+    );
+    expect(toFilterText(table)).toBe(
+      toFilterText(toTableState({ ...search, sortBy: "" })),
+    );
+  });
+
+  it("a mudança da tabela não leva a busca de volta", () => {
+    expect(toTableSearch(toTableState(search))).toEqual({
+      page: 2,
+      pageSize: 20,
+      sortBy: "total",
+      isDesc: true,
+    });
+    expect(toTableSearch({ page: 1, pageSize: 20, sort: null })).toEqual({
+      page: 1,
+      pageSize: 20,
+      sortBy: "",
+      isDesc: false,
+    });
   });
 });

@@ -1,6 +1,9 @@
 import { FIRST_PAGE } from "@/components/pagination-bar/pagination-bar.constant";
 
-import type { IServerTableState } from "./data-table-server.interface";
+import type {
+  IServerTableState,
+  ITableSearch,
+} from "./data-table-server.interface";
 
 const toSearchText = (state: IServerTableState) =>
   JSON.stringify({ ...state, page: FIRST_PAGE });
@@ -19,3 +22,27 @@ export function patchTableState<TState extends IServerTableState>(
   if (toSearchText(next) !== toSearchText(state)) next.page = FIRST_PAGE;
   return next;
 }
+
+// Os campos da URL viram o estado da tabela. Busca e filtro vão junto: é por eles que a tabela sabe de
+// qual lista é o total.
+export function toTableState<TSearch extends ITableSearch>({
+  sortBy,
+  isDesc,
+  ...rest
+}: TSearch) {
+  let sort: IServerTableState["sort"] = null;
+  if (sortBy) sort = { id: sortBy, desc: isDesc };
+  return { ...rest, sort };
+}
+
+// Só o que a tabela muda: busca e filtro na URL podem ser mais novos do que os da tela.
+export const toTableSearch = ({
+  page,
+  pageSize,
+  sort,
+}: IServerTableState): ITableSearch => ({
+  page,
+  pageSize,
+  sortBy: sort?.id || "",
+  isDesc: Boolean(sort?.desc),
+});

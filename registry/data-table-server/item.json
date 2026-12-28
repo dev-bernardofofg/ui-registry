@@ -25,8 +25,9 @@
     "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Table 9",
     "notes": [
       "Projeto com `@tanstack/react-table` 8: pare. A API mudou, e este item não funciona nela.",
-      "Todo filtro da tela entra no `state` e muda por `patchTableState`.",
-      "Passe `isPlaceholderData` junto com `placeholderData: keepPreviousData`: sem ele, a página pode ser corrigida pelo total antigo."
+      "Todo filtro da tela entra no `state`: com a URL, por `toTableState(search)`; sem ela, por `patchTableState`.",
+      "Passe `isPlaceholderData` junto com `placeholderData: keepPreviousData`: sem ele, a página pode ser corrigida pelo total antigo.",
+      "Com a URL, repasse o segundo argumento de `onStateChange` ao `setSearch`."
     ]
   }
 }

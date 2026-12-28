@@ -5,6 +5,7 @@ import type { IDemoOrder } from "../data-table/data-table.demo.interface";
 import { createDemoOrders } from "../data-table/data-table.demo.util";
 import { REQUEST_DELAY_MS } from "./data-table-server.demo.constant";
 import type {
+  IFetchFaultyInput,
   IFetchOrdersInput,
   IOrderListResponse,
   IOrderListState,
@@ -44,3 +45,10 @@ export function fetchDemoOrders({
     signal,
   });
 }
+
+export const fetchFaultyOrders = ({
+  state,
+  signal,
+  fault,
+}: IFetchFaultyInput) =>
+  fetchDemoOrders({ state, signal, shouldFail: fault === "offline" });
