@@ -18,13 +18,16 @@ import {
   ACTION_DELAY_MS,
   ARCHIVE_OPTIONS,
   DELETE_OPTIONS,
+  LIST_DELAY_MS,
   PUBLISH_OPTIONS,
 } from "./confirm-dialog.demo.constant";
 
 export function Demo() {
   const [answers, setAnswers] = useState<boolean[]>([]);
   const [callCount, setCallCount] = useState(0);
+  const [hasRow, setHasRow] = useState(true);
   const shouldFailRef = useRef(true);
+  const titleRef = useRef<HTMLParagraphElement>(null);
 
   const ask = async (options: IConfirmOptions) => {
     const isConfirmed = await confirm(options);
@@ -51,6 +54,13 @@ export function Demo() {
       action: () => fakeRequest({ data: null, delayMs: 0, error }),
       getErrorMessage: (cause) => Object(cause).response.data.message,
     });
+  };
+
+  const deleteRow = async () => {
+    if (!(await ask({ ...DELETE_OPTIONS, action: deleteOrder }))) return;
+    requestAnimationFrame(() => titleRef.current?.focus());
+    await fakeRequest({ data: null, delayMs: LIST_DELAY_MS });
+    setHasRow(false);
   };
 
   const askTwice = async () => {
@@ -105,6 +115,21 @@ export function Demo() {
       <DemoState title="Respostas">
         <DemoOutput value={answers} />
         <DemoOutput label="Vezes que a ação rodou" value={callCount} />
+      </DemoState>
+      <DemoState title="A linha some depois que o dialog fecha">
+        <p ref={titleRef} tabIndex={-1} className="text-sm font-medium">
+          Pedidos da semana
+        </p>
+        {hasRow && (
+          <Button
+            type="button"
+            variant="outline"
+            className="self-start"
+            onClick={deleteRow}
+          >
+            Excluir a linha PED-1048
+          </Button>
+        )}
       </DemoState>
       <ConfirmDialog />
     </div>

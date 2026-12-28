@@ -1,6 +1,8 @@
 import type { IConfirmOptions } from "@/lib/confirm.interface";
 
 export const ACTION_DELAY_MS = 700;
+// Maior que a animação de saída do dialog: a linha ainda está na tela quando ele fecha.
+export const LIST_DELAY_MS = 1200;
 
 export const PUBLISH_OPTIONS: IConfirmOptions = {
   title: "Publicar a lista?",

@@ -141,4 +141,19 @@ export const scenarios: IE2eScenario[] = [
       await page.getByRole("alertdialog").waitFor();
     },
   },
+  {
+    name: "foco levado ao título fica nele, com a linha ainda na tela e depois que ela some",
+    run: async ({ page, demo }) => {
+      const row = demo.getByRole("button", { name: "Excluir a linha" });
+      const title = demo.getByText("Pedidos da semana");
+      await row.click();
+      const dialog = page.getByRole("alertdialog");
+      await dialog.getByRole("button", { name: "Excluir" }).click();
+      await expectEqual(() => dialog.count(), 0);
+      await expectEqual(() => row.count(), 1);
+      await expectEqual(() => isFocused(title), true);
+      await expectEqual(() => row.count(), 0);
+      await expectEqual(() => isFocused(title), true);
+    },
+  },
 ];

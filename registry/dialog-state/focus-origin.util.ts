@@ -20,8 +20,21 @@ export function findFocusOrigin() {
 export const isInsideDialog = (element: Element | null) =>
   Boolean(element?.closest(DIALOG_SELECTOR));
 
+const hasFocusElsewhere = (origin: HTMLElement | null) => {
+  const element = document.activeElement;
+  if (!element || element === document.body) return false;
+  if (element.matches(DIALOG_SELECTOR)) return false;
+  // Quem abriu está em um dialog, e o foco, atrás dele: foi o menu que devolveu ao botão dele, e não a tela.
+  return !origin || !isInsideDialog(origin) || isInsideDialog(element);
+};
+
 // Sem DialogTrigger, o Radix devolve o foco para o body. Aqui ele vai para quem abriu.
 export function restoreFocus(event: Event, origin: HTMLElement | null) {
+  // A tela já escolheu o destino, como o título depois de excluir: quem abriu não toma o lugar dele.
+  if (hasFocusElsewhere(origin)) {
+    event.preventDefault();
+    return;
+  }
   if (!origin?.isConnected) return;
   event.preventDefault();
   origin.focus();

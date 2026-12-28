@@ -30,6 +30,20 @@ export const scenarios: IE2eScenario[] = [
       await edit.click();
       const dialog = findDialog(page);
       await dialog.getByLabel("E-mail").fill("rapido@example.com");
+      // Com o dialog fora da tela, o Enter abriria outro pelo botão que recebeu o foco.
+      const blocker = await page.evaluateHandle(() => {
+        const controller = new AbortController();
+        document.addEventListener(
+          "click",
+          (event) => {
+            const { target } = event;
+            if (!(target instanceof Element)) return;
+            if (!target.closest('[role="dialog"]')) event.stopPropagation();
+          },
+          { capture: true, signal: controller.signal },
+        );
+        return controller;
+      });
       for (let press = 0; press < REPEATED_PRESSES; press += 1) {
         await page.keyboard.press("Enter");
         await page.waitForTimeout(PRESS_INTERVAL_MS);
@@ -37,6 +51,7 @@ export const scenarios: IE2eScenario[] = [
         if (await isFocused(edit)) break;
       }
       await expectEqual(() => dialog.count(), 0);
+      await blocker.evaluate((controller) => controller.abort());
       await expectEqual(
         async () => (await readOutput(demo, "Contatos salvos")).length,
         1,
@@ -159,6 +174,35 @@ export const scenarios: IE2eScenario[] = [
       await edit.click();
       await expectEqual(() => name.inputValue(), "Ana Exemplo");
       await expectEqual(() => readOutput(demo, "Contatos salvos"), []);
+    },
+  },
+  {
+    name: "Esc antes de o menu que abriu acabar de sair: continuar mantém o foco no dialog",
+    run: async ({ page, demo }) => {
+      // O menu devolve o foco ao botão dele quando a saída acaba: aqui, com a pergunta também saindo.
+      await page.addStyleTag({
+        content: `[role="menu"][data-state="closed"] { animation-duration: 1500ms !important; }
+          [role="alertdialog"][data-state="closed"] { animation-duration: 2500ms !important; }`,
+      });
+      const menu = findMain(demo).getByRole("button", {
+        name: "Editar pelo menu",
+      });
+      const name = findDialog(page).getByLabel("Nome");
+      await menu.press("Enter");
+      const item = page.getByRole("menuitem", { name: "Ana Exemplo" });
+      await expectEqual(() => isFocused(item), true);
+      await page.keyboard.press("Enter");
+      await expectEqual(() => isFocused(name), true);
+      await page.keyboard.type("x");
+      await page.keyboard.press("Escape");
+      const keep = findQuestion(page).getByRole("button", {
+        name: "Continuar editando",
+      });
+      await expectEqual(() => isFocused(keep), true);
+      await page.keyboard.press("Enter");
+      await expectEqual(() => page.locator('[role="menu"]').count(), 0);
+      await expectEqual(() => page.locator('[role="alertdialog"]').count(), 0);
+      await expectEqual(() => isFocused(name), true);
     },
   },
   {

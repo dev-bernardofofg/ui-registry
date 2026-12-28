@@ -9,8 +9,10 @@ import type { IDialogState } from "./use-dialog-state.interface";
 class FakeElement {
   id: string;
   menu: FakeElement | null;
+  dialog: FakeElement | null = null;
   labelledBy: string | null;
   isConnected = true;
+  isDialog = false;
   focus = vi.fn();
 
   constructor(
@@ -23,7 +25,12 @@ class FakeElement {
     this.labelledBy = labelledBy;
   }
 
-  closest() {
+  matches() {
+    return this.isDialog;
+  }
+
+  closest(selector: string) {
+    if (selector.includes("dialog")) return this.dialog;
     return this.menu;
   }
 
@@ -74,6 +81,42 @@ describe("findFocusOrigin", () => {
 });
 
 describe("restoreFocus", () => {
+  beforeEach(() => setActive(body));
+
+  it("foco que a tela já levou para fora do dialog fica onde está", () => {
+    const origin = new FakeElement("origin");
+    const event = new Event("close", { cancelable: true });
+    setActive(new FakeElement("title"));
+    restoreFocus(event, Object(origin));
+    expect(origin.focus).not.toHaveBeenCalled();
+    expect(event.defaultPrevented).toBe(true);
+  });
+
+  it("foco parado no próprio dialog, ou no de trás, volta para a origem", () => {
+    const origin = new FakeElement("origin");
+    const dialog = new FakeElement("dialog");
+    dialog.isDialog = true;
+    setActive(dialog);
+    restoreFocus(new Event("close"), Object(origin));
+    expect(origin.focus).toHaveBeenCalledOnce();
+  });
+
+  it("origem dentro de um dialog: foco que ficou atrás dele volta para ela", () => {
+    const dialog = new FakeElement("dialog");
+    const origin = new FakeElement("cancel");
+    origin.dialog = dialog;
+    setActive(new FakeElement("row-button"));
+    restoreFocus(new Event("close"), Object(origin));
+    expect(origin.focus).toHaveBeenCalledOnce();
+
+    // Outro campo do mesmo dialog é escolha da tela.
+    const field = new FakeElement("field");
+    field.dialog = dialog;
+    setActive(field);
+    restoreFocus(new Event("close"), Object(origin));
+    expect(origin.focus).toHaveBeenCalledOnce();
+  });
+
   it("foca a origem e segura o foco do Radix", () => {
     const origin = new FakeElement("origin");
     const event = new Event("close", { cancelable: true });

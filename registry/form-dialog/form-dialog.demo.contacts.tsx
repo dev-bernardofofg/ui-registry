@@ -3,6 +3,12 @@ import { FormDateField } from "@/components/form/form-date-field";
 import { FormDialog } from "@/components/form/form-dialog";
 import { FormTextField } from "@/components/form/form-text-field";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useDialogState } from "@/hooks/use-dialog-state";
 
 import { saveContact } from "./form-dialog.demo.api";
@@ -38,6 +44,23 @@ export function ContactDialog({ onSave }: IContactDialogProps) {
             Editar {item.name}
           </Button>
         ))}
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button type="button" variant="ghost">
+              Editar pelo menu
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            {CONTACTS.map((item) => (
+              <DropdownMenuItem
+                key={item.id}
+                onSelect={() => dialog.openWith(item)}
+              >
+                {item.name}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
       <FormDialog
         dialog={dialog}
