@@ -880,6 +880,35 @@
       }
     },
     {
+      "name": "form-before-unload-guard",
+      "type": "registry:hook",
+      "title": "Form Before Unload Guard",
+      "description": "Aviso do navegador ao fechar ou recarregar a aba com o formulário alterado (beforeunload). Sem roteador: serve no Next.js, no Vite e em qualquer rota.",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
+      "files": [
+        {
+          "path": "registry/form-before-unload-guard/use-before-unload-guard.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-before-unload-guard.ts"
+        }
+      ],
+      "docs": "**Uso:** `const { control } = useForm(...); useBeforeUnloadGuard(control);`, importado de `<hooks>/use-before-unload-guard`, no componente do formulário. Fechar ou recarregar a aba com alteração mostra o aviso do navegador, com o texto dele.\n\n**Funções:** `useBeforeUnloadGuard(control)` não devolve nada. Lê a alteração na hora de sair: sem alteração, ou com ela desfeita, não avisa.\n\n**Next.js:** link interno e o botão Voltar **não perguntam**. O App Router não tem bloqueio de navegação interna, e nenhum item daqui resolve isso: a pessoa que clica em um `<Link>`, passa por `router.push()` ou volta pelo navegador perde o que digitou, sem aviso. Diga isso a quem pediu a tela. Para um `<Link>` só, o `onNavigate` dele aceita `event.preventDefault()`.\n\n**TanStack Router:** use o `form-unsaved-guard`, que pergunta também em link, `navigate()` e Voltar, e já avisa ao fechar a aba. Os dois juntos não fazem falta.\n\n**Regras:** salvou e a pessoa continua na tela: `form.reset(values)`, ou o aviso continua. Preencha todas as chaves de `defaultValues`: chave que falta conta como alteração. Campo com máscara: passe o valor já formatado, `document: maskDocument(customer.document)`. O navegador só mostra o aviso depois de a pessoa interagir com a página, e no celular pode não mostrar.",
+      "categories": [
+        "form-behavior"
+      ],
+      "meta": {
+        "version": "0.4.0",
+        "useWhen": "Avisar ao fechar ou recarregar a aba com formulário alterado, no Next.js ou sem roteador.",
+        "requirements": "React 19 e React Hook Form 7.55 ou superior",
+        "notes": [
+          "Next.js: link interno e botão Voltar não perguntam. Avise quem pediu a tela.",
+          "Com TanStack Router, use o `form-unsaved-guard`, que já inclui este aviso."
+        ]
+      }
+    },
+    {
       "name": "form-dialog",
       "type": "registry:component",
       "title": "Form Dialog",
@@ -1153,24 +1182,19 @@
           "path": "registry/form-unsaved-guard/use-unsaved-guard.constant.ts",
           "type": "registry:hook",
           "target": "@hooks/use-unsaved-guard.constant.ts"
-        },
-        {
-          "path": "registry/form-unsaved-guard/use-before-unload-guard.ts",
-          "type": "registry:hook",
-          "target": "@hooks/use-before-unload-guard.ts"
         }
       ],
-      "docs": "**Uso:** com TanStack Router, no componente do formulário: `const { control } = useForm(...); useUnsavedGuard(control);`, importado de `<hooks>/use-unsaved-guard`. Link, `navigate()` e o botão Voltar perguntam antes, se houver alteração. Fechar ou recarregar a aba mostra o aviso do navegador, com o texto dele.\n\n**Raiz:** ponha `<ConfirmDialog />` uma vez na raiz do projeto, dentro do router. É ele que faz a pergunta. Sem ele, sair com alteração dá erro no console, e a navegação não acontece.\n\n**Funções:** `useUnsavedGuard(control)` protege a rota e a aba. `useBeforeUnloadGuard(control)`, de `<hooks>/use-before-unload-guard`, protege só a aba, e não usa router.\n\n**Next.js:** o App Router **não tem** bloqueio de navegação interna equivalente. Lá, use só `useBeforeUnloadGuard`: ele avisa ao fechar ou recarregar a aba, e **não** avisa em `<Link>`, `router.push()` nem no botão Voltar. `useUnsavedGuard` não funciona no Next.js: apague `use-unsaved-guard.ts` e o `use-unsaved-guard.constant.ts`, e desinstale `@tanstack/react-router`. Para um `<Link>` só, o `onNavigate` dele aceita `event.preventDefault()`.\n\n**Depois de salvar:** chame `form.reset(values)` antes do `navigate()`, dentro do `onSubmit` ou no `onSuccess`, e também se a pessoa continua na tela. Sem isso, o formulário ainda se considera alterado, e a pergunta aparece. Sair **durante** o envio pergunta: se ele falhar, o texto não se perdeu, e se der certo e a tela mudar, a pergunta fecha sozinha.\n\n**Regras:** trocar busca, aba ou `#` na mesma rota não pergunta, porque o formulário continua montado. Se na sua rota isso desmonta o formulário, tire a comparação de `pathname`. Preencha todas as chaves de `defaultValues`: chave que falta conta como alteração. Campo com máscara: passe o valor já formatado, `document: maskDocument(customer.document)`. Sem isso, redigitar o mesmo número conta como alteração. Saída que não pode ser barrada, como a sessão que expirou, usa `navigate({ to: \"/login\", ignoreBlocker: true })`. Um formulário por rota: com dois, a pessoa responde duas vezes. Em dialog, use o `form-dialog`, que já pergunta.",
+      "docs": "**Uso:** com TanStack Router, no componente do formulário: `const { control } = useForm(...); useUnsavedGuard(control);`, importado de `<hooks>/use-unsaved-guard`. Link, `navigate()` e o botão Voltar perguntam antes, se houver alteração. Fechar ou recarregar a aba mostra o aviso do navegador, com o texto dele.\n\n**Raiz:** ponha `<ConfirmDialog />` uma vez na raiz do projeto, dentro do router. É ele que faz a pergunta. Sem ele, sair com alteração dá erro no console, e a navegação não acontece.\n\n**Funções:** `useUnsavedGuard(control)` protege a rota e a aba. Só a aba, sem roteador: `useBeforeUnloadGuard(control)`, que tem item próprio, o `form-before-unload-guard`, no mesmo caminho de sempre, `<hooks>/use-before-unload-guard`.\n\n**Next.js:** este item não funciona lá: precisa do TanStack Router. Use o `form-before-unload-guard`, que avisa ao fechar ou recarregar a aba. Link interno e o botão Voltar não perguntam no Next.js.\n\n**Depois de salvar:** chame `form.reset(values)` antes do `navigate()`, dentro do `onSubmit` ou no `onSuccess`, e também se a pessoa continua na tela. Sem isso, o formulário ainda se considera alterado, e a pergunta aparece. Sair **durante** o envio pergunta: se ele falhar, o texto não se perdeu, e se der certo e a tela mudar, a pergunta fecha sozinha.\n\n**Regras:** trocar busca, aba ou `#` na mesma rota não pergunta, porque o formulário continua montado. Se na sua rota isso desmonta o formulário, tire a comparação de `pathname`. Preencha todas as chaves de `defaultValues`: chave que falta conta como alteração. Campo com máscara: passe o valor já formatado, `document: maskDocument(customer.document)`. Sem isso, redigitar o mesmo número conta como alteração. Saída que não pode ser barrada, como a sessão que expirou, usa `navigate({ to: \"/login\", ignoreBlocker: true })`. Um formulário por rota: com dois, a pessoa responde duas vezes. Em dialog, use o `form-dialog`, que já pergunta.",
       "categories": [
         "form-behavior"
       ],
       "meta": {
         "version": "0.4.0",
-        "useWhen": "Avisar quem sai de um formulário com alterações não salvas.",
-        "requirements": "shadcn com base Radix, React 19, React Hook Form 7.55 ou superior e TanStack Router para barrar a troca de rota",
+        "useWhen": "Avisar quem sai de um formulário sem salvar, com TanStack Router. Em Next.js, `form-before-unload-guard`.",
+        "requirements": "shadcn com base Radix, React 19, React Hook Form 7.55 ou superior e TanStack Router",
         "framework": "tanstack-router",
         "notes": [
-          "Next.js: só `useBeforeUnloadGuard`. O App Router não tem como barrar a navegação interna.",
+          "Next.js ou sem TanStack Router: use o `form-before-unload-guard`.",
           "Precisa de `<ConfirmDialog />` uma vez na raiz do projeto.",
           "Salvou: `form.reset(values)` antes do `navigate()`."
         ]
@@ -1269,7 +1293,7 @@
           "target": "@components/form-example/form-example.mapper.ts"
         }
       ],
-      "docs": "**Uso:** `<FormExample onSubmit={saveCustomer} />`, importado de `<components>/form-example/form-example`.\n\n**Props:** `onSubmit`, obrigatória: recebe os dados validados e sem máscara e devolve uma Promise. Instala também `form-text-field`, `form-select-field`, `form-submit-button`, `format-br`, o zod e os resolvers.\n\n**Fluxo:** o schema valida e tira a máscara, `onSubmit` recebe o dado limpo e o mapper formata para exibir. O formulário fica dentro do `FormProvider` do React Hook Form, então campo que usa `useFormContext`, como o `FormField` do shadcn, funciona junto. O `Form` do shadcn é esse mesmo provider.\n\n**Erro por campo:** o exemplo mostra um texto só para qualquer falha. Se a API aponta o campo errado, como no 422, instale o `form-server-errors` e, no `catch`, troque o `setError` por `applyServerErrors({ error, setError, getValues: form.getValues, fields: [\"name\", \"document\", \"phone\", \"contactChannel\"] })`. O lugar da mensagem geral continua o mesmo.\n\n**Envio:** `onSubmit` devolve uma Promise que rejeita em caso de falha. Com TanStack Query, passe `mutateAsync`, não `mutate`. Na falha, o formulário mostra um alerta e mantém o que foi digitado. Se você capturar o erro para registrar, lance de novo.\n\n**Outros formulários:** em dialog, `form-dialog`; em etapas, `form-wizard`. Linhas que a pessoa adiciona, `form-array-field`. Edição com dado do `useQuery`, `form-query-sync`. Aviso de alteração não salva, `form-unsaved-guard`. Formulário longo, `form-error-summary`.\n\n**Regras:** no telefone, `55` digitado sem `+` conta como DDD. Adapte `form-example.schema.ts`, `form-example.constant.ts` e `form-example.mapper.ts` juntos.",
+      "docs": "**Uso:** `<FormExample onSubmit={saveCustomer} />`, importado de `<components>/form-example/form-example`.\n\n**Props:** `onSubmit`, obrigatória: recebe os dados validados e sem máscara e devolve uma Promise. Instala também `form-text-field`, `form-select-field`, `form-submit-button`, `format-br`, o zod e os resolvers.\n\n**Fluxo:** o schema valida e tira a máscara, `onSubmit` recebe o dado limpo e o mapper formata para exibir. O formulário fica dentro do `FormProvider` do React Hook Form, então campo que usa `useFormContext`, como o `FormField` do shadcn, funciona junto. O `Form` do shadcn é esse mesmo provider.\n\n**Erro por campo:** o exemplo mostra um texto só para qualquer falha. Se a API aponta o campo errado, como no 422, instale o `form-server-errors` e, no `catch`, troque o `setError` por `applyServerErrors({ error, setError, getValues: form.getValues, fields: [\"name\", \"document\", \"phone\", \"contactChannel\"] })`. O lugar da mensagem geral continua o mesmo.\n\n**Envio:** `onSubmit` devolve uma Promise que rejeita em caso de falha. Com TanStack Query, passe `mutateAsync`, não `mutate`. Na falha, o formulário mostra um alerta e mantém o que foi digitado. Se você capturar o erro para registrar, lance de novo.\n\n**Outros formulários:** em dialog, `form-dialog`; em etapas, `form-wizard`. Linhas que a pessoa adiciona, `form-array-field`. Edição com dado do `useQuery`, `form-query-sync`. Aviso de alteração não salva, `form-unsaved-guard`; em Next.js, `form-before-unload-guard`. Formulário longo, `form-error-summary`.\n\n**Regras:** no telefone, `55` digitado sem `+` conta como DDD. Adapte `form-example.schema.ts`, `form-example.constant.ts` e `form-example.mapper.ts` juntos.",
       "categories": [
         "example"
       ],

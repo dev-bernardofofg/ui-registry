@@ -8,23 +8,22 @@
   "registryDependencies": ["./confirm-dialog"],
   "files": [
     "@hooks/use-unsaved-guard.ts",
-    "@hooks/use-unsaved-guard.constant.ts",
-    "@hooks/use-before-unload-guard.ts"
+    "@hooks/use-unsaved-guard.constant.ts"
   ],
   "docs": [
     "**Uso:** com TanStack Router, no componente do formulário: `const { control } = useForm(...); useUnsavedGuard(control);`, importado de `<hooks>/use-unsaved-guard`. Link, `navigate()` e o botão Voltar perguntam antes, se houver alteração. Fechar ou recarregar a aba mostra o aviso do navegador, com o texto dele.",
     "**Raiz:** ponha `<ConfirmDialog />` uma vez na raiz do projeto, dentro do router. É ele que faz a pergunta. Sem ele, sair com alteração dá erro no console, e a navegação não acontece.",
-    "**Funções:** `useUnsavedGuard(control)` protege a rota e a aba. `useBeforeUnloadGuard(control)`, de `<hooks>/use-before-unload-guard`, protege só a aba, e não usa router.",
-    "**Next.js:** o App Router **não tem** bloqueio de navegação interna equivalente. Lá, use só `useBeforeUnloadGuard`: ele avisa ao fechar ou recarregar a aba, e **não** avisa em `<Link>`, `router.push()` nem no botão Voltar. `useUnsavedGuard` não funciona no Next.js: apague `use-unsaved-guard.ts` e o `use-unsaved-guard.constant.ts`, e desinstale `@tanstack/react-router`. Para um `<Link>` só, o `onNavigate` dele aceita `event.preventDefault()`.",
+    "**Funções:** `useUnsavedGuard(control)` protege a rota e a aba. Só a aba, sem roteador: `useBeforeUnloadGuard(control)`, que tem item próprio, o `form-before-unload-guard`, no mesmo caminho de sempre, `<hooks>/use-before-unload-guard`.",
+    "**Next.js:** este item não funciona lá: precisa do TanStack Router. Use o `form-before-unload-guard`, que avisa ao fechar ou recarregar a aba. Link interno e o botão Voltar não perguntam no Next.js.",
     "**Depois de salvar:** chame `form.reset(values)` antes do `navigate()`, dentro do `onSubmit` ou no `onSuccess`, e também se a pessoa continua na tela. Sem isso, o formulário ainda se considera alterado, e a pergunta aparece. Sair **durante** o envio pergunta: se ele falhar, o texto não se perdeu, e se der certo e a tela mudar, a pergunta fecha sozinha.",
     "**Regras:** trocar busca, aba ou `#` na mesma rota não pergunta, porque o formulário continua montado. Se na sua rota isso desmonta o formulário, tire a comparação de `pathname`. Preencha todas as chaves de `defaultValues`: chave que falta conta como alteração. Campo com máscara: passe o valor já formatado, `document: maskDocument(customer.document)`. Sem isso, redigitar o mesmo número conta como alteração. Saída que não pode ser barrada, como a sessão que expirou, usa `navigate({ to: \"/login\", ignoreBlocker: true })`. Um formulário por rota: com dois, a pessoa responde duas vezes. Em dialog, use o `form-dialog`, que já pergunta."
   ],
   "meta": {
-    "useWhen": "Avisar quem sai de um formulário com alterações não salvas.",
+    "useWhen": "Avisar quem sai de um formulário sem salvar, com TanStack Router. Em Next.js, `form-before-unload-guard`.",
     "framework": "tanstack-router",
-    "requirements": "shadcn com base Radix, React 19, React Hook Form 7.55 ou superior e TanStack Router para barrar a troca de rota",
+    "requirements": "shadcn com base Radix, React 19, React Hook Form 7.55 ou superior e TanStack Router",
     "notes": [
-      "Next.js: só `useBeforeUnloadGuard`. O App Router não tem como barrar a navegação interna.",
+      "Next.js ou sem TanStack Router: use o `form-before-unload-guard`.",
       "Precisa de `<ConfirmDialog />` uma vez na raiz do projeto.",
       "Salvou: `form.reset(values)` antes do `navigate()`."
     ]

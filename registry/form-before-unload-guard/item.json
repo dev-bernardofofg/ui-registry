@@ -1,0 +1,24 @@
+{
+  "name": "form-before-unload-guard",
+  "type": "registry:hook",
+  "title": "Form Before Unload Guard",
+  "description": "Aviso do navegador ao fechar ou recarregar a aba com o formulário alterado (beforeunload). Sem roteador: serve no Next.js, no Vite e em qualquer rota.",
+  "categories": ["form-behavior"],
+  "dependencies": ["react-hook-form"],
+  "files": ["@hooks/use-before-unload-guard.ts"],
+  "docs": [
+    "**Uso:** `const { control } = useForm(...); useBeforeUnloadGuard(control);`, importado de `<hooks>/use-before-unload-guard`, no componente do formulário. Fechar ou recarregar a aba com alteração mostra o aviso do navegador, com o texto dele.",
+    "**Funções:** `useBeforeUnloadGuard(control)` não devolve nada. Lê a alteração na hora de sair: sem alteração, ou com ela desfeita, não avisa.",
+    "**Next.js:** link interno e o botão Voltar **não perguntam**. O App Router não tem bloqueio de navegação interna, e nenhum item daqui resolve isso: a pessoa que clica em um `<Link>`, passa por `router.push()` ou volta pelo navegador perde o que digitou, sem aviso. Diga isso a quem pediu a tela. Para um `<Link>` só, o `onNavigate` dele aceita `event.preventDefault()`.",
+    "**TanStack Router:** use o `form-unsaved-guard`, que pergunta também em link, `navigate()` e Voltar, e já avisa ao fechar a aba. Os dois juntos não fazem falta.",
+    "**Regras:** salvou e a pessoa continua na tela: `form.reset(values)`, ou o aviso continua. Preencha todas as chaves de `defaultValues`: chave que falta conta como alteração. Campo com máscara: passe o valor já formatado, `document: maskDocument(customer.document)`. O navegador só mostra o aviso depois de a pessoa interagir com a página, e no celular pode não mostrar."
+  ],
+  "meta": {
+    "useWhen": "Avisar ao fechar ou recarregar a aba com formulário alterado, no Next.js ou sem roteador.",
+    "requirements": "React 19 e React Hook Form 7.55 ou superior",
+    "notes": [
+      "Next.js: link interno e botão Voltar não perguntam. Avise quem pediu a tela.",
+      "Com TanStack Router, use o `form-unsaved-guard`, que já inclui este aviso."
+    ]
+  }
+}

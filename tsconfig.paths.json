@@ -190,6 +190,9 @@
       "@/components/form/form-array-field.util": [
         "./registry/form-array-field/form-array-field.util.ts"
       ],
+      "@/hooks/use-before-unload-guard": [
+        "./registry/form-before-unload-guard/use-before-unload-guard.ts"
+      ],
       "@/components/form/form-dialog": [
         "./registry/form-dialog/form-dialog.tsx"
       ],
@@ -258,9 +261,6 @@
       ],
       "@/hooks/use-unsaved-guard.constant": [
         "./registry/form-unsaved-guard/use-unsaved-guard.constant.ts"
-      ],
-      "@/hooks/use-before-unload-guard": [
-        "./registry/form-unsaved-guard/use-before-unload-guard.ts"
       ],
       "@/components/form/form-wizard": [
         "./registry/form-wizard/form-wizard.tsx"

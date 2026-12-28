@@ -261,7 +261,7 @@ export const scenarios: IE2eScenario[] = [
     },
   },
   {
-    name: "fechar ou recarregar a aba avisa só com alteração, com e sem router",
+    name: "fechar ou recarregar a aba avisa só com alteração",
     run: async ({ page, demo }) => {
       const { routes, name } = await openEdit(demo);
       await name.fill("Ana Nova");
@@ -270,17 +270,13 @@ export const scenarios: IE2eScenario[] = [
       await routes.getByRole("button", { name: "Salvar com mutate" }).click();
       await routes.getByText("Lista de contatos").waitFor();
 
-      const note = demo.getByLabel("Anotação");
-      await note.fill("Ligar amanhã");
-      await expectEqual(() => reloadAndStay(page), "beforeunload");
-      await demo.getByRole("button", { name: "Guardar" }).click();
       let dialogCount = 0;
       page.on("dialog", async (dialog) => {
         dialogCount += 1;
         await dialog.accept();
       });
       await page.reload();
-      await expectEqual(() => note.inputValue(), "");
+      await routes.getByText("Lista de contatos").waitFor();
       await expectEqual(() => Promise.resolve(dialogCount), 0);
     },
   },
