@@ -835,6 +835,384 @@
       }
     },
     {
+      "name": "form-array-field",
+      "type": "registry:component",
+      "title": "Form Array Field",
+      "description": "Lista dinâmica de campos (repeater, useFieldArray) para React Hook Form: adicionar e remover linhas, itens do pedido, parcelas, telefones, lista aninhada.",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "field"
+      ],
+      "files": [
+        {
+          "path": "registry/form-array-field/form-array-field.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-array-field.tsx"
+        },
+        {
+          "path": "registry/form-array-field/form-array-field.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-array-field.interface.ts"
+        },
+        {
+          "path": "registry/form-array-field/form-array-field.util.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-array-field.util.ts"
+        }
+      ],
+      "docs": "**Uso:** `<FormArrayField control={form.control} name=\"items\" label=\"Produtos\" itemLabel=\"produto\" emptyItem={{ product: \"\", quantity: null }} max={10}>{({ index }) => <FormTextField control={form.control} name={`items.${index}.product`} label=\"Produto\" />}</FormArrayField>`, importado de `<components>/form/form-array-field`.\n\n**Props:** `control`, `name`, `label`, `emptyItem` e `children({ index })` obrigatórias; `itemLabel` (no singular, padrão `item`: vira `Adicionar produto` e `Remover produto 2`), `description`, `min`, `max` e `disabled` opcionais.\n\n**Linhas:** a caixa de cada linha, o botão de remover e o de adicionar já vêm prontos: em `children`, só os campos. `emptyItem` precisa de todas as chaves da linha, sem `undefined`: `\"\"`, `null`, `false` ou `[]`.\n\n**Schema:** `min` e `max` só escondem os botões. Repita no schema: `z.array(rowSchema).min(1, \"Adicione ao menos um produto\")`. O erro da lista inteira, inclusive o de `refine` (`Há produto repetido`), aparece embaixo dela e some quando a lista é corrigida pelos botões. Editar um campo da linha não valida a lista: esse erro sai no próximo envio.\n\n**Foco:** adicionar leva ao primeiro campo da linha nova. Remover leva ao botão de remover da linha vizinha e, sem ela, ao de adicionar. No envio com erro, a ordem é a da tela, também para linha nova: sozinho, o React Hook Form focaria antes o campo que está abaixo da lista. Erro da lista inteira leva o foco a ela.\n\n**Lista dentro de lista:** ponha outro `FormArrayField` em `children`, com `name={`kits.${index}.parts`}`.\n\n**Regras:** a linha precisa ser um objeto: o React Hook Form não aceita lista de texto ou de número. Use `[{ value: \"\" }]` e converta no mapper. O `id` do dado vai para o envio sem mudar. Não chame `useFieldArray` com o mesmo `name` em outro lugar: as duas listas saem de sincronia. Para trocar ou reordenar a lista inteira, use `setValue(\"items\", rows)` com `clearErrors(\"items\")`, ou `reset`: só com `setValue`, os erros ficam na posição antiga e marcam a linha errada. Não use para escolher opções de uma lista: isso é `form-multi-select-field`.",
+      "categories": [
+        "form-behavior"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "A pessoa adiciona e remove linhas de campos: itens, parcelas, contatos.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4 e React Hook Form 7.55 ou superior",
+        "notes": [
+          "`min` e `max` escondem os botões, e não validam: repita no schema.",
+          "`emptyItem` com todas as chaves da linha, sem `undefined`.",
+          "React Hook Form perto da 7.55: o erro da lista só some no próximo envio. Atualize para ele sumir ao adicionar linha.",
+          "Usa `control._fields` e `control._formState` para focar na ordem da tela. Se uma versão nova do React Hook Form mudar isso, o `tsc` acusa."
+        ]
+      }
+    },
+    {
+      "name": "form-dialog",
+      "type": "registry:component",
+      "title": "Form Dialog",
+      "description": "Formulário em dialog ou modal para criar e editar: abre com o registro certo, pergunta antes de descartar e fica aberto se a API falhar.",
+      "dependencies": [
+        "react-hook-form@^7.55.0",
+        "zod@^4",
+        "@hookform/resolvers"
+      ],
+      "registryDependencies": [
+        "button",
+        "field",
+        "dev-bernardofofg/ui-registry/confirm-dialog#v0.3.0",
+        "dev-bernardofofg/ui-registry/dialog-state#v0.3.0",
+        "dev-bernardofofg/ui-registry/form-error-summary#v0.3.0",
+        "dev-bernardofofg/ui-registry/form-server-errors#v0.3.0",
+        "dev-bernardofofg/ui-registry/form-submit-button#v0.3.0",
+        "dev-bernardofofg/ui-registry/responsive-dialog#v0.3.0"
+      ],
+      "files": [
+        {
+          "path": "registry/form-dialog/form-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-dialog.tsx"
+        },
+        {
+          "path": "registry/form-dialog/form-dialog-body.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-dialog-body.tsx"
+        },
+        {
+          "path": "registry/form-dialog/form-dialog.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-dialog.interface.ts"
+        },
+        {
+          "path": "registry/form-dialog/form-dialog.constant.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-dialog.constant.ts"
+        }
+      ],
+      "docs": "**Uso:** `const dialog = useDialogState<ICustomer>();` e `<FormDialog dialog={dialog} title=\"Cliente\" schema={customerSchema} defaultValues={toFormValues(dialog.data)} fields={[\"name\", \"email\"]} onSubmit={(values) => save.mutateAsync(values)}>{(control) => <FormTextField control={control} name=\"name\" label=\"Nome\" />}</FormDialog>`, importado de `<components>/form/form-dialog`. Abra com `dialog.openWith()` para criar e `dialog.openWith(customer)` para editar.\n\n**Raiz:** ponha `<ConfirmDialog />` uma vez na raiz do projeto. É ele que pergunta se a pessoa quer descartar. Sem ele, fechar com alteração dá erro no console, e o dialog não fecha.\n\n**Props:** `dialog`, `title`, `schema`, `defaultValues`, `fields`, `onSubmit` e `children(control)` obrigatórias; `description` e `submitLabel` (padrão `Salvar`) opcionais. `fields` tem os campos da tela, na ordem dela; em lista, `\"items\"` e `\"items.*.name\"`.\n\n**Salvar:** `onSubmit` precisa **devolver a promise** e **lançar** quando falhar: `mutateAsync`, e não `mutate`. Terminou, o dialog fecha sem perguntar. Falhou, ele fica aberto, com os dados: o erro de cada campo de `fields` vai para o campo, e o resto aparece acima dos botões. Vale também para campo do schema que o dialog não mostra. Com o `mutation-toast`, ponha `meta: { errorMessage: false }` na mutation, ou a pessoa vê o erro duas vezes. Para salvar e abrir o próximo, chame `dialog.openWith(next)` no fim do `onSubmit`. Enquanto salva, Esc, Cancelar e clique fora não fecham.\n\n**Fechar:** Esc, clique fora, Fechar e Cancelar perguntam antes, se houver alteração. Desfeita a alteração, não perguntam.\n\n**`defaultValues`:** valem na abertura. Se o registro vem de uma consulta, espere os dados antes de chamar `openWith`. Preencha todas as chaves, com `\"\"` ou `null` no que está vazio: chave que falta conta como alteração. Campo com máscara: passe o valor já formatado, `document: maskDocument(customer.document)`. Sem isso, redigitar o mesmo número conta como alteração.\n\n**Regras:** `children` é uma função, e não um componente: não chame hook dentro dela. Campo que depende de outro vira um componente que recebe `control` e usa `useWatch`; ele pode pegar `setValue` com `useFormContext`. Pode ficar dentro de outro `<form>`: salvar aqui não envia o de fora. Um `FormDialog` por tela, com a lista, e não um por linha.",
+      "categories": [
+        "form-behavior"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Formulário em dialog, para criar ou editar um registro. Já inclui `dialog-state` e `responsive-dialog`.",
+        "requirements": "shadcn com base Radix, com showCloseButton no DialogContent, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+        "notes": [
+          "Precisa de `<ConfirmDialog />` uma vez na raiz do projeto.",
+          "`onSubmit` devolve a promise e lança quando falha: `mutateAsync`, e não `mutate`."
+        ]
+      }
+    },
+    {
+      "name": "form-error-summary",
+      "type": "registry:component",
+      "title": "Form Error Summary",
+      "description": "Resumo dos erros do formulário no topo, para React Hook Form: lista na ordem da tela, clique leva ao campo e o foco vai para ela após o envio.",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
+      "registryDependencies": [
+        "alert"
+      ],
+      "files": [
+        {
+          "path": "registry/form-error-summary/form-error-summary.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-error-summary.tsx"
+        },
+        {
+          "path": "registry/form-error-summary/form-error-summary.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-error-summary.interface.ts"
+        },
+        {
+          "path": "registry/form-error-summary/form-error-summary.util.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-error-summary.util.ts"
+        },
+        {
+          "path": "registry/form-error-summary/field-pattern.util.ts",
+          "type": "registry:lib",
+          "target": "@lib/field-pattern.util.ts"
+        },
+        {
+          "path": "registry/form-error-summary/field-pattern.interface.ts",
+          "type": "registry:lib",
+          "target": "@lib/field-pattern.interface.ts"
+        }
+      ],
+      "docs": "**Uso:** no topo do `<form>`: `<FormErrorSummary control={form.control} labels={{ name: \"Nome\", email: \"E-mail\" }} onSelect={form.setFocus} />`, importado de `<components>/form/form-error-summary`. No `useForm`, ponha `shouldFocusError: false`: sem isso, o React Hook Form leva o foco para o campo logo depois de o resumo o receber.\n\n**Props:** `control`, `labels` e `onSelect(name)` obrigatórias; `title` (padrão `Confira os campos abaixo`) e `className` opcionais.\n\n**`labels`:** o nome de cada campo, **na ordem em que aparecem na tela**: é ela que ordena a lista. Campo de lista usa `*` no lugar do número, e o texto pode ser função da posição, que começa em 1: `{ items: \"Itens\", \"items.*.name\": (item) => `Nome do item ${item}` }`. Lista dentro de lista passa uma posição por nível. O `tsc` recusa nome que não existe.\n\n**Foco:** o resumo só recebe o foco quando um envio termina com erro, e não enquanto a pessoa digita. Cada linha some quando o campo é corrigido, e o resumo some com a última.\n\n**Regras:** use em formulário longo, em que o erro pode ficar fora da tela. Em formulário curto, o foco no primeiro campo com erro basta. Erro da raiz (`setError(\"root\", ...)`) e `refine` sem `path` aparecem como texto, sem clique. Campo sem `labels` aparece no fim, só com a mensagem: nenhum erro some. O clique usa `setFocus`, que depende de o campo repassar o `ref`: todos os campos daqui repassam. Não troque por link com `#id`: os campos usam `useId`, e o id não é conhecido fora deles. As mensagens ao lado dos campos continuam: o resumo não as substitui.",
+      "categories": [
+        "form-behavior"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Formulário longo, em que o erro pode ficar fora da tela depois do envio.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4 e React Hook Form 7.55 ou superior",
+        "notes": [
+          "`shouldFocusError: false` no `useForm`: sem isso, o foco sai do resumo e vai para o campo.",
+          "A ordem das chaves de `labels` é a ordem da lista. Siga a ordem da tela."
+        ]
+      }
+    },
+    {
+      "name": "form-query-sync",
+      "type": "registry:hook",
+      "title": "Form Query Sync",
+      "description": "Formulário de edição com dados do useQuery: o refetch em segundo plano não apaga o que a pessoa digitou, e o campo não tocado acompanha a API.",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
+      "files": [
+        {
+          "path": "registry/form-query-sync/use-form-query-sync.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-form-query-sync.ts"
+        },
+        {
+          "path": "registry/form-query-sync/use-form-query-sync.interface.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-form-query-sync.interface.ts"
+        },
+        {
+          "path": "registry/form-query-sync/use-form-query-sync.constant.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-form-query-sync.constant.ts"
+        },
+        {
+          "path": "registry/form-query-sync/use-form-query-sync.util.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-form-query-sync.util.ts"
+        }
+      ],
+      "docs": "**Uso:** `const { data } = useQuery(customerOptions(id)); const form = useForm({ defaultValues: EMPTY_CUSTOMER }); useFormQuerySync(form, data && toFormValues(data));`, importado de `<hooks>/use-form-query-sync`. Enquanto `data` é `undefined`, nada muda.\n\n**Funções:** `useFormQuerySync(form, serverValues)`. `serverValues` tem o formato do formulário, e não o da API: converta no mapper. Pode ser um objeto novo a cada renderização: a comparação é por conteúdo, também em `Date` e em classe como `Decimal`. `Map`, `Set`, `File` e classe com campos `#privados` sem `valueOf()` precisam ser o mesmo objeto: criados a cada renderização, entram em laço.\n\n**O que acontece:** campo que a pessoa não mudou recebe o valor novo. Campo mudado, inclusive apagado, fica como está. Vale campo a campo também dentro de objeto (`address.city`). Lista é uma coisa só: mudou uma linha, a lista inteira fica como a pessoa deixou.\n\n**Depois de salvar:** chame `form.reset(toFormValues(saved))` no sucesso, com o que a API devolveu, e depois `invalidateQueries`. O dado antigo, que a consulta ainda tem, não volta para a tela, nem se ela falhar. Sem o `reset`, um valor que a API ajustou, como espaço cortado, continua contando como alteração.\n\n**Regras:** não use junto com a prop `values` do `useForm` nem com `reset` em `useEffect`: os dois apagam o que foi digitado. Trocou de registro na mesma tela? Ponha `key={id}` no componente do formulário: sem ela, o que foi digitado em um passa para o outro. Se a pessoa e o servidor mudaram o mesmo campo, vale o da pessoa, e salvar grava por cima: para barrar isso, a API precisa conferir a versão. Durante o envio, a atualização espera ele acabar. Em dialog que abre com o dado pronto, não precisa: use o `form-dialog`.",
+      "categories": [
+        "form-behavior"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Editar em tela, fora de dialog, um registro que vem do TanStack Query e atualiza sozinho.",
+        "requirements": "React 19 e React Hook Form 7.55 ou superior",
+        "notes": [
+          "Não use a prop `values` do `useForm` junto.",
+          "`key={id}` no formulário quando a tela troca de registro.",
+          "`form.reset(...)` com a resposta depois de salvar."
+        ]
+      }
+    },
+    {
+      "name": "form-server-errors",
+      "type": "registry:lib",
+      "title": "Form Server Errors",
+      "description": "Erro do servidor no formulário (server errors): põe o 422 da API no campo do React Hook Form, como e-mail já cadastrado. O resto vira mensagem geral.",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
+      "registryDependencies": [
+        "dev-bernardofofg/ui-registry/api-client#v0.3.0",
+        "dev-bernardofofg/ui-registry/form-error-summary#v0.3.0"
+      ],
+      "files": [
+        {
+          "path": "registry/form-server-errors/form-server-errors.ts",
+          "type": "registry:lib",
+          "target": "@lib/form-server-errors.ts"
+        },
+        {
+          "path": "registry/form-server-errors/form-server-errors.interface.ts",
+          "type": "registry:lib",
+          "target": "@lib/form-server-errors.interface.ts"
+        },
+        {
+          "path": "registry/form-server-errors/form-server-errors.util.ts",
+          "type": "registry:lib",
+          "target": "@lib/form-server-errors.util.ts"
+        },
+        {
+          "path": "registry/form-server-errors/form-server-errors.constant.ts",
+          "type": "registry:lib",
+          "target": "@lib/form-server-errors.constant.ts"
+        }
+      ],
+      "docs": "**Uso:** `form.handleSubmit(async (values) => { try { await save.mutateAsync(values); } catch (error) { applyServerErrors({ error, setError: form.setError, getValues: form.getValues, fields: [\"name\", \"email\", \"items\", \"items.*.name\"] }); } })`, importado de `<lib>/form-server-errors`. Mostre a mensagem geral no formulário: `{errors.root && <FieldError errors={[errors.root]} />}`, com `errors` de `useFormState({ control })` ou de `formState`, ou use o `form-error-summary`.\n\n**Funções:** `applyServerErrors({ error, setError, getValues, fields, fallback? })` devolve os nomes dos campos marcados, na ordem da tela. `error` é qualquer coisa que o `catch` recebeu: `ApiError`, erro do axios ou erro do próprio código. `fallback` troca o texto padrão quando o erro não veio da API.\n\n**`fields`:** os campos que a tela mostra, **na ordem dela**. O foco vai para o primeiro com erro. Campo de lista usa `*` no lugar do número: `\"items.*.name\"` recebe o erro de `items.0.name` e de `items[0].name`. O erro da lista inteira precisa de `\"items\"` na lista. O `tsc` recusa nome que não existe no formulário. Campo escondido por uma condição sai de `fields` enquanto está escondido: senão, o erro vai para ele, e ninguém vê.\n\n**Mensagem geral:** vai para `errors.root` em dois casos: a API não apontou campo, ou apontou um que a tela não tem, inclusive linha que não existe na lista. No segundo, o texto do campo entra junto. Se todos os campos apontados estão na tela, a mensagem geral da API não aparece.\n\n**Regras:** a mensagem geral só aparece se o formulário mostrar `errors.root`: sem isso, ela some. O erro do campo sai quando a pessoa o edita, porque depois do envio o React Hook Form valida a cada mudança. Com `reValidateMode: \"onSubmit\"`, ele fica até o próximo envio. A mensagem geral fica até o próximo envio. Nome diferente na API e na tela (`customer_email` e `email`): troque a chave de `fieldErrors` antes de chamar. Chamada cancelada não marca nada. No Next.js, `redirect()` e `notFound()` de uma server action chegam ao `catch` como erro: a função os lança de novo, e a navegação acontece. Se o projeto avisa todo erro de mutation em um toast global, desligue nessa mutation, para não avisar duas vezes: com o `mutation-toast`, `meta: { errorMessage: false }`. O erro de campo é lido no corpo em `fieldErrors`, `errors`, `issues`, `fields`, `details`, `detail` ou `error`: se a API usa outra chave, converta para `fieldErrors` antes.",
+      "categories": [
+        "form-behavior"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Pôr nos campos o erro que a API devolveu ao salvar. Já vem no `form-dialog` e no `form-wizard`.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+        "notes": [
+          "Mostre `errors.root` na tela: é para lá que vai o erro de campo que a tela não tem.",
+          "Projeto com axios: não troque de cliente. A função lê o erro do axios.",
+          "Mudou os campos da tela? Mude `fields` junto."
+        ]
+      }
+    },
+    {
+      "name": "form-submit-button",
+      "type": "registry:component",
+      "title": "Form Submit Button",
+      "description": "Botão de enviar ou salvar para React Hook Form (loading button): carregando com spinner, bloqueia envio duplicado por clique ou Enter e mantém o foco.",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/form-submit-button/form-submit-button.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-submit-button.tsx"
+        },
+        {
+          "path": "registry/form-submit-button/form-submit-button.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-submit-button.interface.ts"
+        }
+      ],
+      "docs": "**Uso:** `<FormSubmitButton control={form.control}>Salvar</FormSubmitButton>`, dentro do `<form>`, importado de `<components>/form/form-submit-button`. Com mutation: `form.handleSubmit(async (values) => { await save.mutateAsync(values); })`. Assim o envio só termina quando a API responde, e `isPending` não é preciso.\n\n**Props:** `control` obrigatória; `isPending` (a mutation está rodando), `pendingLabel` (texto durante o envio, padrão `Enviando...`) e demais props do `Button`, menos `type` e `asChild`.\n\n**`isPending`:** passe `save.isPending` quando o `onSubmit` chama `save.mutate(values)`, sem esperar: para o React Hook Form, o envio já acabou. O botão fica ocupado se o formulário **ou** a mutation estiver.\n\n**Envio repetido:** clique duplo envia uma vez, e `Enter` repetido também, enquanto o envio não termina. Depois do sucesso, mude a tela ou limpe o formulário: um `Enter` a mais envia de novo. O `Enter` em um campo passa por aqui porque o navegador o transforma em clique no primeiro botão de enviar do formulário: deixe este ser o primeiro, e dê `type=\"button\"` aos outros. Chamar `requestSubmit()` ou `handleSubmit()` por código não passa pelo botão.\n\n**Regras:** não passe `disabled={isPending}` nem `disabled={isSubmitting}`: botão desabilitado perde o foco para o `body`, e quem usa teclado volta ao começo da página. Durante o envio o botão usa `aria-disabled`. `disabled` serve para outro motivo, como falta de permissão. Não desabilite por `isValid`: a pessoa fica sem saber o que falta. Fora do `<form>`, passe `form=\"id-do-form\"`. A mensagem de falha é do formulário: veja `form-server-errors`.",
+      "categories": [
+        "form-behavior"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Botão de enviar de qualquer formulário com React Hook Form.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4 e React Hook Form 7.55 ou superior",
+        "notes": [
+          "Troque os `disabled={isSubmitting}` do projeto por este botão: `disabled` durante o envio perde o foco.",
+          "Prefira `await mutateAsync()` no `handleSubmit`. Com `mutate()`, passe `isPending`."
+        ]
+      }
+    },
+    {
+      "name": "form-unsaved-guard",
+      "type": "registry:hook",
+      "title": "Form Unsaved Guard",
+      "description": "Avisa antes de sair sem salvar (unsaved changes): alterações não salvas, trocar de rota no TanStack Router, botão Voltar e fechar a aba (beforeunload).",
+      "dependencies": [
+        "@tanstack/react-router@^1.170.0",
+        "react-hook-form@^7.55.0"
+      ],
+      "registryDependencies": [
+        "dev-bernardofofg/ui-registry/confirm-dialog#v0.3.0"
+      ],
+      "files": [
+        {
+          "path": "registry/form-unsaved-guard/use-unsaved-guard.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-unsaved-guard.ts"
+        },
+        {
+          "path": "registry/form-unsaved-guard/use-unsaved-guard.constant.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-unsaved-guard.constant.ts"
+        },
+        {
+          "path": "registry/form-unsaved-guard/use-before-unload-guard.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-before-unload-guard.ts"
+        }
+      ],
+      "docs": "**Uso:** com TanStack Router, no componente do formulário: `const { control } = useForm(...); useUnsavedGuard(control);`, importado de `<hooks>/use-unsaved-guard`. Link, `navigate()` e o botão Voltar perguntam antes, se houver alteração. Fechar ou recarregar a aba mostra o aviso do navegador, com o texto dele.\n\n**Raiz:** ponha `<ConfirmDialog />` uma vez na raiz do projeto, dentro do router. É ele que faz a pergunta. Sem ele, sair com alteração dá erro no console, e a navegação não acontece.\n\n**Funções:** `useUnsavedGuard(control)` protege a rota e a aba. `useBeforeUnloadGuard(control)`, de `<hooks>/use-before-unload-guard`, protege só a aba, e não usa router.\n\n**Next.js:** o App Router **não tem** bloqueio de navegação interna equivalente. Lá, use só `useBeforeUnloadGuard`: ele avisa ao fechar ou recarregar a aba, e **não** avisa em `<Link>`, `router.push()` nem no botão Voltar. `useUnsavedGuard` não funciona no Next.js: apague `use-unsaved-guard.ts` e o `use-unsaved-guard.constant.ts`, e desinstale `@tanstack/react-router`. Para um `<Link>` só, o `onNavigate` dele aceita `event.preventDefault()`.\n\n**Depois de salvar:** chame `form.reset(values)` antes do `navigate()`, dentro do `onSubmit` ou no `onSuccess`, e também se a pessoa continua na tela. Sem isso, o formulário ainda se considera alterado, e a pergunta aparece. Sair **durante** o envio pergunta: se ele falhar, o texto não se perdeu, e se der certo e a tela mudar, a pergunta fecha sozinha.\n\n**Regras:** trocar busca, aba ou `#` na mesma rota não pergunta, porque o formulário continua montado. Se na sua rota isso desmonta o formulário, tire a comparação de `pathname`. Preencha todas as chaves de `defaultValues`: chave que falta conta como alteração. Campo com máscara: passe o valor já formatado, `document: maskDocument(customer.document)`. Sem isso, redigitar o mesmo número conta como alteração. Saída que não pode ser barrada, como a sessão que expirou, usa `navigate({ to: \"/login\", ignoreBlocker: true })`. Um formulário por rota: com dois, a pessoa responde duas vezes. Em dialog, use o `form-dialog`, que já pergunta.",
+      "categories": [
+        "form-behavior"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Avisar quem sai de um formulário com alterações não salvas.",
+        "requirements": "shadcn com base Radix, React 19, React Hook Form 7.55 ou superior e TanStack Router para barrar a troca de rota",
+        "notes": [
+          "Next.js: só `useBeforeUnloadGuard`. O App Router não tem como barrar a navegação interna.",
+          "Precisa de `<ConfirmDialog />` uma vez na raiz do projeto.",
+          "Salvou: `form.reset(values)` antes do `navigate()`."
+        ]
+      }
+    },
+    {
+      "name": "form-wizard",
+      "type": "registry:component",
+      "title": "Form Wizard",
+      "description": "Formulário em etapas, com passo a passo (wizard, stepper, multi-step): valida só a etapa atual e, no envio, volta para a etapa que tem erro.",
+      "dependencies": [
+        "react-hook-form@^7.55.0",
+        "zod@^4",
+        "@hookform/resolvers"
+      ],
+      "registryDependencies": [
+        "button",
+        "field",
+        "dev-bernardofofg/ui-registry/form-error-summary#v0.3.0",
+        "dev-bernardofofg/ui-registry/form-server-errors#v0.3.0",
+        "dev-bernardofofg/ui-registry/form-submit-button#v0.3.0"
+      ],
+      "files": [
+        {
+          "path": "registry/form-wizard/form-wizard.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-wizard.tsx"
+        },
+        {
+          "path": "registry/form-wizard/form-wizard.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-wizard.interface.ts"
+        },
+        {
+          "path": "registry/form-wizard/form-wizard.util.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-wizard.util.ts"
+        }
+      ],
+      "docs": "**Uso:** `<FormWizard schema={eventSchema} defaultValues={EVENT_DEFAULTS} steps={EVENT_STEPS} onSubmit={(values) => save.mutateAsync(values)} />`, importado de `<components>/form/form-wizard`. Cada etapa: `{ title: \"Evento\", fields: [\"name\", \"email\"], content: (control) => <FormTextField control={control} name=\"name\" label=\"Nome\" /> }`.\n\n**Props:** `schema`, `defaultValues`, `steps` e `onSubmit` obrigatórias; `submitLabel` (padrão `Enviar`) opcional. Etapas em constante: tipe com `IFormWizardStep<z.input<typeof eventSchema>, z.output<typeof eventSchema>>[]`.\n\n**`fields`:** os campos da etapa, na ordem da tela. É por eles que o item sabe o que validar e para onde voltar. Lista: `\"guests\"` e `\"guests.*.name\"`. Uma lista fica inteira em uma etapa. Campo do schema que não está em nenhuma etapa tem o erro mostrado acima dos botões, no envio.\n\n**Validação:** um schema só. Continuar valida os campos da etapa. O envio valida tudo e, se há erro, volta para a primeira etapa com erro, com o foco no campo. Regra entre etapas vai em `refine`, com `path` em um campo da **última** etapa que ela usa: `(v) => v.total >= v.adults, { path: [\"total\"] }`. O `refine` roda em cada Continuar, com o que já foi preenchido: com o `path` em uma etapa anterior, a regra falha com o campo seguinte ainda vazio, e a pessoa não sai da etapa. Para apontar para uma etapa anterior, a regra precisa passar enquanto o campo seguinte está vazio. Sem `path`, a mensagem aparece acima dos botões, no envio. O Zod pula o `refine` do objeto enquanto algum campo tem o tipo errado, como `null` onde só cabe número: ele roda quando esse campo for preenchido.\n\n**Envio:** `onSubmit` precisa **devolver a promise** e **lançar** quando falhar: `mutateAsync`, e não `mutate`. O erro de campo que a API devolve leva à etapa dele. Com o `mutation-toast`, ponha `meta: { errorMessage: false }` na mutation, ou a pessoa vê o erro duas vezes. Terminou, o item continua na última etapa e só aceita outro envio depois de uma edição: navegue ou troque a tela em `onSubmit`.\n\n**Foco e voltar:** ao trocar de etapa, o foco vai para o título, e o leitor de tela diz `Etapa 2 de 3`. Voltar não valida e não perde nada. Recarregar a página perde: o rascunho não é salvo.\n\n**Aviso ao sair:** com o `form-unsaved-guard`, faça um componente que recebe `control`, chama `useUnsavedGuard(control)` e envolve o conteúdo de **cada** etapa. Depois de salvar, `navigate({ to, ignoreBlocker: true })`.\n\n**Regras:** `content` é uma função, e não um componente: não chame hook dentro dela. Campo que depende de outro vira um componente que recebe `control` e usa `useWatch`. Não use `shouldUnregister`: os dados da etapa sumiriam ao trocar. `steps` não muda durante o preenchimento. Para formulário que cabe em uma tela, não use etapas.",
+      "categories": [
+        "form-behavior"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Formulário longo dividido em etapas, com um envio no fim.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+        "notes": [
+          "Todo campo da tela entra em `fields` da etapa dele: fora dali, Continuar não o valida.",
+          "Regra entre etapas: `refine` com `path` em um campo da última etapa envolvida. Em etapa anterior, prende a pessoa.",
+          "`onSubmit` devolve a promise e lança quando falha."
+        ]
+      }
+    },
+    {
       "name": "form-example",
       "type": "registry:block",
       "title": "Form Example",

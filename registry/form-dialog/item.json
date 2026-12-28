@@ -1,0 +1,41 @@
+{
+  "name": "form-dialog",
+  "type": "registry:component",
+  "title": "Form Dialog",
+  "description": "Formulário em dialog ou modal para criar e editar: abre com o registro certo, pergunta antes de descartar e fica aberto se a API falhar.",
+  "categories": ["form-behavior"],
+  "dependencies": ["react-hook-form", "zod@^4", "@hookform/resolvers"],
+  "registryDependencies": [
+    "button",
+    "field",
+    "./confirm-dialog",
+    "./dialog-state",
+    "./form-error-summary",
+    "./form-server-errors",
+    "./form-submit-button",
+    "./responsive-dialog"
+  ],
+  "files": [
+    "@components/form/form-dialog.tsx",
+    "@components/form/form-dialog-body.tsx",
+    "@components/form/form-dialog.interface.ts",
+    "@components/form/form-dialog.constant.ts"
+  ],
+  "docs": [
+    "**Uso:** `const dialog = useDialogState<ICustomer>();` e `<FormDialog dialog={dialog} title=\"Cliente\" schema={customerSchema} defaultValues={toFormValues(dialog.data)} fields={[\"name\", \"email\"]} onSubmit={(values) => save.mutateAsync(values)}>{(control) => <FormTextField control={control} name=\"name\" label=\"Nome\" />}</FormDialog>`, importado de `<components>/form/form-dialog`. Abra com `dialog.openWith()` para criar e `dialog.openWith(customer)` para editar.",
+    "**Raiz:** ponha `<ConfirmDialog />` uma vez na raiz do projeto. É ele que pergunta se a pessoa quer descartar. Sem ele, fechar com alteração dá erro no console, e o dialog não fecha.",
+    "**Props:** `dialog`, `title`, `schema`, `defaultValues`, `fields`, `onSubmit` e `children(control)` obrigatórias; `description` e `submitLabel` (padrão `Salvar`) opcionais. `fields` tem os campos da tela, na ordem dela; em lista, `\"items\"` e `\"items.*.name\"`.",
+    "**Salvar:** `onSubmit` precisa **devolver a promise** e **lançar** quando falhar: `mutateAsync`, e não `mutate`. Terminou, o dialog fecha sem perguntar. Falhou, ele fica aberto, com os dados: o erro de cada campo de `fields` vai para o campo, e o resto aparece acima dos botões. Vale também para campo do schema que o dialog não mostra. Com o `mutation-toast`, ponha `meta: { errorMessage: false }` na mutation, ou a pessoa vê o erro duas vezes. Para salvar e abrir o próximo, chame `dialog.openWith(next)` no fim do `onSubmit`. Enquanto salva, Esc, Cancelar e clique fora não fecham.",
+    "**Fechar:** Esc, clique fora, Fechar e Cancelar perguntam antes, se houver alteração. Desfeita a alteração, não perguntam.",
+    "**`defaultValues`:** valem na abertura. Se o registro vem de uma consulta, espere os dados antes de chamar `openWith`. Preencha todas as chaves, com `\"\"` ou `null` no que está vazio: chave que falta conta como alteração. Campo com máscara: passe o valor já formatado, `document: maskDocument(customer.document)`. Sem isso, redigitar o mesmo número conta como alteração.",
+    "**Regras:** `children` é uma função, e não um componente: não chame hook dentro dela. Campo que depende de outro vira um componente que recebe `control` e usa `useWatch`; ele pode pegar `setValue` com `useFormContext`. Pode ficar dentro de outro `<form>`: salvar aqui não envia o de fora. Um `FormDialog` por tela, com a lista, e não um por linha."
+  ],
+  "meta": {
+    "useWhen": "Formulário em dialog, para criar ou editar um registro. Já inclui `dialog-state` e `responsive-dialog`.",
+    "requirements": "shadcn com base Radix, com showCloseButton no DialogContent, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+    "notes": [
+      "Precisa de `<ConfirmDialog />` uma vez na raiz do projeto.",
+      "`onSubmit` devolve a promise e lança quando falha: `mutateAsync`, e não `mutate`."
+    ]
+  }
+}

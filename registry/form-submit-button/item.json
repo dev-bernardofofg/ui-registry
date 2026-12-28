@@ -1,0 +1,28 @@
+{
+  "name": "form-submit-button",
+  "type": "registry:component",
+  "title": "Form Submit Button",
+  "description": "Botão de enviar ou salvar para React Hook Form (loading button): carregando com spinner, bloqueia envio duplicado por clique ou Enter e mantém o foco.",
+  "categories": ["form-behavior"],
+  "dependencies": ["react-hook-form"],
+  "registryDependencies": ["button", "spinner"],
+  "files": [
+    "@components/form/form-submit-button.tsx",
+    "@components/form/form-submit-button.interface.ts"
+  ],
+  "docs": [
+    "**Uso:** `<FormSubmitButton control={form.control}>Salvar</FormSubmitButton>`, dentro do `<form>`, importado de `<components>/form/form-submit-button`. Com mutation: `form.handleSubmit(async (values) => { await save.mutateAsync(values); })`. Assim o envio só termina quando a API responde, e `isPending` não é preciso.",
+    "**Props:** `control` obrigatória; `isPending` (a mutation está rodando), `pendingLabel` (texto durante o envio, padrão `Enviando...`) e demais props do `Button`, menos `type` e `asChild`.",
+    "**`isPending`:** passe `save.isPending` quando o `onSubmit` chama `save.mutate(values)`, sem esperar: para o React Hook Form, o envio já acabou. O botão fica ocupado se o formulário **ou** a mutation estiver.",
+    "**Envio repetido:** clique duplo envia uma vez, e `Enter` repetido também, enquanto o envio não termina. Depois do sucesso, mude a tela ou limpe o formulário: um `Enter` a mais envia de novo. O `Enter` em um campo passa por aqui porque o navegador o transforma em clique no primeiro botão de enviar do formulário: deixe este ser o primeiro, e dê `type=\"button\"` aos outros. Chamar `requestSubmit()` ou `handleSubmit()` por código não passa pelo botão.",
+    "**Regras:** não passe `disabled={isPending}` nem `disabled={isSubmitting}`: botão desabilitado perde o foco para o `body`, e quem usa teclado volta ao começo da página. Durante o envio o botão usa `aria-disabled`. `disabled` serve para outro motivo, como falta de permissão. Não desabilite por `isValid`: a pessoa fica sem saber o que falta. Fora do `<form>`, passe `form=\"id-do-form\"`. A mensagem de falha é do formulário: veja `form-server-errors`."
+  ],
+  "meta": {
+    "useWhen": "Botão de enviar de qualquer formulário com React Hook Form.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4 e React Hook Form 7.55 ou superior",
+    "notes": [
+      "Troque os `disabled={isSubmitting}` do projeto por este botão: `disabled` durante o envio perde o foco.",
+      "Prefira `await mutateAsync()` no `handleSubmit`. Com `mutate()`, passe `isPending`."
+    ]
+  }
+}

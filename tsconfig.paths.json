@@ -181,6 +181,90 @@
       "@/components/form/form-textarea-field.interface": [
         "./registry/form-textarea-field/form-textarea-field.interface.ts"
       ],
+      "@/components/form/form-array-field": [
+        "./registry/form-array-field/form-array-field.tsx"
+      ],
+      "@/components/form/form-array-field.interface": [
+        "./registry/form-array-field/form-array-field.interface.ts"
+      ],
+      "@/components/form/form-array-field.util": [
+        "./registry/form-array-field/form-array-field.util.ts"
+      ],
+      "@/components/form/form-dialog": [
+        "./registry/form-dialog/form-dialog.tsx"
+      ],
+      "@/components/form/form-dialog-body": [
+        "./registry/form-dialog/form-dialog-body.tsx"
+      ],
+      "@/components/form/form-dialog.interface": [
+        "./registry/form-dialog/form-dialog.interface.ts"
+      ],
+      "@/components/form/form-dialog.constant": [
+        "./registry/form-dialog/form-dialog.constant.ts"
+      ],
+      "@/components/form/form-error-summary": [
+        "./registry/form-error-summary/form-error-summary.tsx"
+      ],
+      "@/components/form/form-error-summary.interface": [
+        "./registry/form-error-summary/form-error-summary.interface.ts"
+      ],
+      "@/components/form/form-error-summary.util": [
+        "./registry/form-error-summary/form-error-summary.util.ts"
+      ],
+      "@/lib/field-pattern.util": [
+        "./registry/form-error-summary/field-pattern.util.ts"
+      ],
+      "@/lib/field-pattern.interface": [
+        "./registry/form-error-summary/field-pattern.interface.ts"
+      ],
+      "@/hooks/use-form-query-sync": [
+        "./registry/form-query-sync/use-form-query-sync.ts"
+      ],
+      "@/hooks/use-form-query-sync.interface": [
+        "./registry/form-query-sync/use-form-query-sync.interface.ts"
+      ],
+      "@/hooks/use-form-query-sync.constant": [
+        "./registry/form-query-sync/use-form-query-sync.constant.ts"
+      ],
+      "@/hooks/use-form-query-sync.util": [
+        "./registry/form-query-sync/use-form-query-sync.util.ts"
+      ],
+      "@/lib/form-server-errors": [
+        "./registry/form-server-errors/form-server-errors.ts"
+      ],
+      "@/lib/form-server-errors.interface": [
+        "./registry/form-server-errors/form-server-errors.interface.ts"
+      ],
+      "@/lib/form-server-errors.util": [
+        "./registry/form-server-errors/form-server-errors.util.ts"
+      ],
+      "@/lib/form-server-errors.constant": [
+        "./registry/form-server-errors/form-server-errors.constant.ts"
+      ],
+      "@/components/form/form-submit-button": [
+        "./registry/form-submit-button/form-submit-button.tsx"
+      ],
+      "@/components/form/form-submit-button.interface": [
+        "./registry/form-submit-button/form-submit-button.interface.ts"
+      ],
+      "@/hooks/use-unsaved-guard": [
+        "./registry/form-unsaved-guard/use-unsaved-guard.ts"
+      ],
+      "@/hooks/use-unsaved-guard.constant": [
+        "./registry/form-unsaved-guard/use-unsaved-guard.constant.ts"
+      ],
+      "@/hooks/use-before-unload-guard": [
+        "./registry/form-unsaved-guard/use-before-unload-guard.ts"
+      ],
+      "@/components/form/form-wizard": [
+        "./registry/form-wizard/form-wizard.tsx"
+      ],
+      "@/components/form/form-wizard.interface": [
+        "./registry/form-wizard/form-wizard.interface.ts"
+      ],
+      "@/components/form/form-wizard.util": [
+        "./registry/form-wizard/form-wizard.util.ts"
+      ],
       "@/components/form-example/form-example": [
         "./registry/form-example/form-example.tsx"
       ],

@@ -1,0 +1,31 @@
+{
+  "name": "form-error-summary",
+  "type": "registry:component",
+  "title": "Form Error Summary",
+  "description": "Resumo dos erros do formulário no topo, para React Hook Form: lista na ordem da tela, clique leva ao campo e o foco vai para ela após o envio.",
+  "categories": ["form-behavior"],
+  "dependencies": ["react-hook-form"],
+  "registryDependencies": ["alert"],
+  "files": [
+    "@components/form/form-error-summary.tsx",
+    "@components/form/form-error-summary.interface.ts",
+    "@components/form/form-error-summary.util.ts",
+    "@lib/field-pattern.util.ts",
+    "@lib/field-pattern.interface.ts"
+  ],
+  "docs": [
+    "**Uso:** no topo do `<form>`: `<FormErrorSummary control={form.control} labels={{ name: \"Nome\", email: \"E-mail\" }} onSelect={form.setFocus} />`, importado de `<components>/form/form-error-summary`. No `useForm`, ponha `shouldFocusError: false`: sem isso, o React Hook Form leva o foco para o campo logo depois de o resumo o receber.",
+    "**Props:** `control`, `labels` e `onSelect(name)` obrigatórias; `title` (padrão `Confira os campos abaixo`) e `className` opcionais.",
+    "**`labels`:** o nome de cada campo, **na ordem em que aparecem na tela**: é ela que ordena a lista. Campo de lista usa `*` no lugar do número, e o texto pode ser função da posição, que começa em 1: `{ items: \"Itens\", \"items.*.name\": (item) => `Nome do item ${item}` }`. Lista dentro de lista passa uma posição por nível. O `tsc` recusa nome que não existe.",
+    "**Foco:** o resumo só recebe o foco quando um envio termina com erro, e não enquanto a pessoa digita. Cada linha some quando o campo é corrigido, e o resumo some com a última.",
+    "**Regras:** use em formulário longo, em que o erro pode ficar fora da tela. Em formulário curto, o foco no primeiro campo com erro basta. Erro da raiz (`setError(\"root\", ...)`) e `refine` sem `path` aparecem como texto, sem clique. Campo sem `labels` aparece no fim, só com a mensagem: nenhum erro some. O clique usa `setFocus`, que depende de o campo repassar o `ref`: todos os campos daqui repassam. Não troque por link com `#id`: os campos usam `useId`, e o id não é conhecido fora deles. As mensagens ao lado dos campos continuam: o resumo não as substitui."
+  ],
+  "meta": {
+    "useWhen": "Formulário longo, em que o erro pode ficar fora da tela depois do envio.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4 e React Hook Form 7.55 ou superior",
+    "notes": [
+      "`shouldFocusError: false` no `useForm`: sem isso, o foco sai do resumo e vai para o campo.",
+      "A ordem das chaves de `labels` é a ordem da lista. Siga a ordem da tela."
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "form-server-errors",
+  "type": "registry:lib",
+  "title": "Form Server Errors",
+  "description": "Erro do servidor no formulário (server errors): põe o 422 da API no campo do React Hook Form, como e-mail já cadastrado. O resto vira mensagem geral.",
+  "categories": ["form-behavior"],
+  "dependencies": ["react-hook-form"],
+  "registryDependencies": ["./api-client", "./form-error-summary"],
+  "files": [
+    "@lib/form-server-errors.ts",
+    "@lib/form-server-errors.interface.ts",
+    "@lib/form-server-errors.util.ts",
+    "@lib/form-server-errors.constant.ts"
+  ],
+  "docs": [
+    "**Uso:** `form.handleSubmit(async (values) => { try { await save.mutateAsync(values); } catch (error) { applyServerErrors({ error, setError: form.setError, getValues: form.getValues, fields: [\"name\", \"email\", \"items\", \"items.*.name\"] }); } })`, importado de `<lib>/form-server-errors`. Mostre a mensagem geral no formulário: `{errors.root && <FieldError errors={[errors.root]} />}`, com `errors` de `useFormState({ control })` ou de `formState`, ou use o `form-error-summary`.",
+    "**Funções:** `applyServerErrors({ error, setError, getValues, fields, fallback? })` devolve os nomes dos campos marcados, na ordem da tela. `error` é qualquer coisa que o `catch` recebeu: `ApiError`, erro do axios ou erro do próprio código. `fallback` troca o texto padrão quando o erro não veio da API.",
+    "**`fields`:** os campos que a tela mostra, **na ordem dela**. O foco vai para o primeiro com erro. Campo de lista usa `*` no lugar do número: `\"items.*.name\"` recebe o erro de `items.0.name` e de `items[0].name`. O erro da lista inteira precisa de `\"items\"` na lista. O `tsc` recusa nome que não existe no formulário. Campo escondido por uma condição sai de `fields` enquanto está escondido: senão, o erro vai para ele, e ninguém vê.",
+    "**Mensagem geral:** vai para `errors.root` em dois casos: a API não apontou campo, ou apontou um que a tela não tem, inclusive linha que não existe na lista. No segundo, o texto do campo entra junto. Se todos os campos apontados estão na tela, a mensagem geral da API não aparece.",
+    "**Regras:** a mensagem geral só aparece se o formulário mostrar `errors.root`: sem isso, ela some. O erro do campo sai quando a pessoa o edita, porque depois do envio o React Hook Form valida a cada mudança. Com `reValidateMode: \"onSubmit\"`, ele fica até o próximo envio. A mensagem geral fica até o próximo envio. Nome diferente na API e na tela (`customer_email` e `email`): troque a chave de `fieldErrors` antes de chamar. Chamada cancelada não marca nada. No Next.js, `redirect()` e `notFound()` de uma server action chegam ao `catch` como erro: a função os lança de novo, e a navegação acontece. Se o projeto avisa todo erro de mutation em um toast global, desligue nessa mutation, para não avisar duas vezes: com o `mutation-toast`, `meta: { errorMessage: false }`. O erro de campo é lido no corpo em `fieldErrors`, `errors`, `issues`, `fields`, `details`, `detail` ou `error`: se a API usa outra chave, converta para `fieldErrors` antes."
+  ],
+  "meta": {
+    "useWhen": "Pôr nos campos o erro que a API devolveu ao salvar. Já vem no `form-dialog` e no `form-wizard`.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+    "notes": [
+      "Mostre `errors.root` na tela: é para lá que vai o erro de campo que a tela não tem.",
+      "Projeto com axios: não troque de cliente. A função lê o erro do axios.",
+      "Mudou os campos da tela? Mude `fields` junto."
+    ]
+  }
+}

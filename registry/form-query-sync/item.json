@@ -1,0 +1,30 @@
+{
+  "name": "form-query-sync",
+  "type": "registry:hook",
+  "title": "Form Query Sync",
+  "description": "Formulário de edição com dados do useQuery: o refetch em segundo plano não apaga o que a pessoa digitou, e o campo não tocado acompanha a API.",
+  "categories": ["form-behavior"],
+  "dependencies": ["react-hook-form"],
+  "files": [
+    "@hooks/use-form-query-sync.ts",
+    "@hooks/use-form-query-sync.interface.ts",
+    "@hooks/use-form-query-sync.constant.ts",
+    "@hooks/use-form-query-sync.util.ts"
+  ],
+  "docs": [
+    "**Uso:** `const { data } = useQuery(customerOptions(id)); const form = useForm({ defaultValues: EMPTY_CUSTOMER }); useFormQuerySync(form, data && toFormValues(data));`, importado de `<hooks>/use-form-query-sync`. Enquanto `data` é `undefined`, nada muda.",
+    "**Funções:** `useFormQuerySync(form, serverValues)`. `serverValues` tem o formato do formulário, e não o da API: converta no mapper. Pode ser um objeto novo a cada renderização: a comparação é por conteúdo, também em `Date` e em classe como `Decimal`. `Map`, `Set`, `File` e classe com campos `#privados` sem `valueOf()` precisam ser o mesmo objeto: criados a cada renderização, entram em laço.",
+    "**O que acontece:** campo que a pessoa não mudou recebe o valor novo. Campo mudado, inclusive apagado, fica como está. Vale campo a campo também dentro de objeto (`address.city`). Lista é uma coisa só: mudou uma linha, a lista inteira fica como a pessoa deixou.",
+    "**Depois de salvar:** chame `form.reset(toFormValues(saved))` no sucesso, com o que a API devolveu, e depois `invalidateQueries`. O dado antigo, que a consulta ainda tem, não volta para a tela, nem se ela falhar. Sem o `reset`, um valor que a API ajustou, como espaço cortado, continua contando como alteração.",
+    "**Regras:** não use junto com a prop `values` do `useForm` nem com `reset` em `useEffect`: os dois apagam o que foi digitado. Trocou de registro na mesma tela? Ponha `key={id}` no componente do formulário: sem ela, o que foi digitado em um passa para o outro. Se a pessoa e o servidor mudaram o mesmo campo, vale o da pessoa, e salvar grava por cima: para barrar isso, a API precisa conferir a versão. Durante o envio, a atualização espera ele acabar. Em dialog que abre com o dado pronto, não precisa: use o `form-dialog`."
+  ],
+  "meta": {
+    "useWhen": "Editar em tela, fora de dialog, um registro que vem do TanStack Query e atualiza sozinho.",
+    "requirements": "React 19 e React Hook Form 7.55 ou superior",
+    "notes": [
+      "Não use a prop `values` do `useForm` junto.",
+      "`key={id}` no formulário quando a tela troca de registro.",
+      "`form.reset(...)` com a resposta depois de salvar."
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "form-array-field",
+  "type": "registry:component",
+  "title": "Form Array Field",
+  "description": "Lista dinâmica de campos (repeater, useFieldArray) para React Hook Form: adicionar e remover linhas, itens do pedido, parcelas, telefones, lista aninhada.",
+  "categories": ["form-behavior"],
+  "dependencies": ["react-hook-form"],
+  "registryDependencies": ["button", "field"],
+  "files": [
+    "@components/form/form-array-field.tsx",
+    "@components/form/form-array-field.interface.ts",
+    "@components/form/form-array-field.util.ts"
+  ],
+  "docs": [
+    "**Uso:** `<FormArrayField control={form.control} name=\"items\" label=\"Produtos\" itemLabel=\"produto\" emptyItem={{ product: \"\", quantity: null }} max={10}>{({ index }) => <FormTextField control={form.control} name={`items.${index}.product`} label=\"Produto\" />}</FormArrayField>`, importado de `<components>/form/form-array-field`.",
+    "**Props:** `control`, `name`, `label`, `emptyItem` e `children({ index })` obrigatórias; `itemLabel` (no singular, padrão `item`: vira `Adicionar produto` e `Remover produto 2`), `description`, `min`, `max` e `disabled` opcionais.",
+    "**Linhas:** a caixa de cada linha, o botão de remover e o de adicionar já vêm prontos: em `children`, só os campos. `emptyItem` precisa de todas as chaves da linha, sem `undefined`: `\"\"`, `null`, `false` ou `[]`.",
+    "**Schema:** `min` e `max` só escondem os botões. Repita no schema: `z.array(rowSchema).min(1, \"Adicione ao menos um produto\")`. O erro da lista inteira, inclusive o de `refine` (`Há produto repetido`), aparece embaixo dela e some quando a lista é corrigida pelos botões. Editar um campo da linha não valida a lista: esse erro sai no próximo envio.",
+    "**Foco:** adicionar leva ao primeiro campo da linha nova. Remover leva ao botão de remover da linha vizinha e, sem ela, ao de adicionar. No envio com erro, a ordem é a da tela, também para linha nova: sozinho, o React Hook Form focaria antes o campo que está abaixo da lista. Erro da lista inteira leva o foco a ela.",
+    "**Lista dentro de lista:** ponha outro `FormArrayField` em `children`, com `name={`kits.${index}.parts`}`.",
+    "**Regras:** a linha precisa ser um objeto: o React Hook Form não aceita lista de texto ou de número. Use `[{ value: \"\" }]` e converta no mapper. O `id` do dado vai para o envio sem mudar. Não chame `useFieldArray` com o mesmo `name` em outro lugar: as duas listas saem de sincronia. Para trocar ou reordenar a lista inteira, use `setValue(\"items\", rows)` com `clearErrors(\"items\")`, ou `reset`: só com `setValue`, os erros ficam na posição antiga e marcam a linha errada. Não use para escolher opções de uma lista: isso é `form-multi-select-field`."
+  ],
+  "meta": {
+    "useWhen": "A pessoa adiciona e remove linhas de campos: itens, parcelas, contatos.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4 e React Hook Form 7.55 ou superior",
+    "notes": [
+      "`min` e `max` escondem os botões, e não validam: repita no schema.",
+      "`emptyItem` com todas as chaves da linha, sem `undefined`.",
+      "React Hook Form perto da 7.55: o erro da lista só some no próximo envio. Atualize para ele sumir ao adicionar linha.",
+      "Usa `control._fields` e `control._formState` para focar na ordem da tela. Se uma versão nova do React Hook Form mudar isso, o `tsc` acusa."
+    ]
+  }
+}

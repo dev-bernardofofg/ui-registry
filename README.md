@@ -33,6 +33,19 @@ Galeria: https://ui-registry-ten.vercel.app. O índice tem busca e filtro por ca
 | `form-text-field` | Texto digitado em uma linha. Com `mask` do `format-br`: CPF, CNPJ, CEP e telefone. |
 | `form-textarea-field` | Texto longo, com mais de uma linha. |
 
+### Comportamento de formulário
+
+| Item | Usar quando |
+|---|---|
+| `form-array-field` | A pessoa adiciona e remove linhas de campos: itens, parcelas, contatos. |
+| `form-dialog` | Formulário em dialog, para criar ou editar um registro. Já inclui `dialog-state` e `responsive-dialog`. |
+| `form-error-summary` | Formulário longo, em que o erro pode ficar fora da tela depois do envio. |
+| `form-query-sync` | Editar em tela, fora de dialog, um registro que vem do TanStack Query e atualiza sozinho. |
+| `form-server-errors` | Pôr nos campos o erro que a API devolveu ao salvar. Já vem no `form-dialog` e no `form-wizard`. |
+| `form-submit-button` | Botão de enviar de qualquer formulário com React Hook Form. |
+| `form-unsaved-guard` | Avisar quem sai de um formulário com alterações não salvas. |
+| `form-wizard` | Formulário longo dividido em etapas, com um envio no fim. |
+
 ### Formulários e fluxos completos
 
 | Item | Usar quando |

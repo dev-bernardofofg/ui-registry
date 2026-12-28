@@ -1,0 +1,39 @@
+{
+  "name": "form-wizard",
+  "type": "registry:component",
+  "title": "Form Wizard",
+  "description": "Formulário em etapas, com passo a passo (wizard, stepper, multi-step): valida só a etapa atual e, no envio, volta para a etapa que tem erro.",
+  "categories": ["form-behavior"],
+  "dependencies": ["react-hook-form", "zod@^4", "@hookform/resolvers"],
+  "registryDependencies": [
+    "button",
+    "field",
+    "./form-error-summary",
+    "./form-server-errors",
+    "./form-submit-button"
+  ],
+  "files": [
+    "@components/form/form-wizard.tsx",
+    "@components/form/form-wizard.interface.ts",
+    "@components/form/form-wizard.util.ts"
+  ],
+  "docs": [
+    "**Uso:** `<FormWizard schema={eventSchema} defaultValues={EVENT_DEFAULTS} steps={EVENT_STEPS} onSubmit={(values) => save.mutateAsync(values)} />`, importado de `<components>/form/form-wizard`. Cada etapa: `{ title: \"Evento\", fields: [\"name\", \"email\"], content: (control) => <FormTextField control={control} name=\"name\" label=\"Nome\" /> }`.",
+    "**Props:** `schema`, `defaultValues`, `steps` e `onSubmit` obrigatórias; `submitLabel` (padrão `Enviar`) opcional. Etapas em constante: tipe com `IFormWizardStep<z.input<typeof eventSchema>, z.output<typeof eventSchema>>[]`.",
+    "**`fields`:** os campos da etapa, na ordem da tela. É por eles que o item sabe o que validar e para onde voltar. Lista: `\"guests\"` e `\"guests.*.name\"`. Uma lista fica inteira em uma etapa. Campo do schema que não está em nenhuma etapa tem o erro mostrado acima dos botões, no envio.",
+    "**Validação:** um schema só. Continuar valida os campos da etapa. O envio valida tudo e, se há erro, volta para a primeira etapa com erro, com o foco no campo. Regra entre etapas vai em `refine`, com `path` em um campo da **última** etapa que ela usa: `(v) => v.total >= v.adults, { path: [\"total\"] }`. O `refine` roda em cada Continuar, com o que já foi preenchido: com o `path` em uma etapa anterior, a regra falha com o campo seguinte ainda vazio, e a pessoa não sai da etapa. Para apontar para uma etapa anterior, a regra precisa passar enquanto o campo seguinte está vazio. Sem `path`, a mensagem aparece acima dos botões, no envio. O Zod pula o `refine` do objeto enquanto algum campo tem o tipo errado, como `null` onde só cabe número: ele roda quando esse campo for preenchido.",
+    "**Envio:** `onSubmit` precisa **devolver a promise** e **lançar** quando falhar: `mutateAsync`, e não `mutate`. O erro de campo que a API devolve leva à etapa dele. Com o `mutation-toast`, ponha `meta: { errorMessage: false }` na mutation, ou a pessoa vê o erro duas vezes. Terminou, o item continua na última etapa e só aceita outro envio depois de uma edição: navegue ou troque a tela em `onSubmit`.",
+    "**Foco e voltar:** ao trocar de etapa, o foco vai para o título, e o leitor de tela diz `Etapa 2 de 3`. Voltar não valida e não perde nada. Recarregar a página perde: o rascunho não é salvo.",
+    "**Aviso ao sair:** com o `form-unsaved-guard`, faça um componente que recebe `control`, chama `useUnsavedGuard(control)` e envolve o conteúdo de **cada** etapa. Depois de salvar, `navigate({ to, ignoreBlocker: true })`.",
+    "**Regras:** `content` é uma função, e não um componente: não chame hook dentro dela. Campo que depende de outro vira um componente que recebe `control` e usa `useWatch`. Não use `shouldUnregister`: os dados da etapa sumiriam ao trocar. `steps` não muda durante o preenchimento. Para formulário que cabe em uma tela, não use etapas."
+  ],
+  "meta": {
+    "useWhen": "Formulário longo dividido em etapas, com um envio no fim.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+    "notes": [
+      "Todo campo da tela entra em `fields` da etapa dele: fora dali, Continuar não o valida.",
+      "Regra entre etapas: `refine` com `path` em um campo da última etapa envolvida. Em etapa anterior, prende a pessoa.",
+      "`onSubmit` devolve a promise e lança quando falha."
+    ]
+  }
+}
