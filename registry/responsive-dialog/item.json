@@ -12,7 +12,7 @@
   ],
   "docs": [
     "**Uso:** `<ResponsiveDialog open={isOpen} onOpenChange={setIsOpen} title=\"Novo endereço\"><AddressForm /></ResponsiveDialog>`, importado de `<components>/responsive-dialog/responsive-dialog`.",
-    "**Props:** `open`, `onOpenChange`, `title` e `children` obrigatórias; `description` e `onCloseAutoFocus` opcionais.",
+    "**Props:** `open`, `onOpenChange`, `title` e `children` obrigatórias; `description`, `onOpenAutoFocus` e `onCloseAutoFocus` opcionais.",
     "**Com `dialog-state`:** passe `open`, `onOpenChange` e `onCloseAutoFocus` do hook, e `key={dialog.contentKey}` no formulário. Sem o `onCloseAutoFocus`, o foco vai para o `body` ao fechar, porque não há `DialogTrigger`.",
     "**Regras:** não troque `Dialog` por `Drawer` com `useMediaQuery` ou `useIsMobile`: a troca desmonta o conteúdo, e girar a tela apaga o formulário. Aqui é um `Dialog` só, e o CSS muda a posição abaixo de 640 px. Não fecha arrastando para baixo: quem precisa do gesto usa o `Drawer` do shadcn em todas as telas. O conteúdo rola por dentro, até 85% da altura, com o título fixo. O teclado do celular não foi testado em aparelho: confira um formulário com campo no fim. Os botões vão em `children`. Formulário com React Hook Form, use `form-dialog`, que já usa este dialog."
   ],

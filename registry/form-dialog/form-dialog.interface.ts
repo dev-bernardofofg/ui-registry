@@ -9,7 +9,8 @@ import type { FieldPattern } from "@/lib/field-pattern.interface";
 export type FormDialogState = Pick<
   IDialogState<unknown>,
   "open" | "close" | "contentKey" | "onCloseAutoFocus"
->;
+> &
+  Partial<Pick<IDialogState<unknown>, "isLoading">>;
 
 interface IFormDialogBaseProps<TInput extends FieldValues, TOutput> {
   // Objeto do Zod. A entrada dele são os valores do formulário.
@@ -38,6 +39,11 @@ export interface IFormDialogBodyProps<
   TOutput,
 > extends IFormDialogBaseProps<TInput, TOutput> {
   ref: Ref<Control<TInput, unknown, TOutput>>;
+  canTakeFocus: boolean;
   onCancel: () => void;
   onSaved: () => void;
+}
+
+export interface IFormDialogLoadingProps {
+  onType: () => void;
 }

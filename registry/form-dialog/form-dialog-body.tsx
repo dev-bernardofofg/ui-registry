@@ -2,7 +2,12 @@
 
 // ui-registry: form-dialog v0.4.0
 import { zodResolver } from "@hookform/resolvers/zod";
-import { type SyntheticEvent, useImperativeHandle, useRef } from "react";
+import {
+  type SyntheticEvent,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+} from "react";
 import { type FieldValues, FormProvider, useForm } from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
@@ -10,6 +15,7 @@ import { FieldError } from "@/components/ui/field";
 import { applyServerErrors } from "@/lib/form-server-errors";
 
 import type { IFormDialogBodyProps } from "./form-dialog.interface";
+import { focusFirstField } from "./form-dialog.util";
 import { toUncoveredErrors } from "@/components/form/form-error-summary.util";
 import { FormSubmitButton } from "@/components/form/form-submit-button";
 
@@ -20,6 +26,7 @@ export function FormDialogBody<TInput extends FieldValues, TOutput>({
   onSubmit,
   fields,
   submitLabel = "Salvar",
+  canTakeFocus,
   onCancel,
   onSaved,
   children,
@@ -37,7 +44,11 @@ export function FormDialogBody<TInput extends FieldValues, TOutput>({
     formState: { errors },
   } = form;
   const isSavedRef = useRef(false);
+  const formRef = useRef<HTMLFormElement>(null);
   useImperativeHandle(ref, () => control, [control]);
+  useEffect(() => {
+    if (canTakeFocus) focusFirstField(formRef.current);
+  }, [canTakeFocus]);
 
   const save = async (values: TOutput) => {
     try {
@@ -67,6 +78,7 @@ export function FormDialogBody<TInput extends FieldValues, TOutput>({
   return (
     <FormProvider {...form}>
       <form
+        ref={formRef}
         noValidate
         onSubmit={handleFormSubmit}
         className="flex min-w-0 flex-col gap-4"

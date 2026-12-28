@@ -8,6 +8,7 @@
   "registryDependencies": [
     "button",
     "field",
+    "spinner",
     "./confirm-dialog",
     "./dialog-state",
     "./form-error-summary",
@@ -18,16 +19,19 @@
   "files": [
     "@components/form/form-dialog.tsx",
     "@components/form/form-dialog-body.tsx",
+    "@components/form/form-dialog-loading.tsx",
     "@components/form/form-dialog.interface.ts",
-    "@components/form/form-dialog.constant.ts"
+    "@components/form/form-dialog.constant.ts",
+    "@components/form/form-dialog.util.ts"
   ],
   "docs": [
-    "**Uso:** `const dialog = useDialogState<ICustomer>();` e `<FormDialog dialog={dialog} title=\"Cliente\" schema={customerSchema} defaultValues={toFormValues(dialog.data)} fields={[\"name\", \"email\"]} onSubmit={(values) => save.mutateAsync(values)}>{(control) => <FormTextField control={control} name=\"name\" label=\"Nome\" />}</FormDialog>`, importado de `<components>/form/form-dialog`. Abra com `dialog.openWith()` para criar e `dialog.openWith(customer)` para editar.",
+    "**Uso:** `const dialog = useDialogState<ICustomer>();` e `<FormDialog dialog={dialog} title=\"Cliente\" schema={customerSchema} defaultValues={toFormValues(dialog.data)} fields={[\"name\", \"email\"]} onSubmit={(values) => save.mutateAsync(values)}>{(control) => <FormTextField control={control} name=\"name\" label=\"Nome\" />}</FormDialog>`, importado de `<components>/form/form-dialog`. Abra com `dialog.openWith()` para criar e `dialog.openLoading(promise)` para editar, com a busca do registro.",
     "**Raiz:** ponha `<ConfirmDialog />` uma vez na raiz do projeto. É ele que pergunta se a pessoa quer descartar. Sem ele, fechar com alteração dá erro no console, e o dialog não fecha.",
     "**Props:** `dialog`, `title`, `schema`, `defaultValues`, `fields`, `onSubmit` e `children(control)` obrigatórias; `description` e `submitLabel` (padrão `Salvar`) opcionais. `fields` tem os campos da tela, na ordem dela; em lista, `\"items\"` e `\"items.*.name\"`.",
-    "**Salvar:** `onSubmit` precisa **devolver a promise** e **lançar** quando falhar: `mutateAsync`, e não `mutate`. Terminou, o dialog fecha sem perguntar. Falhou, ele fica aberto, com os dados: o erro de cada campo de `fields` vai para o campo, e o resto aparece acima dos botões. Vale também para campo do schema que o dialog não mostra. Com o `mutation-toast`, ponha `meta: { errorMessage: false }` na mutation, ou a pessoa vê o erro duas vezes. Para salvar e abrir o próximo, chame `dialog.openWith(next)` no fim do `onSubmit`. Enquanto salva, Esc, Cancelar e clique fora não fecham.",
+    "**Salvar:** `onSubmit` precisa **devolver a promise** e **lançar** quando falhar: `mutateAsync`, e não `mutate`. Terminou, o dialog fecha sem perguntar. Com o `crud-resource`, a promise termina quando a API confirma, e a lista atualiza com o dialog já fechado. Falhou, ele fica aberto, com os dados: o erro de cada campo de `fields` vai para o campo, e o resto aparece acima dos botões. Vale também para campo do schema que o dialog não mostra. Com o `mutation-toast`, ponha `meta: { errorMessage: false }` na mutation, ou a pessoa vê o erro duas vezes. Para salvar e abrir o próximo, chame `dialog.openWith(next)` no fim do `onSubmit`. Enquanto salva, Esc, Cancelar e clique fora não fecham.",
     "**Fechar:** Esc, clique fora, Fechar e Cancelar perguntam antes, se houver alteração. Desfeita a alteração, não perguntam.",
-    "**`defaultValues`:** valem na abertura. Se o registro vem de uma consulta, espere os dados antes de chamar `openWith`. Preencha todas as chaves, com `\"\"` ou `null` no que está vazio: chave que falta conta como alteração. Campo com máscara: passe o valor já formatado, `document: maskDocument(customer.document)`. Sem isso, redigitar o mesmo número conta como alteração.",
+    "**Editar:** `dialog.openLoading(getCustomer(row.id))` ou, com o `crud-resource`, `const edit = useMutation(clients.read())` e `dialog.openLoading(edit.mutateAsync(row.id))`. O dialog abre no clique, mostra `Carregando...` e troca pelo formulário quando o registro chega. Esc e clique fora desistem. Se a busca falha, ele fecha sem dizer nada: quem avisa é a mutation, com o `mutation-toast`. Durante a espera, `dialog.data` está vazio: escolha o título com `dialog.data || dialog.isLoading`. Não use a linha da lista: ela pode ser antiga, e salvar gravaria o dado antigo por cima do novo. Não chame `openWith` quando a resposta chegar: o dialog roubaria o foco de quem já digita em outro campo, e o texto iria para o registro.",
+    "**`defaultValues`:** valem quando o formulário aparece. Preencha todas as chaves, com `\"\"` ou `null` no que está vazio: chave que falta conta como alteração. Campo com máscara: passe o valor já formatado, `document: maskDocument(customer.document)`. Sem isso, redigitar o mesmo número conta como alteração.",
     "**Regras:** `children` é uma função, e não um componente: não chame hook dentro dela. Campo que depende de outro vira um componente que recebe `control` e usa `useWatch`; ele pode pegar `setValue` com `useFormContext`. Pode ficar dentro de outro `<form>`: salvar aqui não envia o de fora. Um `FormDialog` por tela, com a lista, e não um por linha."
   ],
   "meta": {
@@ -35,7 +39,8 @@
     "requirements": "shadcn com base Radix, com showCloseButton no DialogContent, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
     "notes": [
       "Precisa de `<ConfirmDialog />` uma vez na raiz do projeto.",
-      "`onSubmit` devolve a promise e lança quando falha: `mutateAsync`, e não `mutate`."
+      "`onSubmit` devolve a promise e lança quando falha: `mutateAsync`, e não `mutate`.",
+      "Para editar, `dialog.openLoading(promise)` no clique, e não `openWith` na resposta."
     ]
   }
 }

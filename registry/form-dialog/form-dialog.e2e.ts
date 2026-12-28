@@ -13,9 +13,14 @@ const REPEATED_PRESSES = 8;
 const PRESS_INTERVAL_MS = 50;
 // Mais que a animação de saída do dialog.
 const EXIT_MS = 400;
+// Mais que a busca da demo.
+const LOADED_MS = 1200;
+const TYPING_DELAY_MS = 90;
 
 const findMain = (demo: Locator) =>
   findState(demo, "Criar e editar no mesmo dialog");
+const findLoading = (demo: Locator) =>
+  findState(demo, "Buscar o registro ao abrir");
 const findDialog = (page: Page) => page.getByRole("dialog");
 const findQuestion = (page: Page) =>
   page.getByRole("alertdialog", { name: "Descartar alterações?" });
@@ -47,8 +52,6 @@ export const scenarios: IE2eScenario[] = [
       for (let press = 0; press < REPEATED_PRESSES; press += 1) {
         await page.keyboard.press("Enter");
         await page.waitForTimeout(PRESS_INTERVAL_MS);
-        // Com o dialog fora da tela, o Enter abriria outro pelo botão que recebeu o foco.
-        if (await isFocused(edit)) break;
       }
       await expectEqual(() => dialog.count(), 0);
       await blocker.evaluate((controller) => controller.abort());
@@ -320,6 +323,103 @@ export const scenarios: IE2eScenario[] = [
       await expectEqual(() => readOutput(demo, "Envios do de fora"), 0);
       await nested.getByRole("button", { name: "Enviar o de fora" }).click();
       await expectEqual(() => readOutput(demo, "Envios do de fora"), 1);
+    },
+  },
+  {
+    name: "abre no clique, com o foco preso, e o leva ao primeiro campo quando o registro chega",
+    width: 375,
+    run: async ({ page, demo }) => {
+      const edit = findLoading(demo).getByRole("button", {
+        name: "Buscar Ana Exemplo",
+      });
+      await edit.press("Enter");
+      const dialog = findDialog(page);
+      await dialog.getByText("Carregando...").waitFor();
+      await expectEqual(() => isFocused(dialog), true);
+      await page.waitForTimeout(EXIT_MS);
+      await checkView({ page, demo });
+      const loadingBox = await dialog.boundingBox();
+      const name = dialog.getByLabel("Nome");
+      await expectEqual(() => isFocused(name), true);
+      await expectEqual(() => name.inputValue(), "Ana Exemplo");
+      await expectEqual(
+        async () => (await dialog.boundingBox())?.width,
+        loadingBox?.width,
+      );
+      // O texto chega selecionado, como na abertura com o registro em mãos.
+      await page.keyboard.type("Ana Nova");
+      await expectEqual(() => name.inputValue(), "Ana Nova");
+      await page.keyboard.press("Escape");
+      await findQuestion(page)
+        .getByRole("button", { name: "Descartar" })
+        .click();
+      await expectEqual(() => dialog.count(), 0);
+      await expectEqual(() => isFocused(edit), true);
+    },
+  },
+  {
+    name: "Esc durante a espera fecha, e o registro que chega depois não abre nem troca o outro",
+    run: async ({ page, demo }) => {
+      const edit = findLoading(demo).getByRole("button", {
+        name: "Buscar Ana Exemplo",
+      });
+      const dialog = findDialog(page);
+      await edit.click();
+      await dialog.waitFor();
+      await page.keyboard.press("Escape");
+      await expectEqual(() => dialog.count(), 0);
+      await expectEqual(() => isFocused(edit), true);
+      await findLoading(demo)
+        .getByRole("button", { name: "Buscar Bruno Exemplo" })
+        .click();
+      const name = dialog.getByLabel("Nome");
+      await name.waitFor();
+      await page.waitForTimeout(LOADED_MS);
+      await expectEqual(() => name.inputValue(), "Bruno Exemplo");
+      await dialog.getByRole("button", { name: "Cancelar" }).click();
+      await expectEqual(() => dialog.count(), 0);
+      await edit.click();
+      await dialog.waitFor();
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(LOADED_MS);
+      await expectEqual(() => dialog.count(), 0);
+    },
+  },
+  {
+    name: "digitar durante a espera não muda nem salva o registro",
+    run: async ({ page, demo }) => {
+      const state = findLoading(demo);
+      const dialog = findDialog(page);
+      await state.getByRole("button", { name: "Buscar Ana Exemplo" }).click();
+      await dialog.waitFor();
+      // Como um atalho de teclado que leva à busca: o dialog segura o foco.
+      await state.getByLabel("Buscar contato").focus();
+      await page.keyboard.type("contato 1 novo", { delay: TYPING_DELAY_MS });
+      await page.keyboard.press("Enter");
+      const name = dialog.getByLabel("Nome");
+      await expectEqual(() => name.inputValue(), "Ana Exemplo");
+      await page.waitForTimeout(LOADED_MS);
+      await expectEqual(() => readOutput(state, "Nomes salvos"), []);
+      await page.keyboard.press("Escape");
+      await expectEqual(() => dialog.count(), 0);
+      await expectEqual(() => findQuestion(page).count(), 0);
+    },
+  },
+  {
+    name: "a busca que falha fecha, e o foco vai para onde a tela mandou",
+    run: async ({ page, demo }) => {
+      const state = findLoading(demo);
+      const gone = state.getByRole("button", { name: "Buscar Caio Exemplo" });
+      await gone.click();
+      const dialog = findDialog(page);
+      await dialog.waitFor();
+      await expectEqual(() => dialog.count(), 0);
+      await expectEqual(() => gone.count(), 0);
+      await state.getByText("O contato não existe mais.").waitFor();
+      await expectEqual(
+        () => isFocused(state.getByText("Contatos", { exact: true })),
+        true,
+      );
     },
   },
 ];

@@ -25,6 +25,7 @@ export function ResponsiveDialog({
   title,
   description,
   children,
+  onOpenAutoFocus,
   onCloseAutoFocus,
 }: IResponsiveDialogProps) {
   const contentProps: DialogContentProps = {};
@@ -37,6 +38,7 @@ export function ResponsiveDialog({
         {...contentProps}
         showCloseButton={false}
         className={CONTENT_CLASS}
+        onOpenAutoFocus={onOpenAutoFocus}
         onCloseAutoFocus={onCloseAutoFocus}
       >
         <DialogHeader className="pr-8 text-left">

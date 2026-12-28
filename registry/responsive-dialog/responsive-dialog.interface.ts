@@ -7,7 +7,7 @@ export type DialogContentProps = ComponentProps<typeof DialogContent>;
 
 export interface IResponsiveDialogProps extends Pick<
   DialogContentProps,
-  "onCloseAutoFocus"
+  "onOpenAutoFocus" | "onCloseAutoFocus"
 > {
   open: boolean;
   onOpenChange: (open: boolean) => void;

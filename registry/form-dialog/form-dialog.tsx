@@ -9,7 +9,9 @@ import { confirm } from "@/lib/confirm";
 
 import { DISCARD_OPTIONS } from "./form-dialog.constant";
 import type { IFormDialogProps } from "./form-dialog.interface";
+import { focusContent } from "./form-dialog.util";
 import { FormDialogBody } from "./form-dialog-body";
+import { FormDialogLoading } from "./form-dialog-loading";
 
 export function FormDialog<TInput extends FieldValues, TOutput>({
   dialog,
@@ -21,7 +23,8 @@ export function FormDialog<TInput extends FieldValues, TOutput>({
   const isAskingRef = useRef(false);
 
   const [savedKey, setSavedKey] = useState<number>();
-  const { open, close, contentKey } = dialog;
+  const [typedKey, setTypedKey] = useState<number>();
+  const { open, close, contentKey, isLoading } = dialog;
 
   // Fecha só a abertura que salvou: o onSubmit pode ter aberto o próximo registro, e a resposta de
   // um pode chegar com outro na tela. No efeito, contentKey já é o da última abertura.
@@ -57,16 +60,24 @@ export function FormDialog<TInput extends FieldValues, TOutput>({
       onOpenChange={requestClose}
       title={title}
       description={description}
+      // Sem campo ainda, o foco iria para o Fechar: um Enter a mais fecharia o dialog.
+      onOpenAutoFocus={isLoading ? focusContent : undefined}
       onCloseAutoFocus={dialog.onCloseAutoFocus}
     >
-      <FormDialogBody
-        {...bodyProps}
-        // Sem a key, abrir outro registro durante a saída mostraria os dados do anterior.
-        key={contentKey}
-        ref={controlRef}
-        onCancel={requestClose}
-        onSaved={() => setSavedKey(contentKey)}
-      />
+      {isLoading ? (
+        <FormDialogLoading onType={() => setTypedKey(contentKey)} />
+      ) : (
+        <FormDialogBody
+          {...bodyProps}
+          // Sem a key, abrir outro registro durante a saída mostraria os dados do anterior.
+          key={contentKey}
+          ref={controlRef}
+          // Quem já digita não olha para cá: no campo, o texto trocaria o nome, e o Enter salvaria.
+          canTakeFocus={typedKey !== contentKey}
+          onCancel={requestClose}
+          onSaved={() => setSavedKey(contentKey)}
+        />
+      )}
     </ResponsiveDialog>
   );
 }

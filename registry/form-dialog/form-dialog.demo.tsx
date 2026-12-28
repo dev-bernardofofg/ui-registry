@@ -11,6 +11,7 @@ import { DemoState } from "@/demos/demo-state";
 import { CodeDialog } from "./form-dialog.demo.code";
 import { ContactDialog } from "./form-dialog.demo.contacts";
 import type { IContact } from "./form-dialog.demo.interface";
+import { LoadingDialog } from "./form-dialog.demo.loading";
 import { QueueDialog } from "./form-dialog.demo.queue";
 import { orderFormSchema } from "./form-dialog.demo.schema";
 
@@ -51,6 +52,9 @@ export function Demo() {
       </DemoState>
       <DemoState title="Salvar e abrir o próximo">
         <QueueDialog />
+      </DemoState>
+      <DemoState title="Buscar o registro ao abrir">
+        <LoadingDialog />
       </DemoState>
       <ConfirmDialog />
     </div>

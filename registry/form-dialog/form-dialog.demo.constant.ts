@@ -36,6 +36,21 @@ export const CONTACTS: IContact[] = [
   },
 ];
 
+// Está na lista, e a API não o tem mais.
+export const GONE_CONTACT: IContact = {
+  id: "contact-3",
+  name: "Caio Exemplo",
+  email: "caio@example.com",
+  city: "c-3",
+  startDay: "2026-05-04",
+};
+export const GONE_ERROR = new ApiError({
+  status: 404,
+  message: "O contato não existe mais.",
+});
+export const LOAD_DELAY_MS = 800;
+export const LOADING_TITLE_ID = "form-dialog-contacts";
+
 export const CITY_OPTIONS = [
   { label: "Recife", value: "c-1" },
   { label: "João Pessoa", value: "c-2" },
