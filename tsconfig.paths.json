@@ -589,12 +589,6 @@
       "@/lib/router-search.interface": [
         "./registry/router-search/router-search.interface.ts"
       ],
-      "@/lib/router-search.constant": [
-        "./registry/router-search/router-search.constant.ts"
-      ],
-      "@/lib/router-search.util": [
-        "./registry/router-search/router-search.util.ts"
-      ],
       "@/components/search-input/search-input": [
         "./registry/search-input/search-input.tsx"
       ],

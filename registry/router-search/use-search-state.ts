@@ -7,9 +7,9 @@ import type {
   ISearchRoute,
   RouteSearch,
   SearchRouteId,
-  SetSearch,
 } from "@/lib/router-search.interface";
-import { mergeSearch } from "@/lib/router-search.util";
+import type { SetSearch } from "@/lib/url-state.interface";
+import { isHistoryReplaced, mergeSearch } from "@/lib/url-state.util";
 
 export function useSearchState<TId extends SearchRouteId>(
   route: ISearchRoute<TId>,
@@ -18,7 +18,7 @@ export function useSearchState<TId extends SearchRouteId>(
   const navigate = route.useNavigate();
 
   const setSearch: SetSearch<RouteSearch<TId>> = useCallback(
-    (patch, { replace = false } = {}) =>
+    (patch, { replace = isHistoryReplaced(patch) } = {}) =>
       navigate({
         // Fica na rota filha aberta. Sem isto, o Router iria para o caminho da rota do filtro.
         to: ".",

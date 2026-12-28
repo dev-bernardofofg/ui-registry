@@ -9,17 +9,15 @@
   "files": [
     "@hooks/use-search-state.ts",
     "@lib/router-search.ts",
-    "@lib/router-search.interface.ts",
-    "@lib/router-search.constant.ts",
-    "@lib/router-search.util.ts"
+    "@lib/router-search.interface.ts"
   ],
   "docs": [
     "**Uso:** na rota: `createFileRoute(\"/pedidos\")({ ...createRouteSearch(ordersSearchSchema), component: OrdersPage })`, de `<lib>/router-search`. Na tela: `const [search, setSearch] = useSearchState(Route)`, de `<hooks>/use-search-state`. Fora do arquivo da rota: `useSearchState(getRouteApi(\"/pedidos\"))`, com a constante fora do componente.",
     "**Funções:** `parseExactSearch` vai no `createRouter({ routeTree, parseSearch: parseExactSearch })`: sem ela, o Router transforma em número o texto de um link de fora antes de o item ver, e uma chave de 44 dígitos chega como `3.52e+43`, e `1.50`, como `1.5`. `createRouteSearch(schema)` devolve `validateSearch` e `search.middlewares`: espalhe as duas nas opções da rota. `useSearchState(route)` devolve `[search, setSearch]`. `setSearch(patch, { replace? })` muda só os campos de `patch` e mantém os outros.",
     "**Schema:** o mesmo do `url-state`: todo campo com `.default()` ou `.optional()`, sem `coerce`, `transform` nem objeto (o campo com um deles vira erro da rota), como `z.object({ q: z.string().default(\"\"), page: z.number().int().min(1).default(1), status: z.enum(STATUS).optional() })`. Valor inválido na URL vira o padrão só daquele campo, e a rota abre. No `<Link search>`, o campo com padrão é opcional, e nome ou valor errado não compila.",
-    "**Histórico:** `setSearch({ page: 2 })` cria um registro, e o Voltar desfaz. Na digitação, `setSearch({ q }, { replace: true })`: sem isso, cada pausa vira um passo do Voltar. Com o `search-input`: `onChange={(q) => setSearch({ q }, { replace: true })}`. Com o `filter-panel`: `value={search}` e `onApply={setSearch}`.",
+    "**Histórico:** patch com `page` cria um registro, e o Voltar anda de página em página. Patch sem `page` troca o registro atual: busca, filtro, ordem e tamanho. `{ replace }` muda essa escolha: `data-table-server` e `pagination-bar` já o entregam no segundo argumento, para a correção automática de página não prender o Voltar. Com o `search-input`: `onChange={(q) => setSearch({ q })}`. Com o `filter-panel`: `value={search}` e `onApply={setSearch}`.",
     "**Página:** o campo se chama `page`. Todo `patch` sem `page` volta à página 1: filtro, busca, ordem e tamanho. Ordem de tabela ocupa dois campos, `sortBy` e `isDesc`: o exemplo está no `data-table-server`. Para mudar um filtro e ficar na página, passe `page` junto.",
-    "**Regras:** não copie `search` para `useState`: a URL é o estado. Valor no padrão sai da URL, e parâmetro que o schema não conhece fica. `setSearch` não sai da rota filha aberta. `loader` que usa filtro precisa de `loaderDeps: ({ search: { page, q } }) => ({ page, q })`. Só para TanStack Router: em Next.js ou sem roteador, use o `url-state`. Se já existe `search.middlewares` na rota, junte os dois: `const orders = createRouteSearch(schema)` e `search: { middlewares: [...orders.search.middlewares, outro] }`."
+    "**Regras:** não copie `search` para `useState`: a URL é o estado. Valor no padrão sai da URL, e parâmetro que o schema não conhece fica. `setSearch` não sai da rota filha aberta. `loader` que usa filtro precisa de `loaderDeps: ({ search: { page, q } }) => ({ page, q })`. Só para TanStack Router: em Next.js, use o `useUrlState`, do `url-state`. Se já existe `search.middlewares` na rota, junte os dois: `const orders = createRouteSearch(schema)` e `search: { middlewares: [...orders.search.middlewares, outro] }`."
   ],
   "meta": {
     "useWhen": "Filtro, busca, ordenação e página na URL com TanStack Router. Em Next.js, `url-state`.",

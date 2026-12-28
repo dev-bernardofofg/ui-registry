@@ -8,7 +8,6 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 
 import { createRouteSearch, parseExactSearch } from "@/lib/router-search";
-import { mergeSearch } from "@/lib/router-search.util";
 
 const schema = z.object({
   q: z.string().default(""),
@@ -118,22 +117,5 @@ describe("parseExactSearch", () => {
       const { href } = router.buildLocation({ to: "/pedidos", search: { q } });
       expect(readMatch(href)?.search).toMatchObject({ q });
     }
-  });
-});
-
-describe("mergeSearch", () => {
-  const current = { q: "ana", page: 9, utm: "a" };
-
-  it("filtro novo volta à página 1", () => {
-    expect(mergeSearch(current, { q: "bia" })).toEqual({ q: "bia", utm: "a" });
-    expect(mergeSearch(current, { pageSize: 50 })).toEqual({
-      q: "ana",
-      utm: "a",
-      pageSize: 50,
-    });
-  });
-
-  it("trocar a página mantém os filtros", () => {
-    expect(mergeSearch(current, { page: 2 })).toEqual({ ...current, page: 2 });
   });
 });

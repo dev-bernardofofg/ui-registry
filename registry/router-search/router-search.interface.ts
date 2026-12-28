@@ -5,6 +5,8 @@ import type {
   SearchMiddleware,
 } from "@tanstack/react-router";
 
+export type { ISetSearchOptions, SetSearch } from "@/lib/url-state.interface";
+
 // ui-registry: router-search v0.4.0
 export type RouteSearchMiddleware = <TSearch extends object>(
   context: Parameters<SearchMiddleware<TSearch>>[0],
@@ -32,13 +34,3 @@ export interface ISearchRoute<TId extends SearchRouteId> {
   useSearch: () => unknown;
   useNavigate: () => (options: ISearchNavigateOptions) => Promise<void>;
 }
-
-export interface ISetSearchOptions {
-  // Troca o registro atual do histórico. Para digitação.
-  replace?: boolean;
-}
-
-export type SetSearch<TSearch> = (
-  patch: Partial<TSearch>,
-  options?: ISetSearchOptions,
-) => Promise<void>;

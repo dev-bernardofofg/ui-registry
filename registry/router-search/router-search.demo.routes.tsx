@@ -57,7 +57,7 @@ function OrdersPage() {
       <SearchInput
         label="Buscar pedidos"
         value={search.q}
-        onChange={(q) => setSearch({ q }, { replace: true })}
+        onChange={(q) => setSearch({ q })}
       />
       <div role="group" aria-label="Situação" className="flex flex-wrap gap-2">
         {STATUS_OPTIONS.map(({ value, label }) => (

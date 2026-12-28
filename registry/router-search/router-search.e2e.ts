@@ -80,6 +80,8 @@ export const scenarios: IE2eScenario[] = [
         { page: 1, q: "123" },
       );
       await demo.getByText("Pedido 1048 aberto").waitFor();
+      // A primeira tela e as três trocas de página. Filtro e busca substituem.
+      await expectEqual(() => readHistory(demo), 4);
 
       // Voltar para antes da busca atualiza o campo.
       await click(demo, "Voltar");
