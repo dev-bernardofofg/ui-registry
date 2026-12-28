@@ -31,7 +31,11 @@ Galeria: https://ui-registry-ten.vercel.app. O índice tem busca e filtro por ca
 
 | Item | Usar quando |
 |---|---|
+| `date-br` | Saber o dia certo no Brasil, filtrar a API por dia inteiro ou somar dias e meses. |
 | `format-br` | Exibir, validar, mascarar ou limpar moeda, data, CPF, CNPJ, CEP e telefone. |
+| `money-br` | Somar, dividir em parcelas ou converter dinheiro entre reais e centavos. |
+| `pix-key` | Campo ou exibição de chave Pix, com o tipo descoberto pelo texto. |
+| `zod-br` | Schema zod com CPF, CNPJ, telefone, CEP ou valor em real. |
 
 <!-- itens:fim -->
 

@@ -70,11 +70,44 @@
       "@/components/form-example/form-example.mapper": [
         "./registry/form-example/form-example.mapper.ts"
       ],
+      "@/lib/date-br": [
+        "./registry/date-br/date-br.ts"
+      ],
+      "@/lib/date-br.constant": [
+        "./registry/date-br/date-br.constant.ts"
+      ],
+      "@/lib/date-br.interface": [
+        "./registry/date-br/date-br.interface.ts"
+      ],
       "@/lib/format-br": [
         "./registry/format-br/format-br.ts"
       ],
       "@/lib/format-br.constant": [
         "./registry/format-br/format-br.constant.ts"
+      ],
+      "@/lib/money-br": [
+        "./registry/money-br/money-br.ts"
+      ],
+      "@/lib/money-br.constant": [
+        "./registry/money-br/money-br.constant.ts"
+      ],
+      "@/lib/pix-key": [
+        "./registry/pix-key/pix-key.ts"
+      ],
+      "@/lib/pix-key.constant": [
+        "./registry/pix-key/pix-key.constant.ts"
+      ],
+      "@/lib/pix-key.interface": [
+        "./registry/pix-key/pix-key.interface.ts"
+      ],
+      "@/lib/zod-br": [
+        "./registry/zod-br/zod-br.ts"
+      ],
+      "@/lib/zod-br.constant": [
+        "./registry/zod-br/zod-br.constant.ts"
+      ],
+      "@/lib/zod-br.interface": [
+        "./registry/zod-br/zod-br.interface.ts"
       ],
       "@/*": [
         "./src/*"

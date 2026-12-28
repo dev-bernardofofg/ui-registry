@@ -1,0 +1,27 @@
+{
+  "name": "pix-key",
+  "type": "registry:lib",
+  "title": "Pix Key",
+  "description": "Chave Pix: descobrir o tipo (CPF, CNPJ, celular, e-mail, aleatória), validar, formatar e preparar para a API. Avisa se 11 dígitos servem a dois tipos.",
+  "categories": ["format"],
+  "registryDependencies": ["./format-br"],
+  "files": [
+    "@lib/pix-key.ts",
+    "@lib/pix-key.constant.ts",
+    "@lib/pix-key.interface.ts"
+  ],
+  "docs": [
+    "**Uso:** `import { detectPixKey, normalizePixKey } from \"<lib>/pix-key\"`. `detectPixKey(\"ana@example.com\")` dá `[\"email\"]`, e `detectPixKey(\"81900001284\")` dá `[\"cpf\", \"phone\"]`.",
+    "**Funções:** `detectPixKey(text)` devolve a lista de tipos que servem: vazia quando a chave é inválida. `isValidPixKey(text, type?)` confere qualquer tipo, ou só o informado. `normalizePixKey(text, type)` dá a chave como a API do Pix espera: celular com `+55`, documento sem pontuação, e-mail e chave aleatória em minúsculas. `formatPixKey(text, type)` dá o texto para a tela. Tipos: `cpf`, `cnpj`, `phone`, `email` e `random`. Rótulos em `PIX_KEY_LABELS`, no `pix-key.constant`.",
+    "**Dois tipos:** 11 dígitos podem ser um CPF e um celular válidos ao mesmo tempo. Quando a lista tem dois tipos, pergunte à pessoa: escolher por ela pode mandar o dinheiro para outra conta. Não use `detectPixKey(text)[0]` sem conferir o tamanho da lista. A pontuação resolve: `819.000.012-84` é CPF, `(81) 90000-1284` e `+55...` são celular.",
+    "**Regras:** celular aceita com ou sem `+55` e pontuação. Telefone fixo e número de outro país não são chave. CNPJ aceita letras. E-mail segue o padrão do Banco Central: até 77 caracteres, sem acento, e `ana@example.com,` ou `mailto:` na frente não passam. Texto que não é uma chave do tipo volta sem mudança em `normalizePixKey` e `formatPixKey`. No schema: `z.string().refine((value) => isValidPixKey(value), \"Chave Pix inválida\")`. O item confere só o formato: quem diz se a chave existe, e de quem ela é, é a API do banco. Ele não lê código copia e cola."
+  ],
+  "meta": {
+    "useWhen": "Campo ou exibição de chave Pix, com o tipo descoberto pelo texto.",
+    "requirements": "components.json na raiz e TypeScript com lib ES2020 ou superior",
+    "notes": [
+      "Se `detectPixKey` devolver dois tipos, a tela precisa perguntar qual é.",
+      "Mande para a API a saída de `normalizePixKey`: celular sem `+55` é recusado."
+    ]
+  }
+}

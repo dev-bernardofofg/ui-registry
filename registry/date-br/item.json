@@ -1,0 +1,28 @@
+{
+  "name": "date-br",
+  "type": "registry:lib",
+  "title": "Date BR",
+  "description": "Datas no fuso horário (timezone) de São Paulo, sem date-fns: hoje, dia de um instante UTC, começo e fim do dia para a API, somar dias e meses.",
+  "categories": ["format"],
+  "files": [
+    "@lib/date-br.ts",
+    "@lib/date-br.constant.ts",
+    "@lib/date-br.interface.ts"
+  ],
+  "docs": [
+    "**Uso:** `import { endOfBrDay, startOfBrDay, todayBr } from \"<lib>/date-br\"`. Filtro de um dia inteiro: `{ from: startOfBrDay(day), to: endOfBrDay(day) }`.",
+    "**Dia e instante:** dia é texto `AAAA-MM-DD`, sem hora nem fuso: vencimento, nascimento. Instante é ISO com `Z` ou deslocamento, um ponto no tempo: criado em, pago em. As funções não aceitam um no lugar do outro.",
+    "**Funções:** `todayBr()` dá o dia de hoje. `toBrDay(instant)` dá o dia de um instante. `startOfBrDay(day)` e `endOfBrDay(day)` dão o primeiro e o último milissegundo do dia, em UTC. `addDays(day, amount)` e `addMonths(day, amount)` somam, e quantidade negativa subtrai: um mês depois de 31/01 é o último dia de fevereiro. `toBrDateTime(instant)` dá `AAAA-MM-DDTHH:mm` no relógio de São Paulo, e `fromBrDateTime(text)` faz o caminho de volta. `isValidDay`, `isValidInstant` e `toTimestamp(instant)` conferem e convertem. `toCalendarDate(day)` e `fromCalendarDate(date)` são só para o `Calendar` do shadcn, que usa `Date`.",
+    "**Fuso:** o padrão é `America/Sao_Paulo`. As funções que dependem dele aceitam outro no último parâmetro: `todayBr(\"America/Manaus\")`. O fuso da máquina não muda o resultado.",
+    "**Regras:** o fim é inclusivo. Se a API trata o fim como exclusivo, mande `startOfBrDay(addDays(day, 1))`. O ano vai de 1000 a 9999, e resultado fora disso também lança `RangeError`: `endOfBrDay(\"9999-12-31\")` cai no ano 10000 em UTC. Se a API usa essa data como \"sem fim\", trate antes. Texto inválido ou vazio lança `RangeError`: em filtro opcional, confira antes (`if (day) params.from = startOfBrDay(day)`). Em tela renderizada no servidor, `todayBr()` direto no render pode dar outro dia no navegador perto da meia-noite: calcule no servidor e passe por prop. Para exibir, use `formatDate`, do `format-br`.",
+    "**Horário de verão:** nas datas até 2019, em que ele valia, o dia pode ter 23 ou 25 horas, e o cálculo já considera. Hora que não existiu vira o primeiro instante depois dela, e hora repetida vira a primeira das duas."
+  ],
+  "meta": {
+    "useWhen": "Saber o dia certo no Brasil, filtrar a API por dia inteiro ou somar dias e meses.",
+    "requirements": "components.json na raiz e TypeScript com lib ES2020 ou superior",
+    "notes": [
+      "`toISOString().slice(0, 10)` dá o dia em UTC: depois das 21h, já é o dia seguinte. Use `todayBr()` ou `toBrDay(instant)`.",
+      "Dia vazio lança erro: em filtro opcional, confira antes de chamar `startOfBrDay`."
+    ]
+  }
+}

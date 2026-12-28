@@ -320,6 +320,42 @@
       }
     },
     {
+      "name": "date-br",
+      "type": "registry:lib",
+      "title": "Date BR",
+      "description": "Datas no fuso horário (timezone) de São Paulo, sem date-fns: hoje, dia de um instante UTC, começo e fim do dia para a API, somar dias e meses.",
+      "files": [
+        {
+          "path": "registry/date-br/date-br.ts",
+          "type": "registry:lib",
+          "target": "@lib/date-br.ts"
+        },
+        {
+          "path": "registry/date-br/date-br.constant.ts",
+          "type": "registry:lib",
+          "target": "@lib/date-br.constant.ts"
+        },
+        {
+          "path": "registry/date-br/date-br.interface.ts",
+          "type": "registry:lib",
+          "target": "@lib/date-br.interface.ts"
+        }
+      ],
+      "docs": "**Uso:** `import { endOfBrDay, startOfBrDay, todayBr } from \"<lib>/date-br\"`. Filtro de um dia inteiro: `{ from: startOfBrDay(day), to: endOfBrDay(day) }`.\n\n**Dia e instante:** dia é texto `AAAA-MM-DD`, sem hora nem fuso: vencimento, nascimento. Instante é ISO com `Z` ou deslocamento, um ponto no tempo: criado em, pago em. As funções não aceitam um no lugar do outro.\n\n**Funções:** `todayBr()` dá o dia de hoje. `toBrDay(instant)` dá o dia de um instante. `startOfBrDay(day)` e `endOfBrDay(day)` dão o primeiro e o último milissegundo do dia, em UTC. `addDays(day, amount)` e `addMonths(day, amount)` somam, e quantidade negativa subtrai: um mês depois de 31/01 é o último dia de fevereiro. `toBrDateTime(instant)` dá `AAAA-MM-DDTHH:mm` no relógio de São Paulo, e `fromBrDateTime(text)` faz o caminho de volta. `isValidDay`, `isValidInstant` e `toTimestamp(instant)` conferem e convertem. `toCalendarDate(day)` e `fromCalendarDate(date)` são só para o `Calendar` do shadcn, que usa `Date`.\n\n**Fuso:** o padrão é `America/Sao_Paulo`. As funções que dependem dele aceitam outro no último parâmetro: `todayBr(\"America/Manaus\")`. O fuso da máquina não muda o resultado.\n\n**Regras:** o fim é inclusivo. Se a API trata o fim como exclusivo, mande `startOfBrDay(addDays(day, 1))`. O ano vai de 1000 a 9999, e resultado fora disso também lança `RangeError`: `endOfBrDay(\"9999-12-31\")` cai no ano 10000 em UTC. Se a API usa essa data como \"sem fim\", trate antes. Texto inválido ou vazio lança `RangeError`: em filtro opcional, confira antes (`if (day) params.from = startOfBrDay(day)`). Em tela renderizada no servidor, `todayBr()` direto no render pode dar outro dia no navegador perto da meia-noite: calcule no servidor e passe por prop. Para exibir, use `formatDate`, do `format-br`.\n\n**Horário de verão:** nas datas até 2019, em que ele valia, o dia pode ter 23 ou 25 horas, e o cálculo já considera. Hora que não existiu vira o primeiro instante depois dela, e hora repetida vira a primeira das duas.",
+      "categories": [
+        "format"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Saber o dia certo no Brasil, filtrar a API por dia inteiro ou somar dias e meses.",
+        "requirements": "components.json na raiz e TypeScript com lib ES2020 ou superior",
+        "notes": [
+          "`toISOString().slice(0, 10)` dá o dia em UTC: depois das 21h, já é o dia seguinte. Use `todayBr()` ou `toBrDay(instant)`.",
+          "Dia vazio lança erro: em filtro opcional, confira antes de chamar `startOfBrDay`."
+        ]
+      }
+    },
+    {
       "name": "format-br",
       "type": "registry:lib",
       "title": "Format BR",
@@ -344,6 +380,118 @@
         "version": "0.3.0",
         "useWhen": "Exibir, validar, mascarar ou limpar moeda, data, CPF, CNPJ, CEP e telefone.",
         "requirements": "components.json na raiz e TypeScript com lib ES2020 ou superior"
+      }
+    },
+    {
+      "name": "money-br",
+      "type": "registry:lib",
+      "title": "Money BR",
+      "description": "Conta com dinheiro em centavos inteiros: converter reais, somar, dividir em parcelas (parcelamento) e ratear sem perder centavo. Arredonda 1,005 certo.",
+      "files": [
+        {
+          "path": "registry/money-br/money-br.ts",
+          "type": "registry:lib",
+          "target": "@lib/money-br.ts"
+        },
+        {
+          "path": "registry/money-br/money-br.constant.ts",
+          "type": "registry:lib",
+          "target": "@lib/money-br.constant.ts"
+        }
+      ],
+      "docs": "**Uso:** `import { fromCents, splitCents, sumCents, toCents } from \"<lib>/money-br\"`. `toCents(8.29)` dá `829`. `splitCents(10000, 3)` dá `[3334, 3333, 3333]`.\n\n**Funções:** `toCents(amount)` converte reais em centavos e arredonda meio centavo para longe do zero: `1.005` dá `101`, e `-1.005` dá `-101`. `fromCents(cents)` converte centavos em reais. `sumCents(values)` soma uma lista, e a lista vazia dá `0`. `splitCents(total, parts)` divide em partes iguais e põe a sobra, um centavo por vez, nas primeiras: a soma é sempre igual ao total, inclusive negativo.\n\n**Regras:** faça toda a conta em centavos, e converta só na entrada e na saída. `amount * 100` erra: `1.005 * 100` dá `100.49999999999999`. Para exibir, `formatCurrency(fromCents(cents))`, do `format-br`, que recebe reais. O `form-currency-field` guarda reais, ou `null` quando vazio: trate o `null` antes de `toCents`.\n\n**Erro em vez de valor errado:** `NaN`, infinito, centavo quebrado e número de partes menor que 1 lançam `RangeError`. Assim, reais passados no lugar de centavos aparecem no primeiro teste.\n\n**Porcentagem:** arredonde uma vez, no fim: `Math.round((cents * 15) / 100)` são 15%. Para rateio com pesos diferentes, a última parte é o total menos a soma das outras. O item não faz esse rateio.",
+      "categories": [
+        "format"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Somar, dividir em parcelas ou converter dinheiro entre reais e centavos.",
+        "requirements": "components.json na raiz e TypeScript com lib ES2020 ou superior",
+        "notes": [
+          "`toCents` recebe reais em número. Centavos da API não passam por ela: use `fromCents` para exibir.",
+          "`null` do `form-currency-field` precisa ser tratado antes de `toCents`."
+        ]
+      }
+    },
+    {
+      "name": "pix-key",
+      "type": "registry:lib",
+      "title": "Pix Key",
+      "description": "Chave Pix: descobrir o tipo (CPF, CNPJ, celular, e-mail, aleatória), validar, formatar e preparar para a API. Avisa se 11 dígitos servem a dois tipos.",
+      "registryDependencies": [
+        "dev-bernardofofg/ui-registry/format-br#v0.3.0"
+      ],
+      "files": [
+        {
+          "path": "registry/pix-key/pix-key.ts",
+          "type": "registry:lib",
+          "target": "@lib/pix-key.ts"
+        },
+        {
+          "path": "registry/pix-key/pix-key.constant.ts",
+          "type": "registry:lib",
+          "target": "@lib/pix-key.constant.ts"
+        },
+        {
+          "path": "registry/pix-key/pix-key.interface.ts",
+          "type": "registry:lib",
+          "target": "@lib/pix-key.interface.ts"
+        }
+      ],
+      "docs": "**Uso:** `import { detectPixKey, normalizePixKey } from \"<lib>/pix-key\"`. `detectPixKey(\"ana@example.com\")` dá `[\"email\"]`, e `detectPixKey(\"81900001284\")` dá `[\"cpf\", \"phone\"]`.\n\n**Funções:** `detectPixKey(text)` devolve a lista de tipos que servem: vazia quando a chave é inválida. `isValidPixKey(text, type?)` confere qualquer tipo, ou só o informado. `normalizePixKey(text, type)` dá a chave como a API do Pix espera: celular com `+55`, documento sem pontuação, e-mail e chave aleatória em minúsculas. `formatPixKey(text, type)` dá o texto para a tela. Tipos: `cpf`, `cnpj`, `phone`, `email` e `random`. Rótulos em `PIX_KEY_LABELS`, no `pix-key.constant`.\n\n**Dois tipos:** 11 dígitos podem ser um CPF e um celular válidos ao mesmo tempo. Quando a lista tem dois tipos, pergunte à pessoa: escolher por ela pode mandar o dinheiro para outra conta. Não use `detectPixKey(text)[0]` sem conferir o tamanho da lista. A pontuação resolve: `819.000.012-84` é CPF, `(81) 90000-1284` e `+55...` são celular.\n\n**Regras:** celular aceita com ou sem `+55` e pontuação. Telefone fixo e número de outro país não são chave. CNPJ aceita letras. E-mail segue o padrão do Banco Central: até 77 caracteres, sem acento, e `ana@example.com,` ou `mailto:` na frente não passam. Texto que não é uma chave do tipo volta sem mudança em `normalizePixKey` e `formatPixKey`. No schema: `z.string().refine((value) => isValidPixKey(value), \"Chave Pix inválida\")`. O item confere só o formato: quem diz se a chave existe, e de quem ela é, é a API do banco. Ele não lê código copia e cola.",
+      "categories": [
+        "format"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Campo ou exibição de chave Pix, com o tipo descoberto pelo texto.",
+        "requirements": "components.json na raiz e TypeScript com lib ES2020 ou superior",
+        "notes": [
+          "Se `detectPixKey` devolver dois tipos, a tela precisa perguntar qual é.",
+          "Mande para a API a saída de `normalizePixKey`: celular sem `+55` é recusado."
+        ]
+      }
+    },
+    {
+      "name": "zod-br",
+      "type": "registry:lib",
+      "title": "Zod BR",
+      "description": "Schemas zod para CPF, CNPJ alfanumérico, telefone, CEP e valor em real, obrigatórios ou opcionais. Validam, dão erro em português e tiram a máscara.",
+      "dependencies": [
+        "zod@^4"
+      ],
+      "registryDependencies": [
+        "dev-bernardofofg/ui-registry/format-br#v0.3.0"
+      ],
+      "files": [
+        {
+          "path": "registry/zod-br/zod-br.ts",
+          "type": "registry:lib",
+          "target": "@lib/zod-br.ts"
+        },
+        {
+          "path": "registry/zod-br/zod-br.constant.ts",
+          "type": "registry:lib",
+          "target": "@lib/zod-br.constant.ts"
+        },
+        {
+          "path": "registry/zod-br/zod-br.interface.ts",
+          "type": "registry:lib",
+          "target": "@lib/zod-br.interface.ts"
+        }
+      ],
+      "docs": "**Uso:** `import { cpf, currency, optionalPhone } from \"<lib>/zod-br\"`. `z.object({ cpf: cpf(), phone: optionalPhone(), amount: currency() })`.\n\n**Funções:** obrigatórios: `cpf()`, `cnpj()`, `cpfOrCnpj()`, `phone()`, `cep()`, `currency()`. Opcionais: `optionalCpf()`, `optionalCnpj()`, `optionalCpfOrCnpj()`, `optionalPhone()`, `optionalCep()`, `optionalCurrency()`. Todos aceitam `{ message }`, que troca a mensagem de vazio e a de inválido.\n\n**Entrada e saída:** os de texto recebem com ou sem máscara e devolvem sem: `111.444.777-35` vira `11144477735`, e o telefone sai com DDD e sem `+55`. `currency()` recebe `number | null`, como o `form-currency-field` guarda, e devolve `number` em reais. Para centavos, `currency().transform(toCents)`, com o `money-br`. No `useForm`, use `z.input` nos valores do formulário e `z.output` no envio.\n\n**Opcional:** use `optionalCpf()`, e não `cpf().optional()`: o campo vazio do formulário é `\"\"`, e não `undefined`. `z.literal(\"\").or(cpf())` também não serve: o erro vira `Invalid input`. Vazio sai como `\"\"` e, na moeda, `null`. Se a API pede `null`: `optionalCpf().transform((value) => value || null)`.\n\n**Regras:** `currency()` e `optionalCurrency()` recusam zero, negativo e menos de um centavo. Se zero vale, escreva `z.number().nullable().pipe(z.number(\"Informe o valor\").min(0))`. Em edição, troque o `null` da API por `\"\"` em `defaultValues`. A validação confere dígitos e formato, e não prova que o documento existe. Para data, use `z.iso.date(\"Informe a data\")`.",
+      "categories": [
+        "format"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Schema zod com CPF, CNPJ, telefone, CEP ou valor em real.",
+        "requirements": "components.json na raiz, TypeScript com lib ES2020 ou superior e zod 4",
+        "notes": [
+          "O campo do formulário continua com máscara. Quem tira a máscara é o schema, no envio.",
+          "Campo opcional pede a versão `optional...`: `cpf().optional()` recusa o `\"\"` do campo vazio."
+        ]
       }
     }
   ]

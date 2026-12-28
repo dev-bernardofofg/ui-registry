@@ -1,0 +1,29 @@
+{
+  "name": "zod-br",
+  "type": "registry:lib",
+  "title": "Zod BR",
+  "description": "Schemas zod para CPF, CNPJ alfanumérico, telefone, CEP e valor em real, obrigatórios ou opcionais. Validam, dão erro em português e tiram a máscara.",
+  "categories": ["format"],
+  "dependencies": ["zod"],
+  "registryDependencies": ["./format-br"],
+  "files": [
+    "@lib/zod-br.ts",
+    "@lib/zod-br.constant.ts",
+    "@lib/zod-br.interface.ts"
+  ],
+  "docs": [
+    "**Uso:** `import { cpf, currency, optionalPhone } from \"<lib>/zod-br\"`. `z.object({ cpf: cpf(), phone: optionalPhone(), amount: currency() })`.",
+    "**Funções:** obrigatórios: `cpf()`, `cnpj()`, `cpfOrCnpj()`, `phone()`, `cep()`, `currency()`. Opcionais: `optionalCpf()`, `optionalCnpj()`, `optionalCpfOrCnpj()`, `optionalPhone()`, `optionalCep()`, `optionalCurrency()`. Todos aceitam `{ message }`, que troca a mensagem de vazio e a de inválido.",
+    "**Entrada e saída:** os de texto recebem com ou sem máscara e devolvem sem: `111.444.777-35` vira `11144477735`, e o telefone sai com DDD e sem `+55`. `currency()` recebe `number | null`, como o `form-currency-field` guarda, e devolve `number` em reais. Para centavos, `currency().transform(toCents)`, com o `money-br`. No `useForm`, use `z.input` nos valores do formulário e `z.output` no envio.",
+    "**Opcional:** use `optionalCpf()`, e não `cpf().optional()`: o campo vazio do formulário é `\"\"`, e não `undefined`. `z.literal(\"\").or(cpf())` também não serve: o erro vira `Invalid input`. Vazio sai como `\"\"` e, na moeda, `null`. Se a API pede `null`: `optionalCpf().transform((value) => value || null)`.",
+    "**Regras:** `currency()` e `optionalCurrency()` recusam zero, negativo e menos de um centavo. Se zero vale, escreva `z.number().nullable().pipe(z.number(\"Informe o valor\").min(0))`. Em edição, troque o `null` da API por `\"\"` em `defaultValues`. A validação confere dígitos e formato, e não prova que o documento existe. Para data, use `z.iso.date(\"Informe a data\")`."
+  ],
+  "meta": {
+    "useWhen": "Schema zod com CPF, CNPJ, telefone, CEP ou valor em real.",
+    "requirements": "components.json na raiz, TypeScript com lib ES2020 ou superior e zod 4",
+    "notes": [
+      "O campo do formulário continua com máscara. Quem tira a máscara é o schema, no envio.",
+      "Campo opcional pede a versão `optional...`: `cpf().optional()` recusa o `\"\"` do campo vazio."
+    ]
+  }
+}

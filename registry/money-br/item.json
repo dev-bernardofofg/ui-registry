@@ -1,0 +1,23 @@
+{
+  "name": "money-br",
+  "type": "registry:lib",
+  "title": "Money BR",
+  "description": "Conta com dinheiro em centavos inteiros: converter reais, somar, dividir em parcelas (parcelamento) e ratear sem perder centavo. Arredonda 1,005 certo.",
+  "categories": ["format"],
+  "files": ["@lib/money-br.ts", "@lib/money-br.constant.ts"],
+  "docs": [
+    "**Uso:** `import { fromCents, splitCents, sumCents, toCents } from \"<lib>/money-br\"`. `toCents(8.29)` dá `829`. `splitCents(10000, 3)` dá `[3334, 3333, 3333]`.",
+    "**Funções:** `toCents(amount)` converte reais em centavos e arredonda meio centavo para longe do zero: `1.005` dá `101`, e `-1.005` dá `-101`. `fromCents(cents)` converte centavos em reais. `sumCents(values)` soma uma lista, e a lista vazia dá `0`. `splitCents(total, parts)` divide em partes iguais e põe a sobra, um centavo por vez, nas primeiras: a soma é sempre igual ao total, inclusive negativo.",
+    "**Regras:** faça toda a conta em centavos, e converta só na entrada e na saída. `amount * 100` erra: `1.005 * 100` dá `100.49999999999999`. Para exibir, `formatCurrency(fromCents(cents))`, do `format-br`, que recebe reais. O `form-currency-field` guarda reais, ou `null` quando vazio: trate o `null` antes de `toCents`.",
+    "**Erro em vez de valor errado:** `NaN`, infinito, centavo quebrado e número de partes menor que 1 lançam `RangeError`. Assim, reais passados no lugar de centavos aparecem no primeiro teste.",
+    "**Porcentagem:** arredonde uma vez, no fim: `Math.round((cents * 15) / 100)` são 15%. Para rateio com pesos diferentes, a última parte é o total menos a soma das outras. O item não faz esse rateio."
+  ],
+  "meta": {
+    "useWhen": "Somar, dividir em parcelas ou converter dinheiro entre reais e centavos.",
+    "requirements": "components.json na raiz e TypeScript com lib ES2020 ou superior",
+    "notes": [
+      "`toCents` recebe reais em número. Centavos da API não passam por ela: use `fromCents` para exibir.",
+      "`null` do `form-currency-field` precisa ser tratado antes de `toCents`."
+    ]
+  }
+}
