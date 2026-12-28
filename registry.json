@@ -1223,10 +1223,10 @@
         "@hookform/resolvers"
       ],
       "registryDependencies": [
-        "button",
         "field",
         "dev-bernardofofg/ui-registry/form-text-field#v0.3.0",
         "dev-bernardofofg/ui-registry/form-select-field#v0.3.0",
+        "dev-bernardofofg/ui-registry/form-submit-button#v0.3.0",
         "dev-bernardofofg/ui-registry/format-br#v0.3.0"
       ],
       "files": [
@@ -1256,7 +1256,7 @@
           "target": "@components/form-example/form-example.mapper.ts"
         }
       ],
-      "docs": "**Uso:** `<FormExample onSubmit={saveCustomer} />`, importado de `<components>/form-example/form-example`.\n\n**Props:** `onSubmit`, obrigatória: recebe os dados validados e sem máscara e devolve uma Promise. Instala também `form-text-field`, `form-select-field`, `format-br`, o zod e os resolvers.\n\n**Fluxo:** o schema valida e tira a máscara, `onSubmit` recebe o dado limpo e o mapper formata para exibir. O formulário fica dentro do `FormProvider` do React Hook Form, então campo que usa `useFormContext`, como o `FormField` do shadcn, funciona junto. O `Form` do shadcn é esse mesmo provider.\n\n**Erro por campo:** o exemplo mostra um texto só para qualquer falha. Se a API aponta o campo errado, como no 422, instale o `form-server-errors` e, no `catch`, troque o `setError` por `applyServerErrors({ error, setError, getValues: form.getValues, fields: [\"name\", \"document\", \"phone\", \"contactChannel\"] })`. O lugar da mensagem geral continua o mesmo.\n\n**Envio:** `onSubmit` devolve uma Promise que rejeita em caso de falha. Com TanStack Query, passe `mutateAsync`, não `mutate`. Na falha, o formulário mostra um alerta e mantém o que foi digitado. Se você capturar o erro para registrar, lance de novo.\n\n**Outros formulários:** em dialog, `form-dialog`; em etapas, `form-wizard`. Linhas que a pessoa adiciona, `form-array-field`. Edição com dado do `useQuery`, `form-query-sync`. Aviso de alteração não salva, `form-unsaved-guard`. Formulário longo, `form-error-summary`.\n\n**Regras:** no telefone, `55` digitado sem `+` conta como DDD. Adapte `form-example.schema.ts`, `form-example.constant.ts` e `form-example.mapper.ts` juntos.",
+      "docs": "**Uso:** `<FormExample onSubmit={saveCustomer} />`, importado de `<components>/form-example/form-example`.\n\n**Props:** `onSubmit`, obrigatória: recebe os dados validados e sem máscara e devolve uma Promise. Instala também `form-text-field`, `form-select-field`, `form-submit-button`, `format-br`, o zod e os resolvers.\n\n**Fluxo:** o schema valida e tira a máscara, `onSubmit` recebe o dado limpo e o mapper formata para exibir. O formulário fica dentro do `FormProvider` do React Hook Form, então campo que usa `useFormContext`, como o `FormField` do shadcn, funciona junto. O `Form` do shadcn é esse mesmo provider.\n\n**Erro por campo:** o exemplo mostra um texto só para qualquer falha. Se a API aponta o campo errado, como no 422, instale o `form-server-errors` e, no `catch`, troque o `setError` por `applyServerErrors({ error, setError, getValues: form.getValues, fields: [\"name\", \"document\", \"phone\", \"contactChannel\"] })`. O lugar da mensagem geral continua o mesmo.\n\n**Envio:** `onSubmit` devolve uma Promise que rejeita em caso de falha. Com TanStack Query, passe `mutateAsync`, não `mutate`. Na falha, o formulário mostra um alerta e mantém o que foi digitado. Se você capturar o erro para registrar, lance de novo.\n\n**Outros formulários:** em dialog, `form-dialog`; em etapas, `form-wizard`. Linhas que a pessoa adiciona, `form-array-field`. Edição com dado do `useQuery`, `form-query-sync`. Aviso de alteração não salva, `form-unsaved-guard`. Formulário longo, `form-error-summary`.\n\n**Regras:** no telefone, `55` digitado sem `+` conta como DDD. Adapte `form-example.schema.ts`, `form-example.constant.ts` e `form-example.mapper.ts` juntos.",
       "categories": [
         "example"
       ],

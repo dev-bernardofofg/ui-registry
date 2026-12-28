@@ -6,8 +6,8 @@ import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 
 import { FormSelectField } from "@/components/form/form-select-field";
+import { FormSubmitButton } from "@/components/form/form-submit-button";
 import { FormTextField } from "@/components/form/form-text-field";
-import { Button } from "@/components/ui/button";
 import { FieldError, FieldGroup } from "@/components/ui/field";
 import { maskDocument, maskPhone } from "@/lib/format-br";
 
@@ -28,7 +28,7 @@ export function FormExample({ onSubmit }: IFormExampleProps) {
   });
   const { control, formState, handleSubmit, reset, setError } = form;
 
-  const { errors, isSubmitting } = formState;
+  const { errors } = formState;
 
   const submitCustomer = handleSubmit(async (customer) => {
     setSavedCustomer(null);
@@ -46,13 +46,7 @@ export function FormExample({ onSubmit }: IFormExampleProps) {
     // Os campos daqui não precisam do provider. Campo do projeto que usa useFormContext, sim.
     <FormProvider {...form}>
       <div>
-        <form
-          onSubmit={(event) => {
-            event.preventDefault();
-            if (!isSubmitting) void submitCustomer(event);
-          }}
-          noValidate
-        >
+        <form onSubmit={submitCustomer} noValidate>
           <FieldGroup>
             <FormTextField
               control={control}
@@ -87,14 +81,9 @@ export function FormExample({ onSubmit }: IFormExampleProps) {
               options={CONTACT_CHANNEL_OPTIONS}
             />
             {errors.root && <FieldError errors={[errors.root]} />}
-            {/* disabled tiraria o foco do botão durante o envio, e ele não voltaria. */}
-            <Button
-              type="submit"
-              aria-disabled={isSubmitting}
-              className="aria-disabled:opacity-50"
-            >
+            <FormSubmitButton control={control}>
               Salvar cliente
-            </Button>
+            </FormSubmitButton>
           </FieldGroup>
         </form>
         <div role="status">
