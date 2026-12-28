@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: data-table-row-actions v0.3.0
+// ui-registry: data-table-row-actions v0.4.0
 import type { RowData } from "@tanstack/react-table";
 import { MoreHorizontalIcon } from "lucide-react";
 import { useRef } from "react";

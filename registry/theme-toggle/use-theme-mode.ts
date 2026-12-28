@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: theme-toggle v0.3.0
+// ui-registry: theme-toggle v0.4.0
 import { useMemo, useSyncExternalStore } from "react";
 
 import {

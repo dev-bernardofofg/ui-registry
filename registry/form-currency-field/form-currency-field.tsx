@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-currency-field v0.3.0
+// ui-registry: form-currency-field v0.4.0
 import {
   type ChangeEvent,
   type ClipboardEvent,

@@ -7,7 +7,7 @@ import type {
   FieldValues,
 } from "react-hook-form";
 
-// ui-registry: form-array-field v0.3.0
+// ui-registry: form-array-field v0.4.0
 export type ListPath<TFieldValues extends FieldValues> =
   FieldArrayPath<TFieldValues> & FieldPath<TFieldValues>;
 

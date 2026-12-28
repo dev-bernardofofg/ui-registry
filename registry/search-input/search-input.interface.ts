@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-// ui-registry: search-input v0.3.0
+// ui-registry: search-input v0.4.0
 export interface ISearchInputProps extends Omit<
   ComponentProps<"input">,
   | "aria-label"

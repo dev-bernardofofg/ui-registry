@@ -1,6 +1,6 @@
 import type { z } from "zod";
 
-// ui-registry: safe-storage v0.3.0
+// ui-registry: safe-storage v0.4.0
 export interface ISafeStorageOptions<TValue> {
   key: string;
   version: number;

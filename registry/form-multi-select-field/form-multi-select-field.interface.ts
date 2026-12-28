@@ -3,7 +3,7 @@ import type { Control, FieldPathByValue, FieldValues } from "react-hook-form";
 
 import type { IFormComboboxOption } from "@/components/form/form-combobox-field.interface";
 
-// ui-registry: form-multi-select-field v0.3.0
+// ui-registry: form-multi-select-field v0.4.0
 export interface IFormMultiSelectFieldProps<
   TFieldValues extends FieldValues,
   TName extends FieldPathByValue<TFieldValues, string[] | undefined>,

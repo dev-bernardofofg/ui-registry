@@ -17,7 +17,7 @@ import type {
   NumberValue,
 } from "./form-number-field.interface";
 
-// ui-registry: form-number-field v0.3.0
+// ui-registry: form-number-field v0.4.0
 const toDigits = (text: string) => text.replace(NON_DIGIT_PATTERN, "");
 
 // Sem ponto de milhar: ele mudaria o texto e o cursor a cada tecla.

@@ -1,7 +1,7 @@
 import type { RowData } from "@tanstack/react-table";
 import type { LucideIcon } from "lucide-react";
 
-// ui-registry: data-table-row-actions v0.3.0
+// ui-registry: data-table-row-actions v0.4.0
 export interface IRowAction<TData extends RowData> {
   label: string;
   onSelect: (record: TData) => void;

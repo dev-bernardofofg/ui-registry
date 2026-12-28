@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 
 import type { DialogContent } from "@/components/ui/dialog";
 
-// ui-registry: responsive-dialog v0.3.0
+// ui-registry: responsive-dialog v0.4.0
 export type DialogContentProps = ComponentProps<typeof DialogContent>;
 
 export interface IResponsiveDialogProps extends Pick<

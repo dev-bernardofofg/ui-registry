@@ -7,7 +7,7 @@ import {
 
 import type { PixChargeStatus, PixPaymentView } from "./pix-payment.interface";
 
-// ui-registry: pix-payment v0.3.0
+// ui-registry: pix-payment v0.4.0
 export const CHARGE_STATUSES: PixChargeStatus[] = [
   "pending",
   "paid",

@@ -1,6 +1,6 @@
 import type { IAnnouncement } from "./countdown.interface";
 
-// ui-registry: countdown v0.3.0
+// ui-registry: countdown v0.4.0
 export const SECOND_MS = 1000;
 export const MINUTE_SECONDS = 60;
 export const HOUR_SECONDS = 3600;

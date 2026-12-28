@@ -2,7 +2,7 @@ import type { Mutation, QueryClient, QueryKey } from "@tanstack/react-query";
 
 import type { IResourceUpdateInput } from "./crud-resource.interface";
 
-// ui-registry: crud-resource v0.3.0
+// ui-registry: crud-resource v0.4.0
 const readEditId = (variables: unknown) => {
   if (typeof variables !== "object" || variables === null) return undefined;
   if (!("id" in variables)) return undefined;

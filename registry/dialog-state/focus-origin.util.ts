@@ -1,7 +1,7 @@
 const MENU_SELECTOR = '[role="menu"]';
 const DIALOG_SELECTOR = '[role="dialog"], [role="alertdialog"]';
 
-// ui-registry: dialog-state v0.3.0
+// ui-registry: dialog-state v0.4.0
 // O elemento que deve receber o foco quando o dialog que vai abrir fechar.
 export function findFocusOrigin() {
   let element = document.activeElement;

@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-unsaved-guard v0.3.0
+// ui-registry: form-unsaved-guard v0.4.0
 import { useEffect } from "react";
 import type { Control, FieldValues } from "react-hook-form";
 

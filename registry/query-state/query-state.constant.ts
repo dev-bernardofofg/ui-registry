@@ -10,4 +10,4 @@ export const REFRESH_ERROR_MESSAGE =
 export const RETRY_LABEL = "Tentar de novo";
 export const RETRYING_LABEL = "Tentando";
 
-// ui-registry: query-state v0.3.0
+// ui-registry: query-state v0.4.0

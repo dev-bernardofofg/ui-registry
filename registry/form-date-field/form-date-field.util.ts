@@ -15,7 +15,7 @@ import {
 } from "./form-date-field.constant";
 import type { DayValue, IDateTyping } from "./form-date-field.interface";
 
-// ui-registry: form-date-field v0.3.0
+// ui-registry: form-date-field v0.4.0
 const padPart = (part: string) => part.padStart(PART_DIGITS, "0");
 
 // Dígito a mais fica no fim: cortar faria uma data errada parecer certa.

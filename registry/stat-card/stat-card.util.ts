@@ -8,7 +8,7 @@ import {
 } from "./stat-card.constant";
 import type { IStatTrend, ITrendView } from "./stat-card.interface";
 
-// ui-registry: stat-card v0.3.0
+// ui-registry: stat-card v0.4.0
 // NaN e Infinity aparecem em conta com período anterior zerado.
 export const isStatNumber = (
   value: number | null | undefined,

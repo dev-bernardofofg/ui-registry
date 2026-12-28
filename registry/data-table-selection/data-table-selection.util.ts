@@ -7,7 +7,7 @@ import type {
   IBulkOutcome,
 } from "./data-table-selection.interface";
 
-// ui-registry: data-table-selection v0.3.0
+// ui-registry: data-table-selection v0.4.0
 export function toggleIds(
   selectedIds: string[],
   ids: string[],

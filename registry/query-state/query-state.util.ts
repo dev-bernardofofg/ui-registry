@@ -1,6 +1,6 @@
 import { DEFAULT_ERROR_MESSAGE } from "./query-state.constant";
 
-// ui-registry: query-state v0.3.0
+// ui-registry: query-state v0.4.0
 export const isEmptyList = (data: unknown) =>
   Array.isArray(data) && data.length === 0;
 

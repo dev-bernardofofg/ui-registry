@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-wizard v0.3.0
+// ui-registry: form-wizard v0.4.0
 import { zodResolver } from "@hookform/resolvers/zod";
 import { type SyntheticEvent, useEffect, useId, useRef, useState } from "react";
 import {

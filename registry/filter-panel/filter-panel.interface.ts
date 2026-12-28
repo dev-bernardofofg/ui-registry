@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 
 import type { SheetContent } from "@/components/ui/sheet";
 
-// ui-registry: filter-panel v0.3.0
+// ui-registry: filter-panel v0.4.0
 export type SheetContentProps = ComponentProps<typeof SheetContent>;
 
 // Campo opcional também entra, com undefined: fora de defaults, ele não contaria e Limpar o deixaria na URL.

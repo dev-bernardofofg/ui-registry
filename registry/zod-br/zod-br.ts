@@ -12,7 +12,7 @@ import {
 } from "./zod-br.constant";
 import type { ITextSchemaInput, IZodBrOptions } from "./zod-br.interface";
 
-// ui-registry: zod-br v0.3.0
+// ui-registry: zod-br v0.4.0
 function createTextSchemas(rule: ITextSchemaInput) {
   const { requiredMessage, invalidMessage, isValid, normalize } = rule;
   return {

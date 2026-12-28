@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: error-boundary v0.3.0
+// ui-registry: error-boundary v0.4.0
 import { useQueryErrorResetBoundary } from "@tanstack/react-query";
 import { type ErrorInfo, useRef } from "react";
 import { ErrorBoundary, type ErrorBoundaryProps } from "react-error-boundary";

@@ -1,7 +1,7 @@
 import { ACCENT_PATTERN, SPACE_PATTERN } from "./form-combobox-field.constant";
 import type { IFormComboboxOption } from "./form-combobox-field.interface";
 
-// ui-registry: form-combobox-field v0.3.0
+// ui-registry: form-combobox-field v0.4.0
 export const normalizeText = (text: string) =>
   text.normalize("NFD").replace(ACCENT_PATTERN, "").toLowerCase().trim();
 

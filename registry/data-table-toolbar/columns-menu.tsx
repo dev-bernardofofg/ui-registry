@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: data-table-toolbar v0.3.0
+// ui-registry: data-table-toolbar v0.4.0
 import { Columns3Icon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";

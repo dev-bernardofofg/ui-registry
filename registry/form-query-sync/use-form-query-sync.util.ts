@@ -1,6 +1,6 @@
 import type { IMergeInput } from "./use-form-query-sync.interface";
 
-// ui-registry: form-query-sync v0.3.0
+// ui-registry: form-query-sync v0.4.0
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
 

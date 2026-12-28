@@ -1,7 +1,7 @@
 import { NON_DIGIT_PATTERN } from "./form-otp-field.constant";
 import type { ICodeChange } from "./form-otp-field.interface";
 
-// ui-registry: form-otp-field v0.3.0
+// ui-registry: form-otp-field v0.4.0
 // "123 456" e "123-456": sem isto, o input-otp recusa a colagem inteira.
 export const toCode = (text: string) => text.replace(NON_DIGIT_PATTERN, "");
 

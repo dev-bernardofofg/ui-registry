@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-combobox-field v0.3.0
+// ui-registry: form-combobox-field v0.4.0
 import { useState } from "react";
 
 import type { IHighlightedOptionInput } from "./form-combobox-field.interface";

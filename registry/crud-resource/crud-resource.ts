@@ -12,7 +12,7 @@ import type {
 } from "./crud-resource.interface";
 import { isLatestEdit, removeWhenUnused } from "./crud-resource.util";
 
-// ui-registry: crud-resource v0.3.0
+// ui-registry: crud-resource v0.4.0
 export function createResource<
   TItem extends z.ZodType,
   TList extends z.ZodType,

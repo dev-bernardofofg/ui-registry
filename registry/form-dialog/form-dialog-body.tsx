@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-dialog v0.3.0
+// ui-registry: form-dialog v0.4.0
 import { zodResolver } from "@hookform/resolvers/zod";
 import { type SyntheticEvent, useImperativeHandle, useRef } from "react";
 import { type FieldValues, FormProvider, useForm } from "react-hook-form";

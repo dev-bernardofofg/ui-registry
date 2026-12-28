@@ -1,7 +1,7 @@
 // Acima disso, number perde precisão.
 export const MAX_DIGITS = 15;
 
-// ui-registry: form-number-field v0.3.0
+// ui-registry: form-number-field v0.4.0
 export const NON_DIGIT_PATTERN = /\D/g;
 export const DOT_PATTERN = /\./g;
 // O que pode aparecer enquanto a pessoa digita: "-", "1," e ",5".

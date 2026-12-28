@@ -10,7 +10,7 @@ import {
   toTexts,
 } from "./url-state.util";
 
-// ui-registry: url-state v0.3.0
+// ui-registry: url-state v0.4.0
 export function parseSearch<TSchema extends SearchSchema>(
   schema: TSchema,
   params: SearchSource,

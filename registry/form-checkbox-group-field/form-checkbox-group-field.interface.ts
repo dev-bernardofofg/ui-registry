@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Control, FieldPathByValue, FieldValues } from "react-hook-form";
 
-// ui-registry: form-checkbox-group-field v0.3.0
+// ui-registry: form-checkbox-group-field v0.4.0
 export interface IFormCheckboxOption {
   label: ReactNode;
   value: string;

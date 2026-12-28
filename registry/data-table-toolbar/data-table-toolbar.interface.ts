@@ -3,7 +3,7 @@ export interface IToolbarOption {
   label: string;
 }
 
-// ui-registry: data-table-toolbar v0.3.0
+// ui-registry: data-table-toolbar v0.4.0
 export interface IToolbarFilter {
   label: string;
   // "" é sem filtro.

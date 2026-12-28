@@ -5,7 +5,7 @@ import type {
   SearchMiddleware,
 } from "@tanstack/react-router";
 
-// ui-registry: router-search v0.3.0
+// ui-registry: router-search v0.4.0
 export type RouteSearchMiddleware = <TSearch extends object>(
   context: Parameters<SearchMiddleware<TSearch>>[0],
 ) => TSearch;

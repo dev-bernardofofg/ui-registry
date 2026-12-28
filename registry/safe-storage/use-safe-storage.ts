@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: safe-storage v0.3.0
+// ui-registry: safe-storage v0.4.0
 import { useSyncExternalStore } from "react";
 
 import type { ISafeStorage } from "@/lib/safe-storage.interface";

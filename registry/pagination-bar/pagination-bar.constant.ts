@@ -5,4 +5,4 @@ export const COUNT_FORMATTER = new Intl.NumberFormat("pt-BR");
 export const EMPTY_RANGE_TEXT = "Nenhum resultado";
 export const PAGE_SIZE_LABEL = "Linhas por página";
 
-// ui-registry: pagination-bar v0.3.0
+// ui-registry: pagination-bar v0.4.0

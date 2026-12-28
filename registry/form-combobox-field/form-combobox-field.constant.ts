@@ -1,4 +1,4 @@
 export const ACCENT_PATTERN = /\p{M}/gu;
 export const SPACE_PATTERN = /\s+/;
 
-// ui-registry: form-combobox-field v0.3.0
+// ui-registry: form-combobox-field v0.4.0

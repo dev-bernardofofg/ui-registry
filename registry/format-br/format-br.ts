@@ -40,7 +40,7 @@ import {
   ZERO_CURRENCY,
 } from "./format-br.constant";
 
-// ui-registry: format-br v0.3.0
+// ui-registry: format-br v0.4.0
 function readDateFormatter(timeZone: string) {
   const cached = DATE_FORMATTERS.get(timeZone);
   if (cached) return cached;

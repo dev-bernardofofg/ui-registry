@@ -8,4 +8,4 @@ export const KEEP_OPTIONS = {
   keepSubmitCount: true,
 };
 
-// ui-registry: form-query-sync v0.3.0
+// ui-registry: form-query-sync v0.4.0

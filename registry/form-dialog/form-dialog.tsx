@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-dialog v0.3.0
+// ui-registry: form-dialog v0.4.0
 import { useEffect, useRef, useState } from "react";
 import type { Control, FieldValues } from "react-hook-form";
 

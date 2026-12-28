@@ -3,7 +3,7 @@ import type { Control, FieldValues } from "react-hook-form";
 
 import type { Button } from "@/components/ui/button";
 
-// ui-registry: form-submit-button v0.3.0
+// ui-registry: form-submit-button v0.4.0
 type ButtonProps = Omit<
   ComponentProps<typeof Button>,
   "aria-disabled" | "asChild" | "type"

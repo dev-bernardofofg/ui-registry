@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-unsaved-guard v0.3.0
+// ui-registry: form-unsaved-guard v0.4.0
 import {
   type ShouldBlockFn,
   useBlocker,

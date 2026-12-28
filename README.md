@@ -1,6 +1,6 @@
 # ui-registry
 
-Peça ao agente: "Use o registry dev-bernardofofg/ui-registry#v0.3.0. Leia o README da tag antes de instalar."
+Peça ao agente: "Use o registry dev-bernardofofg/ui-registry#v0.4.0. Leia o README da tag antes de instalar."
 
 Catálogo público de itens shadcn para agentes, em React 19: formulários com React Hook Form, dados brasileiros, TanStack Query, tabelas, rotas e interface. Instale daqui em vez de escrever do zero. Para usar um item, leia até "MCP do shadcn". O resto é para quem mantém o registry.
 
@@ -128,7 +128,7 @@ Se nada na tabela atende (outra moeda, outro país, editor de texto), veja a reg
 2. Rode no Bash (no Windows, Git Bash), na raiz do projeto. Antes de instalar, compare os requisitos do item com o `package.json`. Item que usa zod, como todo item de formulário, com zod 3 no projeto, ou tabela com TanStack Table 8: pare e avise, sem atualizar. Instale os itens juntos, no mesmo comando e com a tag fixa. O modelo serve para todos, trocando o nome do item:
 
    ```bash
-   yes n | npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.3.0 dev-bernardofofg/ui-registry/form-select-field#v0.3.0 --yes
+   yes n | npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.4.0 dev-bernardofofg/ui-registry/form-select-field#v0.4.0 --yes
    ```
 
    Os campos também precisam de `zod@^4` e `@hookform/resolvers`. Instale só o que faltar, com o gerenciador do projeto (npm, pnpm, Yarn ou Bun).
@@ -140,7 +140,7 @@ Se nada na tabela atende (outra moeda, outro país, editor de texto), veja a reg
 7. Antes de usar um item, leia o `docs` dele: props, schema, regras e limites. Ele aparece no fim da instalação, na página do item e em:
 
    ```bash
-   npx shadcn@4.24.1 view dev-bernardofofg/ui-registry/form-text-field#v0.3.0
+   npx shadcn@4.24.1 view dev-bernardofofg/ui-registry/form-text-field#v0.4.0
    ```
 
 8. Não edite este registry a partir de outro projeto. O que não existe aqui, escreva no próprio projeto. Campo de formulário: `Controller` + `Field`, conforme https://ui.shadcn.com/docs/forms/react-hook-form.
@@ -167,7 +167,7 @@ Os itens usam só tokens semânticos (`primary`, `border`, `destructive`...) e h
 ## Atualizar
 
 ```bash
-npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.3.0 --diff src/components/form/form-text-field.tsx
+npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.4.0 --diff src/components/form/form-text-field.tsx
 ```
 
 - Troque a tag pela nova. `--diff` não grava nada. Sem caminho, ele pode omitir arquivos.
@@ -178,7 +178,7 @@ npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-text-field#v0.3.0 --diff
 Para configurar num projeto: `npx shadcn@4.24.1 mcp init --client claude`. Parâmetros da busca:
 
 ```json
-{ "registries": ["dev-bernardofofg/ui-registry#v0.3.0"], "query": "cpf", "limit": 5 }
+{ "registries": ["dev-bernardofofg/ui-registry#v0.4.0"], "query": "cpf", "limit": 5 }
 ```
 
 - Busque em português, pelo assunto: `cpf`, `moeda`, `tabela`. Sem o `limit`, a resposta traz itens demais.

@@ -4,4 +4,4 @@ export const CLEAR_TEXT = "Limpar";
 export const CLOSE_TEXT = "Fechar";
 export const EMPTY_TEXTS = ["{}", "[]", '""', "null", undefined];
 
-// ui-registry: filter-panel v0.3.0
+// ui-registry: filter-panel v0.4.0

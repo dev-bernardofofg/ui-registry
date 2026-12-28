@@ -6,4 +6,4 @@ export interface IMergeInput {
   server: unknown;
 }
 
-// ui-registry: form-query-sync v0.3.0
+// ui-registry: form-query-sync v0.4.0

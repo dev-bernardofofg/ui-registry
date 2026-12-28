@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-// ui-registry: url-state v0.3.0
+// ui-registry: url-state v0.4.0
 export const NUMBER_PATTERN = /^-?\d+(?:\.\d+)?$/;
 
 // Boolean("false") é true: o texto vira booleano antes de chegar ao schema.

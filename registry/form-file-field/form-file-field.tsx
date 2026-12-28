@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-file-field v0.3.0
+// ui-registry: form-file-field v0.4.0
 import { cn } from "cn";
 import { UploadIcon, XIcon } from "lucide-react";
 import {

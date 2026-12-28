@@ -11,7 +11,7 @@ import {
   toInternalPath,
 } from "./session-expired.util";
 
-// ui-registry: session-expired v0.3.0
+// ui-registry: session-expired v0.4.0
 function clearSessionData(client: QueryClient) {
   const cache = client.getQueryCache();
   for (const query of cache.getAll()) {

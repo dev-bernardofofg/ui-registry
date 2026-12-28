@@ -1,6 +1,6 @@
 import { CENTS_EXPONENT, CENTS_PER_REAL } from "./money-br.constant";
 
-// ui-registry: money-br v0.3.0
+// ui-registry: money-br v0.4.0
 function assertCents(cents: number) {
   if (Number.isSafeInteger(cents)) return;
   throw new RangeError(

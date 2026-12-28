@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: download-file v0.3.0
+// ui-registry: download-file v0.4.0
 import { useCallback, useRef, useState } from "react";
 
 import { type ApiError, toApiError } from "@/lib/api-client.error";

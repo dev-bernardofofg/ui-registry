@@ -6,7 +6,7 @@ import {
 } from "./theme-mode.constant";
 import type { ThemeMode } from "./theme-mode.interface";
 
-// ui-registry: theme-toggle v0.3.0
+// ui-registry: theme-toggle v0.4.0
 const listeners = new Set<() => void>();
 // Só existe quando o navegador recusou gravar: a escolha vale até a página fechar.
 let unsavedMode: ThemeMode | null = null;

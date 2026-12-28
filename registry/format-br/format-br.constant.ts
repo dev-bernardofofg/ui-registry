@@ -2,7 +2,7 @@ export const DEFAULT_TIME_ZONE = "America/Sao_Paulo";
 // Criar o formatador é caro, e uma tabela chama formatDate em cada linha. Um por fuso.
 export const DATE_FORMATTERS = new Map<string, Intl.DateTimeFormat>();
 
-// ui-registry: format-br v0.3.0
+// ui-registry: format-br v0.4.0
 export const CURRENCY_FORMATTER = new Intl.NumberFormat("pt-BR", {
   style: "currency",
   currency: "BRL",

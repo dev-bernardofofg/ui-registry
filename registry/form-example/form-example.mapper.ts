@@ -8,7 +8,7 @@ import {
 import { CONTACT_CHANNEL_OPTIONS } from "./form-example.constant";
 import type { Customer, ICustomerSummaryRow } from "./form-example.interface";
 
-// ui-registry: form-example v0.3.0
+// ui-registry: form-example v0.4.0
 export function toCustomerSummary(customer: Customer): ICustomerSummaryRow[] {
   const channel = CONTACT_CHANNEL_OPTIONS.find(
     (option) => option.value === customer.contactChannel,

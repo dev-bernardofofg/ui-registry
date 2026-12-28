@@ -30,7 +30,7 @@ import {
   toRequestUrl,
 } from "./api-client.util";
 
-// ui-registry: api-client v0.3.0
+// ui-registry: api-client v0.4.0
 function toConnectionError(error: unknown, url: string, signal?: AbortSignal) {
   // O TanStack Query reconhece o próprio cancelamento: ele não é uma falha.
   if (isAbortError(error)) return error;
