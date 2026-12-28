@@ -1,0 +1,35 @@
+{
+  "name": "form-multi-select-field",
+  "type": "registry:component",
+  "title": "Form Multi Select Field",
+  "description": "Multi-select para React Hook Form: escolher várias opções com busca, etiquetas, tags, categorias. Remove pela etiqueta e tem limite. Valor é string[].",
+  "categories": ["form"],
+  "dependencies": ["react-hook-form"],
+  "registryDependencies": [
+    "./form-combobox-field",
+    "badge",
+    "button",
+    "command",
+    "field",
+    "popover"
+  ],
+  "files": [
+    "@components/form/form-multi-select-field.tsx",
+    "@components/form/form-multi-select-field.interface.ts",
+    "@components/form/form-multi-select-field.util.ts"
+  ],
+  "docs": [
+    "**Uso:** `<FormMultiSelectField control={form.control} name=\"topics\" label=\"Assuntos\" max={3} options={[{ label: \"Música\", value: \"music\" }]} />`, importado de `<components>/form/form-multi-select-field`.",
+    "**Props:** `control`, `name`, `label` e `options` obrigatórias; cada opção é `{ label, value, disabled? }`. Opcionais: `max`, `placeholder`, `searchPlaceholder`, `emptyText`, `description`, `disabled` e `className`, que vai no botão.",
+    "**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `z.array(z.string()).min(1, \"Escolha ao menos um\").max(3, \"Escolha até 3\")` e dê `[]` em `defaultValues`. `max` só trava a lista: repita no schema. O valor segue a ordem de `options`, e não a dos cliques, e voltar à escolha inicial deixa o formulário sem alteração. Cada `value` é único. Escolhido que saiu de `options` continua como etiqueta: com o rótulo, se a opção já apareceu nesta tela, ou com o próprio valor. Opção `disabled` já escolhida não sai pela etiqueta. O `tsc` não confere `options` contra o `z.enum` do schema: gere os dois da mesma lista. A busca procura no `label`, sem acento. Instala também o `form-combobox-field`, de onde vem a busca. Poucas opções pedem `form-checkbox-group-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto."
+  ],
+  "meta": {
+    "useWhen": "Várias opções em lista longa, com busca e etiquetas.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+    "setup": "npm install zod@^4 @hookform/resolvers",
+    "notes": [
+      "`max` só trava a lista: repita o limite no schema.",
+      "As etiquetas ficam fora do botão que abre a lista: dentro, seria botão dentro de botão."
+    ]
+  }
+}

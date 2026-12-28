@@ -1,0 +1,30 @@
+{
+  "name": "form-otp-field",
+  "type": "registry:component",
+  "title": "Form OTP Field",
+  "description": "Código de verificação para React Hook Form: OTP, 2FA, token por SMS ou e-mail, PIN. Aceita colar com espaço e envia ao completar, uma vez só.",
+  "categories": ["form"],
+  "dependencies": ["react-hook-form"],
+  "registryDependencies": ["field", "input-otp"],
+  "files": [
+    "@components/form/form-otp-field.tsx",
+    "@components/form/form-otp-field.interface.ts",
+    "@components/form/form-otp-field.constant.ts",
+    "@components/form/form-otp-field.util.ts"
+  ],
+  "docs": [
+    "**Uso:** `<FormOtpField control={form.control} name=\"code\" label=\"Código\" onComplete={() => submit()} />`, com `const submit = form.handleSubmit(onSubmit)`, importado de `<components>/form/form-otp-field`.",
+    "**Props:** `control`, `name` e `label` obrigatórias; `length` (padrão 6), `onComplete`, `description` e `disabled` opcionais.",
+    "**Envio:** `onComplete` roda quando a pessoa completa o código, digitando ou colando, e quando cola ou o celular preenche outro código por cima. Trocar um número só, com o código completo, não envia: é correção. `reset()` e `setValue()` não chamam. Durante o envio (`isSubmitting`), o campo trava sem perder o foco, e Enter nele não envia de novo. Para isso, `onSubmit` precisa devolver a Promise: com TanStack Query, `mutateAsync`, e não `mutate`. Código recusado: `form.setValue(\"code\", \"\")` e depois `form.setError(\"code\", { message: \"Código inválido\" })`.",
+    "**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `z.string().length(6, \"Informe os 6 números\")` e dê `\"\"` em `defaultValues`. O valor é texto: `Number` perderia o zero à esquerda. Só aceita números. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto."
+  ],
+  "meta": {
+    "useWhen": "Código de verificação por SMS, e-mail ou aplicativo, e PIN.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+    "setup": "npm install zod@^4 @hookform/resolvers",
+    "notes": [
+      "`onSubmit` deve devolver a Promise (`mutateAsync`, e não `mutate`): é o que trava o campo e evita o segundo envio.",
+      "Guarde o código como texto: `Number` perde o zero à esquerda."
+    ]
+  }
+}

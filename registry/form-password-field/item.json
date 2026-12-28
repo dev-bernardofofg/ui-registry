@@ -1,0 +1,28 @@
+{
+  "name": "form-password-field",
+  "type": "registry:component",
+  "title": "Form Password Field",
+  "description": "Campo de senha para React Hook Form: login, cadastro, troca de senha. Botão de mostrar e ocultar, e regras conferidas conforme a pessoa digita.",
+  "categories": ["form"],
+  "dependencies": ["react-hook-form"],
+  "registryDependencies": ["field", "input-group"],
+  "files": [
+    "@components/form/form-password-field.tsx",
+    "@components/form/form-password-field.interface.ts"
+  ],
+  "docs": [
+    "**Uso:** `<FormPasswordField control={form.control} name=\"password\" label=\"Senha\" autoComplete=\"current-password\" />`, importado de `<components>/form/form-password-field`. Cadastro: `autoComplete=\"new-password\"` e `rules={PASSWORD_RULES}`.",
+    "**Props:** `control`, `name`, `label` e `autoComplete` obrigatórias; `rules` (lista de `{ label, test }`), `description`, `disabled` e demais props do `Input` opcionais. `autoComplete` é `\"current-password\"` no login e na senha atual, e `\"new-password\"` no cadastro e na senha nova: é o que faz o gerenciador de senhas preencher ou sugerir.",
+    "**Schema:** requer `npm install zod@^4 @hookform/resolvers`. `rules` só mostra: quem barra o envio é o schema. Use a mesma lista nos dois: `const PASSWORD_RULES: readonly IPasswordRule[] = [{ label: \"Ao menos 8 caracteres\", test: (password) => password.length >= 8 }]` e `z.string().refine((password) => PASSWORD_RULES.every(({ test }) => test(password)), \"A senha não atende às regras\")`. Login: `z.string().min(1, \"Informe a senha\")`, sem as regras, para não barrar senha antiga.",
+    "**Regras:** cada `label` de `rules` é único na lista. `name` só aceita campo string. Confirmar a senha é um segundo campo, com `refine` no objeto e `path: [\"confirmation\"]`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto."
+  ],
+  "meta": {
+    "useWhen": "Senha: login, cadastro, senha nova, com botão de mostrar e regras.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+    "setup": "npm install zod@^4 @hookform/resolvers",
+    "notes": [
+      "`rules` não valida: repita a mesma lista no schema, com `PASSWORD_RULES.every(({ test }) => test(password))`.",
+      "Login pede `autoComplete=\"current-password\"`, e cadastro, `\"new-password\"`."
+    ]
+  }
+}

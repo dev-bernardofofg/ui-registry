@@ -1,0 +1,31 @@
+{
+  "name": "form-combobox-field",
+  "type": "registry:component",
+  "title": "Form Combobox Field",
+  "description": "Combobox para React Hook Form: select com busca, autocomplete, lista longa, filtrar opção. Busca no rótulo, sem acento, e funciona dentro de Dialog.",
+  "categories": ["form"],
+  "dependencies": ["react-hook-form"],
+  "registryDependencies": ["button", "command", "field", "popover"],
+  "files": [
+    "@components/form/form-combobox-field.tsx",
+    "@components/form/form-combobox-field.interface.ts",
+    "@components/form/form-combobox-field.constant.ts",
+    "@components/form/form-combobox-field.util.ts",
+    "@components/form/use-highlighted-option.ts"
+  ],
+  "docs": [
+    "**Uso:** `<FormComboboxField control={form.control} name=\"city\" label=\"Cidade\" options={[{ label: \"São Paulo\", value: \"sp\" }]} />`, importado de `<components>/form/form-combobox-field`.",
+    "**Props:** `control`, `name`, `label` e `options` obrigatórias; cada opção é `{ label, value, disabled? }`. Opcionais: `placeholder`, `searchPlaceholder`, `emptyText`, `description`, `disabled` e `className`, que vai no botão.",
+    "**Busca:** procura no `label`, sem acento e sem diferença de maiúscula, com as palavras em qualquer ordem. O `value` não entra na busca: para achar por código, ponha o código no `label`.",
+    "**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `z.string().min(1, \"Escolha a cidade\")` e dê `\"\"` em `defaultValues`: nenhuma opção pode ter `value: \"\"`, e cada `value` é único. O escolhido mantém o rótulo quando `options` muda. Valor que nunca esteve em `options` aparece como está. Não há botão de limpar: em campo opcional, ponha uma opção como `{ label: \"Nenhuma\", value: \"none\" }` e converta no schema, para a API não receber `\"none\"`: `z.string().transform((value) => ([\"\", \"none\"].includes(value) ? undefined : value))`. O `tsc` não confere `options` contra o `z.enum` do schema: gere os dois da mesma lista. A lista é inteira no navegador: acima de umas 500 opções, use `form-async-combobox-field`. Não troque pelo `combobox` do shadcn: ele usa Base UI, e dentro de um `Dialog` do Radix o clique fecha o dialog sem escolher. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto."
+  ],
+  "meta": {
+    "useWhen": "Uma opção em lista longa que já está carregada, com busca.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+    "setup": "npm install zod@^4 @hookform/resolvers",
+    "notes": [
+      "Não troque pelo `combobox` do shadcn: ele traz Base UI, e dentro de um `Dialog` do Radix o clique fecha o dialog sem escolher.",
+      "Mantenha o `modal` do `Popover`: com `radix-ui` 1.4, sem ele a lista não rola com o mouse dentro de um `Dialog`."
+    ]
+  }
+}

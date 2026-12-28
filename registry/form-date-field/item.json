@@ -1,0 +1,43 @@
+{
+  "name": "form-date-field",
+  "type": "registry:component",
+  "title": "Form Date Field",
+  "description": "Campo de data (date picker, seletor de data) para React Hook Form: nascimento, vencimento. Digita dd/mm/aaaa ou escolhe no calendário. Guarda AAAA-MM-DD.",
+  "categories": ["form"],
+  "dependencies": ["react-hook-form"],
+  "registryDependencies": [
+    "field",
+    "input-group",
+    "popover",
+    "calendar",
+    "./date-br",
+    "./format-br",
+    "./form-text-field"
+  ],
+  "files": [
+    "@components/form/form-date-field.tsx",
+    "@components/form/form-date-field-input.tsx",
+    "@components/form/form-date-field.interface.ts",
+    "@components/form/form-date-field.util.ts",
+    "@components/form/form-date-field.constant.ts"
+  ],
+  "docs": [
+    "**Uso:** `<FormDateField control={form.control} name=\"dueDay\" label=\"Vencimento\" min={todayBr()} />`, importado de `<components>/form/form-date-field`.",
+    "**Props:** `control`, `name` e `label` obrigatórias; `min` e `max` (`AAAA-MM-DD`), `description`, `placeholder` (padrão `dd/mm/aaaa`), `invalidMessage` (padrão `Data inválida`), `disabled` e demais props do `Input` opcionais.",
+    "**Valor:** `AAAA-MM-DD` ou `\"\"`. Data pela metade ou que não existe, como `31/02/2026`, fica guardada como foi digitada: ela não vira outra data nem some, e o schema recusa. Por isso o schema precisa conferir a data, e `z.string().min(1)` não basta. Nunca é `Date`: `toISOString()` trocaria o dia.",
+    "**Schema:** requer `npm install zod@^4 @hookform/resolvers`. Obrigatório: `z.iso.date(\"Informe a data\")`. Opcional: `z.literal(\"\").or(z.iso.date(\"Data inválida\"))`. Limite: `.refine((day) => day >= min, \"Escolha outra data\")`, porque texto `AAAA-MM-DD` compara certo com `>=`. Nascimento pede um limite, para `10/03/1026` não passar: `z.iso.date(\"Informe a data\").refine((day) => day >= \"1900-01-01\" && day <= todayBr(), \"Confira o ano\")`.",
+    "**API:** data sem hora vai e volta como está. Se a API manda um instante, use `toBrDay(instant)`, do `date-br`, em `defaultValues`. Se ela manda a data como meia-noite UTC (`2026-03-10T00:00:00.000Z`), use `toBrDay(instant, \"UTC\")`. Para filtrar pelo dia inteiro, `startOfBrDay(day)` e `endOfBrDay(day)`.",
+    "**Regras:** `min` e `max` limitam o calendário, e não o que a pessoa digita: repita no schema. Limite vazio é ignorado, então pode vir de outro campo. Digitar `1/3/2026` completa os zeros, e colar aceita `10/03/2026`, `2026-03-10` e `20260310`. Fechar o calendário conta como sair do campo (`touched`). Hoje, no calendário, é o dia de São Paulo. Para início e fim, use `form-date-range-field`. Para data com hora, `form-datetime-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.",
+    "**Calendário:** testado com `react-day-picker` 9.14 e 10. Projeto sem ele recebe a 10, pelo `calendar` do shadcn. Antes da 9.12 funciona, mas o leitor de tela ouve os botões de mês e \"hoje\" em inglês."
+  ],
+  "meta": {
+    "useWhen": "Data sem hora em formulário: vencimento, nascimento, admissão.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+    "setup": "npm install zod@^4 @hookform/resolvers",
+    "notes": [
+      "O schema precisa ser `z.iso.date(...)`: data que não existe fica no valor como texto, para ele recusar.",
+      "Data opcional: `z.literal(\"\").or(z.iso.date(\"Data inválida\"))`.",
+      "`min` e `max` não barram o que a pessoa digita: repita o limite no schema."
+    ]
+  }
+}

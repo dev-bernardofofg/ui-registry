@@ -4,6 +4,193 @@
   "homepage": "https://github.com/dev-bernardofofg/ui-registry",
   "items": [
     {
+      "name": "form-async-combobox-field",
+      "type": "registry:component",
+      "title": "Form Async Combobox Field",
+      "description": "Combobox com busca na API para React Hook Form e TanStack Query: autocomplete remoto, buscar cliente, produto ou usuário, com espera e erro.",
+      "dependencies": [
+        "react-hook-form@^7.55.0",
+        "@tanstack/react-query@^5.100.0"
+      ],
+      "registryDependencies": [
+        "dev-bernardofofg/ui-registry/form-combobox-field#v0.3.0",
+        "button",
+        "command",
+        "field",
+        "popover",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/form-async-combobox-field/form-async-combobox-field.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-async-combobox-field.tsx"
+        },
+        {
+          "path": "registry/form-async-combobox-field/form-async-combobox-field.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-async-combobox-field.interface.ts"
+        },
+        {
+          "path": "registry/form-async-combobox-field/form-async-combobox-field.constant.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-async-combobox-field.constant.ts"
+        }
+      ],
+      "docs": "**Uso:** `<FormAsyncComboboxField control={form.control} name=\"customerId\" label=\"Cliente\" queryKey={[\"customers\", \"options\"]} queryFn={({ search, signal }) => searchCustomers(search, signal)} />`, importado de `<components>/form/form-async-combobox-field`. A tela precisa estar dentro de um `QueryClientProvider`.\n\n**Props:** `control`, `name`, `label`, `queryKey` e `queryFn` obrigatórias. `queryFn` recebe `{ search, signal }` e devolve uma Promise de `{ label, value, disabled? }[]`. Opcionais: `selectedOption`, `placeholder`, `searchPlaceholder`, `emptyText`, `errorText`, `description`, `disabled` e `className`, que vai no botão.\n\n**Edição:** passe `selectedOption={{ label: customer.name, value: customer.id }}` com o registro carregado. Sem ele, o botão mostra o id, porque o escolhido pode não estar na primeira página. Enquanto for o valor atual, o `label` dele vence o da lista.\n\n**Busca:** a API só é chamada com a lista aberta, com `search` vazio na abertura e 300 ms depois da última tecla. O texto da busca entra no fim de `queryKey`, e a resposta atrasada de uma busca não aparece na outra. Repasse o `signal` ao `fetch` para cancelar. Quem filtra é a API: o campo mostra o que vier. Tentativas automáticas seguem o `QueryClient` do projeto, e o botão de tentar de novo só aparece depois delas. Sem internet, ele aparece na hora, e a busca segue sozinha quando a conexão volta.\n\n**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `z.string().min(1, \"Escolha o cliente\")` e dê `\"\"` em `defaultValues`. Cada `value` é único na lista. Id numérico: converta com `String(id)` nas opções e no valor inicial. Outro filtro usado em `queryFn` entra em `queryKey`: fora dela, a lista mostra resultado do filtro anterior. Não reaproveite a `queryKey` de outra consulta com formato diferente. Instala também o `form-combobox-field`. Lista que já está na tela pede `form-combobox-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.",
+      "categories": [
+        "form"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Uma opção buscada na API enquanto a pessoa digita: cliente, produto.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior. TanStack Query 5, com QueryClientProvider",
+        "setup": "npm install zod@^4 @hookform/resolvers",
+        "notes": [
+          "Em edição, passe `selectedOption` com o rótulo do valor salvo: sem ele, o botão mostra o id.",
+          "Todo filtro usado em `queryFn` entra em `queryKey`. O texto da busca o campo já acrescenta.",
+          "`queryFn` deve rejeitar quando a API falha: devolver `[]` mostraria \"Nenhum resultado\"."
+        ]
+      }
+    },
+    {
+      "name": "form-checkbox-field",
+      "type": "registry:component",
+      "title": "Form Checkbox Field",
+      "description": "Checkbox para React Hook Form: aceite de termos, li e concordo, confirmação, caixa de seleção única. Valor boolean, e o rótulo aceita link.",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
+      "registryDependencies": [
+        "checkbox",
+        "field"
+      ],
+      "files": [
+        {
+          "path": "registry/form-checkbox-field/form-checkbox-field.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-checkbox-field.tsx"
+        },
+        {
+          "path": "registry/form-checkbox-field/form-checkbox-field.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-checkbox-field.interface.ts"
+        }
+      ],
+      "docs": "**Uso:** `<FormCheckboxField control={form.control} name=\"terms\" label={<>Li e aceito os <a href=\"/termos\">termos</a></>} />`, importado de `<components>/form/form-checkbox-field`.\n\n**Props:** `control`, `name` e `label` obrigatórias; `description`, `disabled` e demais props do `Checkbox` opcionais.\n\n**Schema:** requer `npm install zod@^4 @hookform/resolvers`. Aceite obrigatório: `z.boolean().pipe(z.literal(true, \"Aceite os termos para continuar\"))`, com `false` em `defaultValues`. `z.boolean()` sozinho aceita o envio desmarcado. `z.literal(true)` sozinho barra o envio, mas o `tsc` recusa o `false` inicial. Opcional: `z.boolean()`.\n\n**Regras:** `name` só aceita campo boolean. Clicar em um link do rótulo abre a página sem marcar a caixa: em formulário preenchido, use `target=\"_blank\"`. Marcar vários itens de uma lista pede `form-checkbox-group-field`. Ligar e desligar com efeito imediato pede `form-switch-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.",
+      "categories": [
+        "form"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Uma caixa só: aceite de termos, confirmação, declaração.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+        "setup": "npm install zod@^4 @hookform/resolvers",
+        "notes": [
+          "Aceite obrigatório: `z.boolean().pipe(z.literal(true, \"Aceite os termos para continuar\"))`, com `false` em `defaultValues`. `z.boolean()` sozinho deixa enviar sem aceitar."
+        ]
+      }
+    },
+    {
+      "name": "form-checkbox-group-field",
+      "type": "registry:component",
+      "title": "Form Checkbox Group Field",
+      "description": "Grupo de checkboxes para React Hook Form: marcar várias opções à vista, múltipla escolha, permissões, canais, dias da semana. Valor é string[].",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
+      "registryDependencies": [
+        "checkbox",
+        "field"
+      ],
+      "files": [
+        {
+          "path": "registry/form-checkbox-group-field/form-checkbox-group-field.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-checkbox-group-field.tsx"
+        },
+        {
+          "path": "registry/form-checkbox-group-field/form-checkbox-group-field.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-checkbox-group-field.interface.ts"
+        },
+        {
+          "path": "registry/form-checkbox-group-field/form-checkbox-group-field.util.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-checkbox-group-field.util.ts"
+        }
+      ],
+      "docs": "**Uso:** `<FormCheckboxGroupField control={form.control} name=\"channels\" label=\"Canais\" options={[{ label: \"E-mail\", value: \"email\" }]} />`, importado de `<components>/form/form-checkbox-group-field`.\n\n**Props:** `control`, `name`, `label` e `options` obrigatórias; cada opção é `{ label, value, description?, disabled? }`. Opcionais: `description`, `disabled` e `className`, que vai no grupo: `sm:grid sm:grid-cols-2` põe lado a lado.\n\n**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `z.array(z.string()).min(1, \"Escolha ao menos um\")` e dê `[]` em `defaultValues`. O valor segue a ordem de `options`, e não a dos cliques, e voltar à escolha inicial deixa o formulário sem alteração. Valor salvo que não está mais em `options` aparece como caixa marcada, com o próprio valor no rótulo, e dá para desmarcar. Cada `value` é único. O `tsc` não confere `options` contra o `z.enum` do schema: gere os dois da mesma lista. `name` só aceita campo de lista de string. Muitas opções pedem `form-multi-select-field`, com busca, e uma caixa só, `form-checkbox-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.",
+      "categories": [
+        "form"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Várias opções entre poucas, todas à vista: canais, permissões, dias.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+        "setup": "npm install zod@^4 @hookform/resolvers",
+        "notes": [
+          "Valor salvo que não está mais em `options` aparece como caixa, com o próprio valor no rótulo: para mostrar um nome, ponha a opção antiga em `options`."
+        ]
+      }
+    },
+    {
+      "name": "form-combobox-field",
+      "type": "registry:component",
+      "title": "Form Combobox Field",
+      "description": "Combobox para React Hook Form: select com busca, autocomplete, lista longa, filtrar opção. Busca no rótulo, sem acento, e funciona dentro de Dialog.",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "command",
+        "field",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "registry/form-combobox-field/form-combobox-field.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-combobox-field.tsx"
+        },
+        {
+          "path": "registry/form-combobox-field/form-combobox-field.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-combobox-field.interface.ts"
+        },
+        {
+          "path": "registry/form-combobox-field/form-combobox-field.constant.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-combobox-field.constant.ts"
+        },
+        {
+          "path": "registry/form-combobox-field/form-combobox-field.util.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-combobox-field.util.ts"
+        },
+        {
+          "path": "registry/form-combobox-field/use-highlighted-option.ts",
+          "type": "registry:component",
+          "target": "@components/form/use-highlighted-option.ts"
+        }
+      ],
+      "docs": "**Uso:** `<FormComboboxField control={form.control} name=\"city\" label=\"Cidade\" options={[{ label: \"São Paulo\", value: \"sp\" }]} />`, importado de `<components>/form/form-combobox-field`.\n\n**Props:** `control`, `name`, `label` e `options` obrigatórias; cada opção é `{ label, value, disabled? }`. Opcionais: `placeholder`, `searchPlaceholder`, `emptyText`, `description`, `disabled` e `className`, que vai no botão.\n\n**Busca:** procura no `label`, sem acento e sem diferença de maiúscula, com as palavras em qualquer ordem. O `value` não entra na busca: para achar por código, ponha o código no `label`.\n\n**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `z.string().min(1, \"Escolha a cidade\")` e dê `\"\"` em `defaultValues`: nenhuma opção pode ter `value: \"\"`, e cada `value` é único. O escolhido mantém o rótulo quando `options` muda. Valor que nunca esteve em `options` aparece como está. Não há botão de limpar: em campo opcional, ponha uma opção como `{ label: \"Nenhuma\", value: \"none\" }` e converta no schema, para a API não receber `\"none\"`: `z.string().transform((value) => ([\"\", \"none\"].includes(value) ? undefined : value))`. O `tsc` não confere `options` contra o `z.enum` do schema: gere os dois da mesma lista. A lista é inteira no navegador: acima de umas 500 opções, use `form-async-combobox-field`. Não troque pelo `combobox` do shadcn: ele usa Base UI, e dentro de um `Dialog` do Radix o clique fecha o dialog sem escolher. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.",
+      "categories": [
+        "form"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Uma opção em lista longa que já está carregada, com busca.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+        "setup": "npm install zod@^4 @hookform/resolvers",
+        "notes": [
+          "Não troque pelo `combobox` do shadcn: ele traz Base UI, e dentro de um `Dialog` do Radix o clique fecha o dialog sem escolher.",
+          "Mantenha o `modal` do `Popover`: com `radix-ui` 1.4, sem ele a lista não rola com o mouse dentro de um `Dialog`."
+        ]
+      }
+    },
+    {
       "name": "form-currency-field",
       "type": "registry:component",
       "title": "Form Currency Field",
@@ -55,6 +242,263 @@
       }
     },
     {
+      "name": "form-date-field",
+      "type": "registry:component",
+      "title": "Form Date Field",
+      "description": "Campo de data (date picker, seletor de data) para React Hook Form: nascimento, vencimento. Digita dd/mm/aaaa ou escolhe no calendário. Guarda AAAA-MM-DD.",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
+      "registryDependencies": [
+        "field",
+        "input-group",
+        "popover",
+        "calendar",
+        "dev-bernardofofg/ui-registry/date-br#v0.3.0",
+        "dev-bernardofofg/ui-registry/format-br#v0.3.0",
+        "dev-bernardofofg/ui-registry/form-text-field#v0.3.0"
+      ],
+      "files": [
+        {
+          "path": "registry/form-date-field/form-date-field.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-date-field.tsx"
+        },
+        {
+          "path": "registry/form-date-field/form-date-field-input.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-date-field-input.tsx"
+        },
+        {
+          "path": "registry/form-date-field/form-date-field.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-date-field.interface.ts"
+        },
+        {
+          "path": "registry/form-date-field/form-date-field.util.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-date-field.util.ts"
+        },
+        {
+          "path": "registry/form-date-field/form-date-field.constant.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-date-field.constant.ts"
+        }
+      ],
+      "docs": "**Uso:** `<FormDateField control={form.control} name=\"dueDay\" label=\"Vencimento\" min={todayBr()} />`, importado de `<components>/form/form-date-field`.\n\n**Props:** `control`, `name` e `label` obrigatórias; `min` e `max` (`AAAA-MM-DD`), `description`, `placeholder` (padrão `dd/mm/aaaa`), `invalidMessage` (padrão `Data inválida`), `disabled` e demais props do `Input` opcionais.\n\n**Valor:** `AAAA-MM-DD` ou `\"\"`. Data pela metade ou que não existe, como `31/02/2026`, fica guardada como foi digitada: ela não vira outra data nem some, e o schema recusa. Por isso o schema precisa conferir a data, e `z.string().min(1)` não basta. Nunca é `Date`: `toISOString()` trocaria o dia.\n\n**Schema:** requer `npm install zod@^4 @hookform/resolvers`. Obrigatório: `z.iso.date(\"Informe a data\")`. Opcional: `z.literal(\"\").or(z.iso.date(\"Data inválida\"))`. Limite: `.refine((day) => day >= min, \"Escolha outra data\")`, porque texto `AAAA-MM-DD` compara certo com `>=`. Nascimento pede um limite, para `10/03/1026` não passar: `z.iso.date(\"Informe a data\").refine((day) => day >= \"1900-01-01\" && day <= todayBr(), \"Confira o ano\")`.\n\n**API:** data sem hora vai e volta como está. Se a API manda um instante, use `toBrDay(instant)`, do `date-br`, em `defaultValues`. Se ela manda a data como meia-noite UTC (`2026-03-10T00:00:00.000Z`), use `toBrDay(instant, \"UTC\")`. Para filtrar pelo dia inteiro, `startOfBrDay(day)` e `endOfBrDay(day)`.\n\n**Regras:** `min` e `max` limitam o calendário, e não o que a pessoa digita: repita no schema. Limite vazio é ignorado, então pode vir de outro campo. Digitar `1/3/2026` completa os zeros, e colar aceita `10/03/2026`, `2026-03-10` e `20260310`. Fechar o calendário conta como sair do campo (`touched`). Hoje, no calendário, é o dia de São Paulo. Para início e fim, use `form-date-range-field`. Para data com hora, `form-datetime-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.\n\n**Calendário:** testado com `react-day-picker` 9.14 e 10. Projeto sem ele recebe a 10, pelo `calendar` do shadcn. Antes da 9.12 funciona, mas o leitor de tela ouve os botões de mês e \"hoje\" em inglês.",
+      "categories": [
+        "form"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Data sem hora em formulário: vencimento, nascimento, admissão.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+        "setup": "npm install zod@^4 @hookform/resolvers",
+        "notes": [
+          "O schema precisa ser `z.iso.date(...)`: data que não existe fica no valor como texto, para ele recusar.",
+          "Data opcional: `z.literal(\"\").or(z.iso.date(\"Data inválida\"))`.",
+          "`min` e `max` não barram o que a pessoa digita: repita o limite no schema."
+        ]
+      }
+    },
+    {
+      "name": "form-date-range-field",
+      "type": "registry:component",
+      "title": "Form Date Range Field",
+      "description": "Campo de período (date range picker) para React Hook Form: início e fim em um calendário em português, com mínimo, máximo e atalhos. Guarda { from, to }.",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
+      "registryDependencies": [
+        "field",
+        "dev-bernardofofg/ui-registry/period-filter#v0.3.0"
+      ],
+      "files": [
+        {
+          "path": "registry/form-date-range-field/form-date-range-field.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-date-range-field.tsx"
+        },
+        {
+          "path": "registry/form-date-range-field/form-date-range-field.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-date-range-field.interface.ts"
+        },
+        {
+          "path": "registry/form-date-range-field/form-date-range-field.util.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-date-range-field.util.ts"
+        }
+      ],
+      "docs": "**Uso:** `<FormDateRangeField control={form.control} name=\"stay\" label=\"Hospedagem\" min={todayBr()} />`, importado de `<components>/form/form-date-range-field`. Valor inicial: `{ stay: { from: \"\", to: \"\" } }`.\n\n**Props:** `control`, `name` e `label` obrigatórias; `min` e `max` (`AAAA-MM-DD`), `presets` (sem atalhos por padrão; `PERIOD_PRESETS`, do `period-filter.constant`, traz os prontos), `timeZone`, `placeholder`, `description`, `disabled` e demais props do `Button` opcionais.\n\n**Valor:** `{ from, to }`, dois textos `AAAA-MM-DD`, ou os dois `\"\"`. O campo só grava o período inteiro e em ordem: o primeiro clique não muda o valor, e fechar no meio mantém o anterior.\n\n**Schema:** requer `npm install zod@^4 @hookform/resolvers`. Obrigatório: `z.object({ from: z.string(), to: z.string() }).refine(({ from, to }) => isValidDay(from) && isValidDay(to) && from <= to, { error: \"Escolha o período\", abort: true })`, com `isValidDay` do `date-br`. Opcional: comece essa regra por `(!from && !to) ||`, que aceita os dois vazios e recusa só um. Tamanho máximo, em dias, depois dela: `.refine(({ from, to }) => to < addDays(from, 31), \"Escolha até 31 dias\")`, e no opcional `!from || to < ...`. Dois cuidados: a regra fica no período, e não em `from` e `to` com `z.iso.date`, porque o React Hook Form só mostra erro de dentro do objeto no envio, e não em `trigger`, `onBlur` ou ao limpar. E sem `abort`, `addDays(\"\")` lança erro.\n\n**API:** o fim é inclusivo. Para mandar o último dia inteiro: `{ from: startOfBrDay(from), to: endOfBrDay(to) }`, do `date-br`. Mandar `to` como meia-noite deixa de fora tudo o que aconteceu no último dia. Se a API trata o fim como exclusivo: `to: startOfBrDay(addDays(to, 1))`.\n\n**Regras:** `min` e `max` desabilitam os dias no calendário. Valor que já veio fora deles não é corrigido: repita o limite no schema se isso importa. O período é escolhido no calendário, e não digitado: para datas distantes, use dois `form-date-field`, com o `min` do segundo igual ao primeiro. Filtro fora de formulário pede `period-filter`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.\n\n**Calendário:** testado com `react-day-picker` 9.14 e 10. Projeto sem ele recebe a 10, pelo `calendar` do shadcn. Antes da 9.12 funciona, mas o leitor de tela ouve os botões de mês e \"hoje\" em inglês.",
+      "categories": [
+        "form"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Período com início e fim em formulário: férias, vigência, hospedagem. Em filtro de lista, `period-filter`.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+        "setup": "npm install zod@^4 @hookform/resolvers",
+        "notes": [
+          "Ponha a regra do schema no período, como no Schema acima, e não em `from` e `to`: lá, o erro só aparece no envio.",
+          "O fim é inclusivo: mande `endOfBrDay(to)` para a API não perder o último dia.",
+          "O valor é um objeto: em `defaultValues`, `{ from: \"\", to: \"\" }`, e não `undefined`."
+        ]
+      }
+    },
+    {
+      "name": "form-datetime-field",
+      "type": "registry:component",
+      "title": "Form Datetime Field",
+      "description": "Campo de data e hora para React Hook Form: agendamento, prazo, início. Mostra no fuso de São Paulo e guarda o instante ISO em UTC, em qualquer máquina.",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
+      "registryDependencies": [
+        "field",
+        "dev-bernardofofg/ui-registry/date-br#v0.3.0",
+        "dev-bernardofofg/ui-registry/form-date-field#v0.3.0"
+      ],
+      "files": [
+        {
+          "path": "registry/form-datetime-field/form-datetime-field.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-datetime-field.tsx"
+        },
+        {
+          "path": "registry/form-datetime-field/form-datetime-field.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-datetime-field.interface.ts"
+        },
+        {
+          "path": "registry/form-datetime-field/form-datetime-field.util.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-datetime-field.util.ts"
+        },
+        {
+          "path": "registry/form-datetime-field/form-datetime-field.constant.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-datetime-field.constant.ts"
+        }
+      ],
+      "docs": "**Uso:** `<FormDatetimeField control={form.control} name=\"startsAt\" label=\"Início\" description=\"Horário de Brasília.\" />`, importado de `<components>/form/form-datetime-field`.\n\n**Props:** `control`, `name` e `label` obrigatórias; `timeZone` (padrão `America/Sao_Paulo`), `description`, `placeholder` (padrão `dd/mm/aaaa hh:mm`), `invalidMessage` (padrão `Data ou hora inválida`), `disabled` e demais props do `Input` opcionais.\n\n**Valor:** instante ISO em UTC (`2026-03-11T01:00:00.000Z`, que são 22h do dia 10 em São Paulo) ou `\"\"`. Data ou hora pela metade, ou que não existe, fica guardada como foi digitada, para o schema recusar. A leitura aceita `Z` e deslocamento (`-03:00`). Instante sem fuso (`2026-03-10T22:00:00`) aparece como inválido: peça o fuso à API.\n\n**Schema:** requer `npm install zod@^4 @hookform/resolvers`. Obrigatório: `z.iso.datetime({ offset: true, error: \"Informe data e hora\" })`. Opcional: `z.literal(\"\").or(z.iso.datetime({ offset: true, error: \"Data ou hora inválida\" }))`. Para exigir data futura: `.refine((instant) => Date.parse(instant) > Date.now(), \"Escolha um horário futuro\")`. Compare instantes com `Date.parse`, e não como texto.\n\n**Fuso:** a hora é a do `timeZone`, e não a da máquina de quem usa. Se o público está em mais de um fuso, diga na `description` qual é. Passe o mesmo `timeZone` onde o valor for exibido.\n\n**Regras:** escolher o dia no calendário mantém a hora digitada. Sem hora, o foco volta ao texto para a pessoa completar. Segundos da API somem na primeira edição. Colar `2026-03-11T01:00Z` converte para o `timeZone`, e hora colada com `UTC`, `AM` ou `PM` fica como texto e acusa: não vira outra hora. Hora pulada pelo antigo horário de verão é inválida, e a repetida vale pela primeira quando digitada: instante que já veio da API não muda sem edição. O último dia aceito é 30/12/9999. O campo não tem `min` e `max`: use o schema. Data sem hora pede `form-date-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.\n\n**Calendário:** testado com `react-day-picker` 9.14 e 10. Projeto sem ele recebe a 10, pelo `calendar` do shadcn. Antes da 9.12 funciona, mas o leitor de tela ouve os botões de mês e \"hoje\" em inglês.",
+      "categories": [
+        "form"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Data com hora em formulário: agendamento, prazo, início e fim de evento.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+        "setup": "npm install zod@^4 @hookform/resolvers",
+        "notes": [
+          "O valor é um instante em UTC. Não corte nem edite o texto: para o dia, use `toBrDay`, do `date-br`.",
+          "Exiba o valor com o mesmo `timeZone` do campo."
+        ]
+      }
+    },
+    {
+      "name": "form-file-field",
+      "type": "registry:component",
+      "title": "Form File Field",
+      "description": "Upload de arquivo para React Hook Form: anexo, imagem, foto, PDF, arrastar e soltar (drag and drop), prévia, vários arquivos. Não envia à API.",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "field"
+      ],
+      "files": [
+        {
+          "path": "registry/form-file-field/form-file-field.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-file-field.tsx"
+        },
+        {
+          "path": "registry/form-file-field/form-file-preview.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-file-preview.tsx"
+        },
+        {
+          "path": "registry/form-file-field/form-file-field.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-file-field.interface.ts"
+        },
+        {
+          "path": "registry/form-file-field/form-file-field.constant.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-file-field.constant.ts"
+        },
+        {
+          "path": "registry/form-file-field/form-file-field.util.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-file-field.util.ts"
+        }
+      ],
+      "docs": "**Uso:** `<FormFileField control={form.control} name=\"receipt\" label=\"Comprovante\" accept=\"application/pdf,image/png\" />`, importado de `<components>/form/form-file-field`. Imagem que já existe: `<FormFileField control={form.control} name=\"avatar\" label=\"Foto\" accept=\"image/*\" currentUrl={user.avatarUrl} />`.\n\n**Props:** `control`, `name` e `label` obrigatórias; `accept`, `multiple`, `currentUrl`, `description` e `disabled` opcionais.\n\n**Schema:** requer `npm install zod@^4 @hookform/resolvers`. Obrigatório: `z.array(z.file().mime([\"application/pdf\", \"image/png\"], \"Envie PDF ou PNG\").min(1, \"Arquivo vazio\").max(5 * 1024 * 1024, \"Envie até 5 MB\")).min(1, \"Envie o comprovante\")`, com `[]` em `defaultValues`. O `min` de dentro é o tamanho em bytes, e o de fora, a quantidade. Opcional: sem o de fora. `mime` não aceita `*`: com `accept=\"image/*\"`, liste os tipos, como `[\"image/png\", \"image/jpeg\", \"image/webp\"]`. `mime([\"image/*\"])` passa no `tsc` e recusa toda imagem. Limite de quantidade: `.max(3, \"Envie até 3\")`. O erro de um arquivo aparece com o nome dele.\n\n**Imagem do servidor:** `currentUrl` só aparece, e some quando a pessoa escolhe outra. Ela não entra no valor: `[]` no envio quer dizer que a pessoa não trocou. Em edição, não use o `min(1)` da lista. Apagar a imagem do servidor é outra ação, fora deste campo.\n\n**Regras:** o valor é sempre `File[]`, mesmo sem `multiple`: leia `values.receipt[0]`. `accept` só filtra a janela de escolha: arquivo arrastado passa, então repita o tipo no schema. O tipo vem da extensão, e o servidor precisa conferir de novo. Sem `multiple`, escolher de novo troca o arquivo, e de vários arrastados fica o primeiro. Com `multiple`, arquivos com nome, tamanho, tipo e data iguais contam como um só. O campo não envia: monte o `FormData` no `onSubmit`. `name` só aceita campo de lista de `File`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.",
+      "categories": [
+        "form"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Anexo, foto ou documento, com arrastar e soltar e prévia de imagem.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+        "setup": "npm install zod@^4 @hookform/resolvers",
+        "notes": [
+          "`accept` não barra arquivo arrastado: repita tipo e tamanho no schema, com `z.file().mime([...]).max(...)`. `mime` não aceita `image/*`: liste os tipos.",
+          "O valor é `File[]`, mesmo com um arquivo só. `currentUrl` nunca entra no valor: `[]` quer dizer que a pessoa não trocou a imagem."
+        ]
+      }
+    },
+    {
+      "name": "form-multi-select-field",
+      "type": "registry:component",
+      "title": "Form Multi Select Field",
+      "description": "Multi-select para React Hook Form: escolher várias opções com busca, etiquetas, tags, categorias. Remove pela etiqueta e tem limite. Valor é string[].",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
+      "registryDependencies": [
+        "dev-bernardofofg/ui-registry/form-combobox-field#v0.3.0",
+        "badge",
+        "button",
+        "command",
+        "field",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "registry/form-multi-select-field/form-multi-select-field.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-multi-select-field.tsx"
+        },
+        {
+          "path": "registry/form-multi-select-field/form-multi-select-field.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-multi-select-field.interface.ts"
+        },
+        {
+          "path": "registry/form-multi-select-field/form-multi-select-field.util.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-multi-select-field.util.ts"
+        }
+      ],
+      "docs": "**Uso:** `<FormMultiSelectField control={form.control} name=\"topics\" label=\"Assuntos\" max={3} options={[{ label: \"Música\", value: \"music\" }]} />`, importado de `<components>/form/form-multi-select-field`.\n\n**Props:** `control`, `name`, `label` e `options` obrigatórias; cada opção é `{ label, value, disabled? }`. Opcionais: `max`, `placeholder`, `searchPlaceholder`, `emptyText`, `description`, `disabled` e `className`, que vai no botão.\n\n**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `z.array(z.string()).min(1, \"Escolha ao menos um\").max(3, \"Escolha até 3\")` e dê `[]` em `defaultValues`. `max` só trava a lista: repita no schema. O valor segue a ordem de `options`, e não a dos cliques, e voltar à escolha inicial deixa o formulário sem alteração. Cada `value` é único. Escolhido que saiu de `options` continua como etiqueta: com o rótulo, se a opção já apareceu nesta tela, ou com o próprio valor. Opção `disabled` já escolhida não sai pela etiqueta. O `tsc` não confere `options` contra o `z.enum` do schema: gere os dois da mesma lista. A busca procura no `label`, sem acento. Instala também o `form-combobox-field`, de onde vem a busca. Poucas opções pedem `form-checkbox-group-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.",
+      "categories": [
+        "form"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Várias opções em lista longa, com busca e etiquetas.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+        "setup": "npm install zod@^4 @hookform/resolvers",
+        "notes": [
+          "`max` só trava a lista: repita o limite no schema.",
+          "As etiquetas ficam fora do botão que abre a lista: dentro, seria botão dentro de botão."
+        ]
+      }
+    },
+    {
       "name": "form-number-field",
       "type": "registry:component",
       "title": "Form Number Field",
@@ -102,6 +546,137 @@
           "Vazio é `null`. Campo obrigatório: `z.number().nullable().pipe(z.number(\"Informe a quantidade\"))`, porque `z.number()` puro não aceita o `null` inicial.",
           "`min` e `max` não barram o que a pessoa digita: repita o limite no schema.",
           "Porcentagem guarda o número que aparece (`12,5` é `12.5`). Se a API usa fração, divida por 100 no envio."
+        ]
+      }
+    },
+    {
+      "name": "form-otp-field",
+      "type": "registry:component",
+      "title": "Form OTP Field",
+      "description": "Código de verificação para React Hook Form: OTP, 2FA, token por SMS ou e-mail, PIN. Aceita colar com espaço e envia ao completar, uma vez só.",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
+      "registryDependencies": [
+        "field",
+        "input-otp"
+      ],
+      "files": [
+        {
+          "path": "registry/form-otp-field/form-otp-field.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-otp-field.tsx"
+        },
+        {
+          "path": "registry/form-otp-field/form-otp-field.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-otp-field.interface.ts"
+        },
+        {
+          "path": "registry/form-otp-field/form-otp-field.constant.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-otp-field.constant.ts"
+        },
+        {
+          "path": "registry/form-otp-field/form-otp-field.util.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-otp-field.util.ts"
+        }
+      ],
+      "docs": "**Uso:** `<FormOtpField control={form.control} name=\"code\" label=\"Código\" onComplete={() => submit()} />`, com `const submit = form.handleSubmit(onSubmit)`, importado de `<components>/form/form-otp-field`.\n\n**Props:** `control`, `name` e `label` obrigatórias; `length` (padrão 6), `onComplete`, `description` e `disabled` opcionais.\n\n**Envio:** `onComplete` roda quando a pessoa completa o código, digitando ou colando, e quando cola ou o celular preenche outro código por cima. Trocar um número só, com o código completo, não envia: é correção. `reset()` e `setValue()` não chamam. Durante o envio (`isSubmitting`), o campo trava sem perder o foco, e Enter nele não envia de novo. Para isso, `onSubmit` precisa devolver a Promise: com TanStack Query, `mutateAsync`, e não `mutate`. Código recusado: `form.setValue(\"code\", \"\")` e depois `form.setError(\"code\", { message: \"Código inválido\" })`.\n\n**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `z.string().length(6, \"Informe os 6 números\")` e dê `\"\"` em `defaultValues`. O valor é texto: `Number` perderia o zero à esquerda. Só aceita números. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.",
+      "categories": [
+        "form"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Código de verificação por SMS, e-mail ou aplicativo, e PIN.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+        "setup": "npm install zod@^4 @hookform/resolvers",
+        "notes": [
+          "`onSubmit` deve devolver a Promise (`mutateAsync`, e não `mutate`): é o que trava o campo e evita o segundo envio.",
+          "Guarde o código como texto: `Number` perde o zero à esquerda."
+        ]
+      }
+    },
+    {
+      "name": "form-password-field",
+      "type": "registry:component",
+      "title": "Form Password Field",
+      "description": "Campo de senha para React Hook Form: login, cadastro, troca de senha. Botão de mostrar e ocultar, e regras conferidas conforme a pessoa digita.",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
+      "registryDependencies": [
+        "field",
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "registry/form-password-field/form-password-field.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-password-field.tsx"
+        },
+        {
+          "path": "registry/form-password-field/form-password-field.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-password-field.interface.ts"
+        }
+      ],
+      "docs": "**Uso:** `<FormPasswordField control={form.control} name=\"password\" label=\"Senha\" autoComplete=\"current-password\" />`, importado de `<components>/form/form-password-field`. Cadastro: `autoComplete=\"new-password\"` e `rules={PASSWORD_RULES}`.\n\n**Props:** `control`, `name`, `label` e `autoComplete` obrigatórias; `rules` (lista de `{ label, test }`), `description`, `disabled` e demais props do `Input` opcionais. `autoComplete` é `\"current-password\"` no login e na senha atual, e `\"new-password\"` no cadastro e na senha nova: é o que faz o gerenciador de senhas preencher ou sugerir.\n\n**Schema:** requer `npm install zod@^4 @hookform/resolvers`. `rules` só mostra: quem barra o envio é o schema. Use a mesma lista nos dois: `const PASSWORD_RULES: readonly IPasswordRule[] = [{ label: \"Ao menos 8 caracteres\", test: (password) => password.length >= 8 }]` e `z.string().refine((password) => PASSWORD_RULES.every(({ test }) => test(password)), \"A senha não atende às regras\")`. Login: `z.string().min(1, \"Informe a senha\")`, sem as regras, para não barrar senha antiga.\n\n**Regras:** cada `label` de `rules` é único na lista. `name` só aceita campo string. Confirmar a senha é um segundo campo, com `refine` no objeto e `path: [\"confirmation\"]`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.",
+      "categories": [
+        "form"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Senha: login, cadastro, senha nova, com botão de mostrar e regras.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+        "setup": "npm install zod@^4 @hookform/resolvers",
+        "notes": [
+          "`rules` não valida: repita a mesma lista no schema, com `PASSWORD_RULES.every(({ test }) => test(password))`.",
+          "Login pede `autoComplete=\"current-password\"`, e cadastro, `\"new-password\"`."
+        ]
+      }
+    },
+    {
+      "name": "form-radio-group-field",
+      "type": "registry:component",
+      "title": "Form Radio Group Field",
+      "description": "Radio para React Hook Form: escolher uma opção com todas à vista, plano, forma de pagamento, turno. Com descrição por opção e variante em cartão.",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
+      "registryDependencies": [
+        "field",
+        "radio-group"
+      ],
+      "files": [
+        {
+          "path": "registry/form-radio-group-field/form-radio-group-field.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-radio-group-field.tsx"
+        },
+        {
+          "path": "registry/form-radio-group-field/form-radio-option.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-radio-option.tsx"
+        },
+        {
+          "path": "registry/form-radio-group-field/form-radio-group-field.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-radio-group-field.interface.ts"
+        }
+      ],
+      "docs": "**Uso:** `<FormRadioGroupField control={form.control} name=\"plan\" label=\"Plano\" variant=\"card\" options={[{ label: \"Básico\", value: \"basic\", description: \"Uma pessoa.\" }]} />`, importado de `<components>/form/form-radio-group-field`.\n\n**Props:** `control`, `name`, `label` e `options` obrigatórias; cada opção é `{ label, value, description?, disabled? }`. Opcionais: `variant` (`\"list\"`, o padrão, ou `\"card\"`, em que o cartão inteiro clica), `description`, `disabled` e `className`, que vai no grupo: `sm:grid-cols-2` põe lado a lado.\n\n**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `z.string().pipe(z.enum([\"basic\", \"team\"], \"Escolha o plano\"))` e dê `\"\"` em `defaultValues`: `z.enum` sozinho faz o `tsc` recusar o `\"\"` inicial. Valor salvo que não está em `options` não marca nada na tela, e `z.string().min(1)` o deixaria ir no envio. Opções vindas da API: `z.string().refine((value) => options.some((option) => option.value === value), \"Escolha o plano\")`. Cada `value` é único, e nenhum pode ser `\"\"`. O `tsc` não confere `options` contra o `z.enum` do schema: gere os dois da mesma lista. `name` só aceita campo string. Mais de seis opções pede `form-select-field` ou `form-combobox-field`, e escolher várias, `form-checkbox-group-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.",
+      "categories": [
+        "form"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Uma opção entre poucas, todas à vista, em lista ou em cartões.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+        "setup": "npm install zod@^4 @hookform/resolvers",
+        "notes": [
+          "Comece com `\"\"` em `defaultValues` e valide com `z.string().pipe(z.enum([...], \"Escolha uma opção\"))`. Com `min(1)`, um valor salvo que saiu das opções não aparece marcado e vai no envio."
         ]
       }
     },

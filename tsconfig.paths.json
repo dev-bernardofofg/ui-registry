@@ -1,6 +1,45 @@
 {
   "compilerOptions": {
     "paths": {
+      "@/components/form/form-async-combobox-field": [
+        "./registry/form-async-combobox-field/form-async-combobox-field.tsx"
+      ],
+      "@/components/form/form-async-combobox-field.interface": [
+        "./registry/form-async-combobox-field/form-async-combobox-field.interface.ts"
+      ],
+      "@/components/form/form-async-combobox-field.constant": [
+        "./registry/form-async-combobox-field/form-async-combobox-field.constant.ts"
+      ],
+      "@/components/form/form-checkbox-field": [
+        "./registry/form-checkbox-field/form-checkbox-field.tsx"
+      ],
+      "@/components/form/form-checkbox-field.interface": [
+        "./registry/form-checkbox-field/form-checkbox-field.interface.ts"
+      ],
+      "@/components/form/form-checkbox-group-field": [
+        "./registry/form-checkbox-group-field/form-checkbox-group-field.tsx"
+      ],
+      "@/components/form/form-checkbox-group-field.interface": [
+        "./registry/form-checkbox-group-field/form-checkbox-group-field.interface.ts"
+      ],
+      "@/components/form/form-checkbox-group-field.util": [
+        "./registry/form-checkbox-group-field/form-checkbox-group-field.util.ts"
+      ],
+      "@/components/form/form-combobox-field": [
+        "./registry/form-combobox-field/form-combobox-field.tsx"
+      ],
+      "@/components/form/form-combobox-field.interface": [
+        "./registry/form-combobox-field/form-combobox-field.interface.ts"
+      ],
+      "@/components/form/form-combobox-field.constant": [
+        "./registry/form-combobox-field/form-combobox-field.constant.ts"
+      ],
+      "@/components/form/form-combobox-field.util": [
+        "./registry/form-combobox-field/form-combobox-field.util.ts"
+      ],
+      "@/components/form/use-highlighted-option": [
+        "./registry/form-combobox-field/use-highlighted-option.ts"
+      ],
       "@/components/form/form-currency-field": [
         "./registry/form-currency-field/form-currency-field.tsx"
       ],
@@ -13,6 +52,66 @@
       "@/components/form/form-currency-field.constant": [
         "./registry/form-currency-field/form-currency-field.constant.ts"
       ],
+      "@/components/form/form-date-field": [
+        "./registry/form-date-field/form-date-field.tsx"
+      ],
+      "@/components/form/form-date-field-input": [
+        "./registry/form-date-field/form-date-field-input.tsx"
+      ],
+      "@/components/form/form-date-field.interface": [
+        "./registry/form-date-field/form-date-field.interface.ts"
+      ],
+      "@/components/form/form-date-field.util": [
+        "./registry/form-date-field/form-date-field.util.ts"
+      ],
+      "@/components/form/form-date-field.constant": [
+        "./registry/form-date-field/form-date-field.constant.ts"
+      ],
+      "@/components/form/form-date-range-field": [
+        "./registry/form-date-range-field/form-date-range-field.tsx"
+      ],
+      "@/components/form/form-date-range-field.interface": [
+        "./registry/form-date-range-field/form-date-range-field.interface.ts"
+      ],
+      "@/components/form/form-date-range-field.util": [
+        "./registry/form-date-range-field/form-date-range-field.util.ts"
+      ],
+      "@/components/form/form-datetime-field": [
+        "./registry/form-datetime-field/form-datetime-field.tsx"
+      ],
+      "@/components/form/form-datetime-field.interface": [
+        "./registry/form-datetime-field/form-datetime-field.interface.ts"
+      ],
+      "@/components/form/form-datetime-field.util": [
+        "./registry/form-datetime-field/form-datetime-field.util.ts"
+      ],
+      "@/components/form/form-datetime-field.constant": [
+        "./registry/form-datetime-field/form-datetime-field.constant.ts"
+      ],
+      "@/components/form/form-file-field": [
+        "./registry/form-file-field/form-file-field.tsx"
+      ],
+      "@/components/form/form-file-preview": [
+        "./registry/form-file-field/form-file-preview.tsx"
+      ],
+      "@/components/form/form-file-field.interface": [
+        "./registry/form-file-field/form-file-field.interface.ts"
+      ],
+      "@/components/form/form-file-field.constant": [
+        "./registry/form-file-field/form-file-field.constant.ts"
+      ],
+      "@/components/form/form-file-field.util": [
+        "./registry/form-file-field/form-file-field.util.ts"
+      ],
+      "@/components/form/form-multi-select-field": [
+        "./registry/form-multi-select-field/form-multi-select-field.tsx"
+      ],
+      "@/components/form/form-multi-select-field.interface": [
+        "./registry/form-multi-select-field/form-multi-select-field.interface.ts"
+      ],
+      "@/components/form/form-multi-select-field.util": [
+        "./registry/form-multi-select-field/form-multi-select-field.util.ts"
+      ],
       "@/components/form/form-number-field": [
         "./registry/form-number-field/form-number-field.tsx"
       ],
@@ -24,6 +123,33 @@
       ],
       "@/components/form/form-number-field.constant": [
         "./registry/form-number-field/form-number-field.constant.ts"
+      ],
+      "@/components/form/form-otp-field": [
+        "./registry/form-otp-field/form-otp-field.tsx"
+      ],
+      "@/components/form/form-otp-field.interface": [
+        "./registry/form-otp-field/form-otp-field.interface.ts"
+      ],
+      "@/components/form/form-otp-field.constant": [
+        "./registry/form-otp-field/form-otp-field.constant.ts"
+      ],
+      "@/components/form/form-otp-field.util": [
+        "./registry/form-otp-field/form-otp-field.util.ts"
+      ],
+      "@/components/form/form-password-field": [
+        "./registry/form-password-field/form-password-field.tsx"
+      ],
+      "@/components/form/form-password-field.interface": [
+        "./registry/form-password-field/form-password-field.interface.ts"
+      ],
+      "@/components/form/form-radio-group-field": [
+        "./registry/form-radio-group-field/form-radio-group-field.tsx"
+      ],
+      "@/components/form/form-radio-option": [
+        "./registry/form-radio-group-field/form-radio-option.tsx"
+      ],
+      "@/components/form/form-radio-group-field.interface": [
+        "./registry/form-radio-group-field/form-radio-group-field.interface.ts"
       ],
       "@/components/form/form-select-field": [
         "./registry/form-select-field/form-select-field.tsx"

@@ -1,0 +1,27 @@
+{
+  "name": "form-radio-group-field",
+  "type": "registry:component",
+  "title": "Form Radio Group Field",
+  "description": "Radio para React Hook Form: escolher uma opção com todas à vista, plano, forma de pagamento, turno. Com descrição por opção e variante em cartão.",
+  "categories": ["form"],
+  "dependencies": ["react-hook-form"],
+  "registryDependencies": ["field", "radio-group"],
+  "files": [
+    "@components/form/form-radio-group-field.tsx",
+    "@components/form/form-radio-option.tsx",
+    "@components/form/form-radio-group-field.interface.ts"
+  ],
+  "docs": [
+    "**Uso:** `<FormRadioGroupField control={form.control} name=\"plan\" label=\"Plano\" variant=\"card\" options={[{ label: \"Básico\", value: \"basic\", description: \"Uma pessoa.\" }]} />`, importado de `<components>/form/form-radio-group-field`.",
+    "**Props:** `control`, `name`, `label` e `options` obrigatórias; cada opção é `{ label, value, description?, disabled? }`. Opcionais: `variant` (`\"list\"`, o padrão, ou `\"card\"`, em que o cartão inteiro clica), `description`, `disabled` e `className`, que vai no grupo: `sm:grid-cols-2` põe lado a lado.",
+    "**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `z.string().pipe(z.enum([\"basic\", \"team\"], \"Escolha o plano\"))` e dê `\"\"` em `defaultValues`: `z.enum` sozinho faz o `tsc` recusar o `\"\"` inicial. Valor salvo que não está em `options` não marca nada na tela, e `z.string().min(1)` o deixaria ir no envio. Opções vindas da API: `z.string().refine((value) => options.some((option) => option.value === value), \"Escolha o plano\")`. Cada `value` é único, e nenhum pode ser `\"\"`. O `tsc` não confere `options` contra o `z.enum` do schema: gere os dois da mesma lista. `name` só aceita campo string. Mais de seis opções pede `form-select-field` ou `form-combobox-field`, e escolher várias, `form-checkbox-group-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto."
+  ],
+  "meta": {
+    "useWhen": "Uma opção entre poucas, todas à vista, em lista ou em cartões.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+    "setup": "npm install zod@^4 @hookform/resolvers",
+    "notes": [
+      "Comece com `\"\"` em `defaultValues` e valide com `z.string().pipe(z.enum([...], \"Escolha uma opção\"))`. Com `min(1)`, um valor salvo que saiu das opções não aparece marcado e vai no envio."
+    ]
+  }
+}

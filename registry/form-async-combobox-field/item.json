@@ -1,0 +1,38 @@
+{
+  "name": "form-async-combobox-field",
+  "type": "registry:component",
+  "title": "Form Async Combobox Field",
+  "description": "Combobox com busca na API para React Hook Form e TanStack Query: autocomplete remoto, buscar cliente, produto ou usuário, com espera e erro.",
+  "categories": ["form"],
+  "dependencies": ["react-hook-form", "@tanstack/react-query"],
+  "registryDependencies": [
+    "./form-combobox-field",
+    "button",
+    "command",
+    "field",
+    "popover",
+    "spinner"
+  ],
+  "files": [
+    "@components/form/form-async-combobox-field.tsx",
+    "@components/form/form-async-combobox-field.interface.ts",
+    "@components/form/form-async-combobox-field.constant.ts"
+  ],
+  "docs": [
+    "**Uso:** `<FormAsyncComboboxField control={form.control} name=\"customerId\" label=\"Cliente\" queryKey={[\"customers\", \"options\"]} queryFn={({ search, signal }) => searchCustomers(search, signal)} />`, importado de `<components>/form/form-async-combobox-field`. A tela precisa estar dentro de um `QueryClientProvider`.",
+    "**Props:** `control`, `name`, `label`, `queryKey` e `queryFn` obrigatórias. `queryFn` recebe `{ search, signal }` e devolve uma Promise de `{ label, value, disabled? }[]`. Opcionais: `selectedOption`, `placeholder`, `searchPlaceholder`, `emptyText`, `errorText`, `description`, `disabled` e `className`, que vai no botão.",
+    "**Edição:** passe `selectedOption={{ label: customer.name, value: customer.id }}` com o registro carregado. Sem ele, o botão mostra o id, porque o escolhido pode não estar na primeira página. Enquanto for o valor atual, o `label` dele vence o da lista.",
+    "**Busca:** a API só é chamada com a lista aberta, com `search` vazio na abertura e 300 ms depois da última tecla. O texto da busca entra no fim de `queryKey`, e a resposta atrasada de uma busca não aparece na outra. Repasse o `signal` ao `fetch` para cancelar. Quem filtra é a API: o campo mostra o que vier. Tentativas automáticas seguem o `QueryClient` do projeto, e o botão de tentar de novo só aparece depois delas. Sem internet, ele aparece na hora, e a busca segue sozinha quando a conexão volta.",
+    "**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `z.string().min(1, \"Escolha o cliente\")` e dê `\"\"` em `defaultValues`. Cada `value` é único na lista. Id numérico: converta com `String(id)` nas opções e no valor inicial. Outro filtro usado em `queryFn` entra em `queryKey`: fora dela, a lista mostra resultado do filtro anterior. Não reaproveite a `queryKey` de outra consulta com formato diferente. Instala também o `form-combobox-field`. Lista que já está na tela pede `form-combobox-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto."
+  ],
+  "meta": {
+    "useWhen": "Uma opção buscada na API enquanto a pessoa digita: cliente, produto.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior. TanStack Query 5, com QueryClientProvider",
+    "setup": "npm install zod@^4 @hookform/resolvers",
+    "notes": [
+      "Em edição, passe `selectedOption` com o rótulo do valor salvo: sem ele, o botão mostra o id.",
+      "Todo filtro usado em `queryFn` entra em `queryKey`. O texto da busca o campo já acrescenta.",
+      "`queryFn` deve rejeitar quando a API falha: devolver `[]` mostraria \"Nenhum resultado\"."
+    ]
+  }
+}

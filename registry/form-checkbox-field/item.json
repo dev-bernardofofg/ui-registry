@@ -1,0 +1,27 @@
+{
+  "name": "form-checkbox-field",
+  "type": "registry:component",
+  "title": "Form Checkbox Field",
+  "description": "Checkbox para React Hook Form: aceite de termos, li e concordo, confirmação, caixa de seleção única. Valor boolean, e o rótulo aceita link.",
+  "categories": ["form"],
+  "dependencies": ["react-hook-form"],
+  "registryDependencies": ["checkbox", "field"],
+  "files": [
+    "@components/form/form-checkbox-field.tsx",
+    "@components/form/form-checkbox-field.interface.ts"
+  ],
+  "docs": [
+    "**Uso:** `<FormCheckboxField control={form.control} name=\"terms\" label={<>Li e aceito os <a href=\"/termos\">termos</a></>} />`, importado de `<components>/form/form-checkbox-field`.",
+    "**Props:** `control`, `name` e `label` obrigatórias; `description`, `disabled` e demais props do `Checkbox` opcionais.",
+    "**Schema:** requer `npm install zod@^4 @hookform/resolvers`. Aceite obrigatório: `z.boolean().pipe(z.literal(true, \"Aceite os termos para continuar\"))`, com `false` em `defaultValues`. `z.boolean()` sozinho aceita o envio desmarcado. `z.literal(true)` sozinho barra o envio, mas o `tsc` recusa o `false` inicial. Opcional: `z.boolean()`.",
+    "**Regras:** `name` só aceita campo boolean. Clicar em um link do rótulo abre a página sem marcar a caixa: em formulário preenchido, use `target=\"_blank\"`. Marcar vários itens de uma lista pede `form-checkbox-group-field`. Ligar e desligar com efeito imediato pede `form-switch-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto."
+  ],
+  "meta": {
+    "useWhen": "Uma caixa só: aceite de termos, confirmação, declaração.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+    "setup": "npm install zod@^4 @hookform/resolvers",
+    "notes": [
+      "Aceite obrigatório: `z.boolean().pipe(z.literal(true, \"Aceite os termos para continuar\"))`, com `false` em `defaultValues`. `z.boolean()` sozinho deixa enviar sem aceitar."
+    ]
+  }
+}

@@ -14,8 +14,20 @@ Galeria: https://ui-registry-ten.vercel.app. O índice tem busca e filtro por ca
 
 | Item | Usar quando |
 |---|---|
+| `form-async-combobox-field` | Uma opção buscada na API enquanto a pessoa digita: cliente, produto. |
+| `form-checkbox-field` | Uma caixa só: aceite de termos, confirmação, declaração. |
+| `form-checkbox-group-field` | Várias opções entre poucas, todas à vista: canais, permissões, dias. |
+| `form-combobox-field` | Uma opção em lista longa que já está carregada, com busca. |
 | `form-currency-field` | Valor em reais digitado pela pessoa. |
+| `form-date-field` | Data sem hora em formulário: vencimento, nascimento, admissão. |
+| `form-date-range-field` | Período com início e fim em formulário: férias, vigência, hospedagem. Em filtro de lista, `period-filter`. |
+| `form-datetime-field` | Data com hora em formulário: agendamento, prazo, início e fim de evento. |
+| `form-file-field` | Anexo, foto ou documento, com arrastar e soltar e prévia de imagem. |
+| `form-multi-select-field` | Várias opções em lista longa, com busca e etiquetas. |
 | `form-number-field` | Número que não é dinheiro: quantidade, idade, peso, porcentagem. |
+| `form-otp-field` | Código de verificação por SMS, e-mail ou aplicativo, e PIN. |
+| `form-password-field` | Senha: login, cadastro, senha nova, com botão de mostrar e regras. |
+| `form-radio-group-field` | Uma opção entre poucas, todas à vista, em lista ou em cartões. |
 | `form-select-field` | Escolha de uma opção em lista fechada e curta. |
 | `form-switch-field` | Ligar ou desligar uma configuração. Aceite de termos é `form-checkbox-field`. |
 | `form-text-field` | Texto digitado em uma linha. Com `mask` do `format-br`: CPF, CNPJ, CEP e telefone. |

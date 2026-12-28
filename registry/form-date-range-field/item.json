@@ -1,0 +1,33 @@
+{
+  "name": "form-date-range-field",
+  "type": "registry:component",
+  "title": "Form Date Range Field",
+  "description": "Campo de período (date range picker) para React Hook Form: início e fim em um calendário em português, com mínimo, máximo e atalhos. Guarda { from, to }.",
+  "categories": ["form"],
+  "dependencies": ["react-hook-form"],
+  "registryDependencies": ["field", "./period-filter"],
+  "files": [
+    "@components/form/form-date-range-field.tsx",
+    "@components/form/form-date-range-field.interface.ts",
+    "@components/form/form-date-range-field.util.ts"
+  ],
+  "docs": [
+    "**Uso:** `<FormDateRangeField control={form.control} name=\"stay\" label=\"Hospedagem\" min={todayBr()} />`, importado de `<components>/form/form-date-range-field`. Valor inicial: `{ stay: { from: \"\", to: \"\" } }`.",
+    "**Props:** `control`, `name` e `label` obrigatórias; `min` e `max` (`AAAA-MM-DD`), `presets` (sem atalhos por padrão; `PERIOD_PRESETS`, do `period-filter.constant`, traz os prontos), `timeZone`, `placeholder`, `description`, `disabled` e demais props do `Button` opcionais.",
+    "**Valor:** `{ from, to }`, dois textos `AAAA-MM-DD`, ou os dois `\"\"`. O campo só grava o período inteiro e em ordem: o primeiro clique não muda o valor, e fechar no meio mantém o anterior.",
+    "**Schema:** requer `npm install zod@^4 @hookform/resolvers`. Obrigatório: `z.object({ from: z.string(), to: z.string() }).refine(({ from, to }) => isValidDay(from) && isValidDay(to) && from <= to, { error: \"Escolha o período\", abort: true })`, com `isValidDay` do `date-br`. Opcional: comece essa regra por `(!from && !to) ||`, que aceita os dois vazios e recusa só um. Tamanho máximo, em dias, depois dela: `.refine(({ from, to }) => to < addDays(from, 31), \"Escolha até 31 dias\")`, e no opcional `!from || to < ...`. Dois cuidados: a regra fica no período, e não em `from` e `to` com `z.iso.date`, porque o React Hook Form só mostra erro de dentro do objeto no envio, e não em `trigger`, `onBlur` ou ao limpar. E sem `abort`, `addDays(\"\")` lança erro.",
+    "**API:** o fim é inclusivo. Para mandar o último dia inteiro: `{ from: startOfBrDay(from), to: endOfBrDay(to) }`, do `date-br`. Mandar `to` como meia-noite deixa de fora tudo o que aconteceu no último dia. Se a API trata o fim como exclusivo: `to: startOfBrDay(addDays(to, 1))`.",
+    "**Regras:** `min` e `max` desabilitam os dias no calendário. Valor que já veio fora deles não é corrigido: repita o limite no schema se isso importa. O período é escolhido no calendário, e não digitado: para datas distantes, use dois `form-date-field`, com o `min` do segundo igual ao primeiro. Filtro fora de formulário pede `period-filter`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.",
+    "**Calendário:** testado com `react-day-picker` 9.14 e 10. Projeto sem ele recebe a 10, pelo `calendar` do shadcn. Antes da 9.12 funciona, mas o leitor de tela ouve os botões de mês e \"hoje\" em inglês."
+  ],
+  "meta": {
+    "useWhen": "Período com início e fim em formulário: férias, vigência, hospedagem. Em filtro de lista, `period-filter`.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+    "setup": "npm install zod@^4 @hookform/resolvers",
+    "notes": [
+      "Ponha a regra do schema no período, como no Schema acima, e não em `from` e `to`: lá, o erro só aparece no envio.",
+      "O fim é inclusivo: mande `endOfBrDay(to)` para a API não perder o último dia.",
+      "O valor é um objeto: em `defaultValues`, `{ from: \"\", to: \"\" }`, e não `undefined`."
+    ]
+  }
+}

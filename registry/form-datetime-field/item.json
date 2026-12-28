@@ -1,0 +1,33 @@
+{
+  "name": "form-datetime-field",
+  "type": "registry:component",
+  "title": "Form Datetime Field",
+  "description": "Campo de data e hora para React Hook Form: agendamento, prazo, início. Mostra no fuso de São Paulo e guarda o instante ISO em UTC, em qualquer máquina.",
+  "categories": ["form"],
+  "dependencies": ["react-hook-form"],
+  "registryDependencies": ["field", "./date-br", "./form-date-field"],
+  "files": [
+    "@components/form/form-datetime-field.tsx",
+    "@components/form/form-datetime-field.interface.ts",
+    "@components/form/form-datetime-field.util.ts",
+    "@components/form/form-datetime-field.constant.ts"
+  ],
+  "docs": [
+    "**Uso:** `<FormDatetimeField control={form.control} name=\"startsAt\" label=\"Início\" description=\"Horário de Brasília.\" />`, importado de `<components>/form/form-datetime-field`.",
+    "**Props:** `control`, `name` e `label` obrigatórias; `timeZone` (padrão `America/Sao_Paulo`), `description`, `placeholder` (padrão `dd/mm/aaaa hh:mm`), `invalidMessage` (padrão `Data ou hora inválida`), `disabled` e demais props do `Input` opcionais.",
+    "**Valor:** instante ISO em UTC (`2026-03-11T01:00:00.000Z`, que são 22h do dia 10 em São Paulo) ou `\"\"`. Data ou hora pela metade, ou que não existe, fica guardada como foi digitada, para o schema recusar. A leitura aceita `Z` e deslocamento (`-03:00`). Instante sem fuso (`2026-03-10T22:00:00`) aparece como inválido: peça o fuso à API.",
+    "**Schema:** requer `npm install zod@^4 @hookform/resolvers`. Obrigatório: `z.iso.datetime({ offset: true, error: \"Informe data e hora\" })`. Opcional: `z.literal(\"\").or(z.iso.datetime({ offset: true, error: \"Data ou hora inválida\" }))`. Para exigir data futura: `.refine((instant) => Date.parse(instant) > Date.now(), \"Escolha um horário futuro\")`. Compare instantes com `Date.parse`, e não como texto.",
+    "**Fuso:** a hora é a do `timeZone`, e não a da máquina de quem usa. Se o público está em mais de um fuso, diga na `description` qual é. Passe o mesmo `timeZone` onde o valor for exibido.",
+    "**Regras:** escolher o dia no calendário mantém a hora digitada. Sem hora, o foco volta ao texto para a pessoa completar. Segundos da API somem na primeira edição. Colar `2026-03-11T01:00Z` converte para o `timeZone`, e hora colada com `UTC`, `AM` ou `PM` fica como texto e acusa: não vira outra hora. Hora pulada pelo antigo horário de verão é inválida, e a repetida vale pela primeira quando digitada: instante que já veio da API não muda sem edição. O último dia aceito é 30/12/9999. O campo não tem `min` e `max`: use o schema. Data sem hora pede `form-date-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.",
+    "**Calendário:** testado com `react-day-picker` 9.14 e 10. Projeto sem ele recebe a 10, pelo `calendar` do shadcn. Antes da 9.12 funciona, mas o leitor de tela ouve os botões de mês e \"hoje\" em inglês."
+  ],
+  "meta": {
+    "useWhen": "Data com hora em formulário: agendamento, prazo, início e fim de evento.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+    "setup": "npm install zod@^4 @hookform/resolvers",
+    "notes": [
+      "O valor é um instante em UTC. Não corte nem edite o texto: para o dia, use `toBrDay`, do `date-br`.",
+      "Exiba o valor com o mesmo `timeZone` do campo."
+    ]
+  }
+}

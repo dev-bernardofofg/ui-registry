@@ -1,0 +1,27 @@
+{
+  "name": "form-checkbox-group-field",
+  "type": "registry:component",
+  "title": "Form Checkbox Group Field",
+  "description": "Grupo de checkboxes para React Hook Form: marcar várias opções à vista, múltipla escolha, permissões, canais, dias da semana. Valor é string[].",
+  "categories": ["form"],
+  "dependencies": ["react-hook-form"],
+  "registryDependencies": ["checkbox", "field"],
+  "files": [
+    "@components/form/form-checkbox-group-field.tsx",
+    "@components/form/form-checkbox-group-field.interface.ts",
+    "@components/form/form-checkbox-group-field.util.ts"
+  ],
+  "docs": [
+    "**Uso:** `<FormCheckboxGroupField control={form.control} name=\"channels\" label=\"Canais\" options={[{ label: \"E-mail\", value: \"email\" }]} />`, importado de `<components>/form/form-checkbox-group-field`.",
+    "**Props:** `control`, `name`, `label` e `options` obrigatórias; cada opção é `{ label, value, description?, disabled? }`. Opcionais: `description`, `disabled` e `className`, que vai no grupo: `sm:grid sm:grid-cols-2` põe lado a lado.",
+    "**Regras:** requer `npm install zod@^4 @hookform/resolvers`. Use `z.array(z.string()).min(1, \"Escolha ao menos um\")` e dê `[]` em `defaultValues`. O valor segue a ordem de `options`, e não a dos cliques, e voltar à escolha inicial deixa o formulário sem alteração. Valor salvo que não está mais em `options` aparece como caixa marcada, com o próprio valor no rótulo, e dá para desmarcar. Cada `value` é único. O `tsc` não confere `options` contra o `z.enum` do schema: gere os dois da mesma lista. `name` só aceita campo de lista de string. Muitas opções pedem `form-multi-select-field`, com busca, e uma caixa só, `form-checkbox-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto."
+  ],
+  "meta": {
+    "useWhen": "Várias opções entre poucas, todas à vista: canais, permissões, dias.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+    "setup": "npm install zod@^4 @hookform/resolvers",
+    "notes": [
+      "Valor salvo que não está mais em `options` aparece como caixa, com o próprio valor no rótulo: para mostrar um nome, ponha a opção antiga em `options`."
+    ]
+  }
+}
