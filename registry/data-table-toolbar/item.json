@@ -1,0 +1,40 @@
+{
+  "name": "data-table-toolbar",
+  "type": "registry:component",
+  "title": "Data Table Toolbar",
+  "description": "Barra acima da tabela: busca com espera, filtro por opção, limpar filtros e colunas visíveis ou escondidas (column visibility), guardadas no navegador.",
+  "categories": ["table"],
+  "dependencies": ["zod"],
+  "registryDependencies": [
+    "button",
+    "dropdown-menu",
+    "select",
+    "./safe-storage",
+    "./search-input"
+  ],
+  "files": [
+    "@components/data-table-toolbar/data-table-toolbar.tsx",
+    "@components/data-table-toolbar/columns-menu.tsx",
+    "@components/data-table-toolbar/data-table-toolbar.interface.ts",
+    "@components/data-table-toolbar/data-table-toolbar.constant.ts",
+    "@components/data-table-toolbar/data-table-toolbar.util.ts",
+    "@lib/hidden-columns-storage.ts"
+  ],
+  "docs": [
+    "**Uso:** `<DataTableToolbar searchLabel=\"Buscar cliente\" search={state.search} onSearchChange={(search) => setState(patchTableState(state, { search }))} filters={[{ label: \"Situação\", value: state.status, options: STATUS_OPTIONS, onChange: (status) => setState(patchTableState(state, { status })) }]} onClear={() => setState(patchTableState(state, { search: \"\", status: \"\" }))} columns={HIDEABLE_COLUMNS} hiddenColumnIds={hiddenColumnIds} onHiddenColumnIdsChange={ordersColumns.set} />`, acima do `DataTableServer`. Vem de `<components>/data-table-toolbar/data-table-toolbar`.",
+    "**Colunas guardadas:** fora do componente, `export const ordersColumns = createHiddenColumnsStorage(\"app:orders:columns\");`, de `<lib>/hidden-columns-storage`. Na tela, `const hiddenColumnIds = useSafeStorage(ordersColumns);`, e passe `hiddenColumnIds` também à tabela. Uma chave por tabela.",
+    "**Props:** `search`, `onSearchChange`, `searchLabel`, `onClear`, `columns` (`{ id, label }[]`, só as que podem ser escondidas, com o `id` da coluna), `hiddenColumnIds` e `onHiddenColumnIdsChange` obrigatórias. `filters` opcional, cada um com `label`, `value` (`\"\"` é sem filtro), `options` e `onChange`.",
+    "**Sem API:** com `data-table`, filtre a lista na tela e passe `pageResetKey={JSON.stringify(filter)}`, para voltar à página 1.",
+    "**Regras:** a busca é o `search-input`, que vem junto: `onSearchChange` espera 300 ms depois da última tecla, `Enter` e limpar o campo agem na hora, e `search` que volta atrasado, como em rota lenta, não apaga o que foi digitado. Não ponha outra espera por fora nem outro `search-input` na tela. Limpe tudo no `onClear` em uma mudança só: chamar cada `onChange` em sequência faria a última apagar as outras. A barra não conhece a tabela: quem guarda o estado é a tela. A última coluna visível não pode ser escondida. Período, várias opções ou muitos filtros pedem o `filter-panel`."
+  ],
+  "meta": {
+    "useWhen": "Buscar, filtrar por opção e escolher colunas acima de uma tabela.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4 e zod 4",
+    "setup": "npm install zod@^4",
+    "notes": [
+      "`hiddenColumnIds` vai nos dois lugares: na barra e na tabela.",
+      "Com `data-table-server`, mude o estado por `patchTableState`, que volta à página 1.",
+      "Crie o storage das colunas fora do componente."
+    ]
+  }
+}

@@ -76,6 +76,18 @@ Galeria: https://ui-registry-ten.vercel.app. O índice tem busca e filtro por ca
 | `query-state` | Mostrar carregando, erro, vazio e dados de um useQuery sem confundir falha com lista vazia. |
 | `session-expired` | Levar para o login quando a API responde 401, uma vez só, e voltar para a página certa. |
 
+### Tabelas
+
+| Item | Usar quando |
+|---|---|
+| `data-table` | Tabela com a lista inteira no navegador. Se a API devolve uma página por vez, `data-table-server`. |
+| `data-table-export-csv` | Baixar em CSV, para o Excel em português, uma lista que está no navegador. |
+| `data-table-row-actions` | Editar, excluir ou outra ação em uma linha da tabela, por menu. |
+| `data-table-selection` | Marcar várias linhas da tabela e agir em todas de uma vez. |
+| `data-table-server` | Tabela em que a API devolve uma página por vez, com total. Lista inteira, `data-table`. |
+| `data-table-toolbar` | Buscar, filtrar por opção e escolher colunas acima de uma tabela. |
+| `pagination-bar` | Paginar tabela, lista ou cards quando o total é conhecido. |
+
 ### URL, rotas e acesso
 
 | Item | Usar quando |

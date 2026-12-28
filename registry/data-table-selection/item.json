@@ -1,0 +1,32 @@
+{
+  "name": "data-table-selection",
+  "type": "registry:component",
+  "title": "Data Table Selection",
+  "description": "Selecionar linhas da tabela com checkbox e agir em massa (bulk actions): excluir vários, aprovar em lote. Seleção por id, que sobrevive à paginação.",
+  "categories": ["table"],
+  "dependencies": ["@tanstack/react-table"],
+  "registryDependencies": ["button", "checkbox", "spinner", "./data-table"],
+  "files": [
+    "@components/data-table-selection/data-table-selection.tsx",
+    "@components/data-table-selection/bulk-actions.tsx",
+    "@components/data-table-selection/data-table-selection.interface.ts",
+    "@components/data-table-selection/data-table-selection.constant.ts",
+    "@components/data-table-selection/data-table-selection.util.ts"
+  ],
+  "docs": [
+    "**Uso:** coluna: `const COLUMNS = [createSelectionColumn<IOrder>({ getRowLabel: (order) => `pedido ${order.code}` }), ...ORDER_COLUMNS];`. Na tela: `const [selectedIds, setSelectedIds] = useState<string[]>([]);`, `<BulkActions selectedIds={selectedIds} onSelectedIdsChange={setSelectedIds} actions={actions} />` e a mesma dupla em `<DataTable ... selectedIds={selectedIds} onSelectedIdsChange={setSelectedIds} />` ou em `DataTableServer`. `createSelectionColumn` vem de `<components>/data-table-selection/data-table-selection`, e `BulkActions`, de `bulk-actions`, na mesma pasta.",
+    "**Props:** `createSelectionColumn({ getRowLabel })`: o nome da linha para o leitor de tela. `BulkActions`: `selectedIds`, `onSelectedIdsChange` (o `setState`, que aceita função) e `actions`, cada uma com `label`, `run(ids)`, `icon?` e `destructive?`. Na tabela, `isRowSelectable(record)` desabilita a caixa de quem não pode ser marcado.",
+    "**Ação:** `run` devolve uma promessa. Terminou, com qualquer resposta, inclusive `null`: as linhas enviadas são desmarcadas. Rejeitou: tudo continua marcado, com aviso. `{ failedIds }`: só essas continuam. `false`: a pessoa desistiu, e nada muda. Com confirmação: `run: (ids) => confirm({ title: `Excluir ${ids.length} pedidos?`, description: \"...\", action: () => deleteOrders.mutateAsync(ids) })`, do `confirm-dialog`. Use `mutateAsync`: com `mutate`, a seleção seria limpa antes da resposta. Next.js: `redirect()` na Server Action rejeita a promessa, e as linhas continuam marcadas se a tela for a mesma. Nesse caso, devolva a resposta e navegue na tela.",
+    "**Todos:** a caixa do cabeçalho marca só a página, e o nome dela diz quantas linhas. A contagem soma todas as páginas. Para agir em tudo que bate com o filtro, mande o filtro à API em um botão próprio: não junte os ids no navegador.",
+    "**Regras:** a seleção guarda ids, e não linhas. Linha excluída por outro caminho continua marcada: tire o id com `setSelectedIds((ids) => ids.filter((id) => id !== order.id))`. Mudou o filtro e a pessoa não vê mais o que marcou: limpe a seleção junto, ou deixe a contagem visível. Linha marcada que perde a permissão continua marcada e vai para a ação: a pessoa pode desmarcar, mas a tela é que filtra os ids. Sem permissão para nenhuma ação, não ponha a coluna. A API confere cada id de novo. Célula própria que precise da seleção lê `DataTableSelectionContext`, e não a `row`, que congela com o React Compiler."
+  ],
+  "meta": {
+    "useWhen": "Marcar várias linhas da tabela e agir em todas de uma vez.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Table 9",
+    "notes": [
+      "`selectedIds` e `onSelectedIdsChange` vão nos dois lugares: na tabela e no `BulkActions`.",
+      "Passe o `setState` direto em `onSelectedIdsChange`: a ação e as caixas atualizam por função.",
+      "Não troque o contexto por `row.getIsSelected()`: a caixa congela com o React Compiler."
+    ]
+  }
+}

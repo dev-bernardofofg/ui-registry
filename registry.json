@@ -1867,6 +1867,373 @@
       }
     },
     {
+      "name": "data-table",
+      "type": "registry:component",
+      "title": "Data Table",
+      "description": "Tabela para listagem, com TanStack Table 9 (datagrid, sortable table): ordenar coluna, paginar no navegador, carregando, vazio e erro, clique na linha.",
+      "dependencies": [
+        "@tanstack/react-table@^9.3.1"
+      ],
+      "registryDependencies": [
+        "button",
+        "skeleton",
+        "table",
+        "dev-bernardofofg/ui-registry/pagination-bar#v0.3.0"
+      ],
+      "files": [
+        {
+          "path": "registry/data-table/data-table.tsx",
+          "type": "registry:component",
+          "target": "@components/data-table/data-table.tsx"
+        },
+        {
+          "path": "registry/data-table/data-table-view.tsx",
+          "type": "registry:component",
+          "target": "@components/data-table/data-table-view.tsx"
+        },
+        {
+          "path": "registry/data-table/data-table.interface.ts",
+          "type": "registry:component",
+          "target": "@components/data-table/data-table.interface.ts"
+        },
+        {
+          "path": "registry/data-table/data-table.constant.ts",
+          "type": "registry:component",
+          "target": "@components/data-table/data-table.constant.ts"
+        },
+        {
+          "path": "registry/data-table/data-table.util.ts",
+          "type": "registry:component",
+          "target": "@components/data-table/data-table.util.ts"
+        },
+        {
+          "path": "registry/data-table/data-table.mapper.ts",
+          "type": "registry:component",
+          "target": "@components/data-table/data-table.mapper.ts"
+        },
+        {
+          "path": "registry/data-table/data-table-sort.constant.ts",
+          "type": "registry:component",
+          "target": "@components/data-table/data-table-sort.constant.ts"
+        },
+        {
+          "path": "registry/data-table/data-table-sort.util.ts",
+          "type": "registry:component",
+          "target": "@components/data-table/data-table-sort.util.ts"
+        },
+        {
+          "path": "registry/data-table/data-table-selection.context.ts",
+          "type": "registry:component",
+          "target": "@components/data-table/data-table-selection.context.ts"
+        }
+      ],
+      "docs": "**Uso:** colunas fora do componente, em um `.tsx` da feature: `const helper = createDataTableColumnHelper<IOrder>();` e `export const ORDER_COLUMNS = helper.columns([helper.accessor(\"code\", { header: \"Pedido\" }), helper.accessor(\"total\", { header: \"Total\", meta: { align: \"end\" }, cell: ({ getValue }) => formatCurrency(getValue()) })]);`. Na tela: `<DataTable caption=\"Pedidos\" columns={ORDER_COLUMNS} data={query.data} getRowId={(order) => order.id} pageSize={20} isLoading={query.isPending} isError={query.isError} onRetry={query.refetch} />`. `DataTable` vem de `<components>/data-table/data-table`, e `createDataTableColumnHelper`, de `data-table.util`, na mesma pasta.\n\n**Props:** `columns`, `data`, `getRowId` e `caption` (lido pelo leitor de tela) obrigatórias. `pageSize` liga a paginação no navegador; sem ele, todas as linhas aparecem. É o tamanho inicial: depois quem muda é a pessoa, e trocar a prop não tem efeito. `pageResetKey`: passe o texto do filtro, e a tabela volta à página 1 quando ele muda. `isLoading`, `isError`, `onRetry`, `emptyText`, `onRowClick(record)`, `hiddenColumnIds`. `selectedIds`, `onSelectedIdsChange` e `isRowSelectable` são do `data-table-selection`.\n\n**Estados:** `data={undefined}` é carregando, com esqueleto. Vazio só aparece com lista vazia, sem erro e sem `isLoading`. Falha sem dado mostra o erro e o botão. Falha com linhas na tela mantém as linhas e avisa. Passe `query.data` direto, sem `|| []`.\n\n**Colunas:** `meta.align: \"end\"` para número, dinheiro e data. `meta.pin: \"start\"` ou `\"end\"` mantém a coluna na tela durante a rolagem lateral: uma por lado. `header` é texto: o botão de ordenar já vem pronto. `enableSorting: false` tira a ordenação. `accessor` recebe o dado cru, e o formato vai no `cell`: ordenar por texto formatado põe R$ 100 antes de R$ 20. `accessor(\"customer.name\")` cria a coluna `customer_name`: passe `id`, e use o mesmo em `hiddenColumnIds` e na API.\n\n**Vazio na ordem:** `null`, `undefined`, texto vazio e data inválida ficam juntos: antes de tudo na ordem crescente, depois de tudo na decrescente. Para ficarem sempre no fim, devolva `undefined` e use `sortUndefined`: `helper.accessor((order) => order.city || undefined, { id: \"city\", header: \"Cidade\", sortUndefined: \"last\" })`. Para outra ordem, passe a sua função em `sortFn`, na coluna.\n\n**Regras:** TanStack Table 9. Na 8 a API é outra, e este item não funciona: pare e avise. Dado paginado pela API pede `data-table-server`: aqui a ordem valeria só para a página carregada. Colunas criadas dentro do componente, sem o React Compiler, precisam de `useMemo`: a função `cell` nova remonta as células a cada render. Com o Compiler, célula que lê estado por método de `row`, `column` ou `table` congela: leia do dado, de contexto ou de `Subscribe`. `onRowClick` é atalho de mouse: ponha também um link ou botão em uma célula, para quem usa teclado. Botão bloqueado dentro da linha leva `aria-disabled`: com `disabled`, o clique atravessa o `Button` do shadcn e abre a linha.",
+      "categories": [
+        "table"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Tabela com a lista inteira no navegador. Se a API devolve uma página por vez, `data-table-server`.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Table 9",
+        "notes": [
+          "Projeto com `@tanstack/react-table` 8: pare. A API mudou, e as duas versões não convivem no mesmo pacote.",
+          "`columns` fora do componente. `getRowId` devolve o id do dado, nunca o índice.",
+          "Passe `isLoading` e `isError`: sem eles, falha não aparece."
+        ]
+      }
+    },
+    {
+      "name": "data-table-export-csv",
+      "type": "registry:lib",
+      "title": "Data Table Export CSV",
+      "description": "Exportar lista ou tabela para CSV que o Excel em português abre certo: ponto e vírgula, acento, vírgula decimal, aspas e fórmula neutralizada.",
+      "files": [
+        {
+          "path": "registry/data-table-export-csv/data-table-export-csv.ts",
+          "type": "registry:lib",
+          "target": "@lib/data-table-export-csv.ts"
+        },
+        {
+          "path": "registry/data-table-export-csv/data-table-export-csv.interface.ts",
+          "type": "registry:lib",
+          "target": "@lib/data-table-export-csv.interface.ts"
+        },
+        {
+          "path": "registry/data-table-export-csv/data-table-export-csv.constant.ts",
+          "type": "registry:lib",
+          "target": "@lib/data-table-export-csv.constant.ts"
+        }
+      ],
+      "docs": "**Uso:** `const CSV_COLUMNS: ICsvColumn<IOrder>[] = [{ header: \"Pedido\", getValue: (order) => order.code }, { header: \"Total\", getValue: (order) => order.total }];` e, no clique, `downloadCsv(\"pedidos\", toCsv({ rows: orders, columns: CSV_COLUMNS }))`. Vem de `<lib>/data-table-export-csv`, e o tipo, de `data-table-export-csv.interface`.\n\n**Funções:** `toCsv({ rows, columns })` devolve o texto, sem BOM. `downloadCsv(nome, csv)` põe o BOM, completa `.csv` e baixa. `getValue` devolve texto, número, booleano, `null` ou `undefined`.\n\n**Valores:** número sai com vírgula decimal e sem ponto de milhar, e o Excel soma: devolva o número, e não o texto do `formatCurrency`. Centavos: divida por 100. Data: `formatDate(order.createdAt)`. Booleano vira `Sim` ou `Não`. **Código não é número:** o Excel converte texto só com dígitos. CPF e CEP perdem o zero à esquerda, código de barras vira `7,89E+12`, e chave de nota fiscal ou outro código com mais de 15 dígitos perde os últimos, sem volta. Devolva com a máscara ou com espaços: `key.replace(/(\\d{4})(?=\\d)/g, \"$1 \")`. `1-2` e `3/4` viram data: escreva `1 a 2`, `3 de 4`.\n\n**Fórmula:** texto que começa com `=`, `+`, `-` ou `@` ganha um apóstrofo na frente, porque o Excel o executaria. Número negativo, valor como `-R$ 10,00` e o traço sozinho ficam como estão. Telefone com `+55` ganha o apóstrofo ou, só com dígitos, vira número: use `formatPhone`.\n\n**Regras:** exporta as linhas que você passa. Com `data-table-server`, `query.data.items` é só a página: peça à API a lista inteira do filtro, ou um arquivo pronto. As colunas são próprias, porque a célula da tabela é JSX. O arquivo sai com dado pessoal se a coluna tiver: leve só o necessário. Não gera `.xlsx`.",
+      "categories": [
+        "table"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Baixar em CSV, para o Excel em português, uma lista que está no navegador.",
+        "requirements": "TypeScript com lib ES2020 e DOM",
+        "notes": [
+          "Devolva número em `getValue`, e não texto formatado.",
+          "Lista paginada pela API: busque tudo antes, ou o arquivo leva só uma página.",
+          "Código só com dígitos (chave de nota fiscal, código de barras, CPF): devolva com máscara ou espaços, ou o Excel muda o valor."
+        ]
+      }
+    },
+    {
+      "name": "data-table-row-actions",
+      "type": "registry:component",
+      "title": "Data Table Row Actions",
+      "description": "Menu de ações por linha da tabela (três pontos): editar, excluir, duplicar. Não abre a linha ao clicar, devolve o foco e explica ação bloqueada.",
+      "dependencies": [
+        "@tanstack/react-table@^9.3.1"
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu",
+        "dev-bernardofofg/ui-registry/data-table#v0.3.0"
+      ],
+      "files": [
+        {
+          "path": "registry/data-table-row-actions/data-table-row-actions.tsx",
+          "type": "registry:component",
+          "target": "@components/data-table-row-actions/data-table-row-actions.tsx"
+        },
+        {
+          "path": "registry/data-table-row-actions/row-actions-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/data-table-row-actions/row-actions-menu.tsx"
+        },
+        {
+          "path": "registry/data-table-row-actions/data-table-row-actions.interface.ts",
+          "type": "registry:component",
+          "target": "@components/data-table-row-actions/data-table-row-actions.interface.ts"
+        }
+      ],
+      "docs": "**Uso:** no componente da tela: `const columns = [...ORDER_COLUMNS, createActionsColumn<IOrder>({ getRowLabel: (order) => `pedido ${order.code}`, actions: [{ label: \"Editar\", onSelect: editDialog.openWith }, { label: \"Excluir\", destructive: true, onSelect: handleDelete, getDisabledReason: (order) => { if (order.isPaid) return \"Pedido pago não pode ser excluído\"; return undefined; } }] })];`. Passe `columns` ao `DataTable` ou ao `DataTableServer`. Vem de `<components>/data-table-row-actions/data-table-row-actions`.\n\n**Props:** `getRowLabel(record)` dá nome ao botão para o leitor de tela. Cada ação tem `label` e `onSelect(record)`, e, se precisar, `icon`, `destructive`, `isHidden(record)` e `getDisabledReason(record)`. Sem nenhuma ação visível, o botão não aparece.\n\n**Dialog:** abra com `useDialogState`, do `dialog-state`, e ponha `onCloseAutoFocus={editDialog.onCloseAutoFocus}` no `DialogContent`: o foco volta ao botão da linha. Um dialog por tela, fora da tabela, e não um por linha. Para editar em um formulário, passe o mesmo hook ao `form-dialog`: `<FormDialog dialog={editDialog} ... />`, que já devolve o foco. Para excluir, use `confirm`, do `confirm-dialog`, que já devolve o foco. Se a linha sai da tela, o botão some com ela: leve o foco para outro lugar.\n\n**Some ou desabilita:** `isHidden` para o que não existe naquela linha ou para quem não tem permissão. `getDisabledReason` para o que a pessoa esperaria ver: o item continua no menu, com o motivo, e o teclado chega nele.\n\n**Regras:** com `onRowClick` na tabela, clique no menu, no item e no dialog não abre a linha: quem garante é o `data-table`. Em tabela de outra origem, confira isso, porque o React entrega à linha o clique de menu e de dialog abertos por ela. Esta coluna pode ser criada dentro do componente. As outras ficam fora. A coluna já fica fixa à direita na rolagem lateral. `isHidden` e `getDisabledReason` rodam na renderização: se lançarem erro, a tela cai no `error-boundary`. Confira campo que pode faltar antes de ler. A API confere a permissão de novo.",
+      "categories": [
+        "table"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Editar, excluir ou outra ação em uma linha da tabela, por menu.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Table 9",
+        "notes": [
+          "Ação que abre dialog: `useDialogState` com `onCloseAutoFocus` no `DialogContent`.",
+          "Ação assíncrona com confirmação: `confirm({ ..., action: () => mutateAsync(id) })`.",
+          "Prefira `getDisabledReason` a esconder, quando a pessoa procuraria a ação."
+        ]
+      }
+    },
+    {
+      "name": "data-table-selection",
+      "type": "registry:component",
+      "title": "Data Table Selection",
+      "description": "Selecionar linhas da tabela com checkbox e agir em massa (bulk actions): excluir vários, aprovar em lote. Seleção por id, que sobrevive à paginação.",
+      "dependencies": [
+        "@tanstack/react-table@^9.3.1"
+      ],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "spinner",
+        "dev-bernardofofg/ui-registry/data-table#v0.3.0"
+      ],
+      "files": [
+        {
+          "path": "registry/data-table-selection/data-table-selection.tsx",
+          "type": "registry:component",
+          "target": "@components/data-table-selection/data-table-selection.tsx"
+        },
+        {
+          "path": "registry/data-table-selection/bulk-actions.tsx",
+          "type": "registry:component",
+          "target": "@components/data-table-selection/bulk-actions.tsx"
+        },
+        {
+          "path": "registry/data-table-selection/data-table-selection.interface.ts",
+          "type": "registry:component",
+          "target": "@components/data-table-selection/data-table-selection.interface.ts"
+        },
+        {
+          "path": "registry/data-table-selection/data-table-selection.constant.ts",
+          "type": "registry:component",
+          "target": "@components/data-table-selection/data-table-selection.constant.ts"
+        },
+        {
+          "path": "registry/data-table-selection/data-table-selection.util.ts",
+          "type": "registry:component",
+          "target": "@components/data-table-selection/data-table-selection.util.ts"
+        }
+      ],
+      "docs": "**Uso:** coluna: `const COLUMNS = [createSelectionColumn<IOrder>({ getRowLabel: (order) => `pedido ${order.code}` }), ...ORDER_COLUMNS];`. Na tela: `const [selectedIds, setSelectedIds] = useState<string[]>([]);`, `<BulkActions selectedIds={selectedIds} onSelectedIdsChange={setSelectedIds} actions={actions} />` e a mesma dupla em `<DataTable ... selectedIds={selectedIds} onSelectedIdsChange={setSelectedIds} />` ou em `DataTableServer`. `createSelectionColumn` vem de `<components>/data-table-selection/data-table-selection`, e `BulkActions`, de `bulk-actions`, na mesma pasta.\n\n**Props:** `createSelectionColumn({ getRowLabel })`: o nome da linha para o leitor de tela. `BulkActions`: `selectedIds`, `onSelectedIdsChange` (o `setState`, que aceita função) e `actions`, cada uma com `label`, `run(ids)`, `icon?` e `destructive?`. Na tabela, `isRowSelectable(record)` desabilita a caixa de quem não pode ser marcado.\n\n**Ação:** `run` devolve uma promessa. Terminou, com qualquer resposta, inclusive `null`: as linhas enviadas são desmarcadas. Rejeitou: tudo continua marcado, com aviso. `{ failedIds }`: só essas continuam. `false`: a pessoa desistiu, e nada muda. Com confirmação: `run: (ids) => confirm({ title: `Excluir ${ids.length} pedidos?`, description: \"...\", action: () => deleteOrders.mutateAsync(ids) })`, do `confirm-dialog`. Use `mutateAsync`: com `mutate`, a seleção seria limpa antes da resposta. Next.js: `redirect()` na Server Action rejeita a promessa, e as linhas continuam marcadas se a tela for a mesma. Nesse caso, devolva a resposta e navegue na tela.\n\n**Todos:** a caixa do cabeçalho marca só a página, e o nome dela diz quantas linhas. A contagem soma todas as páginas. Para agir em tudo que bate com o filtro, mande o filtro à API em um botão próprio: não junte os ids no navegador.\n\n**Regras:** a seleção guarda ids, e não linhas. Linha excluída por outro caminho continua marcada: tire o id com `setSelectedIds((ids) => ids.filter((id) => id !== order.id))`. Mudou o filtro e a pessoa não vê mais o que marcou: limpe a seleção junto, ou deixe a contagem visível. Linha marcada que perde a permissão continua marcada e vai para a ação: a pessoa pode desmarcar, mas a tela é que filtra os ids. Sem permissão para nenhuma ação, não ponha a coluna. A API confere cada id de novo. Célula própria que precise da seleção lê `DataTableSelectionContext`, e não a `row`, que congela com o React Compiler.",
+      "categories": [
+        "table"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Marcar várias linhas da tabela e agir em todas de uma vez.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Table 9",
+        "notes": [
+          "`selectedIds` e `onSelectedIdsChange` vão nos dois lugares: na tabela e no `BulkActions`.",
+          "Passe o `setState` direto em `onSelectedIdsChange`: a ação e as caixas atualizam por função.",
+          "Não troque o contexto por `row.getIsSelected()`: a caixa congela com o React Compiler."
+        ]
+      }
+    },
+    {
+      "name": "data-table-server",
+      "type": "registry:component",
+      "title": "Data Table Server",
+      "description": "Tabela paginada pela API (server-side): página, ordem, busca e filtro no servidor. Filtrar volta à página 1, e a página anterior fica enquanto carrega.",
+      "dependencies": [
+        "@tanstack/react-table@^9.3.1"
+      ],
+      "registryDependencies": [
+        "dev-bernardofofg/ui-registry/data-table#v0.3.0",
+        "dev-bernardofofg/ui-registry/pagination-bar#v0.3.0"
+      ],
+      "files": [
+        {
+          "path": "registry/data-table-server/data-table-server.tsx",
+          "type": "registry:component",
+          "target": "@components/data-table-server/data-table-server.tsx"
+        },
+        {
+          "path": "registry/data-table-server/data-table-server.interface.ts",
+          "type": "registry:component",
+          "target": "@components/data-table-server/data-table-server.interface.ts"
+        },
+        {
+          "path": "registry/data-table-server/data-table-server.util.ts",
+          "type": "registry:component",
+          "target": "@components/data-table-server/data-table-server.util.ts"
+        }
+      ],
+      "docs": "**Uso:** com TanStack Query, `const query = useQuery({ queryKey: [\"orders\", state], queryFn: ({ signal }) => listOrders(state, signal), placeholderData: keepPreviousData });` e `<DataTableServer caption=\"Pedidos\" columns={ORDER_COLUMNS} getRowId={(order) => order.id} rows={query.data?.items} rowCount={query.data?.total} state={state} onStateChange={setState} isPlaceholderData={query.isPlaceholderData} isError={query.isError} onRetry={query.refetch} />`. O `state` inteiro vai na `queryKey`. As colunas são as do `data-table`.\n\n**Estado:** `interface IOrderListState extends IServerTableState { search: string; status: string }`, com `\"\"` como sem filtro, mais `page`, `pageSize` e `sort` (`{ id, desc }` ou `null`). `page` começa em 1, na tela, na URL e na API: a conversão para a base 0 da tabela já está feita, então não some nem subtraia 1. API que começa em 0: converta só na função que a chama. O estado leva só o que cabe em JSON: filtro em `Set` ou `Map` mudaria sem voltar à página 1. Use lista.\n\n**Busca e filtro:** `onChange={(status) => setState(patchTableState(state, { status }))}`, de `<components>/data-table-server/data-table-server.util`. `patchTableState` volta à página 1 quando muda qualquer campo além de `page`. Com `setState({ ...state, status })`, a pessoa ficaria na página 9 de uma busca com 2. Campo de texto pede espera antes de buscar.\n\n**Uso com a URL (TanStack Router):** na rota, `validateSearch: z.object({ page: z.number().int().min(1).default(1).catch(1), pageSize: z.number().int().min(1).max(100).default(20).catch(20), sort: z.object({ id: z.string(), desc: z.boolean() }).nullable().default(null).catch(null), search: z.string().default(\"\").catch(\"\") })` e, para o valor padrão sair da URL, `search: { middlewares: [stripSearchParams({ page: 1, pageSize: 20, sort: null, search: \"\" })] }`. Na tela: `const state = Route.useSearch(); const navigate = Route.useNavigate();` e `onStateChange={(search) => navigate({ search, replace: true })}`. Sem `replace`, cada página entra no histórico, e a correção da página 99 também. O `sort.id` vem da URL: confira no servidor contra uma lista de colunas aceitas.\n\n**Com o `router-search`:** ele não aceita objeto na URL, então a ordem vira dois campos do schema, `sortBy: z.string().default(\"\")` e `isDesc: z.boolean().default(false)`. Na tela: `const { page, pageSize, sortBy, isDesc } = search; const state: IServerTableState = { page, pageSize, sort: null }; if (sortBy) state.sort = { id: sortBy, desc: isDesc };` e `onStateChange={({ sort, ...rest }) => setSearch({ ...rest, sortBy: sort?.id || \"\", isDesc: Boolean(sort?.desc) }, { replace: true })}`. Busca e filtro vão direto, sem `patchTableState`: `setSearch({ q }, { replace: true })` já volta à página 1.\n\n**Props:** `rows` (só as da página pedida), `rowCount` (total da busca), `state` e `onStateChange(state)`, além de `columns`, `getRowId`, `caption`, `isError`, `onRetry`, `emptyText`, `onRowClick` e as outras do `data-table`. `isPlaceholderData` avisa que as linhas são da busca anterior: elas ficam, esmaecidas, e a página não é corrigida pelo total antigo.\n\n**Regras:** página acima do total é corrigida por `onStateChange` quando o total chega. Página que falha mostra o erro e mantém a barra, para a pessoa voltar. Busca ou filtro novo que falha tira a barra: o total era da lista anterior. Coluna que a API não ordena leva `enableSorting: false`. A tabela já mostra carregando, vazio e erro: não a envolva em `query-state`. Lista inteira no navegador: use `data-table`.",
+      "categories": [
+        "table"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Tabela em que a API devolve uma página por vez, com total. Lista inteira, `data-table`.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Table 9",
+        "notes": [
+          "Projeto com `@tanstack/react-table` 8: pare. A API mudou, e este item não funciona nela.",
+          "Todo filtro da tela entra no `state` e muda por `patchTableState`.",
+          "Passe `isPlaceholderData` junto com `placeholderData: keepPreviousData`: sem ele, a página pode ser corrigida pelo total antigo."
+        ]
+      }
+    },
+    {
+      "name": "data-table-toolbar",
+      "type": "registry:component",
+      "title": "Data Table Toolbar",
+      "description": "Barra acima da tabela: busca com espera, filtro por opção, limpar filtros e colunas visíveis ou escondidas (column visibility), guardadas no navegador.",
+      "dependencies": [
+        "zod@^4"
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu",
+        "select",
+        "dev-bernardofofg/ui-registry/safe-storage#v0.3.0",
+        "dev-bernardofofg/ui-registry/search-input#v0.3.0"
+      ],
+      "files": [
+        {
+          "path": "registry/data-table-toolbar/data-table-toolbar.tsx",
+          "type": "registry:component",
+          "target": "@components/data-table-toolbar/data-table-toolbar.tsx"
+        },
+        {
+          "path": "registry/data-table-toolbar/columns-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/data-table-toolbar/columns-menu.tsx"
+        },
+        {
+          "path": "registry/data-table-toolbar/data-table-toolbar.interface.ts",
+          "type": "registry:component",
+          "target": "@components/data-table-toolbar/data-table-toolbar.interface.ts"
+        },
+        {
+          "path": "registry/data-table-toolbar/data-table-toolbar.constant.ts",
+          "type": "registry:component",
+          "target": "@components/data-table-toolbar/data-table-toolbar.constant.ts"
+        },
+        {
+          "path": "registry/data-table-toolbar/data-table-toolbar.util.ts",
+          "type": "registry:component",
+          "target": "@components/data-table-toolbar/data-table-toolbar.util.ts"
+        },
+        {
+          "path": "registry/data-table-toolbar/hidden-columns-storage.ts",
+          "type": "registry:lib",
+          "target": "@lib/hidden-columns-storage.ts"
+        }
+      ],
+      "docs": "**Uso:** `<DataTableToolbar searchLabel=\"Buscar cliente\" search={state.search} onSearchChange={(search) => setState(patchTableState(state, { search }))} filters={[{ label: \"Situação\", value: state.status, options: STATUS_OPTIONS, onChange: (status) => setState(patchTableState(state, { status })) }]} onClear={() => setState(patchTableState(state, { search: \"\", status: \"\" }))} columns={HIDEABLE_COLUMNS} hiddenColumnIds={hiddenColumnIds} onHiddenColumnIdsChange={ordersColumns.set} />`, acima do `DataTableServer`. Vem de `<components>/data-table-toolbar/data-table-toolbar`.\n\n**Colunas guardadas:** fora do componente, `export const ordersColumns = createHiddenColumnsStorage(\"app:orders:columns\");`, de `<lib>/hidden-columns-storage`. Na tela, `const hiddenColumnIds = useSafeStorage(ordersColumns);`, e passe `hiddenColumnIds` também à tabela. Uma chave por tabela.\n\n**Props:** `search`, `onSearchChange`, `searchLabel`, `onClear`, `columns` (`{ id, label }[]`, só as que podem ser escondidas, com o `id` da coluna), `hiddenColumnIds` e `onHiddenColumnIdsChange` obrigatórias. `filters` opcional, cada um com `label`, `value` (`\"\"` é sem filtro), `options` e `onChange`.\n\n**Sem API:** com `data-table`, filtre a lista na tela e passe `pageResetKey={JSON.stringify(filter)}`, para voltar à página 1.\n\n**Regras:** a busca é o `search-input`, que vem junto: `onSearchChange` espera 300 ms depois da última tecla, `Enter` e limpar o campo agem na hora, e `search` que volta atrasado, como em rota lenta, não apaga o que foi digitado. Não ponha outra espera por fora nem outro `search-input` na tela. Limpe tudo no `onClear` em uma mudança só: chamar cada `onChange` em sequência faria a última apagar as outras. A barra não conhece a tabela: quem guarda o estado é a tela. A última coluna visível não pode ser escondida. Período, várias opções ou muitos filtros pedem o `filter-panel`.",
+      "categories": [
+        "table"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Buscar, filtrar por opção e escolher colunas acima de uma tabela.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4 e zod 4",
+        "setup": "npm install zod@^4",
+        "notes": [
+          "`hiddenColumnIds` vai nos dois lugares: na barra e na tabela.",
+          "Com `data-table-server`, mude o estado por `patchTableState`, que volta à página 1.",
+          "Crie o storage das colunas fora do componente."
+        ]
+      }
+    },
+    {
+      "name": "pagination-bar",
+      "type": "registry:component",
+      "title": "Pagination Bar",
+      "description": "Barra de paginação: Mostrando 21 a 40 de 135, linhas por página, primeira, anterior, próxima e última. Serve para tabela, lista ou cards.",
+      "registryDependencies": [
+        "button",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "registry/pagination-bar/pagination-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/pagination-bar/pagination-bar.tsx"
+        },
+        {
+          "path": "registry/pagination-bar/pagination-bar.interface.ts",
+          "type": "registry:component",
+          "target": "@components/pagination-bar/pagination-bar.interface.ts"
+        },
+        {
+          "path": "registry/pagination-bar/pagination-bar.constant.ts",
+          "type": "registry:component",
+          "target": "@components/pagination-bar/pagination-bar.constant.ts"
+        },
+        {
+          "path": "registry/pagination-bar/pagination-bar.util.ts",
+          "type": "registry:component",
+          "target": "@components/pagination-bar/pagination-bar.util.ts"
+        }
+      ],
+      "docs": "**Uso:** `<PaginationBar page={page} pageSize={pageSize} total={135} onChange={({ page, pageSize }) => { setPage(page); setPageSize(pageSize); }} />`, de `<components>/pagination-bar/pagination-bar`. Não sabe de tabela, de API nem de URL: serve também para cards. `data-table` e `data-table-server` já trazem esta barra.\n\n**Props:** `page` (começa em 1), `pageSize`, `total` e `onChange({ page, pageSize })` obrigatórias. `pageSizeOptions` (padrão 10, 20, 50 e 100). `isPending`, quando a página pedida ainda está carregando. `isError`, quando ela falhou e o `total` é o último conhecido: a barra diz `Página 3 não carregou`, e dá para voltar.\n\n**Página acima do total:** com `page={99}` e 14 páginas, a barra mostra a 14 e chama `onChange` com ela, para a busca ser refeita. Vale também para `NaN`, 0 e negativo vindos da URL, na página e no tamanho: tamanho inválido vira a primeira opção. Se a página fica na URL, corrija com `replace`, para o Voltar não cair de novo na página errada.\n\n**`isPending`:** passe `query.isPlaceholderData` quando a lista anterior continua na tela. O `total` ainda é o da busca anterior, e corrigir a página por ele levaria a pessoa ao lugar errado. Na primeira carga não há total: não mostre a barra, e não passe `total={0}`, que levaria a URL para a página 1.\n\n**Regras:** trocar o tamanho volta à página 1. Mudou o filtro, a busca ou a ordem, quem guarda o estado é que volta à página 1: `data-table-server` faz isso. Na última página o botão usa `aria-disabled`, e não `disabled`, que perderia o foco. Para lista sem total, que cresce ao rolar, este item não serve.",
+      "categories": [
+        "table"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Paginar tabela, lista ou cards quando o total é conhecido.",
+        "requirements": "shadcn com base Radix, React 19 e Tailwind v4",
+        "notes": [
+          "`page` começa em 1. API que começa em 0: converta na chamada da API, e não aqui.",
+          "Passe os dois campos do `onChange` ao estado: trocar o tamanho também muda a página.",
+          "Não mostre a barra antes de o total chegar."
+        ]
+      }
+    },
+    {
       "name": "filter-panel",
       "type": "registry:component",
       "title": "Filter Panel",

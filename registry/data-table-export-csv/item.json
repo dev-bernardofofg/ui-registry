@@ -1,0 +1,28 @@
+{
+  "name": "data-table-export-csv",
+  "type": "registry:lib",
+  "title": "Data Table Export CSV",
+  "description": "Exportar lista ou tabela para CSV que o Excel em português abre certo: ponto e vírgula, acento, vírgula decimal, aspas e fórmula neutralizada.",
+  "categories": ["table"],
+  "files": [
+    "@lib/data-table-export-csv.ts",
+    "@lib/data-table-export-csv.interface.ts",
+    "@lib/data-table-export-csv.constant.ts"
+  ],
+  "docs": [
+    "**Uso:** `const CSV_COLUMNS: ICsvColumn<IOrder>[] = [{ header: \"Pedido\", getValue: (order) => order.code }, { header: \"Total\", getValue: (order) => order.total }];` e, no clique, `downloadCsv(\"pedidos\", toCsv({ rows: orders, columns: CSV_COLUMNS }))`. Vem de `<lib>/data-table-export-csv`, e o tipo, de `data-table-export-csv.interface`.",
+    "**Funções:** `toCsv({ rows, columns })` devolve o texto, sem BOM. `downloadCsv(nome, csv)` põe o BOM, completa `.csv` e baixa. `getValue` devolve texto, número, booleano, `null` ou `undefined`.",
+    "**Valores:** número sai com vírgula decimal e sem ponto de milhar, e o Excel soma: devolva o número, e não o texto do `formatCurrency`. Centavos: divida por 100. Data: `formatDate(order.createdAt)`. Booleano vira `Sim` ou `Não`. **Código não é número:** o Excel converte texto só com dígitos. CPF e CEP perdem o zero à esquerda, código de barras vira `7,89E+12`, e chave de nota fiscal ou outro código com mais de 15 dígitos perde os últimos, sem volta. Devolva com a máscara ou com espaços: `key.replace(/(\\d{4})(?=\\d)/g, \"$1 \")`. `1-2` e `3/4` viram data: escreva `1 a 2`, `3 de 4`.",
+    "**Fórmula:** texto que começa com `=`, `+`, `-` ou `@` ganha um apóstrofo na frente, porque o Excel o executaria. Número negativo, valor como `-R$ 10,00` e o traço sozinho ficam como estão. Telefone com `+55` ganha o apóstrofo ou, só com dígitos, vira número: use `formatPhone`.",
+    "**Regras:** exporta as linhas que você passa. Com `data-table-server`, `query.data.items` é só a página: peça à API a lista inteira do filtro, ou um arquivo pronto. As colunas são próprias, porque a célula da tabela é JSX. O arquivo sai com dado pessoal se a coluna tiver: leve só o necessário. Não gera `.xlsx`."
+  ],
+  "meta": {
+    "useWhen": "Baixar em CSV, para o Excel em português, uma lista que está no navegador.",
+    "requirements": "TypeScript com lib ES2020 e DOM",
+    "notes": [
+      "Devolva número em `getValue`, e não texto formatado.",
+      "Lista paginada pela API: busque tudo antes, ou o arquivo leva só uma página.",
+      "Código só com dígitos (chave de nota fiscal, código de barras, CPF): devolva com máscara ou espaços, ou o Excel muda o valor."
+    ]
+  }
+}

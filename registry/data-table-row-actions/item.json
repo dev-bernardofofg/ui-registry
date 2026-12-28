@@ -1,0 +1,30 @@
+{
+  "name": "data-table-row-actions",
+  "type": "registry:component",
+  "title": "Data Table Row Actions",
+  "description": "Menu de ações por linha da tabela (três pontos): editar, excluir, duplicar. Não abre a linha ao clicar, devolve o foco e explica ação bloqueada.",
+  "categories": ["table"],
+  "dependencies": ["@tanstack/react-table"],
+  "registryDependencies": ["button", "dropdown-menu", "./data-table"],
+  "files": [
+    "@components/data-table-row-actions/data-table-row-actions.tsx",
+    "@components/data-table-row-actions/row-actions-menu.tsx",
+    "@components/data-table-row-actions/data-table-row-actions.interface.ts"
+  ],
+  "docs": [
+    "**Uso:** no componente da tela: `const columns = [...ORDER_COLUMNS, createActionsColumn<IOrder>({ getRowLabel: (order) => `pedido ${order.code}`, actions: [{ label: \"Editar\", onSelect: editDialog.openWith }, { label: \"Excluir\", destructive: true, onSelect: handleDelete, getDisabledReason: (order) => { if (order.isPaid) return \"Pedido pago não pode ser excluído\"; return undefined; } }] })];`. Passe `columns` ao `DataTable` ou ao `DataTableServer`. Vem de `<components>/data-table-row-actions/data-table-row-actions`.",
+    "**Props:** `getRowLabel(record)` dá nome ao botão para o leitor de tela. Cada ação tem `label` e `onSelect(record)`, e, se precisar, `icon`, `destructive`, `isHidden(record)` e `getDisabledReason(record)`. Sem nenhuma ação visível, o botão não aparece.",
+    "**Dialog:** abra com `useDialogState`, do `dialog-state`, e ponha `onCloseAutoFocus={editDialog.onCloseAutoFocus}` no `DialogContent`: o foco volta ao botão da linha. Um dialog por tela, fora da tabela, e não um por linha. Para editar em um formulário, passe o mesmo hook ao `form-dialog`: `<FormDialog dialog={editDialog} ... />`, que já devolve o foco. Para excluir, use `confirm`, do `confirm-dialog`, que já devolve o foco. Se a linha sai da tela, o botão some com ela: leve o foco para outro lugar.",
+    "**Some ou desabilita:** `isHidden` para o que não existe naquela linha ou para quem não tem permissão. `getDisabledReason` para o que a pessoa esperaria ver: o item continua no menu, com o motivo, e o teclado chega nele.",
+    "**Regras:** com `onRowClick` na tabela, clique no menu, no item e no dialog não abre a linha: quem garante é o `data-table`. Em tabela de outra origem, confira isso, porque o React entrega à linha o clique de menu e de dialog abertos por ela. Esta coluna pode ser criada dentro do componente. As outras ficam fora. A coluna já fica fixa à direita na rolagem lateral. `isHidden` e `getDisabledReason` rodam na renderização: se lançarem erro, a tela cai no `error-boundary`. Confira campo que pode faltar antes de ler. A API confere a permissão de novo."
+  ],
+  "meta": {
+    "useWhen": "Editar, excluir ou outra ação em uma linha da tabela, por menu.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Table 9",
+    "notes": [
+      "Ação que abre dialog: `useDialogState` com `onCloseAutoFocus` no `DialogContent`.",
+      "Ação assíncrona com confirmação: `confirm({ ..., action: () => mutateAsync(id) })`.",
+      "Prefira `getDisabledReason` a esconder, quando a pessoa procuraria a ação."
+    ]
+  }
+}

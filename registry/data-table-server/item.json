@@ -1,0 +1,32 @@
+{
+  "name": "data-table-server",
+  "type": "registry:component",
+  "title": "Data Table Server",
+  "description": "Tabela paginada pela API (server-side): página, ordem, busca e filtro no servidor. Filtrar volta à página 1, e a página anterior fica enquanto carrega.",
+  "categories": ["table"],
+  "dependencies": ["@tanstack/react-table"],
+  "registryDependencies": ["./data-table", "./pagination-bar"],
+  "files": [
+    "@components/data-table-server/data-table-server.tsx",
+    "@components/data-table-server/data-table-server.interface.ts",
+    "@components/data-table-server/data-table-server.util.ts"
+  ],
+  "docs": [
+    "**Uso:** com TanStack Query, `const query = useQuery({ queryKey: [\"orders\", state], queryFn: ({ signal }) => listOrders(state, signal), placeholderData: keepPreviousData });` e `<DataTableServer caption=\"Pedidos\" columns={ORDER_COLUMNS} getRowId={(order) => order.id} rows={query.data?.items} rowCount={query.data?.total} state={state} onStateChange={setState} isPlaceholderData={query.isPlaceholderData} isError={query.isError} onRetry={query.refetch} />`. O `state` inteiro vai na `queryKey`. As colunas são as do `data-table`.",
+    "**Estado:** `interface IOrderListState extends IServerTableState { search: string; status: string }`, com `\"\"` como sem filtro, mais `page`, `pageSize` e `sort` (`{ id, desc }` ou `null`). `page` começa em 1, na tela, na URL e na API: a conversão para a base 0 da tabela já está feita, então não some nem subtraia 1. API que começa em 0: converta só na função que a chama. O estado leva só o que cabe em JSON: filtro em `Set` ou `Map` mudaria sem voltar à página 1. Use lista.",
+    "**Busca e filtro:** `onChange={(status) => setState(patchTableState(state, { status }))}`, de `<components>/data-table-server/data-table-server.util`. `patchTableState` volta à página 1 quando muda qualquer campo além de `page`. Com `setState({ ...state, status })`, a pessoa ficaria na página 9 de uma busca com 2. Campo de texto pede espera antes de buscar.",
+    "**Uso com a URL (TanStack Router):** na rota, `validateSearch: z.object({ page: z.number().int().min(1).default(1).catch(1), pageSize: z.number().int().min(1).max(100).default(20).catch(20), sort: z.object({ id: z.string(), desc: z.boolean() }).nullable().default(null).catch(null), search: z.string().default(\"\").catch(\"\") })` e, para o valor padrão sair da URL, `search: { middlewares: [stripSearchParams({ page: 1, pageSize: 20, sort: null, search: \"\" })] }`. Na tela: `const state = Route.useSearch(); const navigate = Route.useNavigate();` e `onStateChange={(search) => navigate({ search, replace: true })}`. Sem `replace`, cada página entra no histórico, e a correção da página 99 também. O `sort.id` vem da URL: confira no servidor contra uma lista de colunas aceitas.",
+    "**Com o `router-search`:** ele não aceita objeto na URL, então a ordem vira dois campos do schema, `sortBy: z.string().default(\"\")` e `isDesc: z.boolean().default(false)`. Na tela: `const { page, pageSize, sortBy, isDesc } = search; const state: IServerTableState = { page, pageSize, sort: null }; if (sortBy) state.sort = { id: sortBy, desc: isDesc };` e `onStateChange={({ sort, ...rest }) => setSearch({ ...rest, sortBy: sort?.id || \"\", isDesc: Boolean(sort?.desc) }, { replace: true })}`. Busca e filtro vão direto, sem `patchTableState`: `setSearch({ q }, { replace: true })` já volta à página 1.",
+    "**Props:** `rows` (só as da página pedida), `rowCount` (total da busca), `state` e `onStateChange(state)`, além de `columns`, `getRowId`, `caption`, `isError`, `onRetry`, `emptyText`, `onRowClick` e as outras do `data-table`. `isPlaceholderData` avisa que as linhas são da busca anterior: elas ficam, esmaecidas, e a página não é corrigida pelo total antigo.",
+    "**Regras:** página acima do total é corrigida por `onStateChange` quando o total chega. Página que falha mostra o erro e mantém a barra, para a pessoa voltar. Busca ou filtro novo que falha tira a barra: o total era da lista anterior. Coluna que a API não ordena leva `enableSorting: false`. A tabela já mostra carregando, vazio e erro: não a envolva em `query-state`. Lista inteira no navegador: use `data-table`."
+  ],
+  "meta": {
+    "useWhen": "Tabela em que a API devolve uma página por vez, com total. Lista inteira, `data-table`.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Table 9",
+    "notes": [
+      "Projeto com `@tanstack/react-table` 8: pare. A API mudou, e este item não funciona nela.",
+      "Todo filtro da tela entra no `state` e muda por `patchTableState`.",
+      "Passe `isPlaceholderData` junto com `placeholderData: keepPreviousData`: sem ele, a página pode ser corrigida pelo total antigo."
+    ]
+  }
+}

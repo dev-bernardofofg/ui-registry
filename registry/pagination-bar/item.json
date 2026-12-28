@@ -1,0 +1,30 @@
+{
+  "name": "pagination-bar",
+  "type": "registry:component",
+  "title": "Pagination Bar",
+  "description": "Barra de paginação: Mostrando 21 a 40 de 135, linhas por página, primeira, anterior, próxima e última. Serve para tabela, lista ou cards.",
+  "categories": ["table"],
+  "registryDependencies": ["button", "select"],
+  "files": [
+    "@components/pagination-bar/pagination-bar.tsx",
+    "@components/pagination-bar/pagination-bar.interface.ts",
+    "@components/pagination-bar/pagination-bar.constant.ts",
+    "@components/pagination-bar/pagination-bar.util.ts"
+  ],
+  "docs": [
+    "**Uso:** `<PaginationBar page={page} pageSize={pageSize} total={135} onChange={({ page, pageSize }) => { setPage(page); setPageSize(pageSize); }} />`, de `<components>/pagination-bar/pagination-bar`. Não sabe de tabela, de API nem de URL: serve também para cards. `data-table` e `data-table-server` já trazem esta barra.",
+    "**Props:** `page` (começa em 1), `pageSize`, `total` e `onChange({ page, pageSize })` obrigatórias. `pageSizeOptions` (padrão 10, 20, 50 e 100). `isPending`, quando a página pedida ainda está carregando. `isError`, quando ela falhou e o `total` é o último conhecido: a barra diz `Página 3 não carregou`, e dá para voltar.",
+    "**Página acima do total:** com `page={99}` e 14 páginas, a barra mostra a 14 e chama `onChange` com ela, para a busca ser refeita. Vale também para `NaN`, 0 e negativo vindos da URL, na página e no tamanho: tamanho inválido vira a primeira opção. Se a página fica na URL, corrija com `replace`, para o Voltar não cair de novo na página errada.",
+    "**`isPending`:** passe `query.isPlaceholderData` quando a lista anterior continua na tela. O `total` ainda é o da busca anterior, e corrigir a página por ele levaria a pessoa ao lugar errado. Na primeira carga não há total: não mostre a barra, e não passe `total={0}`, que levaria a URL para a página 1.",
+    "**Regras:** trocar o tamanho volta à página 1. Mudou o filtro, a busca ou a ordem, quem guarda o estado é que volta à página 1: `data-table-server` faz isso. Na última página o botão usa `aria-disabled`, e não `disabled`, que perderia o foco. Para lista sem total, que cresce ao rolar, este item não serve."
+  ],
+  "meta": {
+    "useWhen": "Paginar tabela, lista ou cards quando o total é conhecido.",
+    "requirements": "shadcn com base Radix, React 19 e Tailwind v4",
+    "notes": [
+      "`page` começa em 1. API que começa em 0: converta na chamada da API, e não aqui.",
+      "Passe os dois campos do `onChange` ao estado: trocar o tamanho também muda a página.",
+      "Não mostre a barra antes de o total chegar."
+    ]
+  }
+}

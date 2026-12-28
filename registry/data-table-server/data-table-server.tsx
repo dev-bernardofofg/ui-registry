@@ -1,0 +1,77 @@
+"use client";
+
+// ui-registry: data-table-server v0.3.0
+import type { RowData } from "@tanstack/react-table";
+import { useState } from "react";
+
+import { DataTableView } from "@/components/data-table/data-table-view";
+import { PaginationBar } from "@/components/pagination-bar/pagination-bar";
+
+import type {
+  IDataTableServerProps,
+  IKnownTotal,
+  IServerTableState,
+} from "./data-table-server.interface";
+import { patchTableState, toFilterText } from "./data-table-server.util";
+
+export function DataTableServer<
+  TData extends RowData,
+  TState extends IServerTableState,
+>({
+  rows,
+  rowCount,
+  state,
+  onStateChange,
+  isPlaceholderData = false,
+  isError = false,
+  ...viewProps
+}: IDataTableServerProps<TData, TState>) {
+  const filterText = toFilterText(state);
+  const [known, setKnown] = useState<IKnownTotal>({
+    filterText,
+    total: rowCount,
+  });
+  const hasFailed = isError && rowCount === undefined;
+  const isOtherSearch = filterText !== known.filterText;
+  // Página que falhou vem sem total. Sem o último conhecido, a barra sumiria, e não daria para voltar.
+  // Busca nova que falhou descarta o da anterior: diria quantas páginas a outra tem.
+  const hasNewTotal =
+    rowCount !== undefined &&
+    !isPlaceholderData &&
+    (isOtherSearch || rowCount !== known.total);
+  if (hasNewTotal || (hasFailed && isOtherSearch)) {
+    setKnown({ filterText, total: rowCount });
+  }
+  const total = rowCount === undefined ? known.total : rowCount;
+
+  const change = (patch: Partial<IServerTableState>) =>
+    onStateChange(patchTableState(state, patch));
+
+  return (
+    <div className="flex min-w-0 flex-col gap-4">
+      <DataTableView
+        {...viewProps}
+        isServer
+        isError={isError}
+        isStale={isPlaceholderData}
+        data={rows}
+        sort={state.sort}
+        onSortChange={(sort) => change({ sort })}
+        pagination={{ page: state.page, pageSize: state.pageSize }}
+      />
+      {total !== undefined && (
+        <PaginationBar
+          page={state.page}
+          pageSize={state.pageSize}
+          total={total}
+          // Total de outra busca não serve para corrigir a página.
+          isPending={
+            isPlaceholderData || (rowCount === undefined && !hasFailed)
+          }
+          isError={hasFailed}
+          onChange={change}
+        />
+      )}
+    </div>
+  );
+}
