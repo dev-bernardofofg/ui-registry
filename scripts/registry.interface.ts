@@ -65,6 +65,8 @@ export interface ICommandOptions {
   cwd?: string;
   // Responde "n" a toda pergunta, como o `yes n |` do README.
   answerNo?: boolean;
+  // Passou disso, o comando é encerrado, e a promise falha.
+  limitMs?: number;
   env?: Environment;
 }
 

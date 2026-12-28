@@ -88,7 +88,10 @@ export const TARGET_FILE_TYPES: Record<string, string> = {
   "@lib/": "registry:lib",
   "@hooks/": "registry:hook",
 };
-export const NO_ANSWERS = "n\n".repeat(100);
+export const NO_ANSWER = "n\n".repeat(512);
+// O comando mais longo, o npm install das receitas, leva menos de 2 minutos.
+export const COMMAND_LIMIT_MS = 600_000;
+export const MS_PER_SECOND = 1000;
 export const OUTPUT_EDGE_LENGTH = 1500;
 
 export const INDEX_FILE = "index.html";
