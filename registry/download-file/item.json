@@ -1,0 +1,30 @@
+{
+  "name": "download-file",
+  "type": "registry:lib",
+  "title": "Download File",
+  "description": "Baixar arquivo da API (PDF, planilha, CSV, blob) com fetch ou axios: nome do Content-Disposition com acento, erro em JSON lido e estado de carregando.",
+  "categories": ["api"],
+  "registryDependencies": ["./api-client"],
+  "files": [
+    "@lib/download-file.ts",
+    "@lib/download-file.interface.ts",
+    "@lib/download-file.constant.ts",
+    "@lib/download-file.util.ts",
+    "@hooks/use-download-file.ts"
+  ],
+  "docs": [
+    "**Uso:** `const { download, isDownloading, error } = useDownloadFile()`, de `<hooks>/use-download-file`, e no clique `download({ request: () => api.request(\"/reports/1/file\"), fallbackName: \"relatorio.pdf\" })`. Com axios: `request: () => http.get(url, { responseType: \"blob\" })`. Com `fetch`: `request: () => fetch(url)`.",
+    "**Funções:** `downloadFile({ request, fallbackName })`, de `<lib>/download-file`, faz o mesmo fora do React e lança `ApiError` se falhar. Com TanStack Query, use no lugar do hook: `useMutation({ mutationFn: downloadFile })`. `request` devolve a `Response` do `fetch` ou a resposta do axios com `data` em `Blob`.",
+    "**Retorno do hook:** `download(input)` é sempre a mesma função e nunca rejeita: devolve `true` se o arquivo foi entregue ao navegador, e `false` se falhou, foi cancelado ou já havia outro em andamento. `error` é o `ApiError` da última tentativa, ou `null`.",
+    "**Nome:** vem do `Content-Disposition`, com `filename*` antes de `filename`, e acento certo nos dois, sem pasta, espaço repetido nem caractere invisível. Sem ele, usa `fallbackName`. Em API de outro domínio, o navegador só mostra esse cabeçalho se o servidor mandar `Access-Control-Expose-Headers: Content-Disposition`.",
+    "**Regras:** resposta com erro nunca vira arquivo: o JSON é lido, inclusive dentro do `Blob` que o axios entrega, e chega em `error.message`. Arquivo de zero byte também é erro, e a página em HTML ou o JSON que chega com status 200 (login, `{ \"success\": false }`), se o nome não termina em `.html` ou `json` e a resposta não tem `Content-Disposition`. Outro conteúdo errado com status 200 é salvo como veio. O arquivo inteiro passa pela memória: para centenas de MB, peça à API um link temporário e use `<a href>`. No botão, use `aria-disabled={isDownloading}`: `disabled` perde o foco. Em tabela, use o hook em um componente por linha: ele aceita um download por vez."
+  ],
+  "meta": {
+    "useWhen": "Botão que baixa PDF, planilha ou CSV de uma rota que exige login.",
+    "requirements": "React 19, TypeScript com lib ES2020 e DOM, e zod 4 (vem com o api-client)",
+    "notes": [
+      "Projeto com axios: o `api-client` vem junto por causa do `ApiError`. Não precisa criar um cliente com ele.",
+      "Se o `Content-Disposition` chega vazio em produção e certo no servidor, falta o `Access-Control-Expose-Headers`."
+    ]
+  }
+}

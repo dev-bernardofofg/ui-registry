@@ -1,0 +1,31 @@
+{
+  "name": "query-provider",
+  "type": "registry:component",
+  "title": "Query Provider",
+  "description": "Provider do TanStack Query (React Query): QueryClient por requisição no servidor, erro global num lugar só e sem nova tentativa em 401, 403, 404 e 422.",
+  "categories": ["api"],
+  "dependencies": ["@tanstack/react-query"],
+  "files": [
+    "@components/query/query-provider.tsx",
+    "@components/query/query-provider.interface.ts",
+    "@lib/query-client.ts",
+    "@lib/query-client.interface.ts",
+    "@lib/query-client.constant.ts",
+    "@lib/query-client.util.ts"
+  ],
+  "docs": [
+    "**Uso:** `<QueryProvider onError={(error, source) => reportError(error)}>{children}</QueryProvider>`, de `<components>/query/query-provider`, uma vez, na raiz. No Next.js, ponha num arquivo com `\"use client\"` (`app/providers.tsx`) e use no `layout.tsx`: função não passa de Server para Client Component.",
+    "**Props:** `onError?(error, source)`, com `source` `\"query\"` ou `\"mutation\"`; `mutationCallbacks?` (`onMutate`, `onError`, `onSuccess`, `onSettled`), chamados em toda mutation, no `MutationCache`. É ali que entra o `mutation-toast`: `mutationCallbacks={createMutationToast()}`.",
+    "**Funções:** `getQueryClient()`, de `<lib>/query-client`, devolve o cliente do navegador, o mesmo do provider: use fora do React, em `loader`, no contexto do roteador ou no `session-expired`. Em componente, use `useQueryClient()`. No servidor, cada chamada cria um cliente novo: num Server Component, chame uma vez por requisição e passe adiante com `dehydrate`.",
+    "**Nova tentativa:** até 2, só em falta de conexão, 408, 429, 500 para cima e erro sem status. Os outros 4xx e resposta fora do schema falham na hora. O status vem de `error.status` ou `error.response.status`: serve para `ApiError` e axios. Se o seu cliente lança `new Error(texto)`, o status se perde, e tudo é tentado de novo. No servidor não há nova tentativa. Mutation nunca é refeita.",
+    "**Regras:** `onError` roda uma vez por falha, depois das tentativas, mesmo que a mutation tenha `onError` próprio, e não roda em cancelamento. Vale sempre a última versão da função, e também na primeira busca de uma tela que suspende antes de o provider montar. Erro de query já aparece na tela com o `query-state`: use `onError` para sessão expirada e monitoramento, e não para mais um aviso. Não crie outro `new QueryClient()`: ele teria outro cache. O resto (`staleTime`, busca ao focar a janela) fica no padrão da biblioteca."
+  ],
+  "meta": {
+    "useWhen": "Começar a usar TanStack Query, ou tratar erro de query e mutation num lugar só.",
+    "requirements": "React 19 e TanStack Query 5.100 ou superior",
+    "notes": [
+      "Projeto que já tem `QueryClient`: não crie o segundo. Leve para o dele o `shouldRetryRequest` e o `onError` do `QueryCache` e do `MutationCache`.",
+      "Next.js: `staleTime` 0 faz o navegador buscar de novo o que o servidor já buscou. Se usa `HydrationBoundary`, ponha um `staleTime` na própria query."
+    ]
+  }
+}

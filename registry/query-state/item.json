@@ -1,0 +1,29 @@
+{
+  "name": "query-state",
+  "type": "registry:component",
+  "title": "Query State",
+  "description": "Estados de tela do TanStack Query: carregando (loading, skeleton), erro com tentar de novo, vazio (empty state) e dados. Falha ao atualizar mantém o dado.",
+  "categories": ["api"],
+  "dependencies": ["@tanstack/react-query"],
+  "registryDependencies": ["alert", "button", "empty", "skeleton", "spinner"],
+  "files": [
+    "@components/query/query-state.tsx",
+    "@components/query/query-state.interface.ts",
+    "@components/query/query-state.constant.ts",
+    "@components/query/query-state.util.ts"
+  ],
+  "docs": [
+    "**Uso:** `<QueryState query={query}>{(clients) => <ClientTable rows={clients} />}</QueryState>`, de `<components>/query/query-state`, com `query = useQuery(...)`. O tipo de `clients` vem da query, sem `undefined`.",
+    "**Props:** `query` e `children(data)` obrigatórias; `isEmpty?(data)` (o padrão é lista com zero itens), `empty?` (no lugar do vazio padrão), `loading?` (no lugar do skeleton padrão), `getErrorMessage?(error)`, que nunca recebe `null`, e `className?`. `empty={null}` e `loading={null}` não mostram nada no lugar do padrão.",
+    "**Telas:** carregando, erro sem dado, vazio e dados. `Nenhum resultado` só aparece depois de uma resposta com sucesso. Se uma atualização falha e já há dado, ele continua na tela, com um aviso por cima e o botão de tentar de novo. Sem conexão na primeira busca, a tela diz isso, em vez de carregar para sempre.",
+    "**Regras:** resposta como `{ items, total }` pede `isEmpty={(page) => page.items.length === 0}`: sem ele, a tela vazia nunca aparece. Query com `enabled: false` e sem dado não mostra nada. Troca de página ou filtro sem piscar pede `placeholderData: keepPreviousData` na query. O texto de erro padrão é genérico. Com o `api-client`: `getErrorMessage={(error) => toApiError(error).message}`. Duas queries independentes na tela pedem dois `QueryState`. O componente envolve tudo em uma `div`: não use dentro de `<tbody>`. Para lista com rolagem infinita, use o `infinite-list`, que já traz este item."
+  ],
+  "meta": {
+    "useWhen": "Mostrar carregando, erro, vazio e dados de um useQuery sem confundir falha com lista vazia.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Query 5.100 ou superior",
+    "notes": [
+      "Passe em `loading` um skeleton com o formato do conteúdo: a tela não pula quando o dado chega.",
+      "Vazio por causa de filtro pede outro texto: passe `empty` conforme o filtro."
+    ]
+  }
+}

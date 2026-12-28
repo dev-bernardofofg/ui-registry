@@ -1,0 +1,28 @@
+{
+  "name": "query-polling",
+  "type": "registry:hook",
+  "title": "Query Polling",
+  "description": "Hook usePolling: consulta a API de tempos em tempos (polling) até o status final, como pagamento ou importação, com limite de tempo e de erros.",
+  "categories": ["api"],
+  "dependencies": ["@tanstack/react-query"],
+  "files": [
+    "@hooks/use-polling.ts",
+    "@hooks/use-polling.interface.ts",
+    "@hooks/use-polling.constant.ts"
+  ],
+  "docs": [
+    "**Uso:** `const { data, status, restart } = usePolling({ queryKey: [\"payment\", id], queryFn: ({ signal }) => getPayment(id, signal), isDone: (payment) => payment.status !== \"pending\", interval: 3000, timeout: 300000 })`, de `<hooks>/use-polling`. De um `queryOptions`, passe só os dois campos: `const { queryKey, queryFn } = payments.detail(id)`. Espalhar o objeto não compila, porque as outras opções seriam ignoradas.",
+    "**Props:** `queryKey`, `queryFn`, `isDone(data)`, `interval` e `timeout` (em milissegundos) obrigatórias; `enabled?`, para esperar o id existir.",
+    "**Retorno:** `status`: `\"idle\"` (`enabled` falso), `\"polling\"`, `\"done\"`, `\"error\"` ou `\"timeout\"`; `data` (a última resposta, também depois de erro ou tempo esgotado), `error`, `isFetching` e `restart()`, que zera o tempo e consulta na hora. Com `enabled` falso, `restart()` não faz nada. A função é sempre a mesma enquanto `enabled` não muda: pode ir em `useEffect`.",
+    "**Parada:** estado final, 3 falhas seguidas ou tempo limite. Uma falha isolada não para, e o `error` só aparece na terceira. O intervalo conta a partir da resposta: chamada lenta nunca se sobrepõe a outra. Com a aba escondida, não consulta. Ao voltar, consulta na hora, e se o tempo acabou enquanto a pessoa estava fora (pagando no app do banco), faz uma última consulta antes de `\"timeout\"`.",
+    "**Regras:** `isDone` tem de incluir todo estado final, inclusive recusado, expirado e cancelado: se faltar um, a consulta só para no tempo limite. `\"timeout\"` não quer dizer que falhou: diga que a confirmação pode demorar e ofereça `restart`. Trocar a `queryKey` começa outra contagem, também ao voltar para uma chave que já esgotou o tempo. O que fazer no fim (navegar, invalidar) fica com a tela. O hook não conta o tempo na tela nem substitui o prazo do servidor: a expiração vem dele."
+  ],
+  "meta": {
+    "useWhen": "Esperar um status mudar no servidor: importação, geração de arquivo. Pix é `pix-payment`.",
+    "requirements": "React 19 e TanStack Query 5.100 ou superior",
+    "notes": [
+      "`interval` abaixo de 2000 em produção costuma esbarrar no limite de chamadas da API.",
+      "Se a API avisa por WebSocket ou SSE, use o aviso no lugar deste item."
+    ]
+  }
+}

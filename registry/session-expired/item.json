@@ -1,0 +1,29 @@
+{
+  "name": "session-expired",
+  "type": "registry:lib",
+  "title": "Session Expired",
+  "description": "Sessão expirada (401): vários erros juntos geram uma ação só, limpa o cache do TanStack Query e leva a página de destino segura para depois do login.",
+  "categories": ["api"],
+  "dependencies": ["@tanstack/react-query"],
+  "files": [
+    "@lib/session-expired.ts",
+    "@lib/session-expired.interface.ts",
+    "@lib/session-expired.constant.ts",
+    "@lib/session-expired.util.ts"
+  ],
+  "docs": [
+    "**Uso:** `export const session = createSessionExpiredHandler({ loginPath: \"/login\", getQueryClient, isPublicRequest: (url) => url.endsWith(\"/auth/login\"), onExpire: ({ returnTo }) => goToLogin(returnTo) })`, de `<lib>/session-expired`, uma vez, fora do componente. Com o `query-provider`: `<QueryProvider onError={(error) => session.handleError(error)}>` e `getQueryClient` de `<lib>/query-client`. Com outro `QueryClient`: `getQueryClient: () => queryClient`, e `handleError` no `onError` do `QueryCache` e do `MutationCache`, ou no interceptor do axios.",
+    "**Funções:** `session.handleError(error)` devolve `true` quando o erro é de sessão expirada: use para não mostrar outro aviso. `session.release()` libera a próxima expiração e busca de novo as queries que estão na tela. `toInternalPath(value)`, de `<lib>/session-expired.util`, devolve o caminho se ele for deste site, ou `null`.",
+    "**No login:** depois de entrar e guardar a sessão nova, chame `session.release()` e só então navegue para `toInternalPath(returnTo) || \"/\"`. Não chame antes: um 401 atrasado da sessão antiga contaria como nova expiração. Sem o `release()`, a segunda expiração não faz nada até a página recarregar. Passe pelo `toInternalPath` mesmo que o `returnTo` tenha saído daqui: na URL, qualquer pessoa pode trocar por um endereço de fora.",
+    "**Ordem:** no primeiro 401, apaga os dados do cache do Query, de queries e de mutations, e chama `onExpire` uma vez. Componente que não desmonta no login, como o cabeçalho, fica sem dado (`data` é `undefined`) até o `release()`, e então recebe o da pessoa que entrou. Os 401 seguintes devolvem `true` e não fazem nada até o `release()`. Não faz nada na página de login, nem no servidor.",
+    "**Regras:** só o status 401 conta, lido de `error.status` ou `error.response.status`: 403 é falta de permissão. `isPublicRequest` recebe o endereço da chamada, para senha errada no login não virar sessão expirada. Inclua a consulta de \"quem sou eu\" feita em página pública: sem isso, o 401 dela manda o visitante para o login. `loginPath` é o caminho inteiro do navegador, com basepath e idioma (`/app/login`). `returnTo` é o caminho com busca e hash, ou `null`. Se o projeto renova token, renove antes: chame `handleError` só quando a renovação falhar. O item não guarda token, não mostra aviso e não conhece o roteador. Store com dado da pessoa (Zustand, `localStorage`) é limpa no seu `onExpire`. Com o `form-unsaved-guard`, navegue com `ignoreBlocker: true` (`navigate({ to: \"/login\", ignoreBlocker: true })`): sem isso, a pergunta de alterações não salvas segura a pessoa em uma tela sem sessão."
+  ],
+  "meta": {
+    "useWhen": "Levar para o login quando a API responde 401, uma vez só, e voltar para a página certa.",
+    "requirements": "TanStack Query 5.100 ou superior e TypeScript com lib ES2020 e DOM",
+    "notes": [
+      "`returnTo` vem de `window.location`, com o basepath. Se o roteador tem basepath, navegue pelo histórico (`router.history.push`) ou tire o prefixo.",
+      "Com o `mutation-toast`: `getErrorMessage: (error) => session.handleError(error) ? null : \"...\"`. Chamar de novo com o mesmo erro não repete a ação."
+    ]
+  }
+}

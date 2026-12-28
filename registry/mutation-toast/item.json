@@ -1,0 +1,29 @@
+{
+  "name": "mutation-toast",
+  "type": "registry:lib",
+  "title": "Mutation Toast",
+  "description": "Mensagem (toast, notificação) de sucesso e erro de mutation do TanStack Query, declarada em meta: um erro, um aviso. Diz quais queries invalidar.",
+  "categories": ["api"],
+  "dependencies": ["@tanstack/react-query"],
+  "registryDependencies": ["sonner"],
+  "files": [
+    "@lib/mutation-toast.ts",
+    "@lib/mutation-toast.interface.ts",
+    "@lib/mutation-toast.constant.ts"
+  ],
+  "docs": [
+    "**Uso:** uma vez, na raiz: `const mutationToast = createMutationToast()`, de `<lib>/mutation-toast`, fora do componente. Com o `query-provider`: `<QueryProvider mutationCallbacks={mutationToast}>`. Com um `QueryClient` que já existe: `new QueryClient({ mutationCache: new MutationCache(mutationToast) })`. Ponha o `<Toaster />` do shadcn na raiz.",
+    "**Na mutation:** `useMutation({ mutationFn, meta: { successMessage: \"Cliente salvo\", invalidates: [[\"clients\"]] } })`. `meta` é tipado: chave errada não compila.",
+    "**Props:** em `meta`: `successMessage?` (sem ela, o sucesso não avisa), `errorMessage?` (texto, ou `false` para desligar o aviso de erro) e `invalidates?`, lista de chaves a invalidar no sucesso. Em `createMutationToast`: `getErrorMessage?(error)`, que dá o texto quando não há `errorMessage`. Se devolve `null`, o erro não avisa, nem com `errorMessage`.",
+    "**Texto do erro:** o padrão é um texto genérico, porque `error.message` costuma ser técnico. Com o `api-client`: `createMutationToast({ getErrorMessage: (error) => toApiError(error).message })`. Com o `session-expired`, devolva `null` quando `handleError(error)` for `true`: a sessão expirada já tem a ação dela.",
+    "**Regras:** o aviso de erro sai sempre, com ou sem `onError` na mutation: não chame `toast.error` no `onError`, ou serão dois. Quem mostra o erro de outro jeito, como nos campos do formulário (`form-dialog`, `form-wizard` e `form-server-errors`), usa `errorMessage: false`. A mutation fica pendente até as queries da tela terminarem de atualizar, e `onSuccess` roda depois disso. Chave que depende do resultado, e não das props, continua no `onSuccess`: `queryClient.invalidateQueries(...)`."
+  ],
+  "meta": {
+    "useWhen": "Avisar sucesso e erro de mutation sem repetir toast e invalidateQueries em cada tela.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Query 5.100 ou superior",
+    "notes": [
+      "O tipo de `meta` é registrado em `mutation-toast.interface.ts`. Se o projeto já registra `mutationMeta`, junte os campos em um tipo só: dois registros em `.ts` não compilam. Se o do projeto está em `.d.ts` com `skipLibCheck`, não há aviso: vale o tipo do item, e o `meta` antigo é que deixa de compilar.",
+      "Procure `toast.error` e `toast.success` em `onError` e `onSuccess` que já existem: com o item ligado, eles viram o segundo aviso."
+    ]
+  }
+}

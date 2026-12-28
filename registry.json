@@ -1070,6 +1070,425 @@
       }
     },
     {
+      "name": "api-client",
+      "type": "registry:lib",
+      "title": "API Client",
+      "description": "Cliente HTTP com fetch: resposta validada por zod, cancelamento, 204, corpo que não é JSON e erro normalizado (ApiError), também para erro de axios.",
+      "dependencies": [
+        "zod@^4"
+      ],
+      "files": [
+        {
+          "path": "registry/api-client/api-client.ts",
+          "type": "registry:lib",
+          "target": "@lib/api-client.ts"
+        },
+        {
+          "path": "registry/api-client/api-client.interface.ts",
+          "type": "registry:lib",
+          "target": "@lib/api-client.interface.ts"
+        },
+        {
+          "path": "registry/api-client/api-client.constant.ts",
+          "type": "registry:lib",
+          "target": "@lib/api-client.constant.ts"
+        },
+        {
+          "path": "registry/api-client/api-client.util.ts",
+          "type": "registry:lib",
+          "target": "@lib/api-client.util.ts"
+        },
+        {
+          "path": "registry/api-client/api-client.error.ts",
+          "type": "registry:lib",
+          "target": "@lib/api-client.error.ts"
+        }
+      ],
+      "docs": "**Uso:** `export const api = createApiClient({ baseUrl: \"/api\" })`, de `<lib>/api-client`. Na `queryFn`: `({ signal }) => api.get(\"/clients\", { schema: clientListSchema, searchParams: { page: 1 }, signal })`. No envio: `api.post(\"/clients\", { body: values, schema: clientSchema })`.\n\n**Funções:** `createApiClient({ baseUrl, getHeaders?, credentials?, fetch? })` devolve `get`, `post`, `put`, `patch`, `delete` e `request`. Opções de cada chamada: `schema`, `searchParams`, `headers`, `signal` e, fora do `get`, `body`. `request(path, { method })` devolve a `Response` crua, já com o erro tratado: use para arquivo. `toApiError(error)`, de `<lib>/api-client.error`, transforma qualquer erro em `ApiError`. `isAbortError(error)`, de `<lib>/api-client.util`, diz se foi cancelamento.\n\n**Erro:** toda falha vira `ApiError`, com `status`, `message`, `fieldErrors?` (`{ \"address.zip\": \"CEP inválido\" }`), `body` (o corpo original) e `url`. `status` 0 é falta de conexão ou tempo esgotado. Também vira `ApiError` a falha antes do envio: `getHeaders` que rejeita (com o status do erro, como o 401 da renovação do token), cabeçalho inválido e corpo que não vira JSON. Cancelamento não vira: chega um erro que `isAbortError` reconhece, mesmo com `controller.abort(\"motivo\")`. De 500 para cima, `message` é um texto pronto, porque o da API costuma ser interno. Corpo em HTML também não aparece na tela.\n\n**Next.js:** no servidor, `baseUrl` precisa do endereço completo (`https://api.site.com`): com `\"/api\"`, a chamada falha como se faltasse conexão. `ApiError` não atravessa do servidor para o navegador: por prop de Server Component ou Server Action, chega um `Error` genérico. Na Server Action, capture o erro e devolva um objeto: `const { status, message, fieldErrors } = toApiError(error); return { status, message, fieldErrors }`. No navegador, `toApiError(objeto)` entende essa cópia.\n\n**Já usa axios:** não troque de cliente. Use só `toApiError(error)`, que lê `error.response` sem importar o axios, inclusive `fieldErrors`. Com `responseType: \"blob\"`, o corpo do erro é um arquivo: use o `download-file`.\n\n**Regras:** sem `schema`, a resposta é `unknown`: passe o schema em vez de fazer cast. Resposta fora do schema lança `ApiError` com o status da resposta e o erro do zod em `cause`. O cliente não guarda token: `getHeaders` roda a cada chamada e pode ser assíncrona. Sessão em cookie de outro domínio pede `credentials: \"include\"`. Ponha `encodeURIComponent` em dado que entra no caminho: o endereço nunca sai do domínio de `baseUrl`, mas `../` sai do prefixo. Item de `searchParams` com `undefined` ou `null` fica de fora, e lista repete a chave. `FormData`, `Blob`, `URLSearchParams`, bytes e stream vão como estão, e sem o `Content-Type` de `getHeaders`: o navegador põe o certo, e o que for passado em `headers` vale. Texto vai como está, e o resto vira JSON. Não refaz chamada: isso é do `query-provider`. Erro de campo em formulário (`fieldErrors`): `form-server-errors`.",
+      "categories": [
+        "api"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Falar com a API por fetch, ou normalizar erro de API, também o do axios.",
+        "requirements": "components.json na raiz, TypeScript com lib ES2020 e DOM, e zod 4",
+        "notes": [
+          "Projeto com axios: mantenha o cliente dele e use só `toApiError`.",
+          "Os nomes lidos no corpo do erro (`message`, `detail`, `errors`, `issues`...) estão em `api-client.constant.ts`. Se a API usa outro formato, ajuste ali.",
+          "Não guarde token em `localStorage` nem em variável de módulo: leia em `getHeaders`, ou use cookie."
+        ]
+      }
+    },
+    {
+      "name": "crud-resource",
+      "type": "registry:lib",
+      "title": "CRUD Resource",
+      "description": "Fábrica de CRUD para TanStack Query: chaves, queryOptions de lista e detalhe, mutations de criar, editar e apagar com invalidação, tipadas por zod.",
+      "dependencies": [
+        "@tanstack/react-query@^5.100.0",
+        "zod@^4"
+      ],
+      "files": [
+        {
+          "path": "registry/crud-resource/crud-resource.ts",
+          "type": "registry:lib",
+          "target": "@lib/crud-resource.ts"
+        },
+        {
+          "path": "registry/crud-resource/crud-resource.interface.ts",
+          "type": "registry:lib",
+          "target": "@lib/crud-resource.interface.ts"
+        },
+        {
+          "path": "registry/crud-resource/crud-resource.util.ts",
+          "type": "registry:lib",
+          "target": "@lib/crud-resource.util.ts"
+        }
+      ],
+      "docs": "**Uso:** `export const clients = createResource({ name: \"clients\", schemas: { item, list, filters, create, update }, api: { list, detail, create, update, remove } })`, de `<lib>/crud-resource`, uma vez por recurso, fora do componente. Leitura: `useQuery(clients.list({ status: \"active\" }))` e `useQuery(clients.detail(id))`. Escrita: `useMutation(clients.create())`, `useMutation(clients.update())` com `mutate({ id, data })` e `useMutation(clients.remove())` com `mutate(id)`.\n\n**Funções:** em `api`, `list({ filters, signal })`, `detail({ id, signal })`, `create(data)`, `update({ id, data })` e `remove(id)`. Cada uma faz a chamada e devolve o corpo, com o cliente que o projeto já usa. Com o `api-client`: `list: ({ filters, signal }) => api.get(\"/clients\", { searchParams: filters, signal })`. Com axios: `list: async ({ filters, signal }) => (await http.get(\"/clients\", { params: filters, signal })).data`.\n\n**Schemas:** `item` e `list` conferem a resposta. `filters`, `create` e `update` só dão o tipo: passe a saída do schema, a mesma que o `handleSubmit` entrega. Eles não rodam de novo, porque um `transform` (reais em centavos) seria aplicado duas vezes. Sem filtro: `filters: z.object({})` e `clients.list({})`.\n\n**Cache:** criar e apagar invalidam todas as listas. Editar põe a resposta no detalhe, confere o detalhe se ele está na tela e invalida as listas. Em duas edições seguidas do mesmo registro, a resposta atrasada da primeira não cobre a segunda. O registro apagado sai do cache, ou assim que a tela que o mostra fechar. Outros recursos não mudam. A mutation só termina depois que as listas da tela atualizam. Isso roda dentro da `mutationFn`: `useMutation({ ...clients.create(), onSuccess })` não desliga a invalidação.\n\n**Regras:** `create` e `update` têm de devolver o registro: se a API responde 204, busque o registro dentro da função. Resposta fora do schema `item` é erro, mesmo que a API tenha gravado: a lista atualiza e mostra o registro, mas a tela vê uma falha. Acerte o schema, e não peça para salvar de novo. O filtro inteiro faz parte da chave, e `undefined` não conta: `{ status: undefined }` e `{}` são a mesma lista. `detail(1)` e `detail(\"1\")` também são o mesmo registro. Id que ainda não existe: `useQuery({ ...clients.detail(id), enabled: Boolean(id) })`. Para invalidar por fora: `clients.keys.all()`, `clients.keys.lists()` e `clients.keys.detail(id)`. Não use a chave de `list` em `useInfiniteQuery`: o formato do cache é outro. Recurso só de leitura não precisa deste item: use `queryOptions`.",
+      "categories": [
+        "api"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Chaves, consultas e mutations de um cadastro no TanStack Query: listar, ver, criar, editar e apagar. Não traz tela.",
+        "requirements": "TanStack Query 5.100 ou superior e zod 4",
+        "notes": [
+          "Mutation que muda outro recurso, como um pedido que baixa o estoque, precisa invalidar a chave dele também.",
+          "Aviso de sucesso com o `mutation-toast`: `useMutation({ ...clients.create(), meta: { successMessage: \"Cliente criado\" } })`."
+        ]
+      }
+    },
+    {
+      "name": "download-file",
+      "type": "registry:lib",
+      "title": "Download File",
+      "description": "Baixar arquivo da API (PDF, planilha, CSV, blob) com fetch ou axios: nome do Content-Disposition com acento, erro em JSON lido e estado de carregando.",
+      "registryDependencies": [
+        "dev-bernardofofg/ui-registry/api-client#v0.3.0"
+      ],
+      "files": [
+        {
+          "path": "registry/download-file/download-file.ts",
+          "type": "registry:lib",
+          "target": "@lib/download-file.ts"
+        },
+        {
+          "path": "registry/download-file/download-file.interface.ts",
+          "type": "registry:lib",
+          "target": "@lib/download-file.interface.ts"
+        },
+        {
+          "path": "registry/download-file/download-file.constant.ts",
+          "type": "registry:lib",
+          "target": "@lib/download-file.constant.ts"
+        },
+        {
+          "path": "registry/download-file/download-file.util.ts",
+          "type": "registry:lib",
+          "target": "@lib/download-file.util.ts"
+        },
+        {
+          "path": "registry/download-file/use-download-file.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-download-file.ts"
+        }
+      ],
+      "docs": "**Uso:** `const { download, isDownloading, error } = useDownloadFile()`, de `<hooks>/use-download-file`, e no clique `download({ request: () => api.request(\"/reports/1/file\"), fallbackName: \"relatorio.pdf\" })`. Com axios: `request: () => http.get(url, { responseType: \"blob\" })`. Com `fetch`: `request: () => fetch(url)`.\n\n**Funções:** `downloadFile({ request, fallbackName })`, de `<lib>/download-file`, faz o mesmo fora do React e lança `ApiError` se falhar. Com TanStack Query, use no lugar do hook: `useMutation({ mutationFn: downloadFile })`. `request` devolve a `Response` do `fetch` ou a resposta do axios com `data` em `Blob`.\n\n**Retorno do hook:** `download(input)` é sempre a mesma função e nunca rejeita: devolve `true` se o arquivo foi entregue ao navegador, e `false` se falhou, foi cancelado ou já havia outro em andamento. `error` é o `ApiError` da última tentativa, ou `null`.\n\n**Nome:** vem do `Content-Disposition`, com `filename*` antes de `filename`, e acento certo nos dois, sem pasta, espaço repetido nem caractere invisível. Sem ele, usa `fallbackName`. Em API de outro domínio, o navegador só mostra esse cabeçalho se o servidor mandar `Access-Control-Expose-Headers: Content-Disposition`.\n\n**Regras:** resposta com erro nunca vira arquivo: o JSON é lido, inclusive dentro do `Blob` que o axios entrega, e chega em `error.message`. Arquivo de zero byte também é erro, e a página em HTML ou o JSON que chega com status 200 (login, `{ \"success\": false }`), se o nome não termina em `.html` ou `json` e a resposta não tem `Content-Disposition`. Outro conteúdo errado com status 200 é salvo como veio. O arquivo inteiro passa pela memória: para centenas de MB, peça à API um link temporário e use `<a href>`. No botão, use `aria-disabled={isDownloading}`: `disabled` perde o foco. Em tabela, use o hook em um componente por linha: ele aceita um download por vez.",
+      "categories": [
+        "api"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Botão que baixa PDF, planilha ou CSV de uma rota que exige login.",
+        "requirements": "React 19, TypeScript com lib ES2020 e DOM, e zod 4 (vem com o api-client)",
+        "notes": [
+          "Projeto com axios: o `api-client` vem junto por causa do `ApiError`. Não precisa criar um cliente com ele.",
+          "Se o `Content-Disposition` chega vazio em produção e certo no servidor, falta o `Access-Control-Expose-Headers`."
+        ]
+      }
+    },
+    {
+      "name": "infinite-list",
+      "type": "registry:component",
+      "title": "Infinite List",
+      "description": "Lista com rolagem infinita (scroll infinito, load more) para useInfiniteQuery: carrega ao rolar ou no botão. Erro numa página mantém as anteriores.",
+      "dependencies": [
+        "@tanstack/react-query@^5.100.0"
+      ],
+      "registryDependencies": [
+        "alert",
+        "button",
+        "spinner",
+        "dev-bernardofofg/ui-registry/query-state#v0.3.0"
+      ],
+      "files": [
+        {
+          "path": "registry/infinite-list/infinite-list.tsx",
+          "type": "registry:component",
+          "target": "@components/query/infinite-list.tsx"
+        },
+        {
+          "path": "registry/infinite-list/infinite-list.interface.ts",
+          "type": "registry:component",
+          "target": "@components/query/infinite-list.interface.ts"
+        },
+        {
+          "path": "registry/infinite-list/infinite-list.constant.ts",
+          "type": "registry:component",
+          "target": "@components/query/infinite-list.constant.ts"
+        },
+        {
+          "path": "registry/infinite-list/infinite-list.util.ts",
+          "type": "registry:component",
+          "target": "@components/query/infinite-list.util.ts"
+        }
+      ],
+      "docs": "**Uso:** `<InfiniteList query={query} getKey={(client) => client.id} renderItem={(client) => <ClientRow client={client} />} />`, de `<components>/query/infinite-list`. A query junta as páginas no `select`: `useInfiniteQuery({ queryKey, queryFn: ({ pageParam, signal }) => getClients({ page: pageParam, signal }), initialPageParam: 1, getNextPageParam: (last) => last.nextPage, select: (data) => data.pages.flatMap((page) => page.items) })`.\n\n**Props:** `query`, `getKey(item)` e `renderItem(item)` obrigatórias; `empty?`, `loading?` e `getErrorMessage?(error)`, iguais às do `query-state`; `className?`, na lista. `renderItem` devolve o conteúdo do `<li>`, sem o `<li>`.\n\n**Carregamento:** chegar perto do fim da lista pede uma página. Cada página pede uma rolagem: se a página chega e o fim continua visível, a próxima espera a pessoa rolar de novo ou usar o botão. Sem ninguém rolar, lista curta não busca o resto sozinha; se a página em volta rola com o fim dela à vista, conta como rolagem. Chegar ao fim durante uma atualização pede a página quando ela acaba. Sem conexão, a lista avisa e continua quando a internet volta. A mesma página nunca é pedida duas vezes ao mesmo tempo.\n\n**Erro:** se uma página falha, as anteriores ficam, a rolagem para de pedir, e o botão vira `Tentar de novo`, que refaz só aquela página. Carregando, erro na primeira página e vazio vêm do `query-state`: não embrulhe em outro.\n\n**Regras:** sem o `select`, o tipo não aceita a query. `getNextPageParam` devolve `undefined` ou `null` quando acaba. A última página com `nextPage` preenchido pede páginas vazias para sempre. Paginação por número repete item quando entra registro novo no começo: o item repetido aparece uma vez só, pela chave, mas um registro apagado ainda faz pular outro. Prefira cursor. `refetch()` busca de novo todas as páginas carregadas: em lista longa, limite com `maxPages`. Milhares de linhas pedem virtualização, que este item não faz. Com total e número de página, use tabela paginada.",
+      "categories": [
+        "api"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Lista que carrega mais ao rolar, com useInfiniteQuery: extrato, feed, histórico.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Query 5.100 ou superior",
+        "notes": [
+          "Funciona com a rolagem da página ou de um contêiner. O contêiner precisa de altura limitada (`max-h-*`) e `overflow-y-auto`.",
+          "Deixe rodapé fora da página que rola: a lista cresce, e ele nunca é alcançado."
+        ]
+      }
+    },
+    {
+      "name": "mutation-toast",
+      "type": "registry:lib",
+      "title": "Mutation Toast",
+      "description": "Mensagem (toast, notificação) de sucesso e erro de mutation do TanStack Query, declarada em meta: um erro, um aviso. Diz quais queries invalidar.",
+      "dependencies": [
+        "@tanstack/react-query@^5.100.0"
+      ],
+      "registryDependencies": [
+        "sonner"
+      ],
+      "files": [
+        {
+          "path": "registry/mutation-toast/mutation-toast.ts",
+          "type": "registry:lib",
+          "target": "@lib/mutation-toast.ts"
+        },
+        {
+          "path": "registry/mutation-toast/mutation-toast.interface.ts",
+          "type": "registry:lib",
+          "target": "@lib/mutation-toast.interface.ts"
+        },
+        {
+          "path": "registry/mutation-toast/mutation-toast.constant.ts",
+          "type": "registry:lib",
+          "target": "@lib/mutation-toast.constant.ts"
+        }
+      ],
+      "docs": "**Uso:** uma vez, na raiz: `const mutationToast = createMutationToast()`, de `<lib>/mutation-toast`, fora do componente. Com o `query-provider`: `<QueryProvider mutationCallbacks={mutationToast}>`. Com um `QueryClient` que já existe: `new QueryClient({ mutationCache: new MutationCache(mutationToast) })`. Ponha o `<Toaster />` do shadcn na raiz.\n\n**Na mutation:** `useMutation({ mutationFn, meta: { successMessage: \"Cliente salvo\", invalidates: [[\"clients\"]] } })`. `meta` é tipado: chave errada não compila.\n\n**Props:** em `meta`: `successMessage?` (sem ela, o sucesso não avisa), `errorMessage?` (texto, ou `false` para desligar o aviso de erro) e `invalidates?`, lista de chaves a invalidar no sucesso. Em `createMutationToast`: `getErrorMessage?(error)`, que dá o texto quando não há `errorMessage`. Se devolve `null`, o erro não avisa, nem com `errorMessage`.\n\n**Texto do erro:** o padrão é um texto genérico, porque `error.message` costuma ser técnico. Com o `api-client`: `createMutationToast({ getErrorMessage: (error) => toApiError(error).message })`. Com o `session-expired`, devolva `null` quando `handleError(error)` for `true`: a sessão expirada já tem a ação dela.\n\n**Regras:** o aviso de erro sai sempre, com ou sem `onError` na mutation: não chame `toast.error` no `onError`, ou serão dois. Quem mostra o erro de outro jeito, como nos campos do formulário (`form-dialog`, `form-wizard` e `form-server-errors`), usa `errorMessage: false`. A mutation fica pendente até as queries da tela terminarem de atualizar, e `onSuccess` roda depois disso. Chave que depende do resultado, e não das props, continua no `onSuccess`: `queryClient.invalidateQueries(...)`.",
+      "categories": [
+        "api"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Avisar sucesso e erro de mutation sem repetir toast e invalidateQueries em cada tela.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Query 5.100 ou superior",
+        "notes": [
+          "O tipo de `meta` é registrado em `mutation-toast.interface.ts`. Se o projeto já registra `mutationMeta`, junte os campos em um tipo só: dois registros em `.ts` não compilam. Se o do projeto está em `.d.ts` com `skipLibCheck`, não há aviso: vale o tipo do item, e o `meta` antigo é que deixa de compilar.",
+          "Procure `toast.error` e `toast.success` em `onError` e `onSuccess` que já existem: com o item ligado, eles viram o segundo aviso."
+        ]
+      }
+    },
+    {
+      "name": "query-polling",
+      "type": "registry:hook",
+      "title": "Query Polling",
+      "description": "Hook usePolling: consulta a API de tempos em tempos (polling) até o status final, como pagamento ou importação, com limite de tempo e de erros.",
+      "dependencies": [
+        "@tanstack/react-query@^5.100.0"
+      ],
+      "files": [
+        {
+          "path": "registry/query-polling/use-polling.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-polling.ts"
+        },
+        {
+          "path": "registry/query-polling/use-polling.interface.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-polling.interface.ts"
+        },
+        {
+          "path": "registry/query-polling/use-polling.constant.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-polling.constant.ts"
+        }
+      ],
+      "docs": "**Uso:** `const { data, status, restart } = usePolling({ queryKey: [\"payment\", id], queryFn: ({ signal }) => getPayment(id, signal), isDone: (payment) => payment.status !== \"pending\", interval: 3000, timeout: 300000 })`, de `<hooks>/use-polling`. De um `queryOptions`, passe só os dois campos: `const { queryKey, queryFn } = payments.detail(id)`. Espalhar o objeto não compila, porque as outras opções seriam ignoradas.\n\n**Props:** `queryKey`, `queryFn`, `isDone(data)`, `interval` e `timeout` (em milissegundos) obrigatórias; `enabled?`, para esperar o id existir.\n\n**Retorno:** `status`: `\"idle\"` (`enabled` falso), `\"polling\"`, `\"done\"`, `\"error\"` ou `\"timeout\"`; `data` (a última resposta, também depois de erro ou tempo esgotado), `error`, `isFetching` e `restart()`, que zera o tempo e consulta na hora. Com `enabled` falso, `restart()` não faz nada. A função é sempre a mesma enquanto `enabled` não muda: pode ir em `useEffect`.\n\n**Parada:** estado final, 3 falhas seguidas ou tempo limite. Uma falha isolada não para, e o `error` só aparece na terceira. O intervalo conta a partir da resposta: chamada lenta nunca se sobrepõe a outra. Com a aba escondida, não consulta. Ao voltar, consulta na hora, e se o tempo acabou enquanto a pessoa estava fora (pagando no app do banco), faz uma última consulta antes de `\"timeout\"`.\n\n**Regras:** `isDone` tem de incluir todo estado final, inclusive recusado, expirado e cancelado: se faltar um, a consulta só para no tempo limite. `\"timeout\"` não quer dizer que falhou: diga que a confirmação pode demorar e ofereça `restart`. Trocar a `queryKey` começa outra contagem, também ao voltar para uma chave que já esgotou o tempo. O que fazer no fim (navegar, invalidar) fica com a tela. O hook não conta o tempo na tela nem substitui o prazo do servidor: a expiração vem dele.",
+      "categories": [
+        "api"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Esperar um status mudar no servidor: importação, geração de arquivo. Pix é `pix-payment`.",
+        "requirements": "React 19 e TanStack Query 5.100 ou superior",
+        "notes": [
+          "`interval` abaixo de 2000 em produção costuma esbarrar no limite de chamadas da API.",
+          "Se a API avisa por WebSocket ou SSE, use o aviso no lugar deste item."
+        ]
+      }
+    },
+    {
+      "name": "query-provider",
+      "type": "registry:component",
+      "title": "Query Provider",
+      "description": "Provider do TanStack Query (React Query): QueryClient por requisição no servidor, erro global num lugar só e sem nova tentativa em 401, 403, 404 e 422.",
+      "dependencies": [
+        "@tanstack/react-query@^5.100.0"
+      ],
+      "files": [
+        {
+          "path": "registry/query-provider/query-provider.tsx",
+          "type": "registry:component",
+          "target": "@components/query/query-provider.tsx"
+        },
+        {
+          "path": "registry/query-provider/query-provider.interface.ts",
+          "type": "registry:component",
+          "target": "@components/query/query-provider.interface.ts"
+        },
+        {
+          "path": "registry/query-provider/query-client.ts",
+          "type": "registry:lib",
+          "target": "@lib/query-client.ts"
+        },
+        {
+          "path": "registry/query-provider/query-client.interface.ts",
+          "type": "registry:lib",
+          "target": "@lib/query-client.interface.ts"
+        },
+        {
+          "path": "registry/query-provider/query-client.constant.ts",
+          "type": "registry:lib",
+          "target": "@lib/query-client.constant.ts"
+        },
+        {
+          "path": "registry/query-provider/query-client.util.ts",
+          "type": "registry:lib",
+          "target": "@lib/query-client.util.ts"
+        }
+      ],
+      "docs": "**Uso:** `<QueryProvider onError={(error, source) => reportError(error)}>{children}</QueryProvider>`, de `<components>/query/query-provider`, uma vez, na raiz. No Next.js, ponha num arquivo com `\"use client\"` (`app/providers.tsx`) e use no `layout.tsx`: função não passa de Server para Client Component.\n\n**Props:** `onError?(error, source)`, com `source` `\"query\"` ou `\"mutation\"`; `mutationCallbacks?` (`onMutate`, `onError`, `onSuccess`, `onSettled`), chamados em toda mutation, no `MutationCache`. É ali que entra o `mutation-toast`: `mutationCallbacks={createMutationToast()}`.\n\n**Funções:** `getQueryClient()`, de `<lib>/query-client`, devolve o cliente do navegador, o mesmo do provider: use fora do React, em `loader`, no contexto do roteador ou no `session-expired`. Em componente, use `useQueryClient()`. No servidor, cada chamada cria um cliente novo: num Server Component, chame uma vez por requisição e passe adiante com `dehydrate`.\n\n**Nova tentativa:** até 2, só em falta de conexão, 408, 429, 500 para cima e erro sem status. Os outros 4xx e resposta fora do schema falham na hora. O status vem de `error.status` ou `error.response.status`: serve para `ApiError` e axios. Se o seu cliente lança `new Error(texto)`, o status se perde, e tudo é tentado de novo. No servidor não há nova tentativa. Mutation nunca é refeita.\n\n**Regras:** `onError` roda uma vez por falha, depois das tentativas, mesmo que a mutation tenha `onError` próprio, e não roda em cancelamento. Vale sempre a última versão da função, e também na primeira busca de uma tela que suspende antes de o provider montar. Erro de query já aparece na tela com o `query-state`: use `onError` para sessão expirada e monitoramento, e não para mais um aviso. Não crie outro `new QueryClient()`: ele teria outro cache. O resto (`staleTime`, busca ao focar a janela) fica no padrão da biblioteca.",
+      "categories": [
+        "api"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Começar a usar TanStack Query, ou tratar erro de query e mutation num lugar só.",
+        "requirements": "React 19 e TanStack Query 5.100 ou superior",
+        "notes": [
+          "Projeto que já tem `QueryClient`: não crie o segundo. Leve para o dele o `shouldRetryRequest` e o `onError` do `QueryCache` e do `MutationCache`.",
+          "Next.js: `staleTime` 0 faz o navegador buscar de novo o que o servidor já buscou. Se usa `HydrationBoundary`, ponha um `staleTime` na própria query."
+        ]
+      }
+    },
+    {
+      "name": "query-state",
+      "type": "registry:component",
+      "title": "Query State",
+      "description": "Estados de tela do TanStack Query: carregando (loading, skeleton), erro com tentar de novo, vazio (empty state) e dados. Falha ao atualizar mantém o dado.",
+      "dependencies": [
+        "@tanstack/react-query@^5.100.0"
+      ],
+      "registryDependencies": [
+        "alert",
+        "button",
+        "empty",
+        "skeleton",
+        "spinner"
+      ],
+      "files": [
+        {
+          "path": "registry/query-state/query-state.tsx",
+          "type": "registry:component",
+          "target": "@components/query/query-state.tsx"
+        },
+        {
+          "path": "registry/query-state/query-state.interface.ts",
+          "type": "registry:component",
+          "target": "@components/query/query-state.interface.ts"
+        },
+        {
+          "path": "registry/query-state/query-state.constant.ts",
+          "type": "registry:component",
+          "target": "@components/query/query-state.constant.ts"
+        },
+        {
+          "path": "registry/query-state/query-state.util.ts",
+          "type": "registry:component",
+          "target": "@components/query/query-state.util.ts"
+        }
+      ],
+      "docs": "**Uso:** `<QueryState query={query}>{(clients) => <ClientTable rows={clients} />}</QueryState>`, de `<components>/query/query-state`, com `query = useQuery(...)`. O tipo de `clients` vem da query, sem `undefined`.\n\n**Props:** `query` e `children(data)` obrigatórias; `isEmpty?(data)` (o padrão é lista com zero itens), `empty?` (no lugar do vazio padrão), `loading?` (no lugar do skeleton padrão), `getErrorMessage?(error)`, que nunca recebe `null`, e `className?`. `empty={null}` e `loading={null}` não mostram nada no lugar do padrão.\n\n**Telas:** carregando, erro sem dado, vazio e dados. `Nenhum resultado` só aparece depois de uma resposta com sucesso. Se uma atualização falha e já há dado, ele continua na tela, com um aviso por cima e o botão de tentar de novo. Sem conexão na primeira busca, a tela diz isso, em vez de carregar para sempre.\n\n**Regras:** resposta como `{ items, total }` pede `isEmpty={(page) => page.items.length === 0}`: sem ele, a tela vazia nunca aparece. Query com `enabled: false` e sem dado não mostra nada. Troca de página ou filtro sem piscar pede `placeholderData: keepPreviousData` na query. O texto de erro padrão é genérico. Com o `api-client`: `getErrorMessage={(error) => toApiError(error).message}`. Duas queries independentes na tela pedem dois `QueryState`. O componente envolve tudo em uma `div`: não use dentro de `<tbody>`. Para lista com rolagem infinita, use o `infinite-list`, que já traz este item.",
+      "categories": [
+        "api"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Mostrar carregando, erro, vazio e dados de um useQuery sem confundir falha com lista vazia.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Query 5.100 ou superior",
+        "notes": [
+          "Passe em `loading` um skeleton com o formato do conteúdo: a tela não pula quando o dado chega.",
+          "Vazio por causa de filtro pede outro texto: passe `empty` conforme o filtro."
+        ]
+      }
+    },
+    {
+      "name": "session-expired",
+      "type": "registry:lib",
+      "title": "Session Expired",
+      "description": "Sessão expirada (401): vários erros juntos geram uma ação só, limpa o cache do TanStack Query e leva a página de destino segura para depois do login.",
+      "dependencies": [
+        "@tanstack/react-query@^5.100.0"
+      ],
+      "files": [
+        {
+          "path": "registry/session-expired/session-expired.ts",
+          "type": "registry:lib",
+          "target": "@lib/session-expired.ts"
+        },
+        {
+          "path": "registry/session-expired/session-expired.interface.ts",
+          "type": "registry:lib",
+          "target": "@lib/session-expired.interface.ts"
+        },
+        {
+          "path": "registry/session-expired/session-expired.constant.ts",
+          "type": "registry:lib",
+          "target": "@lib/session-expired.constant.ts"
+        },
+        {
+          "path": "registry/session-expired/session-expired.util.ts",
+          "type": "registry:lib",
+          "target": "@lib/session-expired.util.ts"
+        }
+      ],
+      "docs": "**Uso:** `export const session = createSessionExpiredHandler({ loginPath: \"/login\", getQueryClient, isPublicRequest: (url) => url.endsWith(\"/auth/login\"), onExpire: ({ returnTo }) => goToLogin(returnTo) })`, de `<lib>/session-expired`, uma vez, fora do componente. Com o `query-provider`: `<QueryProvider onError={(error) => session.handleError(error)}>` e `getQueryClient` de `<lib>/query-client`. Com outro `QueryClient`: `getQueryClient: () => queryClient`, e `handleError` no `onError` do `QueryCache` e do `MutationCache`, ou no interceptor do axios.\n\n**Funções:** `session.handleError(error)` devolve `true` quando o erro é de sessão expirada: use para não mostrar outro aviso. `session.release()` libera a próxima expiração e busca de novo as queries que estão na tela. `toInternalPath(value)`, de `<lib>/session-expired.util`, devolve o caminho se ele for deste site, ou `null`.\n\n**No login:** depois de entrar e guardar a sessão nova, chame `session.release()` e só então navegue para `toInternalPath(returnTo) || \"/\"`. Não chame antes: um 401 atrasado da sessão antiga contaria como nova expiração. Sem o `release()`, a segunda expiração não faz nada até a página recarregar. Passe pelo `toInternalPath` mesmo que o `returnTo` tenha saído daqui: na URL, qualquer pessoa pode trocar por um endereço de fora.\n\n**Ordem:** no primeiro 401, apaga os dados do cache do Query, de queries e de mutations, e chama `onExpire` uma vez. Componente que não desmonta no login, como o cabeçalho, fica sem dado (`data` é `undefined`) até o `release()`, e então recebe o da pessoa que entrou. Os 401 seguintes devolvem `true` e não fazem nada até o `release()`. Não faz nada na página de login, nem no servidor.\n\n**Regras:** só o status 401 conta, lido de `error.status` ou `error.response.status`: 403 é falta de permissão. `isPublicRequest` recebe o endereço da chamada, para senha errada no login não virar sessão expirada. Inclua a consulta de \"quem sou eu\" feita em página pública: sem isso, o 401 dela manda o visitante para o login. `loginPath` é o caminho inteiro do navegador, com basepath e idioma (`/app/login`). `returnTo` é o caminho com busca e hash, ou `null`. Se o projeto renova token, renove antes: chame `handleError` só quando a renovação falhar. O item não guarda token, não mostra aviso e não conhece o roteador. Store com dado da pessoa (Zustand, `localStorage`) é limpa no seu `onExpire`. Com o `form-unsaved-guard`, navegue com `ignoreBlocker: true` (`navigate({ to: \"/login\", ignoreBlocker: true })`): sem isso, a pergunta de alterações não salvas segura a pessoa em uma tela sem sessão.",
+      "categories": [
+        "api"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Levar para o login quando a API responde 401, uma vez só, e voltar para a página certa.",
+        "requirements": "TanStack Query 5.100 ou superior e TypeScript com lib ES2020 e DOM",
+        "notes": [
+          "`returnTo` vem de `window.location`, com o basepath. Se o roteador tem basepath, navegue pelo histórico (`router.history.push`) ou tire o prefixo.",
+          "Com o `mutation-toast`: `getErrorMessage: (error) => session.handleError(error) ? null : \"...\"`. Chamar de novo com o mesmo erro não repete a ação."
+        ]
+      }
+    },
+    {
       "name": "confirm-dialog",
       "type": "registry:component",
       "title": "Confirm Dialog",

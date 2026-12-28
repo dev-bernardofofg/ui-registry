@@ -49,6 +49,20 @@ Galeria: https://ui-registry-ten.vercel.app. O índice tem busca e filtro por ca
 | `pix-key` | Campo ou exibição de chave Pix, com o tipo descoberto pelo texto. |
 | `zod-br` | Schema zod com CPF, CNPJ, telefone, CEP ou valor em real. |
 
+### API e TanStack Query
+
+| Item | Usar quando |
+|---|---|
+| `api-client` | Falar com a API por fetch, ou normalizar erro de API, também o do axios. |
+| `crud-resource` | Chaves, consultas e mutations de um cadastro no TanStack Query: listar, ver, criar, editar e apagar. Não traz tela. |
+| `download-file` | Botão que baixa PDF, planilha ou CSV de uma rota que exige login. |
+| `infinite-list` | Lista que carrega mais ao rolar, com useInfiniteQuery: extrato, feed, histórico. |
+| `mutation-toast` | Avisar sucesso e erro de mutation sem repetir toast e invalidateQueries em cada tela. |
+| `query-polling` | Esperar um status mudar no servidor: importação, geração de arquivo. Pix é `pix-payment`. |
+| `query-provider` | Começar a usar TanStack Query, ou tratar erro de query e mutation num lugar só. |
+| `query-state` | Mostrar carregando, erro, vazio e dados de um useQuery sem confundir falha com lista vazia. |
+| `session-expired` | Levar para o login quando a API responde 401, uma vez só, e voltar para a página certa. |
+
 ### Interface e estado
 
 | Item | Usar quando |

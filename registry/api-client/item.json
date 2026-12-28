@@ -1,0 +1,32 @@
+{
+  "name": "api-client",
+  "type": "registry:lib",
+  "title": "API Client",
+  "description": "Cliente HTTP com fetch: resposta validada por zod, cancelamento, 204, corpo que não é JSON e erro normalizado (ApiError), também para erro de axios.",
+  "categories": ["api"],
+  "dependencies": ["zod"],
+  "files": [
+    "@lib/api-client.ts",
+    "@lib/api-client.interface.ts",
+    "@lib/api-client.constant.ts",
+    "@lib/api-client.util.ts",
+    "@lib/api-client.error.ts"
+  ],
+  "docs": [
+    "**Uso:** `export const api = createApiClient({ baseUrl: \"/api\" })`, de `<lib>/api-client`. Na `queryFn`: `({ signal }) => api.get(\"/clients\", { schema: clientListSchema, searchParams: { page: 1 }, signal })`. No envio: `api.post(\"/clients\", { body: values, schema: clientSchema })`.",
+    "**Funções:** `createApiClient({ baseUrl, getHeaders?, credentials?, fetch? })` devolve `get`, `post`, `put`, `patch`, `delete` e `request`. Opções de cada chamada: `schema`, `searchParams`, `headers`, `signal` e, fora do `get`, `body`. `request(path, { method })` devolve a `Response` crua, já com o erro tratado: use para arquivo. `toApiError(error)`, de `<lib>/api-client.error`, transforma qualquer erro em `ApiError`. `isAbortError(error)`, de `<lib>/api-client.util`, diz se foi cancelamento.",
+    "**Erro:** toda falha vira `ApiError`, com `status`, `message`, `fieldErrors?` (`{ \"address.zip\": \"CEP inválido\" }`), `body` (o corpo original) e `url`. `status` 0 é falta de conexão ou tempo esgotado. Também vira `ApiError` a falha antes do envio: `getHeaders` que rejeita (com o status do erro, como o 401 da renovação do token), cabeçalho inválido e corpo que não vira JSON. Cancelamento não vira: chega um erro que `isAbortError` reconhece, mesmo com `controller.abort(\"motivo\")`. De 500 para cima, `message` é um texto pronto, porque o da API costuma ser interno. Corpo em HTML também não aparece na tela.",
+    "**Next.js:** no servidor, `baseUrl` precisa do endereço completo (`https://api.site.com`): com `\"/api\"`, a chamada falha como se faltasse conexão. `ApiError` não atravessa do servidor para o navegador: por prop de Server Component ou Server Action, chega um `Error` genérico. Na Server Action, capture o erro e devolva um objeto: `const { status, message, fieldErrors } = toApiError(error); return { status, message, fieldErrors }`. No navegador, `toApiError(objeto)` entende essa cópia.",
+    "**Já usa axios:** não troque de cliente. Use só `toApiError(error)`, que lê `error.response` sem importar o axios, inclusive `fieldErrors`. Com `responseType: \"blob\"`, o corpo do erro é um arquivo: use o `download-file`.",
+    "**Regras:** sem `schema`, a resposta é `unknown`: passe o schema em vez de fazer cast. Resposta fora do schema lança `ApiError` com o status da resposta e o erro do zod em `cause`. O cliente não guarda token: `getHeaders` roda a cada chamada e pode ser assíncrona. Sessão em cookie de outro domínio pede `credentials: \"include\"`. Ponha `encodeURIComponent` em dado que entra no caminho: o endereço nunca sai do domínio de `baseUrl`, mas `../` sai do prefixo. Item de `searchParams` com `undefined` ou `null` fica de fora, e lista repete a chave. `FormData`, `Blob`, `URLSearchParams`, bytes e stream vão como estão, e sem o `Content-Type` de `getHeaders`: o navegador põe o certo, e o que for passado em `headers` vale. Texto vai como está, e o resto vira JSON. Não refaz chamada: isso é do `query-provider`. Erro de campo em formulário (`fieldErrors`): `form-server-errors`."
+  ],
+  "meta": {
+    "useWhen": "Falar com a API por fetch, ou normalizar erro de API, também o do axios.",
+    "requirements": "components.json na raiz, TypeScript com lib ES2020 e DOM, e zod 4",
+    "notes": [
+      "Projeto com axios: mantenha o cliente dele e use só `toApiError`.",
+      "Os nomes lidos no corpo do erro (`message`, `detail`, `errors`, `issues`...) estão em `api-client.constant.ts`. Se a API usa outro formato, ajuste ali.",
+      "Não guarde token em `localStorage` nem em variável de módulo: leia em `getHeaders`, ou use cookie."
+    ]
+  }
+}

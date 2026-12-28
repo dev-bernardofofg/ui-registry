@@ -1,0 +1,30 @@
+{
+  "name": "infinite-list",
+  "type": "registry:component",
+  "title": "Infinite List",
+  "description": "Lista com rolagem infinita (scroll infinito, load more) para useInfiniteQuery: carrega ao rolar ou no botão. Erro numa página mantém as anteriores.",
+  "categories": ["api"],
+  "dependencies": ["@tanstack/react-query"],
+  "registryDependencies": ["alert", "button", "spinner", "./query-state"],
+  "files": [
+    "@components/query/infinite-list.tsx",
+    "@components/query/infinite-list.interface.ts",
+    "@components/query/infinite-list.constant.ts",
+    "@components/query/infinite-list.util.ts"
+  ],
+  "docs": [
+    "**Uso:** `<InfiniteList query={query} getKey={(client) => client.id} renderItem={(client) => <ClientRow client={client} />} />`, de `<components>/query/infinite-list`. A query junta as páginas no `select`: `useInfiniteQuery({ queryKey, queryFn: ({ pageParam, signal }) => getClients({ page: pageParam, signal }), initialPageParam: 1, getNextPageParam: (last) => last.nextPage, select: (data) => data.pages.flatMap((page) => page.items) })`.",
+    "**Props:** `query`, `getKey(item)` e `renderItem(item)` obrigatórias; `empty?`, `loading?` e `getErrorMessage?(error)`, iguais às do `query-state`; `className?`, na lista. `renderItem` devolve o conteúdo do `<li>`, sem o `<li>`.",
+    "**Carregamento:** chegar perto do fim da lista pede uma página. Cada página pede uma rolagem: se a página chega e o fim continua visível, a próxima espera a pessoa rolar de novo ou usar o botão. Sem ninguém rolar, lista curta não busca o resto sozinha; se a página em volta rola com o fim dela à vista, conta como rolagem. Chegar ao fim durante uma atualização pede a página quando ela acaba. Sem conexão, a lista avisa e continua quando a internet volta. A mesma página nunca é pedida duas vezes ao mesmo tempo.",
+    "**Erro:** se uma página falha, as anteriores ficam, a rolagem para de pedir, e o botão vira `Tentar de novo`, que refaz só aquela página. Carregando, erro na primeira página e vazio vêm do `query-state`: não embrulhe em outro.",
+    "**Regras:** sem o `select`, o tipo não aceita a query. `getNextPageParam` devolve `undefined` ou `null` quando acaba. A última página com `nextPage` preenchido pede páginas vazias para sempre. Paginação por número repete item quando entra registro novo no começo: o item repetido aparece uma vez só, pela chave, mas um registro apagado ainda faz pular outro. Prefira cursor. `refetch()` busca de novo todas as páginas carregadas: em lista longa, limite com `maxPages`. Milhares de linhas pedem virtualização, que este item não faz. Com total e número de página, use tabela paginada."
+  ],
+  "meta": {
+    "useWhen": "Lista que carrega mais ao rolar, com useInfiniteQuery: extrato, feed, histórico.",
+    "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Query 5.100 ou superior",
+    "notes": [
+      "Funciona com a rolagem da página ou de um contêiner. O contêiner precisa de altura limitada (`max-h-*`) e `overflow-y-auto`.",
+      "Deixe rodapé fora da página que rola: a lista cresce, e ele nunca é alcançado."
+    ]
+  }
+}

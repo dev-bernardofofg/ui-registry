@@ -235,6 +235,117 @@
       "@/lib/zod-br.interface": [
         "./registry/zod-br/zod-br.interface.ts"
       ],
+      "@/lib/api-client": [
+        "./registry/api-client/api-client.ts"
+      ],
+      "@/lib/api-client.interface": [
+        "./registry/api-client/api-client.interface.ts"
+      ],
+      "@/lib/api-client.constant": [
+        "./registry/api-client/api-client.constant.ts"
+      ],
+      "@/lib/api-client.util": [
+        "./registry/api-client/api-client.util.ts"
+      ],
+      "@/lib/api-client.error": [
+        "./registry/api-client/api-client.error.ts"
+      ],
+      "@/lib/crud-resource": [
+        "./registry/crud-resource/crud-resource.ts"
+      ],
+      "@/lib/crud-resource.interface": [
+        "./registry/crud-resource/crud-resource.interface.ts"
+      ],
+      "@/lib/crud-resource.util": [
+        "./registry/crud-resource/crud-resource.util.ts"
+      ],
+      "@/lib/download-file": [
+        "./registry/download-file/download-file.ts"
+      ],
+      "@/lib/download-file.interface": [
+        "./registry/download-file/download-file.interface.ts"
+      ],
+      "@/lib/download-file.constant": [
+        "./registry/download-file/download-file.constant.ts"
+      ],
+      "@/lib/download-file.util": [
+        "./registry/download-file/download-file.util.ts"
+      ],
+      "@/hooks/use-download-file": [
+        "./registry/download-file/use-download-file.ts"
+      ],
+      "@/components/query/infinite-list": [
+        "./registry/infinite-list/infinite-list.tsx"
+      ],
+      "@/components/query/infinite-list.interface": [
+        "./registry/infinite-list/infinite-list.interface.ts"
+      ],
+      "@/components/query/infinite-list.constant": [
+        "./registry/infinite-list/infinite-list.constant.ts"
+      ],
+      "@/components/query/infinite-list.util": [
+        "./registry/infinite-list/infinite-list.util.ts"
+      ],
+      "@/lib/mutation-toast": [
+        "./registry/mutation-toast/mutation-toast.ts"
+      ],
+      "@/lib/mutation-toast.interface": [
+        "./registry/mutation-toast/mutation-toast.interface.ts"
+      ],
+      "@/lib/mutation-toast.constant": [
+        "./registry/mutation-toast/mutation-toast.constant.ts"
+      ],
+      "@/hooks/use-polling": [
+        "./registry/query-polling/use-polling.ts"
+      ],
+      "@/hooks/use-polling.interface": [
+        "./registry/query-polling/use-polling.interface.ts"
+      ],
+      "@/hooks/use-polling.constant": [
+        "./registry/query-polling/use-polling.constant.ts"
+      ],
+      "@/components/query/query-provider": [
+        "./registry/query-provider/query-provider.tsx"
+      ],
+      "@/components/query/query-provider.interface": [
+        "./registry/query-provider/query-provider.interface.ts"
+      ],
+      "@/lib/query-client": [
+        "./registry/query-provider/query-client.ts"
+      ],
+      "@/lib/query-client.interface": [
+        "./registry/query-provider/query-client.interface.ts"
+      ],
+      "@/lib/query-client.constant": [
+        "./registry/query-provider/query-client.constant.ts"
+      ],
+      "@/lib/query-client.util": [
+        "./registry/query-provider/query-client.util.ts"
+      ],
+      "@/components/query/query-state": [
+        "./registry/query-state/query-state.tsx"
+      ],
+      "@/components/query/query-state.interface": [
+        "./registry/query-state/query-state.interface.ts"
+      ],
+      "@/components/query/query-state.constant": [
+        "./registry/query-state/query-state.constant.ts"
+      ],
+      "@/components/query/query-state.util": [
+        "./registry/query-state/query-state.util.ts"
+      ],
+      "@/lib/session-expired": [
+        "./registry/session-expired/session-expired.ts"
+      ],
+      "@/lib/session-expired.interface": [
+        "./registry/session-expired/session-expired.interface.ts"
+      ],
+      "@/lib/session-expired.constant": [
+        "./registry/session-expired/session-expired.constant.ts"
+      ],
+      "@/lib/session-expired.util": [
+        "./registry/session-expired/session-expired.util.ts"
+      ],
       "@/components/confirm-dialog/confirm-dialog": [
         "./registry/confirm-dialog/confirm-dialog.tsx"
       ],
