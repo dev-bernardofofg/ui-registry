@@ -46,7 +46,7 @@ export const scenarios: IE2eScenario[] = [
       await search.fill("exemplo");
       await expectEqual(() => readRange(demo), "Mostrando 1 a 4 de 4");
       const clear = demo.getByRole("button", { name: "Limpar filtros" });
-      // Texto que ainda não foi enviado também sai.
+      // Sair do campo envia o texto na hora, e a limpeza vem por cima dele.
       await search.fill("exemplo de novo");
       await clear.press("Enter");
       await expectEqual(() => readRange(demo), "Mostrando 1 a 10 de 135");
@@ -54,7 +54,10 @@ export const scenarios: IE2eScenario[] = [
       await expectEqual(() => status.textContent(), "Situação: todos");
       await expectEqual(() => isFocused(clear), true);
       await expectEqual(() => clear.getAttribute("aria-disabled"), "true");
-      await expectEqual(() => readOutput(demo, SEARCHES), ["exemplo"]);
+      await expectEqual(
+        () => readOutput(demo, SEARCHES),
+        ["exemplo", "exemplo de novo"],
+      );
     },
   },
   {

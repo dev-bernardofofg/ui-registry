@@ -79,24 +79,24 @@ export const scenarios: IE2eScenario[] = [
     },
   },
   {
-    name: "Voltar atualiza o campo, inclusive para um texto já digitado",
+    name: "valor trocado por fora atualiza o campo, inclusive para um texto já digitado",
     width: 375,
     run: async ({ page, demo }) => {
       const input = demo.getByLabel("Buscar cliente");
-      const back = demo.getByRole("button", { name: "Voltar" });
+      const back = demo.getByRole("button", { name: "Busca anterior" });
       await input.fill("bia");
       await expectEqual(() => readOutput(demo, "URL"), "?q=bia");
       await input.fill("bia lima");
       await expectEqual(() => readOutput(demo, "URL"), "?q=bia+lima");
       await back.click();
       await expectEqual(() => input.inputValue(), "bia");
-      // Voltar cancela o que ainda esperava.
+      // A troca por fora cancela o que ainda esperava. Sem clique: sair do campo enviaria o texto.
       await input.fill("bianca");
-      await back.click();
+      await back.dispatchEvent("click");
       await expectEqual(() => input.inputValue(), "ana");
       await page.waitForTimeout(500);
       await expectEqual(() => readOutput(demo, "URL"), "?q=ana");
-      await expectEqual(() => readOutput(demo, "Registros no histórico"), 1);
+      await expectEqual(() => readOutput(demo, "Buscas guardadas"), 1);
     },
   },
   {
@@ -142,13 +142,29 @@ export const scenarios: IE2eScenario[] = [
       await expectEqual(() => readOutput(demo, "URL"), "");
       await expectEqual(() => isFocused(input), true);
       await page.clock.runFor(2000);
-      await expectEqual(() => readOutput(demo, "Registros no histórico"), 3);
+      await expectEqual(() => readOutput(demo, "Buscas guardadas"), 3);
 
       await input.fill("davi");
       await input.press("Enter");
       await input.press("Control+A");
       await input.press("Delete");
       await expectEqual(() => readOutput(demo, "URL"), "");
+    },
+  },
+  {
+    name: "sair do campo envia na hora, e o botão de limpar não envia o texto antes",
+    run: async ({ page, demo }) => {
+      await stopClock(page, demo);
+      const input = demo.getByLabel("Buscar pedido");
+      await input.fill("mar");
+      await demo.getByLabel("Buscar cliente").click();
+      await expectEqual(() => readOutput(demo, "Buscas"), ["mar"]);
+      await page.clock.runFor(2000);
+      await expectEqual(() => readOutput(demo, "Buscas"), ["mar"]);
+
+      await input.fill("maria");
+      await demo.getByRole("button", { name: "Limpar busca" }).last().click();
+      await expectEqual(() => readOutput(demo, "Buscas"), ["mar", ""]);
     },
   },
   {

@@ -4,6 +4,7 @@
 import { SearchIcon, XIcon } from "lucide-react";
 import {
   type ChangeEvent,
+  type FocusEvent,
   type KeyboardEvent,
   useEffect,
   useRef,
@@ -19,6 +20,7 @@ import {
 
 import {
   CLEAR_LABEL,
+  GROUP_SELECTOR,
   NO_SENT_TEXTS,
   SEARCH_DELAY_MS,
   SEARCH_LABEL,
@@ -34,6 +36,7 @@ export function SearchInput({
   disabled,
   readOnly,
   className,
+  onBlur,
   ...inputProps
 }: ISearchInputProps) {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -89,6 +92,15 @@ export function SearchInput({
     send(search);
   };
 
+  // Sem isto, a espera acabaria no meio da navegação do link clicado, e mudar a URL ali a cancela.
+  const handleBlur = (event: FocusEvent<HTMLInputElement>) => {
+    onBlur?.(event);
+    const isLeaving = !event.currentTarget
+      .closest(GROUP_SELECTOR)
+      ?.contains(event.relatedTarget);
+    if (isLeaving && !isComposing) send(search);
+  };
+
   const handleClear = () => {
     setText("");
     send("");
@@ -115,6 +127,7 @@ export function SearchInput({
         value={text}
         onChange={handleChange}
         onKeyDown={handleKeyDown}
+        onBlur={handleBlur}
         onCompositionStart={() => setIsComposing(true)}
         onCompositionEnd={() => setIsComposing(false)}
       />

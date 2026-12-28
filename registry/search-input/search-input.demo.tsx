@@ -56,7 +56,7 @@ export function Demo() {
 
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      <DemoState title="Valor na URL">
+      <DemoState title="Valor que também muda por fora do campo">
         <SearchInput
           key={clearCount}
           label="Buscar cliente"
@@ -70,13 +70,13 @@ export function Demo() {
           disabled={history.length === 1}
           onClick={() => setHistory(history.slice(0, -1))}
         >
-          Voltar
+          Busca anterior
         </Button>
         <Button type="button" variant="outline" onClick={handleClearFilters}>
           Limpar filtros
         </Button>
         <DemoOutput label="URL" value={url} />
-        <DemoOutput label="Registros no histórico" value={history.length} />
+        <DemoOutput label="Buscas guardadas" value={history.length} />
       </DemoState>
       <DemoState title="Tela que demora para devolver o valor">
         <SearchInput
