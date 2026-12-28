@@ -2,7 +2,12 @@ import type { Locator, Page } from "playwright-core";
 
 import type { IE2eScenario } from "../../scripts/e2e.interface.ts";
 import { checkView } from "../../scripts/e2e-page.util.ts";
-import { expectEqual, findState, readOutput } from "../../scripts/e2e.util.ts";
+import {
+  expectEqual,
+  findState,
+  isFocused,
+  readOutput,
+} from "../../scripts/e2e.util.ts";
 import { THEME_SCRIPT } from "./theme-mode.constant.ts";
 
 const isDark = (page: Page) =>
@@ -119,6 +124,9 @@ export const scenarios: IE2eScenario[] = [
         .press("Enter");
       const light = page.getByRole("menuitemradio", { name: "Claro" });
       await light.press("ArrowDown");
+      // O Radix move o foco em uma tarefa seguinte: o Enter na hora ainda cairia em "Claro".
+      const dark = page.getByRole("menuitemradio", { name: "Escuro" });
+      await expectEqual(() => isFocused(dark), true);
       await page.keyboard.press("Enter");
       await expectEqual(() => readOutput(state, "Recebido"), "dark");
       await expectEqual(() => isDark(page), false);
