@@ -1,6 +1,11 @@
 import { REGISTRY_SOURCE } from "../src/constants/registry.constant.ts";
 import type { IRegistryItem } from "../src/types/registry.interface.ts";
-import { MAX_CHAIN_LEVELS } from "./registry.constant.ts";
+import {
+  MAX_CHAIN_LEVELS,
+  ROUTER_FRAMEWORK,
+  ROUTER_ITEMS,
+  ROUTER_PACKAGE,
+} from "./registry.constant.ts";
 
 export function readOwnDependencies(item: IRegistryItem) {
   const names: string[] = [];
@@ -23,6 +28,36 @@ export function toItemChain(item: IRegistryItem, items: IRegistryItem[]) {
     }
   }
   return chain;
+}
+
+const dependsOnRouter = (item: IRegistryItem, items: IRegistryItem[]) =>
+  toItemChain(item, items).some(({ dependencies }) =>
+    dependencies?.some((spec) => spec.startsWith(ROUTER_PACKAGE)),
+  );
+
+// Pular calado a prova de Next de um item que diz servir lá esconderia a falha.
+export function findFrameworkErrors(items: IRegistryItem[]) {
+  const errors: string[] = [];
+  for (const item of items) {
+    const isDeclared = item.meta.framework === ROUTER_FRAMEWORK;
+    if (isDeclared && !ROUTER_ITEMS.includes(item.name)) {
+      errors.push(
+        `${item.name}: declara "framework": "${ROUTER_FRAMEWORK}" e não está em ROUTER_ITEMS, em scripts/registry.constant.ts. Tire o ${ROUTER_PACKAGE} do item, ou ponha o nome na lista se ele é mesmo só desse roteador.`,
+      );
+      continue;
+    }
+    if (dependsOnRouter(item, items) === isDeclared) continue;
+    if (isDeclared) {
+      errors.push(
+        `${item.name}: declara "framework": "${ROUTER_FRAMEWORK}", mas não depende de ${ROUTER_PACKAGE}. Tire a declaração.`,
+      );
+    } else {
+      errors.push(
+        `${item.name}: depende de ${ROUTER_PACKAGE} e não roda em Next. Declare "framework": "${ROUTER_FRAMEWORK}" em meta, ou tire a dependência.`,
+      );
+    }
+  }
+  return errors;
 }
 
 function findBadPath(

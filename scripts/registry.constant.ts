@@ -27,6 +27,15 @@ export const ITEM_PACKAGE_RANGES: Record<string, string> = {
   zod: "^4",
   zustand: "^5.0.0",
 };
+export const ROUTER_PACKAGE = "@tanstack/react-router";
+// Valor de meta.framework: o item não roda em Next.
+export const ROUTER_FRAMEWORK = "tanstack-router";
+// Só estes podem declará-lo. Em outro item, a declaração esconderia um import de roteador posto por engano.
+export const ROUTER_ITEMS = [
+  "form-unsaved-guard",
+  "router-guard",
+  "router-search",
+];
 // Todo projeto shadcn já tem.
 export const BASE_PACKAGES = [
   "react",

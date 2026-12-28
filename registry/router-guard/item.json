@@ -19,7 +19,8 @@
     "**Regras:** só navegue para `returnTo` pelo `getReturnPath`: `//site.com`, `/\\site.com`, `javascript:` e endereço completo são recusados. Não ponha a guarda em `useEffect` nem no render: a página fechada apareceria antes. Não engula o erro que `requireAuth` lança: em `try/catch`, repasse o que `isRedirect(error)` reconhece. A guarda é só interface: a API continua obrigada a recusar quem não tem sessão. Permissão por perfil: `permission-gate`. Sessão que cai com a tela aberta: `session-expired`, que já vem junto. Só para TanStack Router: em Next.js, a checagem é no servidor."
   ],
   "meta": {
-    "useWhen": "Fechar rotas para quem não entrou e voltar à página pedida depois do login.",
+    "useWhen": "Fechar rotas do TanStack Router para quem não entrou e voltar à página pedida depois do login.",
+    "framework": "tanstack-router",
     "requirements": "React 19 e TanStack Router 1.170 ou superior",
     "notes": [
       "`returnTo` daqui sai sem o basepath, e `navigate({ href })` o põe de volta. O do `session-expired` sai de `window.location`, com o basepath.",

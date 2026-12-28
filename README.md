@@ -95,7 +95,7 @@ Galeria: https://ui-registry-ten.vercel.app. O índice tem busca e filtro por ca
 | `filter-panel` | Três ou mais filtros, ou período, aplicados de uma vez, em painel lateral. Até dois, `data-table-toolbar`. |
 | `permission-gate` | Mostrar ou esconder rota, menu e botão conforme o perfil de quem entrou. |
 | `pix-payment` | Receber por Pix: mostrar QR code e copia e cola, contar o prazo e confirmar o pagamento. |
-| `router-guard` | Fechar rotas para quem não entrou e voltar à página pedida depois do login. |
+| `router-guard` | Fechar rotas do TanStack Router para quem não entrou e voltar à página pedida depois do login. |
 | `router-search` | Filtro, busca, ordenação e página na URL com TanStack Router. Em Next.js, `url-state`. |
 | `search-input` | Buscar por texto em lista ou cards, com espera na digitação. Em tabela, a `data-table-toolbar` já traz. |
 | `url-state` | Filtro, busca e página na URL em Next.js ou sem roteador. Com TanStack Router, `router-search`. |
@@ -216,6 +216,7 @@ Um item é uma pasta, `registry/<item>/`. Nada fora dela é editado à mão: `re
 - `dependencies`: só o nome do pacote. A faixa de versão vem de `ITEM_PACKAGE_RANGES`, em `scripts/registry.constant.ts`. Não declare `react`, `lucide-react` nem pacote que já vem com um componente do shadcn (`cmdk`, `sonner`, `vaul`, `react-day-picker`, `input-otp`): declare o componente.
 - `docs`: um parágrafo por posição, com `**Uso:**`, `**Props:**` (ou `**Funções:**`) e `**Regras:**`. Diga o que o item não faz e qual item usar no lugar.
 - `liveProps`: opcional. Libera um filho que recebe `form`, `table`, `row` ou `virtualizer`, com o motivo: `{ "BulkActions.table": "lê a seleção com table.Subscribe" }`. Sem isso, o `check` recusa. O roteiro precisa provar que a tela muda.
+- `meta.framework`: só em item que depende do TanStack Router: `"tanstack-router"`. O nome do item entra também em `ROUTER_ITEMS`, em `scripts/registry.constant.ts`.
 - `meta.setup`: `npm install ...` do que o projeto precisa e a CLI não instala. `meta.notes`: o que o agente precisa saber ao adaptar.
 
 ### Código
@@ -251,7 +252,7 @@ npm run e2e -- <item>
 npm run install:isolated -- <item>
 ```
 
-`install:isolated` simula a tag em um projeto vazio. `install:real` usa npm de verdade, e `install:next` roda `next build` e abre cada demo no Chrome com `next start`: HTML diferente entre servidor e navegador falha. Item do TanStack Router fica fora do Next. `install:minimum` roda o `tsc` com a versão mais antiga de cada faixa aceita: tipo que só existe em versão nova falha. Os quatro aceitam nomes de itens, e sem nome rodam todos.
+`install:isolated` simula a tag em um projeto vazio. `install:real` usa npm de verdade, e `install:next` roda `next build` e abre cada demo no Chrome com `next start`: HTML diferente entre servidor e navegador falha. Item que só funciona com o TanStack Router declara `"framework": "tanstack-router"` em `meta` e sai em uma lista à parte. Sem a declaração, ele diz servir no Next, e o `check` e a prova falham. `install:minimum` roda o `tsc` com a versão mais antiga de cada faixa aceita: tipo que só existe em versão nova falha. Os quatro aceitam nomes de itens, e sem nome rodam todos.
 
 ## Publicar
 

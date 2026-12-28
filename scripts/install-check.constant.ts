@@ -24,8 +24,6 @@ export const MINIMUM_BASE_VERSIONS: Record<string, string> = {
   "@types/react-dom": "19.0.0",
   typescript: "~5.9.0",
 };
-// Item que só existe com o TanStack Router não roda em Next.
-export const ROUTER_PACKAGE = "@tanstack/react-router";
 
 // A mais antiga aceita e a do projeto novo: tipo de lib recente quebra só na antiga.
 export const TYPECHECK_LIBS = ["ES2020", "ES2023"];

@@ -23,6 +23,7 @@
   ],
   "meta": {
     "useWhen": "Filtro, busca, ordenação e página na URL com TanStack Router. Em Next.js, `url-state`.",
+    "framework": "tanstack-router",
     "requirements": "React 19, TanStack Router 1.170 ou superior, com o router registrado em Register, e zod 4",
     "notes": [
       "O tipo de `search` vem do `declare module \"@tanstack/react-router\" { interface Register { router: typeof router } }` do projeto. Sem ele, `search` é `any`.",

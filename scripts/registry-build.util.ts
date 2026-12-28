@@ -23,7 +23,7 @@ import {
   toVersionedSource,
   toVersionHeader,
 } from "./registry.mapper.ts";
-import { findChainErrors } from "./registry-chain.util.ts";
+import { findChainErrors, findFrameworkErrors } from "./registry-chain.util.ts";
 
 const readText = async (filePath: string) =>
   (await readFile(filePath, "utf8")).replaceAll("\r\n", "\n");
@@ -37,7 +37,7 @@ function findRepeated(values: string[]) {
 }
 
 function findStructureErrors({ items }: IRegistry) {
-  const errors = findChainErrors(items);
+  const errors = [...findChainErrors(items), ...findFrameworkErrors(items)];
   for (const name of findRepeated(items.map((item) => item.name))) {
     errors.push(`${name}: há mais de um item com este nome. Troque um deles.`);
   }

@@ -9,7 +9,6 @@ import {
   CLI_OUTPUT_MARKER,
   INSTALL_LOGS_DIRECTORY,
   MAX_INSTALLS,
-  ROUTER_PACKAGE,
 } from "./install-check.constant.ts";
 import {
   createFakeGithub,
@@ -30,7 +29,8 @@ import type {
   InstallRunner,
 } from "./registry.interface.ts";
 import { findNextPageErrors } from "./next-pages.util.ts";
-import { toItemChain } from "./registry-chain.util.ts";
+import { ROUTER_FRAMEWORK } from "./registry.constant.ts";
+import { findFrameworkErrors, toItemChain } from "./registry-chain.util.ts";
 
 // A CLI imprime o docs de cada item: a saída inteira fica no arquivo, e aqui sai o motivo.
 export async function saveFailure(name: string, error: unknown) {
@@ -158,23 +158,21 @@ export const checkReal: InstallRunner = (input) =>
     return errors;
   });
 
-const dependsOnRouter = (item: IRegistryItem, allItems: IRegistryItem[]) =>
-  toItemChain(item, allItems).some(({ dependencies }) =>
-    dependencies?.some((spec) => spec.startsWith(ROUTER_PACKAGE)),
-  );
-
 // Um projeto Next com tudo: sem "use client" no lugar certo, o build falha. Depois, cada página abre no
 // Chrome, e HTML diferente entre servidor e navegador falha.
 export const checkNext: InstallRunner = (input) =>
   withContext(input, async (context) => {
     const directory = path.join(context.root, "next");
+    // Item que diz servir no Next e puxa o roteador é falha, e não prova pulada.
+    const frameworkErrors = findFrameworkErrors(input.allItems);
+    if (frameworkErrors.length > 0) return frameworkErrors;
     const items = input.items.filter(
-      (item) => !dependsOnRouter(item, input.allItems),
+      ({ meta }) => meta.framework !== ROUTER_FRAMEWORK,
     );
-    const skipped = input.items.filter((item) => !items.includes(item));
-    if (skipped.length > 0) {
-      const names = skipped.map(({ name }) => name).join(", ");
-      console.log(`pulado  ${names}: usa o TanStack Router, e não o do Next`);
+    const routerItems = input.items.filter((item) => !items.includes(item));
+    if (routerItems.length > 0) {
+      const names = routerItems.map(({ name }) => name).join(", ");
+      console.log(`fora    só TanStack Router, declarados: ${names}`);
     }
     if (items.length === 0) return [];
     try {

@@ -21,6 +21,7 @@
   ],
   "meta": {
     "useWhen": "Avisar quem sai de um formulário com alterações não salvas.",
+    "framework": "tanstack-router",
     "requirements": "shadcn com base Radix, React 19, React Hook Form 7.55 ou superior e TanStack Router para barrar a troca de rota",
     "notes": [
       "Next.js: só `useBeforeUnloadGuard`. O App Router não tem como barrar a navegação interna.",

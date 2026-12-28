@@ -1156,6 +1156,7 @@
         "version": "0.4.0",
         "useWhen": "Avisar quem sai de um formulário com alterações não salvas.",
         "requirements": "shadcn com base Radix, React 19, React Hook Form 7.55 ou superior e TanStack Router para barrar a troca de rota",
+        "framework": "tanstack-router",
         "notes": [
           "Next.js: só `useBeforeUnloadGuard`. O App Router não tem como barrar a navegação interna.",
           "Precisa de `<ConfirmDialog />` uma vez na raiz do projeto.",
@@ -2420,8 +2421,9 @@
       ],
       "meta": {
         "version": "0.4.0",
-        "useWhen": "Fechar rotas para quem não entrou e voltar à página pedida depois do login.",
+        "useWhen": "Fechar rotas do TanStack Router para quem não entrou e voltar à página pedida depois do login.",
         "requirements": "React 19 e TanStack Router 1.170 ou superior",
+        "framework": "tanstack-router",
         "notes": [
           "`returnTo` daqui sai sem o basepath, e `navigate({ href })` o põe de volta. O do `session-expired` sai de `window.location`, com o basepath.",
           "Com rota de login em grupo aberto, a guarda fica na rota de layout, e não na raiz."
@@ -2475,6 +2477,7 @@
         "version": "0.4.0",
         "useWhen": "Filtro, busca, ordenação e página na URL com TanStack Router. Em Next.js, `url-state`.",
         "requirements": "React 19, TanStack Router 1.170 ou superior, com o router registrado em Register, e zod 4",
+        "framework": "tanstack-router",
         "notes": [
           "O tipo de `search` vem do `declare module \"@tanstack/react-router\" { interface Register { router: typeof router } }` do projeto. Sem ele, `search` é `any`.",
           "Tire da rota o `validateSearch` antigo: o espalhado precisa ser o único.",

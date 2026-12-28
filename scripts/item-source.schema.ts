@@ -4,6 +4,7 @@ import { CATEGORY_LABELS } from "../src/constants/registry.constant.ts";
 import {
   DESCRIPTION_LENGTH,
   ITEM_NAME_PATTERN,
+  ROUTER_FRAMEWORK,
   TARGET_DIRECTORIES,
   USE_WHEN_MAX_LENGTH,
 } from "./registry.constant.ts";
@@ -60,6 +61,8 @@ export const itemSourceSchema = z.strictObject({
       `use até ${USE_WHEN_MAX_LENGTH} caracteres`,
     ),
     requirements: text,
+    // Item que só existe com um roteador. Sem isto, ele diz servir também no Next.js, e a prova roda.
+    framework: z.literal(ROUTER_FRAMEWORK).optional(),
     setup: text
       .startsWith("npm install ", 'comece com "npm install"')
       .optional(),
