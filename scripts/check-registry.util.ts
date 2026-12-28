@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { SHADCN_CLI } from "../src/constants/registry.constant.ts";
 import type { IRegistry } from "../src/types/registry.interface.ts";
 import { findCompilerErrors } from "./compiler-check.util.ts";
+import { findLinkErrors, readRecipes } from "./recipe.util.ts";
 import {
   README_FILE,
   REGISTRY_FILE,
@@ -49,7 +50,17 @@ export async function findRegistryErrors(names: string[]) {
     errors.push(toStaleError(filePath));
   }
   const readme = await readFile(README_FILE, "utf8");
-  errors.push(...findTextErrors(README_FILE, readme, tag));
+  const { recipes, root } = await readRecipes();
+  const texts = [
+    { source: README_FILE, text: readme },
+    ...[root, ...recipes].map(({ path, text }) => ({ source: path, text })),
+  ];
+  for (const { source, text } of texts) {
+    errors.push(
+      ...findTextErrors(source, text, tag),
+      ...findLinkErrors(source, text, tag),
+    );
+  }
   errors.push(...(await findCompilerErrors()));
 
   for (const item of selectItems(registry, names)) {

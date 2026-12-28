@@ -78,6 +78,7 @@ async function collectPageErrors(
 async function runTask(browser: Browser, task: IE2eTask): Promise<IE2eResult> {
   const { item, name, origin, path, width, colorScheme, timeZone } = task;
   const context = await browser.newContext({
+    baseURL: origin,
     colorScheme,
     viewport: { width, height: VIEWPORT_HEIGHT },
     locale: "pt-BR",
@@ -90,8 +91,10 @@ async function runTask(browser: Browser, task: IE2eTask): Promise<IE2eResult> {
 
   let error = "";
   try {
-    await page.goto(`${origin}${path}`);
-    await demo.waitFor();
+    if (path) {
+      await page.goto(path);
+      await demo.waitFor();
+    }
     await task.run({ page, demo });
   } catch (cause) {
     error = String(cause);

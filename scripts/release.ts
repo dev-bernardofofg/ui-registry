@@ -6,6 +6,7 @@ import { runCommand, toShortOutput } from "./command.util.ts";
 import { findGitErrors } from "./git-check.util.ts";
 import { checkIsolated, checkNext, checkReal } from "./install-check.util.ts";
 import { checkMinimum } from "./install-minimum.util.ts";
+import { checkRecipes } from "./recipe-check.util.ts";
 import { PACKAGE_FILE, TAG_PATTERN } from "./registry.constant.ts";
 import type {
   IInstallInput,
@@ -83,6 +84,13 @@ const heavySteps: IReleaseStep[] = [
   { name: "instalação real", run: () => runInstall(checkReal) },
   { name: "versões mínimas", run: () => runInstall(checkMinimum) },
   { name: "next build", run: () => runInstall(checkNext) },
+  {
+    name: "receitas de tela",
+    run: async () => {
+      const recipeErrors = await checkRecipes(items, []);
+      if (recipeErrors.length > 0) throw new Error(recipeErrors.join("\n\n"));
+    },
+  },
 ];
 
 const runStep = async ({

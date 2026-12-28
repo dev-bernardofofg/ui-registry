@@ -67,7 +67,8 @@ export const TOP_LEVEL_GAP_PATTERN = /\n\n(?=[^\s})\]])/;
 // Pega a referência a um item, com ou sem tag, e a referência ao repo com tag.
 // O ponto no fim da frase não é da tag.
 export const SOURCE_REFERENCE_PATTERN = new RegExp(
-  `${REGISTRY_SOURCE}(?:/(?:[a-z0-9-]+|<item>)(?:#([^\\s\`"]*[^\\s\`".]))?|#([^\\s\`"]*[^\\s\`".]))`,
+  // Depois da barra, a tag de um endereço de arquivo não é nome de item.
+  `${REGISTRY_SOURCE}(?:/(?!v\\d)(?:[a-z0-9-]+|<item>)(?:#([^\\s\`"]*[^\\s\`".]))?|#([^\\s\`"]*[^\\s\`".]))`,
   "g",
 );
 export const SOURCE_TAG_PATTERN = new RegExp(

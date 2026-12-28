@@ -23,6 +23,9 @@ import {
   toVersionedSource,
   toVersionHeader,
 } from "./registry.mapper.ts";
+import { README_SCREENS_PATTERN } from "./recipe.constant.ts";
+import { toReadmeScreens, toVersionedText } from "./recipe.mapper.ts";
+import { findRecipeErrors, readRecipes } from "./recipe.util.ts";
 import { findChainErrors, findFrameworkErrors } from "./registry-chain.util.ts";
 
 const readText = async (filePath: string) =>
@@ -79,13 +82,24 @@ export async function buildRegistry(): Promise<IRegistryBuild> {
   if (!README_TABLE_PATTERN.test(readme)) {
     errors.push(`${README_FILE}: faltam os marcadores da tabela de itens.`);
   }
+  if (!README_SCREENS_PATTERN.test(readme)) {
+    errors.push(`${README_FILE}: faltam os marcadores da tabela de telas.`);
+  }
+  const { recipes, root } = await readRecipes();
+  errors.push(...findRecipeErrors({ recipes, root }, registry));
   if (errors.length > 0) {
     return { sources: items, registry, version, files, errors };
   }
 
   files.set(REGISTRY_FILE, toJson(registry));
   files.set(PATHS_FILE, toJson(toPathsConfig(registry)));
-  files.set(README_FILE, toReadme(readme, registry, version));
+  files.set(
+    README_FILE,
+    toReadmeScreens(toReadme(readme, registry, version), recipes, version),
+  );
+  for (const { path, text } of [root, ...recipes]) {
+    files.set(path, toVersionedText(text, version));
+  }
   for (const item of registry.items) {
     const header = toVersionHeader(item.name, version);
     for (const { path } of item.files) {

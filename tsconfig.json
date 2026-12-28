@@ -18,5 +18,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "registry", "scripts", "vite.config.ts"]
+  "include": ["src", "registry", "recipes", "scripts", "vite.config.ts"]
 }

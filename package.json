@@ -17,6 +17,7 @@
     "install:real": "node scripts/install-check.ts real",
     "install:minimum": "node scripts/install-check.ts minimum",
     "install:next": "node scripts/install-check.ts next",
+    "install:recipes": "node scripts/recipe-check.ts",
     "build": "npm run check && npm run typecheck && vite build",
     "release": "node scripts/release.ts"
   },

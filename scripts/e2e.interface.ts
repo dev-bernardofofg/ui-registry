@@ -25,7 +25,8 @@ export interface IE2eTask {
   item: string;
   name: string;
   origin: string;
-  path: string;
+  // Sem ele, o próprio roteiro abre a página, e não há [data-demo].
+  path?: string;
   width: number;
   colorScheme: "light" | "dark";
   timeZone?: string;

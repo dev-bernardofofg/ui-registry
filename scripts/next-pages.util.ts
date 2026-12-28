@@ -7,7 +7,7 @@ import { chromium } from "playwright-core";
 
 import type { IRegistryItem } from "../src/types/registry.interface.ts";
 import { DESKTOP_WIDTH, LOCAL_HOST, SETTLE_MS } from "./e2e.constant.ts";
-import type { IE2eContext, IE2eTask } from "./e2e.interface.ts";
+import type { IE2eContext, IE2eTask, IGalleryServer } from "./e2e.interface.ts";
 import { runTasks } from "./e2e-page.util.ts";
 import { findFreePort } from "./e2e-server.util.ts";
 import {
@@ -72,17 +72,18 @@ async function checkHydration({ page, demo }: IE2eContext) {
   }
 }
 
-export async function findNextPageErrors(
+// packagesRoot: a pasta do node_modules, quando ela fica acima do projeto.
+export async function startNextServer(
   directory: string,
-  items: IRegistryItem[],
-) {
+  packagesRoot = directory,
+): Promise<IGalleryServer> {
   const port = await findFreePort();
   const origin = `http://${LOCAL_HOST}:${port}`;
   // Sem shell: no Windows, encerrar o shell deixaria o servidor no ar.
   const server = spawn(
     process.execPath,
     [
-      path.join(directory, "node_modules/next/dist/bin/next"),
+      path.join(packagesRoot, "node_modules/next/dist/bin/next"),
       "start",
       "-H",
       LOCAL_HOST,
@@ -91,8 +92,27 @@ export async function findNextPageErrors(
     ],
     { cwd: directory, stdio: "ignore" },
   );
+  const close = async () => {
+    if (server.exitCode !== null) return;
+    const closed = once(server, "close");
+    server.kill();
+    await closed;
+  };
   try {
     await waitForServer(origin, server);
+  } catch (error) {
+    await close();
+    throw error;
+  }
+  return { origin, close };
+}
+
+export async function findNextPageErrors(
+  directory: string,
+  items: IRegistryItem[],
+) {
+  const { origin, close } = await startNextServer(directory);
+  try {
     const browser = await chromium.launch({ channel: "chrome" });
     try {
       const tasks = items.map(({ name }): IE2eTask => ({
@@ -113,10 +133,6 @@ export async function findNextPageErrors(
       await browser.close();
     }
   } finally {
-    if (server.exitCode === null) {
-      const closed = once(server, "close");
-      server.kill();
-      await closed;
-    }
+    await close();
   }
 }

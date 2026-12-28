@@ -123,6 +123,25 @@ Galeria: https://ui-registry-ten.vercel.app. O índice tem busca e filtro por ca
 
 Se nada na tabela atende (outra moeda, outro país, editor de texto), veja a regra 8.
 
+## Telas
+
+Vai montar uma destas telas inteira? Abra a receita antes de instalar: ela traz o comando, o código que liga os itens, as armadilhas e o que conferir. O que entra na raiz do projeto é igual em todas e fica em um arquivo à parte, que cada receita cita: faça essa parte uma vez. O código dela passa por `tsc`, build e navegador antes de cada versão. Depois, valem as regras abaixo.
+
+<!-- telas:inicio (gerado: npm run registry:build) -->
+
+| Receita | Usar quando | Itens |
+|---|---|---|
+| [Listagem com CRUD](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.4.0/recipes/crud-list.md) | lista paginada pela API, com busca, filtro, ordem, criar, editar e excluir. | `crud-resource`, `data-table-server`, `data-table-toolbar`, `data-table-row-actions`, `form-dialog`, `form-text-field`, `form-select-field`, `status-badge` |
+| [Painel](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.4.0/recipes/dashboard.md) | mostrar números de um período, em cartões, com cada bloco vindo da própria consulta. | `period-filter`, `stat-card`, `format-br` |
+| [Detalhe](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.4.0/recipes/detail.md) | ver um registro inteiro, com ações como excluir, conforme a permissão. | `crud-resource`, `query-state`, `detail-list`, `status-badge`, `permission-gate` |
+| [Login](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.4.0/recipes/login.md) | entrar com e-mail e senha, fechar rotas e voltar à página pedida depois de entrar. | `form-text-field`, `form-password-field`, `form-submit-button`, `form-server-errors`, `session-expired`, `router-guard` |
+| [Configurações](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.4.0/recipes/settings.md) | preferências em abas. Uma rota por aba e um formulário por rota. | `form-text-field`, `form-submit-button`, `form-server-errors`, `form-query-sync`, `form-unsaved-guard`, `query-state` |
+| [Formulário em etapas](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.4.0/recipes/wizard.md) | cadastro longo, dividido em etapas, com um envio no fim e aviso ao sair sem salvar. | `form-wizard`, `form-unsaved-guard`, `form-text-field`, `form-number-field` |
+
+<!-- telas:fim -->
+
+Tela com zod 3, TanStack Table 8 ou peças próprias do projeto: pare ou use as dele, conforme as regras 1 e 2.
+
 ## Regras
 
 1. Se o projeto já tem componente, hook ou função própria que atende, use a dele e pare: não instale o item daqui. Os componentes de `ui/` do shadcn não contam como próprios.
@@ -255,17 +274,26 @@ npm run install:isolated -- <item>
 
 `install:isolated` simula a tag em um projeto vazio. `install:real` usa npm de verdade, e `install:next` roda `next build` e abre cada demo no Chrome com `next start`: HTML diferente entre servidor e navegador falha. Item que só funciona com o TanStack Router declara `"framework": "tanstack-router"` em `meta` e sai em uma lista à parte. Sem a declaração, ele diz servir no Next, e o `check` e a prova falham. `install:minimum` roda o `tsc` com a versão mais antiga de cada faixa aceita: tipo que só existe em versão nova falha. Os quatro aceitam nomes de itens, e sem nome rodam todos.
 
+### Receita de tela
+
+Um arquivo em `recipes/<tela>.md`, que não é instalado, mais `recipes/<tela>.e2e.ts`. Copie `recipes/dashboard.md`, que é a menor. O `npm run registry:build` leva a receita para a seção "Telas" e troca a tag nos endereços dela.
+
+- Todo bloco `ts` ou `tsx` que começa com `// src/...` é gravado no projeto da prova, nesse caminho. Código sem o caminho não é testado: só use em trecho que não é para copiar.
+- As partes "TanStack Router" e "Next.js" trazem só o que muda com o roteador, comando incluído. Sem a parte "Next.js", a receita não é provada lá.
+- O que toda tela usa na raiz (consulta, API, avisos, roteador) fica em `recipes/project-root.md`, e a receita leva o link. Não repita esses arquivos: duas versões do mesmo arquivo fazem uma receita apagar o que a outra pôs.
+- `npm run install:recipes -- <tela>` instala os itens desta pasta em um projeto isolado, roda `tsc` e build e passa os cenários no Chrome, com e sem React Compiler. `<tela>+<outra>` põe as duas no mesmo projeto, nessa ordem. Com `UI_REGISTRY_RECIPES_ROOT` em uma pasta sua, os pacotes ficam entre uma execução e outra.
+
 ## Publicar
 
 Para publicar uma versão nova dos itens:
 
 1. Troque a versão em `package.json` e rode `npm run registry:build`. Ele leva a versão para `registry.json`, para os arquivos e para os endereços deste README.
 2. Faça o commit. O próximo passo recusa mudança sem commit, porque a tag não a levaria.
-3. Rode `npm run release -- vX.Y.Z`, com a tag nova. O script não cria nem envia a tag. Ele valida git, versão, demos, `registry validate`, `tsc`, testes, roteiro de navegador e build, e por último a instalação: isolada (lib ES2020 e ES2023), real por categoria, com as versões mínimas e em Next.js. Se tipo ou teste falha, para antes das provas demoradas.
+3. Rode `npm run release -- vX.Y.Z`, com a tag nova. O script não cria nem envia a tag. Ele valida git, versão, demos, `registry validate`, `tsc`, testes, roteiro de navegador e build, e por último a instalação: isolada (lib ES2020 e ES2023), real por categoria, com as versões mínimas, em Next.js e as receitas de tela. Se tipo ou teste falha, para antes das provas demoradas.
 4. Crie a tag e envie.
 5. Instale `form-example` e `form-currency-field` pela tag, em um projeto vazio, e rode o `tsc`. Antes da tag, o script só consegue testar com uma tag simulada. Se falhar, corrija em uma versão nova: tag publicada não se move.
 6. Só então leve o branch `release` para o commit da tag. A Vercel publica a galeria a partir dele.
-7. Confira a publicação, como no passo 5 da lista abaixo.
+7. Confira a publicação, como no passo 5 da lista abaixo. Abra, sem login, uma receita da tabela "Telas" pela tag nova.
 
 Para publicar só a galeria, sem tag nova:
 
