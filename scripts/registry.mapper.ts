@@ -25,6 +25,10 @@ import type { ItemSource } from "./registry.interface.ts";
 export const toVersionHeader = (name: string, version: string) =>
   `// ui-registry: ${name} v${version}`;
 
+// Nome de cenário e de projeto tem espaço, parêntese e barra.
+export const toFileName = (text: string) =>
+  text.replaceAll(/[^\p{L}\p{N}]+/gu, "-").toLowerCase();
+
 export const toJson = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
 
 // "@components/form/x.tsx" é "@/components/form/x" no import.

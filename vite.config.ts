@@ -14,5 +14,5 @@ export default defineConfig({
     galleryHtmlPlugin(),
   ],
   resolve: { tsconfigPaths: true },
-  test: { include: ["registry/**/*.test.ts"] },
+  test: { include: ["registry/**/*.test.ts", "scripts/**/*.test.ts"] },
 });

@@ -18,6 +18,7 @@ import type {
   IE2eRunInput,
   IE2eTask,
 } from "./e2e.interface.ts";
+import { toFileName } from "./registry.mapper.ts";
 
 async function checkLayout(page: Page) {
   const { overflow, repeatedIds } = await page.evaluate(() => {
@@ -74,9 +75,6 @@ async function collectPageErrors(
   return errors;
 }
 
-const toFileName = (text: string) =>
-  text.replaceAll(/[^\p{L}\p{N}]+/gu, "-").toLowerCase();
-
 async function runTask(browser: Browser, task: IE2eTask): Promise<IE2eResult> {
   const { item, name, origin, path, width, colorScheme, timeZone } = task;
   const context = await browser.newContext({
@@ -100,7 +98,7 @@ async function runTask(browser: Browser, task: IE2eTask): Promise<IE2eResult> {
   }
   error = [error, ...pageErrors].filter(Boolean).join("\n");
   if (error) {
-    const imagePath = `${E2E_FAILURES_DIRECTORY}/${item}-${toFileName(name)}.png`;
+    const imagePath = `${E2E_FAILURES_DIRECTORY}/${toFileName(`${item}-${name}`)}.png`;
     await mkdir(E2E_FAILURES_DIRECTORY, { recursive: true });
     await page.screenshot({ path: imagePath, fullPage: true });
     error += `\nimagem: ${imagePath}`;

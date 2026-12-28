@@ -30,11 +30,12 @@ import type {
 } from "./registry.interface.ts";
 import { findNextPageErrors } from "./next-pages.util.ts";
 import { ROUTER_FRAMEWORK } from "./registry.constant.ts";
+import { toFileName } from "./registry.mapper.ts";
 import { findFrameworkErrors, toItemChain } from "./registry-chain.util.ts";
 
 // A CLI imprime o docs de cada item: a saída inteira fica no arquivo, e aqui sai o motivo.
 export async function saveFailure(name: string, error: unknown) {
-  const logPath = `${INSTALL_LOGS_DIRECTORY}/${name}.log`;
+  const logPath = `${INSTALL_LOGS_DIRECTORY}/${toFileName(name)}.log`;
   await mkdir(INSTALL_LOGS_DIRECTORY, { recursive: true });
   await writeFile(logPath, String(error));
   const [reason = ""] = String(error).split(CLI_OUTPUT_MARKER);
