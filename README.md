@@ -15,6 +15,7 @@ Galeria: https://ui-registry-ten.vercel.app. O índice tem busca e filtro por ca
 | Item | Usar quando |
 |---|---|
 | `form-currency-field` | Valor em reais digitado pela pessoa. |
+| `form-number-field` | Número que não é dinheiro: quantidade, idade, peso, porcentagem. |
 | `form-select-field` | Escolha de uma opção em lista fechada e curta. |
 | `form-switch-field` | Ligar ou desligar uma configuração. Aceite de termos é `form-checkbox-field`. |
 | `form-text-field` | Texto digitado em uma linha. Com `mask` do `format-br`: CPF, CNPJ, CEP e telefone. |

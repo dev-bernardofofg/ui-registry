@@ -55,6 +55,57 @@
       }
     },
     {
+      "name": "form-number-field",
+      "type": "registry:component",
+      "title": "Form Number Field",
+      "description": "Campo de número (number input) para React Hook Form: quantidade, idade, peso, estoque, porcentagem. Vírgula decimal, e vazio é null, não 0.",
+      "dependencies": [
+        "react-hook-form@^7.55.0"
+      ],
+      "registryDependencies": [
+        "field",
+        "input",
+        "input-group"
+      ],
+      "files": [
+        {
+          "path": "registry/form-number-field/form-number-field.tsx",
+          "type": "registry:component",
+          "target": "@components/form/form-number-field.tsx"
+        },
+        {
+          "path": "registry/form-number-field/form-number-field.interface.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-number-field.interface.ts"
+        },
+        {
+          "path": "registry/form-number-field/form-number-field.util.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-number-field.util.ts"
+        },
+        {
+          "path": "registry/form-number-field/form-number-field.constant.ts",
+          "type": "registry:component",
+          "target": "@components/form/form-number-field.constant.ts"
+        }
+      ],
+      "docs": "**Uso:** `<FormNumberField control={form.control} name=\"quantity\" label=\"Quantidade\" min={1} />`, importado de `<components>/form/form-number-field`. Porcentagem: `<FormNumberField control={form.control} name=\"discount\" label=\"Desconto\" suffix=\"%\" decimals={2} />`.\n\n**Props:** `control`, `name` e `label` obrigatórias; `decimals` (casas decimais, padrão 0), `min`, `max`, `suffix` (`%`, `kg`, `dias`), `description`, `disabled` e demais props do `Input` opcionais.\n\n**Schema:** requer `npm install zod@^4 @hookform/resolvers`. Obrigatório: `z.number().nullable().pipe(z.number(\"Informe a quantidade\").min(1, \"Informe ao menos 1\"))`, com `null` em `defaultValues`. `z.number()` puro não aceita o `null` inicial, e o `tsc` falha. Opcional: `z.number().nullable()`. Em edição, anote o valor inicial com `z.input<typeof schema>`.\n\n**Porcentagem:** o valor guardado é o número que aparece: `12,5` com `suffix=\"%\"` guarda `12.5`, e não `0.125`. Se a API usa fração, divida por 100 no envio e, na leitura, use `Math.round(value * 10000) / 100` (duas casas): `0.07 * 100` dá `7.000000000000001`.\n\n**Digitação:** com `decimals`, ponto digitado vira vírgula. Sem `decimals`, os dois são recusados: `1,5` tecla a tecla vira `15`, à vista da pessoa. Casa decimal a mais e letra também são recusadas. Colar substitui o campo inteiro, lê `1.234,56` e `1234.56`, e tira `%` e o próprio `suffix`. Em texto colado, `1.234` é mil duzentos e trinta e quatro. Colagem que não cabe no campo (`2 mil`, `10k`, casa a mais, negativo sem `min` negativo) é ignorada. Seta para cima e para baixo soma e subtrai 1. `Ctrl+Z` não desfaz colagem nem seta. O campo não põe ponto de milhar.\n\n**Regras:** `name` só aceita campo `number`, `null` ou `undefined`. `min` e `max` limitam as setas, e só um `min` negativo libera o sinal de menos: eles não barram o que a pessoa digita, então repita o limite no schema. Até 15 dígitos. Valor da API com casas a mais aparece arredondado, mas o formulário guarda o original até a primeira edição. Dinheiro pede `form-currency-field`. CPF, telefone, CEP e código não são número: use `form-text-field`. Label, descrição, erro, ids e atributos `aria-*` já vêm prontos: não repita no projeto.",
+      "categories": [
+        "form"
+      ],
+      "meta": {
+        "version": "0.3.0",
+        "useWhen": "Número que não é dinheiro: quantidade, idade, peso, porcentagem.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4, zod 4 e React Hook Form 7.55 ou superior",
+        "setup": "npm install zod@^4 @hookform/resolvers",
+        "notes": [
+          "Vazio é `null`. Campo obrigatório: `z.number().nullable().pipe(z.number(\"Informe a quantidade\"))`, porque `z.number()` puro não aceita o `null` inicial.",
+          "`min` e `max` não barram o que a pessoa digita: repita o limite no schema.",
+          "Porcentagem guarda o número que aparece (`12,5` é `12.5`). Se a API usa fração, divida por 100 no envio."
+        ]
+      }
+    },
+    {
       "name": "form-select-field",
       "type": "registry:component",
       "title": "Form Select Field",
