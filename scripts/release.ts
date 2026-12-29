@@ -11,7 +11,12 @@ import { findGitErrors } from "./git-check.util.ts";
 import { checkIsolated, checkNext, checkReal } from "./install-check.util.ts";
 import { checkMinimum } from "./install-minimum.util.ts";
 import { checkRecipes } from "./recipe-check.util.ts";
-import { PACKAGE_FILE, README_FILE, TAG_PATTERN } from "./registry.constant.ts";
+import {
+  E2E_LIMIT_MS,
+  PACKAGE_FILE,
+  README_FILE,
+  TAG_PATTERN,
+} from "./registry.constant.ts";
 import type {
   IInstallInput,
   InstallRunner,
@@ -82,7 +87,7 @@ const heavySteps: IReleaseStep[] = [
     // Refaz o build da galeria.
     name: "roteiro de navegador",
     run: async () => {
-      await runCommand("npm run e2e");
+      await runCommand("npm run e2e", { limitMs: E2E_LIMIT_MS });
     },
   },
   { name: "instalação isolada", run: () => runInstall(checkIsolated) },

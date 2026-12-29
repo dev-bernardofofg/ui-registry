@@ -92,6 +92,8 @@ export const TARGET_FILE_TYPES: Record<string, string> = {
 export const NO_ANSWER = "n\n".repeat(512);
 // O comando mais longo, o npm install das receitas, leva menos de 2 minutos.
 export const COMMAND_LIMIT_MS = 600_000;
+// Todos os itens no Chrome: perto de 9 minutos, e mais com a máquina ocupada.
+export const E2E_LIMIT_MS = 1_800_000;
 export const MS_PER_SECOND = 1000;
 export const OUTPUT_EDGE_LENGTH = 1500;
 
