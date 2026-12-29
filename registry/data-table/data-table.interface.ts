@@ -107,5 +107,5 @@ export interface IRetryButtonProps {
 export interface IDataTableMessageProps {
   status: DataTableStatus;
   emptyText: string;
-  onRetry?: () => unknown;
+  onRetry: (() => unknown) | undefined;
 }
