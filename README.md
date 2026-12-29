@@ -196,7 +196,7 @@ Rodar só o `add` com a tag nova não atualiza: ele põe os arquivos novos, mant
    npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/<item>#<tag> dev-bernardofofg/ui-registry/<item>#<tag> --dry-run --yes
    ```
 
-3. Apague os arquivos que saíram com `skip (identical)` e têm a linha `// ui-registry:`. Não apague os `overwrite`, que o projeto alterou, nem os de `ui/`.
+3. Apague os arquivos que saíram com `skip (identical)` e têm a linha `// ui-registry:`. Não apague os `overwrite`, que o projeto alterou, nem os de `ui/`. No Windows, o `--dry-run` lista os caminhos com `\`: no Bash, troque por `/` antes de apagar.
 4. Instale todos com a tag **nova**, pelo comando da regra 2. Os apagados voltam na versão nova. Arquivo que não voltou (`git status`) deixou de existir: não o restaure.
 5. Em cada `overwrite` fora de `ui/`, leve para o arquivo só o que mudou entre as tags e mantenha a linha do projeto. `--diff <caminho>` com a tag antiga mostra o que o projeto mudou; com a nova, isso e o que mudou entre as tags. Sem caminho, o `--diff` pode omitir arquivos. Os de `ui/` são do projeto: deixe como estão.
 6. O `grep` do passo 1 só pode mostrar a tag nova. A exceção é cópia que o projeto fez de um arquivo daqui. Rode o `tsc` do projeto e apague o `itens.txt`.
@@ -204,6 +204,9 @@ Rodar só o `add` com a tag nova não atualiza: ele põe os arquivos novos, mant
 **Vindo da v0.5.0:**
 
 - Nada muda na tela publicada de quem já usa os itens. Em desenvolvimento, o `data-table` e o `data-table-server` passam a lançar erro quando duas colunas têm o mesmo `id`: uma já mostrava o valor da outra. Passe um `id` em cada uma.
+- O `data-table` aceita `meta.csv`, e o `format-br` ganhou `formatDocument`, `formatDateTime` e `formatNumber`.
+- `data-table-columns-br` é novo e precisa do `data-table` da mesma tag. Só ele por cima do antigo não compila: o `tsc` acusa `DataTableCsvRule` e `csv`. Siga os passos acima com todos os itens.
+- Coluna que o projeto formata no `cell` continua valendo. Para gerar o CSV dela com `toCsvColumns`, ponha `meta.csv`.
 
 **Vindo da v0.4.0:**
 
