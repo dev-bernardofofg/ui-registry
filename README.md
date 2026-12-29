@@ -132,7 +132,7 @@ Vai montar uma destas telas inteira? Abra a receita antes de instalar: ela traz 
 
 | Receita | Usar quando | Itens |
 |---|---|---|
-| [Listagem com CRUD](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.5.0/recipes/crud-list.md) | lista paginada pela API, com busca, filtro, ordem, criar, editar e excluir. | `crud-resource`, `data-table-server`, `data-table-toolbar`, `data-table-row-actions`, `form-dialog`, `form-text-field`, `form-select-field`, `status-badge` |
+| [Listagem com CRUD](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.5.0/recipes/crud-list.md) | lista paginada pela API, com busca, filtro, ordem, criar, editar e excluir. | `crud-resource`, `data-table-server`, `data-table-toolbar`, `data-table-columns-br`, `data-table-row-actions`, `form-dialog`, `form-text-field`, `form-select-field`, `status-badge` |
 | [Painel](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.5.0/recipes/dashboard.md) | mostrar números de um período, em cartões, com cada bloco vindo da própria consulta. | `period-filter`, `stat-card`, `format-br` |
 | [Detalhe](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.5.0/recipes/detail.md) | ver um registro inteiro, com ações como excluir, conforme a permissão. | `crud-resource`, `query-state`, `detail-list`, `status-badge`, `permission-gate` |
 | [Login](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.5.0/recipes/login.md) | entrar com e-mail e senha, fechar rotas e voltar à página pedida depois de entrar. | `form-text-field`, `form-password-field`, `form-submit-button`, `form-server-errors`, `session-expired`, `router-guard` |

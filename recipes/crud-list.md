@@ -9,7 +9,7 @@
 ## Instalar
 
 ```bash
-yes n | npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/crud-resource#v0.5.0 dev-bernardofofg/ui-registry/data-table-server#v0.5.0 dev-bernardofofg/ui-registry/data-table-toolbar#v0.5.0 dev-bernardofofg/ui-registry/data-table-row-actions#v0.5.0 dev-bernardofofg/ui-registry/form-dialog#v0.5.0 dev-bernardofofg/ui-registry/form-text-field#v0.5.0 dev-bernardofofg/ui-registry/form-select-field#v0.5.0 dev-bernardofofg/ui-registry/status-badge#v0.5.0 --yes
+yes n | npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/crud-resource#v0.5.0 dev-bernardofofg/ui-registry/data-table-server#v0.5.0 dev-bernardofofg/ui-registry/data-table-toolbar#v0.5.0 dev-bernardofofg/ui-registry/data-table-columns-br#v0.5.0 dev-bernardofofg/ui-registry/data-table-row-actions#v0.5.0 dev-bernardofofg/ui-registry/form-dialog#v0.5.0 dev-bernardofofg/ui-registry/form-text-field#v0.5.0 dev-bernardofofg/ui-registry/form-select-field#v0.5.0 dev-bernardofofg/ui-registry/status-badge#v0.5.0 --yes
 npm install zod@^4 @hookform/resolvers
 ```
 
@@ -150,22 +150,20 @@ export const clients = createResource({
 ```tsx
 // src/features/clients/clients.columns.tsx
 import { createDataTableColumnHelper } from "@/components/data-table/data-table.util";
-import { createStatusBadge } from "@/components/status-badge/status-badge";
+import { statusColumn } from "@/components/data-table-columns-br/data-table-status-column";
 
 import { CLIENT_STATUS_BADGES } from "./clients.constant";
 import type { Client } from "./clients.interface";
 
-const ClientStatusBadge = createStatusBadge(CLIENT_STATUS_BADGES);
 const helper = createDataTableColumnHelper<Client>();
 
 export const CLIENT_COLUMNS = helper.columns([
   helper.accessor("name", { header: "Nome", meta: { pin: "start" } }),
   helper.accessor("email", { header: "E-mail" }),
-  helper.accessor("status", {
-    header: "Situação",
-    enableSorting: false,
-    cell: ({ getValue }) => <ClientStatusBadge status={getValue()} />,
-  }),
+  helper.accessor(
+    "status",
+    statusColumn("Situação", CLIENT_STATUS_BADGES, { enableSorting: false }),
+  ),
 ]);
 ```
 
@@ -431,7 +429,8 @@ export default function Page() {
 - `errorMessage: false` nas três mutations. Sem isso, a falha aparece no dialog e no toast.
 - Não some `invalidates` do `mutation-toast`: o `crud-resource` já busca a lista, e o dialog ficaria preso esperando por ela.
 - Editar abre com `dialog.openLoading(...)` e `clients.read()`, que busca o registro no clique, e nunca com a linha: ela pode ser de antes de uma edição sua ou de outra pessoa. Falha na busca vira toast, e o dialog fecha. Não abra o dialog no `onSuccess`: ele roubaria o foco de quem já digita na busca, e o texto iria para o registro. API sem rota de detalhe: abra com a linha (`dialog.openWith(client)`). O `crud-resource` já põe na linha o que você salvou, e só a edição de outra pessoa pode se perder: diga isso a quem pediu a tela.
-- Campo com máscara, como CNPJ: some `format-br` e `zod-br` ao comando. Campo com `mask={maskCnpj}`, schema do formulário com `cnpj()`, que entrega só os dígitos, e coluna com `formatCnpj(getValue())`. Em `defaultValues`, `{ ...dialog.data, cnpj: formatCnpj(dialog.data.cnpj) }`: sem máscara, redigitar o mesmo número já conta como alteração. Na busca, pontuação de CNPJ não acha dígitos: na chamada `list`, passe `q` por `normalizeDocument` quando `isValidCnpj(q)`.
+- Campo com máscara, como CNPJ: some `format-br` e `zod-br` ao comando. Campo com `mask={maskCnpj}`, schema do formulário com `cnpj()`, que entrega só os dígitos, e coluna com `helper.accessor("cnpj", documentColumn("CNPJ"))`, do `data-table-columns-br`. Em `defaultValues`, `{ ...dialog.data, cnpj: formatCnpj(dialog.data.cnpj) }`: sem máscara, redigitar o mesmo número já conta como alteração. Na busca, pontuação de CNPJ não acha dígitos: na chamada `list`, passe `q` por `normalizeDocument` quando `isValidCnpj(q)`.
+- Exportar CSV: `query.data.items` é só a página. Peça à API a lista inteira do filtro e baixe com `toCsv({ rows, columns: CLIENT_CSV_COLUMNS })`, com `CLIENT_CSV_COLUMNS = toCsvColumns(CLIENT_COLUMNS)` ao lado das colunas, do `data-table-columns-br`. Lista grande demais: a API gera o arquivo, e a tela usa o `download-file`.
 - `sortBy` vem da URL: a API confere contra uma lista de colunas aceitas.
 
 ## Conferir

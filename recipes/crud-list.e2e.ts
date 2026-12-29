@@ -183,6 +183,10 @@ export const scenarios: IRecipeScenario[] = [
     name: "recarregar mantém busca, filtro, ordem e página",
     run: async ({ page }) => {
       const { calls } = await openList(page);
+      await expectEqual(
+        () => findRow(page, "Cliente 02").getByText("Bloqueado").count(),
+        1,
+      );
       await findSearch(page).fill("cliente");
       await expectEqual(async () => readAddress(page), "/clients?q=cliente");
       await page.getByRole("combobox", { name: "Situação" }).click();
