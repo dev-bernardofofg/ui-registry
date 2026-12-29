@@ -10,6 +10,7 @@ import {
 } from "./registry.constant.ts";
 import type { IDemoNeeds } from "./registry.interface.ts";
 import { toImportPath, toPackageSpec } from "./registry.mapper.ts";
+import { findImportedItems } from "./registry-chain.util.ts";
 import { UI_PREFIX } from "./source-check.constant.ts";
 import { readSourceFiles } from "./source-check.util.ts";
 
@@ -59,9 +60,7 @@ export async function readDemoNeeds(
         ),
       )
       .map(toPackageSpec),
-    items: allItems.filter(({ files }) =>
-      files.some(({ target }) => specifiers.includes(toImportPath(target))),
-    ),
+    items: findImportedItems(specifiers, allItems),
   };
 }
 

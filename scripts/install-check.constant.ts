@@ -25,6 +25,8 @@ export const MINIMUM_BASE_VERSIONS: Record<string, string> = {
   typescript: "~5.9.0",
 };
 
+export const TYPE_TESTS_DIRECTORY = "src/type-tests";
+
 // A mais antiga aceita e a do projeto novo: tipo de lib recente quebra só na antiga.
 export const TYPECHECK_LIBS = ["ES2020", "ES2023"];
 export const MAX_INSTALLS = 8;

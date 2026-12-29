@@ -3,8 +3,11 @@ import type { IForbiddenPattern } from "./registry.interface.ts";
 export const ALIAS_PREFIX = "@/";
 export const UI_PREFIX = "@/components/ui/";
 export const RELATIVE_PREFIX = "./";
-// Fora da lista de arquivos do item: demo, teste e roteiro não são instalados.
-export const DEV_FILE_PATTERN = /\.(?:demo(?:\.\w+)?|test|e2e)\.tsx?$/;
+// Fora da lista de arquivos do item: demo, testes e roteiro não são instalados.
+export const DEV_FILE_PATTERN =
+  /\.(?:demo(?:\.\w+)?|test|type-test(?:\.interface)?|e2e)\.tsx?$/;
+// Lido só pelo tsc: aqui, no typecheck, e com as versões mínimas, no install:minimum.
+export const TYPE_TEST_PATTERN = /\.type-test(?:\.interface)?\.ts$/;
 export const PACKAGE_NAME_PATTERN = /^(?:@[^/]+\/)?[^/]+/;
 // Arquivo cuja função pura precisa de teste.
 export const PURE_FILE_PATTERN = /\.(?:util|mapper)\.ts$/;

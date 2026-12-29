@@ -6,6 +6,7 @@ import {
   ROUTER_ITEMS,
   ROUTER_PACKAGE,
 } from "./registry.constant.ts";
+import { toImportPath } from "./registry.mapper.ts";
 
 export function readOwnDependencies(item: IRegistryItem) {
   const names: string[] = [];
@@ -29,6 +30,14 @@ export function toItemChain(item: IRegistryItem, items: IRegistryItem[]) {
   }
   return chain;
 }
+
+export const findImportedItems = (
+  specifiers: string[],
+  items: IRegistryItem[],
+) =>
+  items.filter(({ files }) =>
+    files.some(({ target }) => specifiers.includes(toImportPath(target))),
+  );
 
 const dependsOnRouter = (item: IRegistryItem, items: IRegistryItem[]) =>
   toItemChain(item, items).some(({ dependencies }) =>

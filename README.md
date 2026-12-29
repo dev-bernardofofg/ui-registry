@@ -242,6 +242,7 @@ Um item é uma pasta, `registry/<item>/`. Nada fora dela é editado à mão: `re
 | `<item>.tsx` ou `.ts`, `.interface.ts`, `.constant.ts`, `.util.ts`, `.mapper.ts` | O que é instalado. Só cria os que usa. |
 | `<item>.demo.tsx` e `<item>.demo.<parte>.ts(x)` | Demo da galeria. Exporta `function Demo()`. |
 | `<item>.test.ts` | Vitest das funções puras. Obrigatório em `registry:lib` e quando há `.util.ts` ou `.mapper.ts`. |
+| `<item>.type-test.ts` | Teste de tipos, com `@ts-expect-error`, em função que ninguém chama. Opcional. Lido pelo `typecheck` e, com as versões mínimas, pelo `install:minimum`. As interfaces dele ficam em `<item>.type-test.interface.ts`. |
 | `<item>.e2e.ts` | Roteiro de navegador. Exporta `scenarios`. Obrigatório. |
 
 ### `item.json`
