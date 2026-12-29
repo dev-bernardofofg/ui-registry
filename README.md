@@ -310,7 +310,7 @@ Um arquivo em `recipes/<tela>.md`, que não é instalado, mais `recipes/<tela>.e
 
 Para publicar uma versão nova dos itens:
 
-1. Troque a versão em `package.json` e rode `npm run registry:build`. Ele leva a versão para `registry.json`, para os arquivos e para os endereços deste README.
+1. Troque a versão em `package.json` e rode `npm install --package-lock-only`, que a leva para o `package-lock.json`: confira que só ela mudou nele. Depois, `npm run registry:build` a leva para `registry.json`, para os arquivos e para os endereços deste README.
 2. Faça o commit. O próximo passo recusa mudança sem commit, porque a tag não a levaria.
 3. Rode `npm run release -- vX.Y.Z`, com a tag nova. O script não cria nem envia a tag. Ele valida git, versão, demos, `registry validate`, `tsc`, testes, roteiro de navegador e build, e por último a instalação: isolada (lib ES2020 e ES2023), real por categoria, com as versões mínimas, em Next.js e as receitas de tela. Se tipo ou teste falha, para antes das provas demoradas.
 4. Crie a tag e envie.
