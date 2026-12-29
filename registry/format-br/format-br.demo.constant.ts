@@ -2,7 +2,11 @@ import {
   formatCep,
   formatCnpj,
   formatCpf,
+  formatCurrency,
   formatDate,
+  formatDateTime,
+  formatDocument,
+  formatNumber,
   formatPhone,
   isValidCep,
   isValidCnpj,
@@ -16,17 +20,26 @@ import {
 } from "@/lib/format-br";
 
 import type { IFormatGroup } from "./format-br.demo.interface";
-import { toCurrencyRow, toMaskRow, toTextRows } from "./format-br.demo.mapper";
+import { toMaskRow, toNumberRow, toTextRows } from "./format-br.demo.mapper";
 
 export const FORMAT_GROUPS: IFormatGroup[] = [
   {
     title: "Moeda",
     usage: "formatCurrency",
     rows: [
-      toCurrencyRow("Valor", 1234567.89),
-      toCurrencyRow("Negativo", -12.5),
-      toCurrencyRow("Arredonda", 1.005),
-      toCurrencyRow("Não é número", Number.NaN),
+      toNumberRow("Valor", 1234567.89, formatCurrency),
+      toNumberRow("Negativo", -12.5, formatCurrency),
+      toNumberRow("Arredonda", 1.005, formatCurrency),
+      toNumberRow("Não é número", Number.NaN, formatCurrency),
+    ],
+  },
+  {
+    title: "Número",
+    usage: "formatNumber",
+    rows: [
+      toNumberRow("Milhar", 1234.5, formatNumber),
+      toNumberRow("Até 3 casas", 0.12345, formatNumber),
+      toNumberRow("Zero negativo", -0, formatNumber),
     ],
   },
   {
@@ -40,6 +53,20 @@ export const FORMAT_GROUPS: IFormatGroup[] = [
         "Instante em UTC, dia de São Paulo": "2026-03-10T02:00:00Z",
         "Dia que não existe": "2026-02-30",
         Vazio: "",
+      },
+    }),
+  },
+  {
+    title: "Data e hora",
+    usage: "formatDateTime, isValidDate",
+    rows: toTextRows({
+      format: formatDateTime,
+      validate: isValidDate,
+      valuesByDescription: {
+        "Instante em UTC, relógio de São Paulo": "2026-03-10T02:59:00Z",
+        "Meia-noite": "2026-03-10T00:00:00-03:00",
+        "Data sem hora": "2026-03-10",
+        "Sem fuso": "2026-03-10T10:00:00",
       },
     }),
   },
@@ -70,6 +97,15 @@ export const FORMAT_GROUPS: IFormatGroup[] = [
         Vazio: "",
       },
     }),
+  },
+  {
+    title: "CPF ou CNPJ",
+    usage: "formatDocument",
+    rows: [
+      toMaskRow("CPF", "01234567890", formatDocument),
+      toMaskRow("CNPJ com letras", "12abc34501de35", formatDocument),
+      toMaskRow("Nem um nem outro", "Isento", formatDocument),
+    ],
   },
   {
     title: "Telefone",

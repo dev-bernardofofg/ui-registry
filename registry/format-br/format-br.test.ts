@@ -6,6 +6,9 @@ import {
   formatCpf,
   formatCurrency,
   formatDate,
+  formatDateTime,
+  formatDocument,
+  formatNumber,
   formatPhone,
   isValidCep,
   isValidCnpj,
@@ -120,6 +123,101 @@ describe("formatDate", () => {
   ])("devolve %s sem mudança por não ser data ISO válida", (value) => {
     expect(formatDate(value)).toBe(value);
   });
+});
+
+describe("formatNumber", () => {
+  it.each([
+    [1234567.891, "1.234.567,891"],
+    [1234.5, "1.234,5"],
+    [0, "0"],
+    [-12.5, "-12,5"],
+    [0.1 + 0.2, "0,3"],
+    [1.0005, "1,001"],
+    [-1.0005, "-1,001"],
+  ])("formata %s com milhar e até 3 casas", (value, expected) => {
+    expect(formatNumber(value)).toBe(expected);
+  });
+
+  it.each([-0, -0.0001])("não mostra zero negativo para %s", (value) => {
+    expect(formatNumber(value)).toBe("0");
+  });
+
+  it.each([null, undefined, Number.NaN, Number.NEGATIVE_INFINITY])(
+    "devolve vazio para %s",
+    (value) => {
+      expect(formatNumber(value)).toBe("");
+    },
+  );
+});
+
+describe("formatDateTime", () => {
+  it.each(["America/Los_Angeles", "UTC", "Asia/Tokyo"])(
+    "usa o relógio de São Paulo, sem vírgula, com a máquina em %s",
+    (machineTimeZone) => {
+      vi.stubEnv("TZ", machineTimeZone);
+
+      expect(formatDateTime("2026-03-10T02:59:59.999Z")).toBe(
+        "09/03/2026 23:59",
+      );
+      expect(formatDateTime("2026-03-10T03:00:00Z")).toBe("10/03/2026 00:00");
+      expect(formatDateTime("2026-03-10T23:30:00-03:00")).toBe(
+        "10/03/2026 23:30",
+      );
+      expect(formatDateTime("2026-03-10")).toBe("10/03/2026");
+    },
+  );
+
+  it("aceita outro fuso e Date", () => {
+    const instant = "2026-03-10T03:30:00Z";
+    expect(formatDateTime(instant, "America/Manaus")).toBe("09/03/2026 23:30");
+    expect(formatDateTime(instant, "Asia/Tokyo")).toBe("10/03/2026 12:30");
+    expect(formatDateTime(new Date(instant))).toBe("10/03/2026 00:30");
+  });
+
+  it("dia puro não ganha hora, nem muda com o fuso pedido", () => {
+    expect(formatDateTime("2026-03-10", "Asia/Tokyo")).toBe("10/03/2026");
+    expect(formatDateTime("2026-03-10", "America/Manaus")).toBe("10/03/2026");
+  });
+
+  it.each([null, undefined, "", new Date("inválida")])(
+    "devolve vazio para %s",
+    (value) => {
+      expect(formatDateTime(value)).toBe("");
+    },
+  );
+
+  it.each(["2026-02-30", "2026-03-10T10:00:00", "2026-03-10T25:00:00Z"])(
+    "devolve %s sem mudança por não ser data ISO válida",
+    (value) => {
+      expect(formatDateTime(value)).toBe(value);
+    },
+  );
+});
+
+describe("formatDocument", () => {
+  it.each([
+    ["11144477735", "111.444.777-35"],
+    ["111.444.777-35", "111.444.777-35"],
+    ["CPF: 11144477735", "111.444.777-35"],
+    ["01234567890", "012.345.678-90"],
+    ["12345678000195", "12.345.678/0001-95"],
+    ["12abc34501de35", "12.ABC.345/01DE-35"],
+    // CNPJ que começa por "CPF".
+    ["CPF62110678100", "CP.F62.110/6781-00"],
+  ])("formata %s", (value, expected) => {
+    expect(formatDocument(value)).toBe(expected);
+  });
+
+  it.each([null, undefined, ""])("devolve vazio para %s", (value) => {
+    expect(formatDocument(value)).toBe("");
+  });
+
+  it.each(["1114447773", "111444777351", "Isento"])(
+    "devolve %j sem mudança",
+    (value) => {
+      expect(formatDocument(value)).toBe(value);
+    },
+  );
 });
 
 describe("isValidDate", () => {

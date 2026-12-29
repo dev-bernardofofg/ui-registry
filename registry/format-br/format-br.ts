@@ -33,11 +33,15 @@ import {
   MOBILE_MASK,
   MOBILE_PATTERN,
   NEGATIVE_ZERO_CURRENCY,
+  NEGATIVE_ZERO_NUMBER,
+  NUMBER_FORMATTER,
   PARTIAL_DOCUMENT_PATTERN,
   PHONE_COUNTRY_CODE_PATTERN,
   PHONE_MASK_PATTERN,
   REPEATED_CHARACTER_PATTERN,
+  TIME_FORMATTERS,
   ZERO_CURRENCY,
+  ZERO_NUMBER,
 } from "./format-br.constant";
 
 // ui-registry: format-br v0.5.0
@@ -51,6 +55,20 @@ function readDateFormatter(timeZone: string) {
     timeZone,
   });
   DATE_FORMATTERS.set(timeZone, formatter);
+  return formatter;
+}
+
+function readTimeFormatter(timeZone: string) {
+  const cached = TIME_FORMATTERS.get(timeZone);
+  if (cached) return cached;
+  const formatter = new Intl.DateTimeFormat("pt-BR", {
+    hour: "2-digit",
+    minute: "2-digit",
+    // hour12: false escreveria 24:00 à meia-noite em parte dos navegadores.
+    hourCycle: "h23",
+    timeZone,
+  });
+  TIME_FORMATTERS.set(timeZone, formatter);
   return formatter;
 }
 
@@ -133,6 +151,15 @@ export function formatCurrency(value: number | null | undefined) {
   return formatted;
 }
 
+// Até 3 casas decimais, com ponto de milhar.
+export function formatNumber(value: number | null | undefined) {
+  if (typeof value !== "number" || !Number.isFinite(value)) return "";
+
+  const formatted = NUMBER_FORMATTER.format(value);
+  if (formatted === NEGATIVE_ZERO_NUMBER) return ZERO_NUMBER;
+  return formatted;
+}
+
 export function formatDate(
   value: string | Date | null | undefined,
   timeZone = DEFAULT_TIME_ZONE,
@@ -149,6 +176,20 @@ export function formatDate(
     return formatInTimeZone(Date.parse(value), "UTC");
   }
   return formatInTimeZone(Date.parse(value), timeZone);
+}
+
+export function formatDateTime(
+  value: string | Date | null | undefined,
+  timeZone = DEFAULT_TIME_ZONE,
+) {
+  const date = formatDate(value, timeZone);
+  // Data sem hora fica só com o dia, e texto inválido volta sem mudança.
+  if (!value || !date) return date;
+  if (value instanceof Date) {
+    return `${date} ${readTimeFormatter(timeZone).format(value)}`;
+  }
+  if (ISO_DATE_PATTERN.test(value) || !isValidDate(value)) return date;
+  return `${date} ${readTimeFormatter(timeZone).format(Date.parse(value))}`;
 }
 
 export function isValidDate(value: string) {
@@ -185,6 +226,12 @@ export function isValidCnpj(value: string) {
   if (!CNPJ_PATTERN.test(document)) return false;
   if (REPEATED_CHARACTER_PATTERN.test(document)) return false;
   return hasValidCheckDigits(document, CNPJ_WEIGHT_CYCLE);
+}
+
+export function formatDocument(value: string | null | undefined) {
+  if (!value) return "";
+  if (CPF_PATTERN.test(normalizeDocument(value))) return formatCpf(value);
+  return formatCnpj(value);
 }
 
 export function formatPhone(value: string | null | undefined) {

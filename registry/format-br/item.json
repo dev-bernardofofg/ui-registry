@@ -2,21 +2,21 @@
   "name": "format-br",
   "type": "registry:lib",
   "title": "Format BR",
-  "description": "Formatar, validar, mascarar e limpar dado brasileiro: moeda em real (format currency), data, CPF, CNPJ alfanumérico, CEP e telefone. Funções puras.",
+  "description": "Formatar, validar, mascarar e limpar dado brasileiro: moeda em real (format currency), número, data e hora, CPF, CNPJ alfanumérico, CEP e telefone.",
   "categories": ["format"],
   "files": ["@lib/format-br.ts", "@lib/format-br.constant.ts"],
   "docs": [
     "**Uso:** `import { formatCpf, isValidCpf } from \"<lib>/format-br\"`. `formatCurrency(1234.5)`, `formatDate(\"2026-03-10\")`, `formatCpf(\"11144477735\")`.",
-    "**Funções:** formatar: `formatCurrency(number)`, `formatDate(string | Date, timeZone?)`, `formatCpf`, `formatCnpj`, `formatPhone`, `formatCep`. Validar: `isValidDate`, `isValidCpf`, `isValidCnpj`, `isValidPhone`, `isValidCep`. Mascarar durante a digitação: `maskCpf`, `maskCnpj`, `maskDocument` (CPF ou CNPJ, pelo que já foi digitado), `maskPhone`, `maskCep`. Tirar a máscara: `normalizeDocument`, `normalizePhone`, `normalizeCep`.",
+    "**Funções:** formatar: `formatCurrency(number)`, `formatNumber(number)`, `formatDate(string | Date, timeZone?)`, `formatDateTime(string | Date, timeZone?)`, `formatCpf`, `formatCnpj`, `formatDocument` (CPF ou CNPJ, pelo tamanho), `formatPhone`, `formatCep`. Validar: `isValidDate`, `isValidCpf`, `isValidCnpj`, `isValidPhone`, `isValidCep`. Mascarar durante a digitação: `maskCpf`, `maskCnpj`, `maskDocument` (CPF ou CNPJ, pelo que já foi digitado), `maskPhone`, `maskCep`. Tirar a máscara: `normalizeDocument`, `normalizePhone`, `normalizeCep`.",
     "**Regras:** formatar não valida, e validar não formata. `format*` espera o dado completo. `mask*` aceita dado parcial, para usar a cada tecla no `mask` do `form-text-field`, e não corta caractere a mais. Valor vazio devolve `\"\"`. Texto que não dá para formatar, ou com caractere que o dado não tem, volta sem mudança. A validação confere dígitos e formato: ela não prova que o documento, o telefone ou o CEP existe.",
-    "**Moeda:** `formatCurrency` recebe reais, não centavos, e usa espaço inquebrável (U+00A0) depois de `R$`.",
-    "**Data:** `formatDate` aceita data ISO (`2026-03-10`) ou instante com `Z` ou deslocamento. O fuso padrão é `America/Sao_Paulo`, igual no servidor e no navegador. Instante sem deslocamento é inválido, porque o dia mudaria de máquina para máquina. Data pura que a API manda como meia-noite UTC (`1990-05-20T00:00:00.000Z`) pede `formatDate(value, \"UTC\")`: no fuso padrão, sai o dia anterior, 19/05/1990. Não serve para data com hora.",
+    "**Moeda:** `formatCurrency` recebe reais, não centavos, e usa espaço inquebrável (U+00A0) depois de `R$`. **Número:** `formatNumber(1234.5)` dá `1.234,5`, com até 3 casas decimais.",
+    "**Data:** `formatDate` aceita data ISO (`2026-03-10`) ou instante com `Z` ou deslocamento. O fuso padrão é `America/Sao_Paulo`, igual no servidor e no navegador. Instante sem deslocamento é inválido, porque o dia mudaria de máquina para máquina. Data pura que a API manda como meia-noite UTC (`1990-05-20T00:00:00.000Z`) pede `formatDate(value, \"UTC\")`: no fuso padrão, sai o dia anterior, 19/05/1990. Com hora, `formatDateTime` dá `09/03/2026 23:59`, e data sem hora continua só com o dia.",
     "**CPF e CNPJ:** CNPJ pode ter letras desde 31/07/2026, conforme a [Receita Federal](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/julho/receita-federal-gera-o-primeiro-cnpj-em-formato-alfanumerico): guarde como texto e não filtre só dígitos. `maskDocument` usa o formato de CPF até 11 dígitos. Com letra ou mais dígitos, usa o de CNPJ. Rótulo `CPF` ou `CNPJ` no começo do documento, seguido de espaço ou dois-pontos, é ignorado. Colado sem separador, fica: um CNPJ com letras pode começar por `CPF`.",
     "**Telefone:** número com código de outro país (`+51 987 654 321`) é inválido e volta sem mudança. `(55)` é DDD, a não ser antes de outro DDD entre parênteses: `(55) (81) 98765-4321` vale, e `(55) 81 98765-4321` é inválido, porque pode ser um número do DDD 55 com dígito a mais. Com `maskPhone`, `5581987654321` digitado tecla a tecla, sem `+`, vira `(55) 8198-7654321` e o validador recusa. Colado, ou digitado com `+`, o código do país sai.",
     "**CEP:** guarde como texto, com `normalizeCep`: número perde o zero à esquerda (`01310-100`)."
   ],
   "meta": {
-    "useWhen": "Exibir, validar, mascarar ou limpar moeda, data, CPF, CNPJ, CEP e telefone.",
+    "useWhen": "Exibir, validar, mascarar ou limpar moeda, número, data, hora, CPF, CNPJ, CEP e telefone.",
     "requirements": "components.json na raiz e TypeScript com lib ES2020 ou superior"
   }
 }

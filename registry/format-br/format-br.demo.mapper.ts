@@ -1,5 +1,3 @@
-import { formatCurrency } from "@/lib/format-br";
-
 import type { IFormatRow, ITextRowsInput } from "./format-br.demo.interface";
 
 export const toTextRows = ({
@@ -25,12 +23,13 @@ export const toMaskRow = (
   isValid: null,
 });
 
-export const toCurrencyRow = (
+export const toNumberRow = (
   description: string,
   value: number,
+  format: (value: number) => string,
 ): IFormatRow => ({
   description,
   input: String(value),
-  output: formatCurrency(value),
+  output: format(value),
   isValid: null,
 });

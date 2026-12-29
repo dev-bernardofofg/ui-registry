@@ -1,6 +1,7 @@
 export const DEFAULT_TIME_ZONE = "America/Sao_Paulo";
 // Criar o formatador é caro, e uma tabela chama formatDate em cada linha. Um por fuso.
 export const DATE_FORMATTERS = new Map<string, Intl.DateTimeFormat>();
+export const TIME_FORMATTERS = new Map<string, Intl.DateTimeFormat>();
 
 // ui-registry: format-br v0.5.0
 export const CURRENCY_FORMATTER = new Intl.NumberFormat("pt-BR", {
@@ -10,6 +11,11 @@ export const CURRENCY_FORMATTER = new Intl.NumberFormat("pt-BR", {
 // -0 e -0.001 saem como "-R$ 0,00". signDisplay resolveria, mas exige lib ES2023 no projeto.
 export const NEGATIVE_ZERO_CURRENCY = CURRENCY_FORMATTER.format(-0);
 export const ZERO_CURRENCY = CURRENCY_FORMATTER.format(0);
+export const NUMBER_FORMATTER = new Intl.NumberFormat("pt-BR", {
+  maximumFractionDigits: 3,
+});
+export const NEGATIVE_ZERO_NUMBER = NUMBER_FORMATTER.format(-0);
+export const ZERO_NUMBER = NUMBER_FORMATTER.format(0);
 
 export const ISO_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 // Sem deslocamento, o dia dependeria do fuso da máquina: o padrão exige Z ou ±hh:mm.
