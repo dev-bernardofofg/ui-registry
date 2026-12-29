@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-example v0.5.0
+// ui-registry: form-example v0.6.0
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";

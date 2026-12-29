@@ -14,7 +14,7 @@ import type {
   IBrColumnMeta,
 } from "./data-table-columns-br.interface";
 
-// ui-registry: data-table-columns-br v0.5.0
+// ui-registry: data-table-columns-br v0.6.0
 const isBlank = (value: unknown) =>
   value === null || value === undefined || value === "";
 

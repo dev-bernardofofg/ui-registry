@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: theme-toggle v0.5.0
+// ui-registry: theme-toggle v0.6.0
 import { MoonIcon, SunIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";

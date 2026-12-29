@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-number-field v0.5.0
+// ui-registry: form-number-field v0.6.0
 import {
   type ChangeEvent,
   type ClipboardEvent,

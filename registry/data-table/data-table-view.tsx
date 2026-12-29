@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: data-table v0.5.0
+// ui-registry: data-table v0.6.0
 import { FlexRender, type RowData, useTable } from "@tanstack/react-table";
 import { cn } from "cn";
 import { ArrowDownIcon, ArrowUpDownIcon, ArrowUpIcon } from "lucide-react";

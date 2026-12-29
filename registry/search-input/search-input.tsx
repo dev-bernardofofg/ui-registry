@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: search-input v0.5.0
+// ui-registry: search-input v0.6.0
 import { SearchIcon, XIcon } from "lucide-react";
 import {
   type ChangeEvent,

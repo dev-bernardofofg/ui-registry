@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: pagination-bar v0.5.0
+// ui-registry: pagination-bar v0.6.0
 import {
   ChevronLeftIcon,
   ChevronRightIcon,

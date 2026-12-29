@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: pix-payment v0.5.0
+// ui-registry: pix-payment v0.6.0
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useState } from "react";
 

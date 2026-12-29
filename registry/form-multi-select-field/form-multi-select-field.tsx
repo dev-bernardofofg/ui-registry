@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-multi-select-field v0.5.0
+// ui-registry: form-multi-select-field v0.6.0
 import { cn } from "cn";
 import { CheckIcon, ChevronsUpDownIcon, XIcon } from "lucide-react";
 import { type KeyboardEvent, type MouseEvent, useId, useState } from "react";

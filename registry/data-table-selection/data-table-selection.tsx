@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: data-table-selection v0.5.0
+// ui-registry: data-table-selection v0.6.0
 import type {
   CellContext,
   DisplayColumnDef,

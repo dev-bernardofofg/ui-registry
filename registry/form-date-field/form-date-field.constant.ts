@@ -3,7 +3,7 @@ export const DIGIT_SLOT = "0";
 export const DATE_MASK = "00/00/0000";
 export const NON_DIGIT_PATTERN = /\D/g;
 
-// ui-registry: form-date-field v0.5.0
+// ui-registry: form-date-field v0.6.0
 export const BR_DATE_PATTERN = /^(\d{2})\/(\d{2})\/(\d{4})$/;
 // Começo do texto: o que vem depois, como a hora, fica.
 export const ISO_DATE_START_PATTERN = /^\D*(\d{4})-(\d{2})-(\d{2})(?!\d)/;

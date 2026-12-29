@@ -10,7 +10,7 @@ import type {
   IResourceUpdateInput,
 } from "./crud-resource.interface";
 
-// ui-registry: crud-resource v0.5.0
+// ui-registry: crud-resource v0.6.0
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
 

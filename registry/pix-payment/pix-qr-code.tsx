@@ -1,7 +1,7 @@
 import type { IPixQrCodeProps } from "./pix-payment.interface";
 import { toQrPath } from "./pix-payment.util";
 
-// ui-registry: pix-payment v0.5.0
+// ui-registry: pix-payment v0.6.0
 export function PixQrCode({ code }: IPixQrCodeProps) {
   const qr = toQrPath(code);
   if (!qr) {

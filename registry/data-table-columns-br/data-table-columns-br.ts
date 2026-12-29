@@ -34,7 +34,7 @@ import {
   toTimestamp,
 } from "./data-table-columns-br.util";
 
-// ui-registry: data-table-columns-br v0.5.0
+// ui-registry: data-table-columns-br v0.6.0
 export function currencyColumn(
   header: string,
   options: ICurrencyColumnOptions,

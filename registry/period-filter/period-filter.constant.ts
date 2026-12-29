@@ -10,7 +10,7 @@ import {
   getYesterday,
 } from "./period-filter.util";
 
-// ui-registry: period-filter v0.5.0
+// ui-registry: period-filter v0.6.0
 const WEEK_DAYS = 7;
 const MONTH_DAYS = 30;
 

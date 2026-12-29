@@ -10,7 +10,7 @@ import {
 
 import type { ITextSchemaInput } from "./zod-br.interface";
 
-// ui-registry: zod-br v0.5.0
+// ui-registry: zod-br v0.6.0
 export const CPF_RULE: ITextSchemaInput = {
   requiredMessage: "Informe o CPF",
   invalidMessage: "CPF inválido",

@@ -12,7 +12,7 @@ import type {
 } from "@/components/data-table/data-table.interface";
 import type { CsvValue } from "@/lib/data-table-export-csv.interface";
 
-// ui-registry: data-table-columns-br v0.5.0
+// ui-registry: data-table-columns-br v0.6.0
 export type CurrencyFieldValue = number | null | undefined;
 export type NumberFieldValue = number | null | undefined;
 export type TextFieldValue = string | null | undefined;

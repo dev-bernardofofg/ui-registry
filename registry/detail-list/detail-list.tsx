@@ -4,7 +4,7 @@ import { COLUMN_CLASSES, EMPTY_MARK, EMPTY_TEXT } from "./detail-list.constant";
 import type { IDetailListProps } from "./detail-list.interface";
 import { toDetailContent } from "./detail-list.util";
 
-// ui-registry: detail-list v0.5.0
+// ui-registry: detail-list v0.6.0
 export function DetailList<const TValues extends readonly ReactNode[]>({
   items,
   columns = 2,

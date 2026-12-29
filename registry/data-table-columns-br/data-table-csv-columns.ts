@@ -22,7 +22,7 @@ import type {
 } from "./data-table-columns-br.interface";
 import { toInvalidText } from "./data-table-columns-br.util";
 
-// ui-registry: data-table-columns-br v0.5.0
+// ui-registry: data-table-columns-br v0.6.0
 const createColumnError = (name: string, problem: string) =>
   new Error(`toCsvColumns: a coluna "${name}" ${problem}`);
 

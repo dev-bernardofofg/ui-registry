@@ -4,7 +4,7 @@ import {
   UNAUTHORIZED_STATUS,
 } from "./session-expired.constant";
 
-// ui-registry: session-expired v0.5.0
+// ui-registry: session-expired v0.6.0
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
 

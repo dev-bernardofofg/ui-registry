@@ -5,7 +5,7 @@ O que toda receita de tela supõe pronto. Faça uma vez por projeto. **Arquivo q
 ## Instalar
 
 ```bash
-yes n | npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/query-provider#v0.5.0 dev-bernardofofg/ui-registry/api-client#v0.5.0 dev-bernardofofg/ui-registry/mutation-toast#v0.5.0 dev-bernardofofg/ui-registry/confirm-dialog#v0.5.0 --yes
+yes n | npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/query-provider#v0.6.0 dev-bernardofofg/ui-registry/api-client#v0.6.0 dev-bernardofofg/ui-registry/mutation-toast#v0.6.0 dev-bernardofofg/ui-registry/confirm-dialog#v0.6.0 --yes
 ```
 
 ## Código
@@ -49,7 +49,7 @@ export function AppProviders({ children }: PropsWithChildren) {
 ## TanStack Router
 
 ```bash
-yes n | npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/router-search#v0.5.0 dev-bernardofofg/ui-registry/error-boundary#v0.5.0 --yes
+yes n | npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/router-search#v0.6.0 dev-bernardofofg/ui-registry/error-boundary#v0.6.0 --yes
 ```
 
 As receitas usam rotas em arquivo. O projeto precisa de `@tanstack/react-router` e, em desenvolvimento, de `@tanstack/router-plugin`. No `vite.config.ts`, `tanstackRouter({ target: "react", autoCodeSplitting: true })` vem antes de `react()`. O `src/routeTree.gen.ts` sai no primeiro `vite dev` ou `vite build`: antes disso, o `tsc` acusa a falta dele.
@@ -135,7 +135,7 @@ createRoot(root).render(
 ## Next.js
 
 ```bash
-yes n | npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/url-state#v0.5.0 --yes
+yes n | npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/url-state#v0.6.0 --yes
 ```
 
 ```tsx

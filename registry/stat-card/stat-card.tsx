@@ -19,7 +19,7 @@ import {
 import type { IStatCardProps } from "./stat-card.interface";
 import { isStatNumber, toTrendView } from "./stat-card.util";
 
-// ui-registry: stat-card v0.5.0
+// ui-registry: stat-card v0.6.0
 export function StatCard({
   title,
   value,

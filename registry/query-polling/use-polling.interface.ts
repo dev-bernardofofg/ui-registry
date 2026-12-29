@@ -1,6 +1,6 @@
 import type { QueryKey, UseQueryOptions } from "@tanstack/react-query";
 
-// ui-registry: query-polling v0.5.0
+// ui-registry: query-polling v0.6.0
 export type PollingStatus = "idle" | "polling" | "done" | "error" | "timeout";
 
 export interface IUsePollingOptions<

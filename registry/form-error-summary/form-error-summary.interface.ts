@@ -7,7 +7,7 @@ import type {
 
 import type { FieldPattern } from "@/lib/field-pattern.interface";
 
-// ui-registry: form-error-summary v0.5.0
+// ui-registry: form-error-summary v0.6.0
 // As posições das linhas, a partir de 1, de fora para dentro.
 export type ErrorLabel = string | ((...positions: number[]) => string);
 

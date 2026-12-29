@@ -6,4 +6,4 @@ export interface IDateTimeParts {
   wallTimestamp: number;
 }
 
-// ui-registry: date-br v0.5.0
+// ui-registry: date-br v0.6.0

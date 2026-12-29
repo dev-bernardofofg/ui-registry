@@ -16,7 +16,7 @@ import {
   toErrorMessage,
 } from "./api-client.util";
 
-// ui-registry: api-client v0.5.0
+// ui-registry: api-client v0.6.0
 export class ApiError extends Error {
   readonly status: number;
   readonly body: unknown;

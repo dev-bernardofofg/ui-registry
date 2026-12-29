@@ -4,7 +4,7 @@ import type {
   IToolbarFilter,
 } from "./data-table-toolbar.interface";
 
-// ui-registry: data-table-toolbar v0.5.0
+// ui-registry: data-table-toolbar v0.6.0
 export const toSelectValue = (value: string) => value || ALL_VALUE;
 
 export function fromSelectValue(value: string) {

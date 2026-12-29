@@ -3,7 +3,7 @@ export const DEFAULT_TIME_ZONE = "America/Sao_Paulo";
 export const DATE_FORMATTERS = new Map<string, Intl.DateTimeFormat>();
 export const TIME_FORMATTERS = new Map<string, Intl.DateTimeFormat>();
 
-// ui-registry: format-br v0.5.0
+// ui-registry: format-br v0.6.0
 export const CURRENCY_FORMATTER = new Intl.NumberFormat("pt-BR", {
   style: "currency",
   currency: "BRL",

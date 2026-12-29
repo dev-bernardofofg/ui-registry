@@ -44,7 +44,7 @@ import {
   ZERO_NUMBER,
 } from "./format-br.constant";
 
-// ui-registry: format-br v0.5.0
+// ui-registry: format-br v0.6.0
 function readDateFormatter(timeZone: string) {
   const cached = DATE_FORMATTERS.get(timeZone);
   if (cached) return cached;

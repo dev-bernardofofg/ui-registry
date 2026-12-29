@@ -1,6 +1,6 @@
 import { NEXT_DIGEST_PREFIX } from "./error-boundary.constant";
 
-// ui-registry: error-boundary v0.5.0
+// ui-registry: error-boundary v0.6.0
 // notFound() e redirect() do Next.js lançam um erro que o próprio Next pega mais acima.
 export const isNextControlError = (error: unknown) =>
   typeof error === "object" &&

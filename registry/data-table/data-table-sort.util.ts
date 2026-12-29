@@ -2,7 +2,7 @@ import type { Row, RowData, TableFeatures } from "@tanstack/react-table";
 
 import { TEXT_COLLATOR } from "./data-table-sort.constant";
 
-// ui-registry: data-table v0.5.0
+// ui-registry: data-table v0.6.0
 const isAmount = (value: unknown): value is number | bigint | boolean =>
   ["number", "bigint", "boolean"].includes(typeof value);
 

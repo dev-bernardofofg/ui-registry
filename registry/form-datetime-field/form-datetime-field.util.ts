@@ -14,7 +14,7 @@ import {
 } from "./form-datetime-field.constant";
 import type { InstantValue } from "./form-datetime-field.interface";
 
-// ui-registry: form-datetime-field v0.5.0
+// ui-registry: form-datetime-field v0.6.0
 export function toDateTimeText(value: InstantValue, timeZone: string) {
   if (!value) return "";
   if (!isValidInstant(value)) return value;

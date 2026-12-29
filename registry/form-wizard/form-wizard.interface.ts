@@ -4,7 +4,7 @@ import type { z } from "zod";
 
 import type { FieldPattern } from "@/lib/field-pattern.interface";
 
-// ui-registry: form-wizard v0.5.0
+// ui-registry: form-wizard v0.6.0
 export interface IFormWizardStep<TInput extends FieldValues, TOutput> {
   // Único entre as etapas.
   title: string;

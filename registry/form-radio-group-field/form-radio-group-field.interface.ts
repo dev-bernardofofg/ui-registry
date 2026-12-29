@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Control, FieldPathByValue, FieldValues } from "react-hook-form";
 
-// ui-registry: form-radio-group-field v0.5.0
+// ui-registry: form-radio-group-field v0.6.0
 export type RadioGroupVariant = "list" | "card";
 
 export interface IFormRadioOption {

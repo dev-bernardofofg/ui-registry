@@ -3,7 +3,7 @@ import type { Control, FieldPathByValue, FieldValues } from "react-hook-form";
 
 import type { InputGroupInput } from "@/components/ui/input-group";
 
-// ui-registry: form-date-field v0.5.0
+// ui-registry: form-date-field v0.6.0
 // AAAA-MM-DD, "" ou, enquanto não é uma data que existe, o texto digitado.
 export type DayValue = string | undefined;
 

@@ -11,4 +11,4 @@ export function toUniqueItems<TItem>(
   return [...uniqueItems.values()];
 }
 
-// ui-registry: infinite-list v0.5.0
+// ui-registry: infinite-list v0.6.0

@@ -10,7 +10,7 @@ import {
 
 import { CONTACT_CHANNELS } from "./form-example.constant";
 
-// ui-registry: form-example v0.5.0
+// ui-registry: form-example v0.6.0
 // A saída vai sem máscara para a API. A máscara volta só na exibição, no mapper.
 export const customerSchema = z.object({
   name: z.string().trim().min(1, "Informe o nome"),

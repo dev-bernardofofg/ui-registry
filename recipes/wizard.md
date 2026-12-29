@@ -2,14 +2,14 @@
 
 **Usar quando:** cadastro longo, dividido em etapas, com um envio no fim e aviso ao sair sem salvar.
 
-**Pare antes de instalar se** o projeto usa zod 3 (avise, sem atualizar) ou já tem peça própria que atende: use a dele, conforme a regra 1 do [README](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.5.0/README.md), e aproveite daqui só a ligação.
+**Pare antes de instalar se** o projeto usa zod 3 (avise, sem atualizar) ou já tem peça própria que atende: use a dele, conforme a regra 1 do [README](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.6.0/README.md), e aproveite daqui só a ligação.
 
-**Antes de tudo,** deixe pronta a [raiz do projeto](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.5.0/recipes/project-root.md): consulta, API, avisos e roteador. É a mesma para todas as telas.
+**Antes de tudo,** deixe pronta a [raiz do projeto](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.6.0/recipes/project-root.md): consulta, API, avisos e roteador. É a mesma para todas as telas.
 
 ## Instalar
 
 ```bash
-yes n | npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-wizard#v0.5.0 dev-bernardofofg/ui-registry/form-unsaved-guard#v0.5.0 dev-bernardofofg/ui-registry/form-text-field#v0.5.0 dev-bernardofofg/ui-registry/form-number-field#v0.5.0 --yes
+yes n | npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/form-wizard#v0.6.0 dev-bernardofofg/ui-registry/form-unsaved-guard#v0.6.0 dev-bernardofofg/ui-registry/form-text-field#v0.6.0 dev-bernardofofg/ui-registry/form-number-field#v0.6.0 --yes
 npm install zod@^4 @hookform/resolvers
 ```
 

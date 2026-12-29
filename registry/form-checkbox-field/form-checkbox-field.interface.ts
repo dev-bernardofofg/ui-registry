@@ -3,7 +3,7 @@ import type { Control, FieldPathByValue, FieldValues } from "react-hook-form";
 
 import type { Checkbox } from "@/components/ui/checkbox";
 
-// ui-registry: form-checkbox-field v0.5.0
+// ui-registry: form-checkbox-field v0.6.0
 type CheckboxProps = Omit<
   ComponentProps<typeof Checkbox>,
   | "aria-describedby"

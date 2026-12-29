@@ -11,7 +11,7 @@ import type {
   IPeriodFilterProps,
 } from "@/components/period-filter/period-filter.interface";
 
-// ui-registry: form-date-range-field v0.5.0
+// ui-registry: form-date-range-field v0.6.0
 export type DayRangeValue = IDayRange | undefined;
 
 export interface IFormDateRangeFieldProps<

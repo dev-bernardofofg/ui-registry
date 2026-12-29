@@ -1,6 +1,6 @@
 import type { z } from "zod";
 
-// ui-registry: api-client v0.5.0
+// ui-registry: api-client v0.6.0
 export type SearchParamValue = string | number | boolean | null | undefined;
 
 export type SearchParams = Readonly<

@@ -3,7 +3,7 @@ import type { Control, FieldPathByValue, FieldValues } from "react-hook-form";
 
 import type { InputGroupInput } from "@/components/ui/input-group";
 
-// ui-registry: form-password-field v0.5.0
+// ui-registry: form-password-field v0.6.0
 export type PasswordAutoComplete = "new-password" | "current-password";
 
 export interface IPasswordRule {

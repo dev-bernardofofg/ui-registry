@@ -3,7 +3,7 @@ export interface IZodBrOptions {
   message?: string;
 }
 
-// ui-registry: zod-br v0.5.0
+// ui-registry: zod-br v0.6.0
 export interface ITextSchemaInput {
   requiredMessage: string;
   invalidMessage: string;

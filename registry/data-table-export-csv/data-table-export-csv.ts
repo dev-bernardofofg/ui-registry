@@ -11,7 +11,7 @@ import {
 } from "./data-table-export-csv.constant";
 import type { CsvValue, ICsvInput } from "./data-table-export-csv.interface";
 
-// ui-registry: data-table-export-csv v0.5.0
+// ui-registry: data-table-export-csv v0.6.0
 function neutralizeFormula(text: string) {
   if (!FORMULA_PATTERN.test(text) || SAFE_TEXT_PATTERN.test(text)) {
     return text;

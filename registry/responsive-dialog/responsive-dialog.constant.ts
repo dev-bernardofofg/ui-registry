@@ -1,6 +1,6 @@
 export const CLOSE_TEXT = "Fechar";
 
-// ui-registry: responsive-dialog v0.5.0
+// ui-registry: responsive-dialog v0.6.0
 // Só CSS decide entre painel embaixo (celular) e dialog no centro. Trocar de componente pela largura
 // desmontaria o conteúdo ao girar a tela, e o que foi digitado sumiria.
 export const CONTENT_CLASS =

@@ -9,7 +9,7 @@ export interface IConfirmOptions {
   getErrorMessage?: (error: unknown) => string;
 }
 
-// ui-registry: confirm-dialog v0.5.0
+// ui-registry: confirm-dialog v0.6.0
 export interface IConfirmRequest {
   options: IConfirmOptions;
   resolve: (isConfirmed: boolean) => void;

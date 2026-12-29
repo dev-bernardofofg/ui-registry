@@ -4,4 +4,4 @@ export const SEARCH_DELAY_MS = 300;
 export const GROUP_SELECTOR = '[data-slot="input-group"]';
 export const NO_SENT_TEXTS: string[] = [];
 
-// ui-registry: search-input v0.5.0
+// ui-registry: search-input v0.6.0

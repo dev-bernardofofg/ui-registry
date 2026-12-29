@@ -4,4 +4,4 @@ export const SEARCH_DELAY_MS = 300;
 // Mesma referência entre renderizações: um [] novo pareceria lista nova.
 export const EMPTY_OPTIONS: readonly IFormComboboxOption[] = [];
 
-// ui-registry: form-async-combobox-field v0.5.0
+// ui-registry: form-async-combobox-field v0.6.0

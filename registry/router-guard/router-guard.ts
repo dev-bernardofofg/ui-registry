@@ -8,7 +8,7 @@ import type {
   IReturnPathOptions,
 } from "./router-guard.interface";
 
-// ui-registry: router-guard v0.5.0
+// ui-registry: router-guard v0.6.0
 export function requireAuth({
   isAuthenticated,
   location,

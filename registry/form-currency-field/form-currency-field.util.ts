@@ -18,7 +18,7 @@ import type {
   IInputDetails,
 } from "./form-currency-field.interface";
 
-// ui-registry: form-currency-field v0.5.0
+// ui-registry: form-currency-field v0.6.0
 const toDigits = (text: string) => text.replace(NON_DIGIT_PATTERN, "");
 
 const isTooLong = (digits: string) =>

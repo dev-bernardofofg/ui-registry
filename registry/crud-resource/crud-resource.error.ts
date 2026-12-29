@@ -4,7 +4,7 @@ import {
   NOT_FOUND_STATUS,
 } from "./crud-resource.constant";
 
-// ui-registry: crud-resource v0.5.0
+// ui-registry: crud-resource v0.6.0
 export class ResourceGoneError extends Error {
   readonly status = NOT_FOUND_STATUS;
   // O toApiError, do api-client, lê o texto daqui: o de um Error comum costuma ser técnico.

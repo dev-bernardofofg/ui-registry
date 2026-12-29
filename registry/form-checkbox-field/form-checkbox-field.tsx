@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-checkbox-field v0.5.0
+// ui-registry: form-checkbox-field v0.6.0
 import { useId } from "react";
 import {
   Controller,

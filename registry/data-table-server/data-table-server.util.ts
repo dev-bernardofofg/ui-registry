@@ -8,7 +8,7 @@ import type {
 const toSearchText = (state: IServerTableState) =>
   JSON.stringify({ ...state, page: FIRST_PAGE });
 
-// ui-registry: data-table-server v0.5.0
+// ui-registry: data-table-server v0.6.0
 // Só busca e filtro: página, tamanho e ordem não mudam quantos registros há.
 export const toFilterText = <TState extends IServerTableState>(state: TState) =>
   JSON.stringify({ ...state, page: FIRST_PAGE, pageSize: 0, sort: null });

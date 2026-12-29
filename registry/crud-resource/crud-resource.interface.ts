@@ -1,6 +1,6 @@
 import type { z } from "zod";
 
-// ui-registry: crud-resource v0.5.0
+// ui-registry: crud-resource v0.6.0
 export type ResourceId = string | number;
 
 export interface IResourceSchemas<

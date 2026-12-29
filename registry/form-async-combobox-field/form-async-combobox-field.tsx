@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-async-combobox-field v0.5.0
+// ui-registry: form-async-combobox-field v0.6.0
 import { useQuery } from "@tanstack/react-query";
 import { cn } from "cn";
 import { CheckIcon, ChevronsUpDownIcon } from "lucide-react";

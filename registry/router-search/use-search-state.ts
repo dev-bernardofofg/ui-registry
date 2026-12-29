@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: router-search v0.5.0
+// ui-registry: router-search v0.6.0
 import { useCallback } from "react";
 
 import type {

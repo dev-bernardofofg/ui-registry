@@ -1,6 +1,6 @@
 export const BR_TIME_ZONE = "America/Sao_Paulo";
 
-// ui-registry: date-br v0.5.0
+// ui-registry: date-br v0.6.0
 // Ano abaixo de 1000 é erro de digitação, e o format-br também recusa.
 export const DAY_PATTERN = /^[1-9]\d{3}-\d{2}-\d{2}$/;
 // Sem Z nem ±hh:mm, o navegador leria a hora no fuso da máquina.

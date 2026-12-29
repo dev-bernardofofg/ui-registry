@@ -1,7 +1,7 @@
 // Pede a próxima página um pouco antes de o fim aparecer.
 export const SENTINEL_MARGIN = "200px";
 
-// ui-registry: infinite-list v0.5.0
+// ui-registry: infinite-list v0.6.0
 export const LOAD_MORE_LABEL = "Carregar mais";
 export const LOADING_MORE_LABEL = "Carregando mais";
 export const PAUSED_LABEL =

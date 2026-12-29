@@ -1,6 +1,6 @@
 import type { ErrorInfo, ReactNode } from "react";
 
-// ui-registry: error-boundary v0.5.0
+// ui-registry: error-boundary v0.6.0
 export interface IAppErrorBoundaryProps {
   children: ReactNode;
   // Para o serviço de monitoramento. O erro não aparece na tela.

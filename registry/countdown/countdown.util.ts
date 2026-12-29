@@ -16,7 +16,7 @@ import type {
   ServerClockInput,
 } from "./countdown.interface";
 
-// ui-registry: countdown v0.5.0
+// ui-registry: countdown v0.6.0
 const pad = (value: number) => String(value).padStart(PART_DIGITS, "0");
 
 function toSeconds(remainingMs: number | null) {

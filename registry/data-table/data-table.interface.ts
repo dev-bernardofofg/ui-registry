@@ -9,7 +9,7 @@ import type { IPaginationValue } from "@/components/pagination-bar/pagination-ba
 
 import type { DATA_TABLE_FEATURES } from "./data-table.constant";
 
-// ui-registry: data-table v0.5.0
+// ui-registry: data-table v0.6.0
 export type DataTableFeatures = typeof DATA_TABLE_FEATURES;
 export type DataTableColumns<TData extends RowData> = TableOptions<
   DataTableFeatures,

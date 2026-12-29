@@ -1,7 +1,7 @@
 import type { UseQueryResult } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 
-// ui-registry: query-state v0.5.0
+// ui-registry: query-state v0.6.0
 // Serve para useQuery e useInfiniteQuery.
 export type QueryStateSource<TData> = Pick<
   UseQueryResult<TData, unknown>,

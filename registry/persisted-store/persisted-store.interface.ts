@@ -1,6 +1,6 @@
 import type { z } from "zod";
 
-// ui-registry: persisted-store v0.5.0
+// ui-registry: persisted-store v0.6.0
 export interface IStoredState {
   [field: string]: unknown;
 }
