@@ -40,6 +40,15 @@ function findTextErrors(source: string, text: string, tag: string) {
   return errors;
 }
 
+// Só na publicação: antes dela, a tag do título é a mesma do package.json.
+export function findUpgradeErrors(readme: string, tag: string) {
+  const title = `Vindo da ${tag}`;
+  if (!readme.includes(`${title}:`)) return [];
+  return [
+    `${README_FILE}: "${title}" é a tag nova. O título leva a tag de onde a pessoa vem.`,
+  ];
+}
+
 // Sem nomes, checa todos os itens. O que é gerado é conferido sempre.
 export async function findRegistryErrors(names: string[]) {
   const { sources, registry, version, files, errors } = await buildRegistry();

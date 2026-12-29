@@ -1,13 +1,17 @@
 import { readFile } from "node:fs/promises";
 
 import { SHADCN_CLI } from "../src/constants/registry.constant.ts";
-import { findRegistryErrors, readRegistry } from "./check-registry.util.ts";
+import {
+  findRegistryErrors,
+  findUpgradeErrors,
+  readRegistry,
+} from "./check-registry.util.ts";
 import { runCommand, toShortOutput } from "./command.util.ts";
 import { findGitErrors } from "./git-check.util.ts";
 import { checkIsolated, checkNext, checkReal } from "./install-check.util.ts";
 import { checkMinimum } from "./install-minimum.util.ts";
 import { checkRecipes } from "./recipe-check.util.ts";
-import { PACKAGE_FILE, TAG_PATTERN } from "./registry.constant.ts";
+import { PACKAGE_FILE, README_FILE, TAG_PATTERN } from "./registry.constant.ts";
 import type {
   IInstallInput,
   InstallRunner,
@@ -26,6 +30,7 @@ const { version }: IPackageJson = JSON.parse(
   await readFile(PACKAGE_FILE, "utf8"),
 );
 const errors = await findRegistryErrors([]);
+errors.push(...findUpgradeErrors(await readFile(README_FILE, "utf8"), tag));
 if (tag !== `v${version}`) {
   errors.unshift(
     `a tag pedida é ${tag}, mas o package.json está na versão ${version}.`,
