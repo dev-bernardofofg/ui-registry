@@ -1,16 +1,9 @@
+import { toCsvColumns } from "@/components/data-table-columns-br/data-table-csv-columns";
 import type { ICsvColumn } from "@/lib/data-table-export-csv.interface";
-import { formatDate } from "@/lib/format-br";
 
-import { ORDER_STATUS } from "../data-table/data-table.demo.constant";
-import type { IDemoOrder } from "../data-table/data-table.demo.interface";
+import { ORDER_COLUMNS } from "../data-table/data-table.demo.columns";
 
-export const CSV_COLUMNS: ICsvColumn<IDemoOrder>[] = [
-  { header: "Pedido", getValue: ({ code }) => code },
-  { header: "Cliente", getValue: ({ customer }) => customer },
-  { header: "Situação", getValue: ({ status }) => ORDER_STATUS[status].label },
-  { header: "Data", getValue: ({ createdAt }) => formatDate(createdAt) },
-  { header: "Total", getValue: ({ total }) => total },
-];
+export const CSV_COLUMNS = toCsvColumns(ORDER_COLUMNS);
 
 export const TRICKY_TEXTS = [
   "=1+1",

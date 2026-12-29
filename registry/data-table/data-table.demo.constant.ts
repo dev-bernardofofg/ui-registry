@@ -1,4 +1,3 @@
-import { createStatusBadge } from "@/components/status-badge/status-badge";
 import type { IStatusOption } from "@/components/status-badge/status-badge.interface";
 
 import type { IDemoDelivery } from "./data-table.demo.interface";
@@ -8,7 +7,6 @@ export const ORDER_STATUS = {
   pending: { label: "Pendente", tone: "warning" },
   canceled: { label: "Cancelado", tone: "danger" },
 } satisfies Record<string, IStatusOption>;
-export const OrderStatusBadge = createStatusBadge(ORDER_STATUS);
 
 export const DEMO_ORDER_COUNT = 135;
 export const DEMO_PAGE_SIZE = 10;
