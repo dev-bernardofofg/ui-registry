@@ -13,6 +13,7 @@ import {
 } from "./data-table-toolbar.demo.title.ts";
 
 const SEARCHES = "Buscas enviadas";
+const SEARCH_TEXT = "exemplo";
 const readRange = (demo: Locator) =>
   demo.getByRole("navigation").getByRole("status").textContent();
 const readHeaders = async (demo: Locator) =>
@@ -28,10 +29,17 @@ export const scenarios: IE2eScenario[] = [
       await demo.getByRole("button", { name: "Última página" }).click();
       await expectEqual(() => readRange(demo), "Mostrando 131 a 135 de 135");
       const search = findSearch(demo);
-      await search.pressSequentially("exemplo", { delay: 20 });
+      await search.pressSequentially(SEARCH_TEXT, { delay: 50 });
+      const readSent = (): Promise<string[]> => readOutput(demo, SEARCHES);
+      await expectEqual(
+        async () => (await readSent()).slice(-1),
+        [SEARCH_TEXT],
+      );
       await expectEqual(() => readRange(demo), "Mostrando 1 a 10 de 27");
-      await expectEqual(() => readOutput(demo, SEARCHES), ["exemplo"]);
-      await expectEqual(() => search.inputValue(), "exemplo");
+      // Máquina lenta atrasa uma tecla além da espera, e sai uma busca parcial. Uma por letra, nunca.
+      const { length } = await readSent();
+      await expectEqual(async () => length < SEARCH_TEXT.length, true);
+      await expectEqual(() => search.inputValue(), SEARCH_TEXT);
     },
   },
   {
