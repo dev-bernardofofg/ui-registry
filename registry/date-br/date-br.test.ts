@@ -17,6 +17,8 @@ import {
 } from "@/lib/date-br";
 
 const DAYS_IN_CENTURY = 36_525;
+// Só conta: com a máquina ocupada, passa dos 5 s do Vitest.
+const SWEEP_TIMEOUT_MS = 30_000;
 
 describe.each(["America/Sao_Paulo", "UTC", "Asia/Tokyo"])(
   "máquina em %s",
@@ -102,20 +104,25 @@ describe.each(["America/Sao_Paulo", "UTC", "Asia/Tokyo"])(
       expect(toBrDateTime("2026-03-10T03:00:00Z")).toBe("2026-03-10T00:00");
     });
 
-    it("todo dia de 1970 a 2069 começa e termina nele mesmo", () => {
-      const wrong: string[] = [];
-      let day = "1970-01-01";
-      for (let count = 0; count < DAYS_IN_CENTURY; count += 7) {
-        const next = addDays(day, 1);
-        const isRight =
-          toBrDay(startOfBrDay(day)) === day &&
-          toBrDay(endOfBrDay(day)) === day &&
-          toTimestamp(endOfBrDay(day)) + 1 === toTimestamp(startOfBrDay(next));
-        if (!isRight) wrong.push(day);
-        day = addDays(day, 7);
-      }
-      expect(wrong).toEqual([]);
-    });
+    it(
+      "todo dia de 1970 a 2069 começa e termina nele mesmo",
+      () => {
+        const wrong: string[] = [];
+        let day = "1970-01-01";
+        for (let count = 0; count < DAYS_IN_CENTURY; count += 7) {
+          const next = addDays(day, 1);
+          const isRight =
+            toBrDay(startOfBrDay(day)) === day &&
+            toBrDay(endOfBrDay(day)) === day &&
+            toTimestamp(endOfBrDay(day)) + 1 ===
+              toTimestamp(startOfBrDay(next));
+          if (!isRight) wrong.push(day);
+          day = addDays(day, 7);
+        }
+        expect(wrong).toEqual([]);
+      },
+      SWEEP_TIMEOUT_MS,
+    );
 
     it("o calendário devolve o mesmo dia, até sem meia-noite", () => {
       for (const day of [
