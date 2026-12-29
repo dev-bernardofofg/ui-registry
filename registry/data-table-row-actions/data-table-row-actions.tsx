@@ -28,5 +28,5 @@ export const createActionsColumn = <TData extends RowData>(
   header: () => <span className="sr-only">Ações</span>,
   cell: ActionsCell,
   enableHiding: false,
-  meta: { align: "end", pin: "end", columnOptions: options },
+  meta: { align: "end", pin: "end", columnOptions: options, csv: false },
 });

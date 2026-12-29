@@ -89,5 +89,5 @@ export const createSelectionColumn = <TData extends RowData>(
   header: SelectionHeader,
   cell: SelectionCell,
   enableHiding: false,
-  meta: { columnOptions: options },
+  meta: { columnOptions: options, csv: false },
 });

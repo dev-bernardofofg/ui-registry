@@ -25,6 +25,10 @@ export type DataTableStatus = "rows" | "loading" | "error" | "empty";
 export type SelectedIdsSetter = Dispatch<SetStateAction<string[]>>;
 export type RowMouseEvent = MouseEvent<HTMLTableRowElement>;
 
+// O meta é um tipo só por tabela, sem o tipo de cada coluna: a função anota o próprio parâmetro.
+export type DataTableCsvRule =
+  false | ((value: never) => string | number | boolean | null | undefined);
+
 export interface IDataTableColumnMeta {
   // Número, dinheiro e data: cabeçalho e célula à direita.
   align?: "end";
@@ -32,6 +36,8 @@ export interface IDataTableColumnMeta {
   pin?: "start" | "end";
   // Uso dos itens que criam coluna, como createSelectionColumn.
   columnOptions?: unknown;
+  // O que a coluna leva ao arquivo, lido pelo toCsvColumns, do data-table-columns-br. false: fica fora.
+  csv?: DataTableCsvRule;
 }
 
 export interface INodeEnvironment {
