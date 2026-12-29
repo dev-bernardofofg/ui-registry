@@ -200,6 +200,10 @@ Rodar só o `add` com a tag nova não atualiza: ele põe os arquivos novos, mant
 5. Em cada `overwrite` fora de `ui/`, leve para o arquivo só o que mudou entre as tags e mantenha a linha do projeto. `--diff <caminho>` com a tag antiga mostra o que o projeto mudou; com a nova, isso e o que mudou entre as tags. Sem caminho, o `--diff` pode omitir arquivos. Os de `ui/` são do projeto: deixe como estão.
 6. O `grep` do passo 1 só pode mostrar a tag nova. A exceção é cópia que o projeto fez de um arquivo daqui. Rode o `tsc` do projeto e apague o `itens.txt`.
 
+**Vindo da v0.5.0:**
+
+- Nada muda na tela publicada de quem já usa os itens. Em desenvolvimento, o `data-table` e o `data-table-server` passam a lançar erro quando duas colunas têm o mesmo `id`: uma já mostrava o valor da outra. Passe um `id` em cada uma.
+
 **Vindo da v0.4.0:**
 
 - `setSearch`, do `router-search`, substitui o registro do histórico quando a mudança não traz `page`. Para o Voltar desfazer um filtro, passe `{ replace: false }`.

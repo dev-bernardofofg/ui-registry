@@ -460,6 +460,9 @@
       "@/components/data-table/data-table.mapper": [
         "./registry/data-table/data-table.mapper.ts"
       ],
+      "@/components/data-table/data-table-column-id.util": [
+        "./registry/data-table/data-table-column-id.util.ts"
+      ],
       "@/components/data-table/data-table-sort.constant": [
         "./registry/data-table/data-table-sort.constant.ts"
       ],

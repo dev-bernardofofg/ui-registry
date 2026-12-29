@@ -1,11 +1,19 @@
-import { describe, expect, it } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { DataTableServer } from "@/components/data-table-server/data-table-server";
+import type { IServerTableState } from "@/components/data-table-server/data-table-server.interface";
+
+import { DataTable } from "./data-table";
+import type { DataTableColumns } from "./data-table.interface";
 import {
   toColumnVisibility,
   toTablePagination,
   toTableSorting,
 } from "./data-table.mapper";
 import {
+  createDataTableColumnHelper,
   getTableStatus,
   toAriaSort,
   toNextSort,
@@ -114,5 +122,121 @@ describe("toSkeletonIds", () => {
     expect(toSkeletonIds(3)).toHaveLength(3);
     expect(toSkeletonIds(100)).toHaveLength(10);
     expect(toSkeletonIds(0)).toHaveLength(10);
+  });
+});
+
+describe("id de coluna repetido", () => {
+  const DEAL = { id: "1", buyer: "Ana", seller: "Bia" };
+  const helper = createDataTableColumnHelper<typeof DEAL>();
+  const buyer = helper.accessor((deal: typeof DEAL) => deal.buyer, {
+    header: "Nome",
+  });
+  const seller = helper.accessor((deal: typeof DEAL) => deal.seller, {
+    header: "Nome",
+  });
+  const caption = "Negócios";
+  const getRowId = ({ id }: typeof DEAL) => id;
+  const readCells = (html: string) =>
+    [...html.matchAll(/<td[^>]*>([^<]*)</g)].map(([, text]) => text);
+  const render = (
+    columns: DataTableColumns<typeof DEAL>,
+    data?: (typeof DEAL)[],
+  ) =>
+    readCells(
+      renderToStaticMarkup(
+        createElement(DataTable<typeof DEAL>, {
+          caption,
+          columns,
+          data,
+          getRowId,
+        }),
+      ),
+    );
+  const renderServer = (columns: DataTableColumns<typeof DEAL>) =>
+    readCells(
+      renderToStaticMarkup(
+        createElement(DataTableServer<typeof DEAL, IServerTableState>, {
+          caption,
+          columns,
+          getRowId,
+          rows: [DEAL],
+          rowCount: 1,
+          state: { page: 1, pageSize: 10, sort: null },
+          onStateChange: vi.fn(),
+        }),
+      ),
+    );
+  const REPEATED: [string, DataTableColumns<typeof DEAL>][] = [
+    ["lado a lado", helper.columns([buyer, seller])],
+    [
+      "em grupos diferentes",
+      [
+        helper.group({ header: "Cliente", columns: helper.columns([buyer]) }),
+        helper.group({ header: "Vendedor", columns: helper.columns([seller]) }),
+      ],
+    ],
+    [
+      "grupo depois da coluna: a coluna sairia vazia",
+      helper.columns([
+        buyer,
+        helper.group({
+          header: "Nome",
+          columns: helper.columns([
+            helper.accessor("seller", { header: "Vendedor" }),
+          ]),
+        }),
+      ]),
+    ],
+  ];
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it.each(REPEATED)("acusa em desenvolvimento: %s", (_name, columns) => {
+    vi.stubEnv("NODE_ENV", "development");
+    const message =
+      /^DataTable: o id "Nome" está em mais de uma coluna.*Passe um id/;
+    expect(() => render(columns, [DEAL])).toThrow(message);
+    // Antes de o dado chegar, para aparecer na primeira abertura.
+    expect(() => render(columns)).toThrow(message);
+    expect(() => renderServer(columns)).toThrow(message);
+  });
+
+  it.each(REPEATED)("não derruba a tela publicada: %s", (_name, columns) => {
+    vi.stubEnv("NODE_ENV", "production");
+    expect(render(columns, [DEAL])).toHaveLength(2);
+    expect(renderServer(columns)).toHaveLength(2);
+  });
+
+  it("não acusa o que mostra o valor certo", () => {
+    vi.stubEnv("NODE_ENV", "development");
+    const withId = helper.accessor((deal: typeof DEAL) => deal.seller, {
+      id: "seller",
+      header: "Nome",
+    });
+    expect(render(helper.columns([buyer, withId]), [DEAL])).toEqual([
+      "Ana",
+      "Bia",
+    ]);
+    // Dois grupos de mesmo nome, e grupo com o nome da própria coluna.
+    const groups = [
+      helper.group({ header: "Nome", columns: helper.columns([buyer]) }),
+      helper.group({ header: "Contato", columns: helper.columns([withId]) }),
+    ];
+    expect(render(groups, [DEAL])).toEqual(["Ana", "Bia"]);
+    const sameGroups = [
+      helper.group({
+        header: "Pessoa",
+        columns: helper.columns([helper.accessor("buyer", { header: "Nome" })]),
+      }),
+      helper.group({
+        header: "Pessoa",
+        columns: helper.columns([
+          helper.accessor("seller", { header: "Nome" }),
+        ]),
+      }),
+    ];
+    expect(render(sameGroups, [DEAL])).toEqual(["Ana", "Bia"]);
   });
 });

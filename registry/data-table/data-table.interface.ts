@@ -15,6 +15,8 @@ export type DataTableColumns<TData extends RowData> = TableOptions<
   DataTableFeatures,
   TData
 >["columns"];
+export type DataTableColumn<TData extends RowData> =
+  DataTableColumns<TData>[number];
 export type DataTableColumnHelper<TData extends RowData> = ColumnHelper<
   DataTableFeatures,
   TData
@@ -30,6 +32,14 @@ export interface IDataTableColumnMeta {
   pin?: "start" | "end";
   // Uso dos itens que criam coluna, como createSelectionColumn.
   columnOptions?: unknown;
+}
+
+export interface INodeEnvironment {
+  NODE_ENV?: string;
+}
+
+export interface INodeProcess {
+  env: INodeEnvironment;
 }
 
 export interface IDataTableSort {

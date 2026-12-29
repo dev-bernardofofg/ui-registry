@@ -48,6 +48,7 @@ import {
   toNextSort,
   toSkeletonIds,
 } from "./data-table.util";
+import { checkColumnIdsInDevelopment } from "./data-table-column-id.util";
 import { DataTableSelectionContext } from "./data-table-selection.context";
 
 function RetryButton({ onRetry }: IRetryButtonProps) {
@@ -115,6 +116,8 @@ export function DataTableView<TData extends RowData>({
   isServer = false,
   isStale = false,
 }: IDataTableViewProps<TData>) {
+  checkColumnIdsInDevelopment(columns);
+
   const table = useTable({
     features: DATA_TABLE_FEATURES,
     defaultColumn: DEFAULT_COLUMN,
