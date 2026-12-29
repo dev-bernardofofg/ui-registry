@@ -82,6 +82,7 @@ Galeria: https://ui-registry-ten.vercel.app. O índice tem busca e filtro por ca
 | Item | Usar quando |
 |---|---|
 | `data-table` | Tabela com a lista inteira no navegador. Se a API devolve uma página por vez, `data-table-server`. |
+| `data-table-columns-br` | Tabela com dinheiro, número, data, CPF, CNPJ, telefone ou status. Também gera o CSV da mesma lista. |
 | `data-table-export-csv` | Baixar em CSV, para o Excel em português, uma lista que está no navegador. |
 | `data-table-row-actions` | Editar, excluir ou outra ação em uma linha da tabela, por menu. |
 | `data-table-selection` | Marcar várias linhas da tabela e agir em todas de uma vez. |

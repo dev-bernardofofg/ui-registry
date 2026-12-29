@@ -1995,6 +1995,68 @@
       }
     },
     {
+      "name": "data-table-columns-br",
+      "type": "registry:component",
+      "title": "Data Table Columns BR",
+      "description": "Colunas prontas para a tabela: moeda em reais ou centavos, número, data, data e hora, CPF e CNPJ, telefone e status. A mesma lista gera o CSV.",
+      "dependencies": [
+        "@tanstack/react-table@^9.3.1"
+      ],
+      "registryDependencies": [
+        "dev-bernardofofg/ui-registry/data-table#v0.5.0",
+        "dev-bernardofofg/ui-registry/data-table-export-csv#v0.5.0",
+        "dev-bernardofofg/ui-registry/format-br#v0.5.0",
+        "dev-bernardofofg/ui-registry/status-badge#v0.5.0"
+      ],
+      "files": [
+        {
+          "path": "registry/data-table-columns-br/data-table-columns-br.ts",
+          "type": "registry:component",
+          "target": "@components/data-table-columns-br/data-table-columns-br.ts"
+        },
+        {
+          "path": "registry/data-table-columns-br/data-table-status-column.tsx",
+          "type": "registry:component",
+          "target": "@components/data-table-columns-br/data-table-status-column.tsx"
+        },
+        {
+          "path": "registry/data-table-columns-br/data-table-csv-columns.ts",
+          "type": "registry:component",
+          "target": "@components/data-table-columns-br/data-table-csv-columns.ts"
+        },
+        {
+          "path": "registry/data-table-columns-br/data-table-columns-br.interface.ts",
+          "type": "registry:component",
+          "target": "@components/data-table-columns-br/data-table-columns-br.interface.ts"
+        },
+        {
+          "path": "registry/data-table-columns-br/data-table-columns-br.constant.ts",
+          "type": "registry:component",
+          "target": "@components/data-table-columns-br/data-table-columns-br.constant.ts"
+        },
+        {
+          "path": "registry/data-table-columns-br/data-table-columns-br.util.ts",
+          "type": "registry:component",
+          "target": "@components/data-table-columns-br/data-table-columns-br.util.ts"
+        }
+      ],
+      "docs": "**Uso:** nas colunas do `data-table`, fora do componente. As funções vêm de `<components>/data-table-columns-br/data-table-columns-br`; `statusColumn`, de `data-table-status-column`, e `toCsvColumns`, de `data-table-csv-columns`, na mesma pasta.\n\n```ts\nconst helper = createDataTableColumnHelper<IOrder>();\nexport const ORDER_COLUMNS = helper.columns([\n  helper.accessor(\"code\", { header: \"Pedido\" }),\n  helper.accessor(\"customer.document\", documentColumn(\"CPF ou CNPJ\")),\n  helper.accessor(\"feeCents\", currencyColumn(\"Taxa\", { unit: \"cents\" })),\n  helper.accessor(\"createdAt\", dateTimeColumn(\"Criado em\")),\n  helper.accessor(\"status\", statusColumn(\"Situação\", ORDER_STATUS)),\n  helper.group({\n    id: \"values\",\n    header: \"Valores\",\n    columns: helper.columns([\n      helper.accessor(\n        (order: IOrder) => order.total - order.discount,\n        currencyColumn(\"Líquido\", { id: \"net\", unit: \"reais\" }),\n      ),\n    ]),\n  }),\n]);\nexport const ORDER_CSV_COLUMNS = toCsvColumns(ORDER_COLUMNS);\n```\n\n**Id:** `accessor` por função leva sempre `id`. Sem ele, o id é o texto do cabeçalho, e duas colunas com o mesmo cabeçalho mostram o valor de uma só, mesmo em grupos diferentes. Em desenvolvimento, a tabela lança erro. No build, ela mostra o valor errado sem avisar.\n\n**Funções:** `currencyColumn(header, { unit })`, `numberColumn` (milhar e até 3 casas), `dateColumn`, `dateTimeColumn`, `documentColumn` (CPF ou CNPJ), `phoneColumn` e `statusColumn(header, mapa)`, com o mesmo mapa do `status-badge`. Todas aceitam `id`, `pin` e `enableSorting`. As de data aceitam `timeZone`. `meta` e `cell` ficam fora, porque apagariam a regra do arquivo. O arquivo arredonda como a tela: taxa ou cotação com mais de 3 casas, escreva à mão, como no `data-table`.\n\n**CSV:** no clique, `downloadCsv(\"pedidos\", toCsv({ rows: orders, columns: ORDER_CSV_COLUMNS }))`, do `data-table-export-csv`. Grupo vira `Valores - Líquido`. Ações e seleção já ficam fora. Coluna com `cell` próprio diz o que vai no arquivo: `meta: { csv: (value: string | null) => value }`, ou `csv: false` para ficar fora. A função recebe o valor cru, também `null`, e o `tsc` não confere a anotação.\n\n**Erro do `toCsvColumns`:** ao carregar, em `cell` sem regra, `display` sem `csv: false`, cabeçalho em JSX, `accessor` com segundo parâmetro e id repetido. **Lista, objeto e `Date` sem regra só lançam no clique**, e só se a linha tiver valor: ponha `meta.csv` neles.\n\n**Coluna escondida vai no arquivo**, com CPF e tudo. Para respeitar a tela, no clique: `toCsvColumns(ORDER_COLUMNS, { hiddenColumnIds })`. O id é o da tabela: `customer.document` vira `customer_document`. Id errado é ignorado, e a coluna vai no arquivo.\n\n**Unidade:** `unit` diz o que a API manda, `\"reais\"` ou `\"cents\"`. O `tsc` cobra que ela exista, e não que esteja certa: confira um valor real da API, porque o erro é de 100 vezes. `accessor` que já divide por 100 usa `\"reais\"`.\n\n**Tipos:** o `tsc` recusa campo de outro tipo, e a causa está nas últimas linhas do erro. Sem anotar o parâmetro, `(order: IOrder) =>`, o erro fala em `unknown`. O tipo não separa um texto de outro: `documentColumn` em telefone compila.\n\n**Dado sujo:** vazio sai vazio. Número em texto, `NaN`, data inválida ou sem fuso e CPF ou telefone em número aparecem como `Inválido: 1234.5`, na tela e no arquivo, e ordenam junto dos vazios. Documento e telefone fora do formato voltam como vieram. Status fora do mapa mostra `Status desconhecido` na tela, e o arquivo leva também o código.\n\n**Data:** sem hora (`2026-03-10`), não muda de dia. Data pura que a API manda como meia-noite UTC pede `{ timeZone: \"UTC\" }`: no fuso padrão, sai o dia anterior. A ordem é pelo instante, também com fusos misturados. Data sem hora conta como meia-noite UTC: misturada com instante na mesma coluna, a ordem pode não seguir a tela.\n\n**Regras:** com `data-table-server`, `query.data.items` é só a página: peça à API a lista inteira do filtro para exportar. Lá, quem ordena é a API. `{ ...currencyColumn(...), cell }` muda a tela, e o arquivo segue a regra antiga. No Excel, texto só com dígitos perde o zero à esquerda: código em coluna sem formato, e telefone ou documento que a coluna não reconhece, como `08001234567`. Telefone de outro país (`+51987654321`) vira número. Nesses casos, escreva a coluna à mão, com espaços no `meta.csv`.",
+      "categories": [
+        "table"
+      ],
+      "meta": {
+        "version": "0.5.0",
+        "useWhen": "Tabela com dinheiro, número, data, CPF, CNPJ, telefone ou status. Também gera o CSV da mesma lista.",
+        "requirements": "shadcn com base Radix, React 19, Tailwind v4 e TanStack Table 9",
+        "notes": [
+          "Projeto com `@tanstack/react-table` 8: pare. Use as funções `format*` do `format-br` no `cell`.",
+          "Confira a unidade em um valor real da API antes de escolher `unit`: `\"reais\"` ou `\"cents\"`.",
+          "`accessor` por função: anote o parâmetro, `(order: IOrder) =>`, e passe `id`. Sem `id`, colunas de mesmo cabeçalho mostram o valor de uma só.",
+          "O `data-table` do projeto precisa ser da mesma tag: o de outra não tem `meta.csv`, e o `tsc` falha."
+        ]
+      }
+    },
+    {
       "name": "data-table-export-csv",
       "type": "registry:lib",
       "title": "Data Table Export CSV",

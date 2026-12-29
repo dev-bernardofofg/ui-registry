@@ -472,6 +472,24 @@
       "@/components/data-table/data-table-selection.context": [
         "./registry/data-table/data-table-selection.context.ts"
       ],
+      "@/components/data-table-columns-br/data-table-columns-br": [
+        "./registry/data-table-columns-br/data-table-columns-br.ts"
+      ],
+      "@/components/data-table-columns-br/data-table-status-column": [
+        "./registry/data-table-columns-br/data-table-status-column.tsx"
+      ],
+      "@/components/data-table-columns-br/data-table-csv-columns": [
+        "./registry/data-table-columns-br/data-table-csv-columns.ts"
+      ],
+      "@/components/data-table-columns-br/data-table-columns-br.interface": [
+        "./registry/data-table-columns-br/data-table-columns-br.interface.ts"
+      ],
+      "@/components/data-table-columns-br/data-table-columns-br.constant": [
+        "./registry/data-table-columns-br/data-table-columns-br.constant.ts"
+      ],
+      "@/components/data-table-columns-br/data-table-columns-br.util": [
+        "./registry/data-table-columns-br/data-table-columns-br.util.ts"
+      ],
       "@/lib/data-table-export-csv": [
         "./registry/data-table-export-csv/data-table-export-csv.ts"
       ],
