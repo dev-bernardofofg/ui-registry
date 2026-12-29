@@ -23,6 +23,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   vi.useRealTimers();
+  vi.unstubAllGlobals();
 });
 
 describe("tempo que falta", () => {
@@ -105,6 +106,28 @@ describe("tempo que falta", () => {
     }
     expect(store.readRemaining()).toBe(1200);
   });
+
+  it.each([1.5, 2.5])(
+    "chega a zero quando o prazo vence entre duas leituras, a partir de %s ms",
+    (startMs) => {
+      vi.stubGlobal("document", new EventTarget());
+      vi.stubGlobal("window", new EventTarget());
+      let now = Date.parse(EXPIRES_AT) - startMs;
+      // Cada leitura custa 1 ms, como em máquina ocupada.
+      const readNow = () => (now += 1);
+      const store = createCountdownStore({
+        expiresAt: EXPIRES_AT,
+        clock: { readNow, serverTime: null },
+      });
+      let shown = store.readInitial();
+      const stop = store.subscribe(() => {
+        shown = store.readRemaining();
+      });
+      vi.runAllTimers();
+      stop();
+      expect(shown).toBe(0);
+    },
+  );
 
   it("sem prazo não expira", () => {
     expect(createStore({ expiresAt: null }).readRemaining()).toBeNull();

@@ -98,8 +98,9 @@ export function createCountdownStore({
       let timer: ReturnType<typeof setTimeout> | undefined;
       const tick = () => {
         clearTimeout(timer);
-        notify();
+        // Antes do aviso: se o prazo vencesse entre os dois, a tela pararia em 00:01.
         const remainingMs = readRemainingMs();
+        notify();
         if (remainingMs === null || remainingMs <= 0) return;
         // Acorda na virada do segundo, e não 1000 ms depois: assim nenhum número é pulado.
         timer = setTimeout(tick, remainingMs % SECOND_MS || SECOND_MS);
