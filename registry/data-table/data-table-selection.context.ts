@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: data-table v0.6.0
+// ui-registry: data-table v0.6.1
 import { createContext } from "react";
 
 import type { IDataTableSelection } from "./data-table.interface";

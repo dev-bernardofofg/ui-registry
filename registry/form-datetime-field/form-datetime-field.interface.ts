@@ -2,7 +2,7 @@ import type { FieldPathByValue, FieldValues } from "react-hook-form";
 
 import type { IFormDateFieldProps } from "@/components/form/form-date-field.interface";
 
-// ui-registry: form-datetime-field v0.6.0
+// ui-registry: form-datetime-field v0.6.1
 // Instante ISO em UTC, "" ou, enquanto a data ou a hora não existe, o texto digitado.
 export type InstantValue = string | undefined;
 

@@ -3,7 +3,7 @@ import type { Control, FieldPathByValue, FieldValues } from "react-hook-form";
 
 import type { Input } from "@/components/ui/input";
 
-// ui-registry: form-currency-field v0.6.0
+// ui-registry: form-currency-field v0.6.1
 // Em reais, não em centavos. Campo vazio é null.
 export type CurrencyValue = number | null | undefined;
 

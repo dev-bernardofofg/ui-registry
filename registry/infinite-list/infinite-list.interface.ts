@@ -6,7 +6,7 @@ import type {
   QueryStateSource,
 } from "@/components/query/query-state.interface";
 
-// ui-registry: infinite-list v0.6.0
+// ui-registry: infinite-list v0.6.1
 export type InfiniteListSource<TItem> = QueryStateSource<TItem[]> &
   Pick<
     UseInfiniteQueryResult<TItem[], unknown>,

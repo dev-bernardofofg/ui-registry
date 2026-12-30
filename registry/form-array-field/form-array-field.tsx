@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-array-field v0.6.0
+// ui-registry: form-array-field v0.6.1
 import { PlusIcon, XIcon } from "lucide-react";
 import { type MouseEvent, useEffect, useId, useRef } from "react";
 import {

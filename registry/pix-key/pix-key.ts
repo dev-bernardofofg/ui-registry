@@ -20,7 +20,7 @@ import {
 } from "./pix-key.constant";
 import type { PixKeyType } from "./pix-key.interface";
 
-// ui-registry: pix-key v0.6.0
+// ui-registry: pix-key v0.6.1
 const isMobile = (text: string) =>
   isValidPhone(text) && MOBILE_PATTERN.test(normalizePhone(text));
 

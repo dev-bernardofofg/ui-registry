@@ -2,7 +2,7 @@ import { ArrowDownIcon, ArrowUpIcon, MinusIcon } from "lucide-react";
 
 import type { ITrendView } from "./stat-card.interface";
 
-// ui-registry: stat-card v0.6.0
+// ui-registry: stat-card v0.6.1
 export const EMPTY_MARK = "—";
 export const EMPTY_TEXT = "Sem dado";
 export const LOADING_TEXT = "Carregando";

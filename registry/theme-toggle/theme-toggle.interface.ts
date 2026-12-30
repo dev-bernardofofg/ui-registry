@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 
-// ui-registry: theme-toggle v0.6.0
+// ui-registry: theme-toggle v0.6.1
 export type ThemeOption = "light" | "dark" | "system";
 
 export interface IThemeToggleOption {

@@ -6,7 +6,7 @@ import {
   SERVER_ERROR_STATUS,
 } from "./query-client.constant";
 
-// ui-registry: query-provider v0.6.0
+// ui-registry: query-provider v0.6.1
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
 

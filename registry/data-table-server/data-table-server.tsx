@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: data-table-server v0.6.0
+// ui-registry: data-table-server v0.6.1
 import type { RowData } from "@tanstack/react-table";
 import { useState } from "react";
 

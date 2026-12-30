@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: query-polling v0.6.0
+// ui-registry: query-polling v0.6.1
 import {
   focusManager,
   hashKey,

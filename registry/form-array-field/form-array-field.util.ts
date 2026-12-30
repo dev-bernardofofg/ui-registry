@@ -1,7 +1,7 @@
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
 
-// ui-registry: form-array-field v0.6.0
+// ui-registry: form-array-field v0.6.1
 function readMessage(error: unknown) {
   if (!isRecord(error) || typeof error.message !== "string") return "";
   return error.message;

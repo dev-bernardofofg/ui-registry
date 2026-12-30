@@ -1,6 +1,6 @@
 import type { PixKeyType } from "./pix-key.interface";
 
-// ui-registry: pix-key v0.6.0
+// ui-registry: pix-key v0.6.1
 export const PIX_KEY_LABELS: Record<PixKeyType, string> = {
   cpf: "CPF",
   cnpj: "CNPJ",

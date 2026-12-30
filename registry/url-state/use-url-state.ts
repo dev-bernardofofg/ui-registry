@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: url-state v0.6.0
+// ui-registry: url-state v0.6.1
 import { useCallback, useMemo } from "react";
 import type { z } from "zod";
 

@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-dialog v0.6.0
+// ui-registry: form-dialog v0.6.1
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   type SyntheticEvent,

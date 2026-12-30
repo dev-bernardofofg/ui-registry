@@ -6,7 +6,7 @@ import type {
   INodeProcess,
 } from "./data-table.interface";
 
-// ui-registry: data-table v0.6.0
+// ui-registry: data-table v0.6.1
 // Só o tipo: o projeto pode não ter @types/node. Quem troca process.env.NODE_ENV pelo texto é o bundler.
 declare const process: INodeProcess;
 

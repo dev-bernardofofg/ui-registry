@@ -22,7 +22,7 @@ import {
 } from "./download-file.constant";
 import type { IDownloadedFile } from "./download-file.interface";
 
-// ui-registry: download-file v0.6.0
+// ui-registry: download-file v0.6.1
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
 

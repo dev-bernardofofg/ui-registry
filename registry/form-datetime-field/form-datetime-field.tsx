@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-datetime-field v0.6.0
+// ui-registry: form-datetime-field v0.6.1
 import { useId, useState } from "react";
 import {
   Controller,

@@ -16,7 +16,7 @@ import {
 } from "./date-br.constant";
 import type { IDateTimeParts } from "./date-br.interface";
 
-// ui-registry: date-br v0.6.0
+// ui-registry: date-br v0.6.1
 const pad = (value: number | string, length = PART_DIGITS) =>
   String(value).padStart(length, "0");
 

@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: data-table-toolbar v0.6.0
+// ui-registry: data-table-toolbar v0.6.1
 import { useState } from "react";
 
 import { SearchInput } from "@/components/search-input/search-input";

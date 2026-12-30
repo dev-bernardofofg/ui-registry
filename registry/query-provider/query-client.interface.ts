@@ -1,6 +1,6 @@
 import type { MutationCache, QueryClient } from "@tanstack/react-query";
 
-// ui-registry: query-provider v0.6.0
+// ui-registry: query-provider v0.6.1
 export type QueryErrorSource = "query" | "mutation";
 
 export interface IQueryHandlers {

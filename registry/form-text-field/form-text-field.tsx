@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-text-field v0.6.0
+// ui-registry: form-text-field v0.6.1
 import {
   type ChangeEvent,
   type CompositionEvent,

@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: copy-button v0.6.0
+// ui-registry: copy-button v0.6.1
 import {
   type KeyboardEvent,
   type MouseEvent,

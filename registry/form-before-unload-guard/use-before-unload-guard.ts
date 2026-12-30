@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-before-unload-guard v0.6.0
+// ui-registry: form-before-unload-guard v0.6.1
 import { useEffect } from "react";
 import type { Control, FieldValues } from "react-hook-form";
 

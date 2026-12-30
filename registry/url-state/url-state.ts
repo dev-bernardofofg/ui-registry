@@ -11,7 +11,7 @@ import {
   toTexts,
 } from "./url-state.util";
 
-// ui-registry: url-state v0.6.0
+// ui-registry: url-state v0.6.1
 export function parseSearch<TSchema extends SearchSchema>(
   schema: TSchema,
   params: SearchSource,

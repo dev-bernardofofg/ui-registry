@@ -6,7 +6,7 @@ import {
 } from "./pagination-bar.constant";
 import type { IPageRange, IPaginationTotal } from "./pagination-bar.interface";
 
-// ui-registry: pagination-bar v0.6.0
+// ui-registry: pagination-bar v0.6.1
 export function getLastPage({
   pageSize,
   total,

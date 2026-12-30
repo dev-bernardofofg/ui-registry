@@ -2,14 +2,14 @@
 
 **Usar quando:** mostrar números de um período, em cartões, com cada bloco vindo da própria consulta.
 
-**Pare antes de instalar se** o projeto usa zod 3 (avise, sem atualizar) ou já tem peça própria que atende: use a dele, conforme a regra 1 do [README](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.6.0/README.md), e aproveite daqui só a ligação.
+**Pare antes de instalar se** o projeto usa zod 3 (avise, sem atualizar) ou já tem peça própria que atende: use a dele, conforme a regra 1 do [README](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.6.1/README.md), e aproveite daqui só a ligação.
 
-**Antes de tudo,** deixe pronta a [raiz do projeto](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.6.0/recipes/project-root.md): consulta, API, avisos e roteador. É a mesma para todas as telas.
+**Antes de tudo,** deixe pronta a [raiz do projeto](https://raw.githubusercontent.com/dev-bernardofofg/ui-registry/v0.6.1/recipes/project-root.md): consulta, API, avisos e roteador. É a mesma para todas as telas.
 
 ## Instalar
 
 ```bash
-yes n | npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/period-filter#v0.6.0 dev-bernardofofg/ui-registry/stat-card#v0.6.0 dev-bernardofofg/ui-registry/format-br#v0.6.0 --yes
+yes n | npx shadcn@4.24.1 add dev-bernardofofg/ui-registry/period-filter#v0.6.1 dev-bernardofofg/ui-registry/stat-card#v0.6.1 dev-bernardofofg/ui-registry/format-br#v0.6.1 --yes
 npm install zod@^4
 ```
 

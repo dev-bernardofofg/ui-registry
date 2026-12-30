@@ -12,7 +12,7 @@ import type {
   StatusTone,
 } from "./status-badge.interface";
 
-// ui-registry: status-badge v0.6.0
+// ui-registry: status-badge v0.6.1
 export const UNKNOWN_STATUS: IStatusOption = {
   label: "Status desconhecido",
   tone: "neutral",

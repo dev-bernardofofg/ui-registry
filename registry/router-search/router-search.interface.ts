@@ -7,7 +7,7 @@ import type {
 
 export type { ISetSearchOptions, SetSearch } from "@/lib/url-state.interface";
 
-// ui-registry: router-search v0.6.0
+// ui-registry: router-search v0.6.1
 export type RouteSearchMiddleware = <TSearch extends object>(
   context: Parameters<SearchMiddleware<TSearch>>[0],
 ) => TSearch;

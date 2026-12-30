@@ -1,6 +1,6 @@
 import type { IPermissionGateProps } from "./permission-gate.interface";
 
-// ui-registry: permission-gate v0.6.0
+// ui-registry: permission-gate v0.6.1
 export function PermissionGate({
   access,
   children,

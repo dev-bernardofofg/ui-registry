@@ -2,7 +2,7 @@ import type { IFormSelectOption } from "@/components/form/form-select-field.inte
 
 import type { CustomerFormInput } from "./form-example.interface";
 
-// ui-registry: form-example v0.6.0
+// ui-registry: form-example v0.6.1
 export const CONTACT_CHANNELS = ["call", "message", "email"] as const;
 
 export const CONTACT_CHANNEL_OPTIONS: IFormSelectOption[] = [

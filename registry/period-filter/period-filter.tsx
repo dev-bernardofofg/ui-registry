@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: period-filter v0.6.0
+// ui-registry: period-filter v0.6.1
 import { cn } from "cn";
 import { CalendarIcon } from "lucide-react";
 import { useId, useState } from "react";

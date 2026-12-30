@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-error-summary v0.6.0
+// ui-registry: form-error-summary v0.6.1
 import { cn } from "cn";
 import { useEffect, useId, useRef } from "react";
 import { type FieldValues, useFormState } from "react-hook-form";

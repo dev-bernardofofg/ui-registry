@@ -4,7 +4,7 @@ import type { Control, FieldPathByValue, FieldValues } from "react-hook-form";
 
 import type { IFormComboboxOption } from "@/components/form/form-combobox-field.interface";
 
-// ui-registry: form-async-combobox-field v0.6.0
+// ui-registry: form-async-combobox-field v0.6.1
 export interface IOptionSearch {
   // "" ao abrir: devolva a primeira página.
   search: string;

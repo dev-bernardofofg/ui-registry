@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Control, FieldPathByValue, FieldValues } from "react-hook-form";
 
-// ui-registry: form-otp-field v0.6.0
+// ui-registry: form-otp-field v0.6.1
 export interface IFormOtpFieldProps<
   TFieldValues extends FieldValues,
   TName extends FieldPathByValue<TFieldValues, string | undefined>,

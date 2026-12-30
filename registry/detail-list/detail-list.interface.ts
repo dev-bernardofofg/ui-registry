@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-// ui-registry: detail-list v0.6.0
+// ui-registry: detail-list v0.6.1
 export interface IDetailItem<TValue extends ReactNode = ReactNode> {
   label: string;
   value: TValue;

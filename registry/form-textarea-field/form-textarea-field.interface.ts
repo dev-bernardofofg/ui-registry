@@ -3,7 +3,7 @@ import type { Control, FieldPathByValue, FieldValues } from "react-hook-form";
 
 import type { Textarea } from "@/components/ui/textarea";
 
-// ui-registry: form-textarea-field v0.6.0
+// ui-registry: form-textarea-field v0.6.1
 type TextareaProps = Omit<
   ComponentProps<typeof Textarea>,
   | "aria-describedby"

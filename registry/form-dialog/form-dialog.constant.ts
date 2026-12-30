@@ -1,6 +1,6 @@
 import type { IConfirmOptions } from "@/lib/confirm.interface";
 
-// ui-registry: form-dialog v0.6.0
+// ui-registry: form-dialog v0.6.1
 export const LOADING_TEXT = "Carregando...";
 
 // A ordem do documento é a da tela. O que tem tabIndex -1 não recebe Tab, e também não recebe o foco aqui.

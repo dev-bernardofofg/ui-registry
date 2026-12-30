@@ -1,6 +1,6 @@
 export const DISPOSITION_HEADER = "content-disposition";
 
-// ui-registry: download-file v0.6.0
+// ui-registry: download-file v0.6.1
 // Cada "nome=valor". O valor entre aspas entra inteiro: "; filename*=" dentro dele é só texto.
 export const PARAMETER_PATTERN =
   /(?:^|;)\s*([\w-]+\*?)\s*=\s*("(?:\\.|[^"\\])*"|[^;]*)/g;

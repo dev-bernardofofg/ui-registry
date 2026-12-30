@@ -1,6 +1,6 @@
 import type { QueryClient } from "@tanstack/react-query";
 
-// ui-registry: session-expired v0.6.0
+// ui-registry: session-expired v0.6.1
 export interface IExpiredSession {
   // Caminho deste site, com busca e hash.
   returnTo: string | null;

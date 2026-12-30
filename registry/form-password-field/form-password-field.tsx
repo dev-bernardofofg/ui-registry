@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-password-field v0.6.0
+// ui-registry: form-password-field v0.6.1
 import { cn } from "cn";
 import { CheckIcon, CircleIcon, EyeIcon, EyeOffIcon } from "lucide-react";
 import { useId, useState } from "react";

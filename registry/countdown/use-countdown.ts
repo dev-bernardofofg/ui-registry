@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: countdown v0.6.0
+// ui-registry: countdown v0.6.1
 import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 
 import type { ICountdown, ICountdownInput } from "./countdown.interface";

@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-dialog v0.6.0
+// ui-registry: form-dialog v0.6.1
 import { useEffect } from "react";
 
 import { Spinner } from "@/components/ui/spinner";

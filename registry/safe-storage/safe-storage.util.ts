@@ -4,7 +4,7 @@ import type {
   IStoredEntry,
 } from "./safe-storage.interface";
 
-// ui-registry: safe-storage v0.6.0
+// ui-registry: safe-storage v0.6.1
 function isStoredEntry(data: unknown): data is IStoredEntry {
   return (
     typeof data === "object" &&

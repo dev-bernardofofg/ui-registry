@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { DEFAULT_ERROR_MESSAGE } from "./mutation-toast.constant";
 import type { IMutationToastOptions } from "./mutation-toast.interface";
 
-// ui-registry: mutation-toast v0.6.0
+// ui-registry: mutation-toast v0.6.1
 export function createMutationToast({
   getErrorMessage = () => DEFAULT_ERROR_MESSAGE,
 }: IMutationToastOptions = {}): MutationCache["config"] {

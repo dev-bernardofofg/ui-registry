@@ -1,7 +1,7 @@
 import { UNKNOWN_STATUS } from "./status-badge.constant";
 import type { IStatusOption } from "./status-badge.interface";
 
-// ui-registry: status-badge v0.6.0
+// ui-registry: status-badge v0.6.1
 export function findStatusOption<TStatus extends string>(
   options: Record<TStatus, IStatusOption>,
   status: string | null | undefined,

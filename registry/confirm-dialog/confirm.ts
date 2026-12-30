@@ -11,7 +11,7 @@ import type {
   IConfirmState,
 } from "./confirm.interface";
 
-// ui-registry: confirm-dialog v0.6.0
+// ui-registry: confirm-dialog v0.6.1
 const queue: IConfirmRequest[] = [];
 const listeners = new Set<() => void>();
 let state = CLOSED_STATE;

@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 
 import type { Button } from "@/components/ui/button";
 
-// ui-registry: copy-button v0.6.0
+// ui-registry: copy-button v0.6.1
 export type CopyStatus = "idle" | "copied" | "failed";
 
 // Objeto novo a cada cópia: copiar de novo reinicia o tempo do aviso.

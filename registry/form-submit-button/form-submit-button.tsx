@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-submit-button v0.6.0
+// ui-registry: form-submit-button v0.6.1
 import { cn } from "cn";
 import type { MouseEvent } from "react";
 import { type FieldValues, useFormState } from "react-hook-form";

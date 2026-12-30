@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: infinite-list v0.6.0
+// ui-registry: infinite-list v0.6.1
 import { cn } from "cn";
 import { CircleAlertIcon } from "lucide-react";
 import { type MouseEvent, useEffect, useRef } from "react";

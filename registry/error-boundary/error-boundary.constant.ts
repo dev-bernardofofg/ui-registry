@@ -4,5 +4,5 @@ export const ERROR_DESCRIPTION =
 export const RETRY_TEXT = "Tentar de novo";
 export const RELOAD_TEXT = "Recarregar a página";
 
-// ui-registry: error-boundary v0.6.0
+// ui-registry: error-boundary v0.6.1
 export const NEXT_DIGEST_PREFIX = "NEXT_";

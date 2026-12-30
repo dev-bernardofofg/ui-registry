@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { FALSE_TEXT, TRUE_TEXT } from "./detail-list.constant";
 import type { IDetailItem } from "./detail-list.interface";
 
-// ui-registry: detail-list v0.6.0
+// ui-registry: detail-list v0.6.1
 function isEmpty(value: unknown) {
   if (value === null || value === undefined) return true;
   if (typeof value === "string") return value.trim() === "";

@@ -6,7 +6,7 @@ export interface IRequireAuthInput {
   loginPath: string;
 }
 
-// ui-registry: router-guard v0.6.0
+// ui-registry: router-guard v0.6.1
 export interface IReturnPathOptions {
   loginPath: string;
   fallback?: string;

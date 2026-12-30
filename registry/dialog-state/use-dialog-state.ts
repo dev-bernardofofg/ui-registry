@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: dialog-state v0.6.0
+// ui-registry: dialog-state v0.6.1
 import { useCallback, useMemo, useRef, useState } from "react";
 
 import {

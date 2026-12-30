@@ -9,7 +9,7 @@ import type { DataTableFeatures } from "@/components/data-table/data-table.inter
 import type { IActionsColumnOptions } from "./data-table-row-actions.interface";
 import { RowActionsMenu } from "./row-actions-menu";
 
-// ui-registry: data-table-row-actions v0.6.0
+// ui-registry: data-table-row-actions v0.6.1
 function ActionsCell<TData extends RowData>({
   row,
   column,

@@ -11,4 +11,4 @@ export const FIELD_NAME_KEYS = ["path", "field", "property", "loc"];
 export const GONE_ERROR_NAME = "ResourceGoneError";
 export const GONE_MESSAGE = "Este registro não existe mais.";
 
-// ui-registry: crud-resource v0.6.0
+// ui-registry: crud-resource v0.6.1

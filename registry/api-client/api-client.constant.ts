@@ -3,7 +3,7 @@ export const API_ERROR_NAME = "ApiError";
 export const NO_RESPONSE_STATUS = 0;
 export const SERVER_ERROR_STATUS = 500;
 
-// ui-registry: api-client v0.6.0
+// ui-registry: api-client v0.6.1
 export const ABORT_ERROR_NAMES: readonly unknown[] = [
   "AbortError",
   // axios

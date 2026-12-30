@@ -1,6 +1,6 @@
 import type { ThemeMode } from "./theme-mode.interface";
 
-// ui-registry: theme-toggle v0.6.0
+// ui-registry: theme-toggle v0.6.1
 // A mesma chave e os mesmos valores do next-themes: trocar um pelo outro mantém a escolha da pessoa.
 export const THEME_KEY = "theme";
 export const DARK_QUERY = "(prefers-color-scheme: dark)";

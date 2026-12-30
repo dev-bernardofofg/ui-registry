@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-query-sync v0.6.0
+// ui-registry: form-query-sync v0.6.1
 import { useEffect, useRef } from "react";
 import {
   type FieldPath,

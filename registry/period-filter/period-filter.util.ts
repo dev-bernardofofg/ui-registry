@@ -3,7 +3,7 @@ import { formatDate } from "@/lib/format-br";
 
 import type { IDayRange, IPeriodLimits } from "./period-filter.interface";
 
-// ui-registry: period-filter v0.6.0
+// ui-registry: period-filter v0.6.1
 const toFirstDay = (day: string) => day.replace(/\d{2}$/, "01");
 
 // Conta hoje: 7 dias é de hoje até 6 dias atrás. Recuar 7 daria 8 datas.

@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-combobox-field v0.6.0
+// ui-registry: form-combobox-field v0.6.1
 import { cn } from "cn";
 import { CheckIcon, ChevronsUpDownIcon } from "lucide-react";
 import { type KeyboardEvent, useId, useState } from "react";

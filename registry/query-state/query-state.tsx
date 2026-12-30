@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: query-state v0.6.0
+// ui-registry: query-state v0.6.1
 import { cn } from "cn";
 import { CircleAlertIcon, WifiOffIcon } from "lucide-react";
 import { useRef, useState } from "react";

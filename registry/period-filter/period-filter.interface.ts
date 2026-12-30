@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 
 import type { Button } from "@/components/ui/button";
 
-// ui-registry: period-filter v0.6.0
+// ui-registry: period-filter v0.6.1
 // AAAA-MM-DD, com os dois dias dentro do período. Vazio: os dois são "".
 export interface IDayRange {
   from: string;

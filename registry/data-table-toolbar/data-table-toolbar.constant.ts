@@ -1,6 +1,6 @@
 import type { IToolbarFilter } from "./data-table-toolbar.interface";
 
-// ui-registry: data-table-toolbar v0.6.0
+// ui-registry: data-table-toolbar v0.6.1
 // O Radix Select não aceita item com valor vazio.
 export const ALL_VALUE = "__all__";
 export const ALL_TEXT = "todos";

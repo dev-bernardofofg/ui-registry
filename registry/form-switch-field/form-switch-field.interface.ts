@@ -3,7 +3,7 @@ import type { Control, FieldPathByValue, FieldValues } from "react-hook-form";
 
 import type { Switch } from "@/components/ui/switch";
 
-// ui-registry: form-switch-field v0.6.0
+// ui-registry: form-switch-field v0.6.1
 type SwitchProps = Omit<
   ComponentProps<typeof Switch>,
   | "aria-describedby"

@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: form-switch-field v0.6.0
+// ui-registry: form-switch-field v0.6.1
 import { useId } from "react";
 import {
   Controller,

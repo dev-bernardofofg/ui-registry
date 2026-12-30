@@ -5,7 +5,7 @@ import type {
   IFileMessagesInput,
 } from "./form-file-field.interface";
 
-// ui-registry: form-file-field v0.6.0
+// ui-registry: form-file-field v0.6.1
 // File não tem id. Serve de key e para não juntar o mesmo arquivo duas vezes.
 export const toFileKey = ({ name, size, lastModified, type }: File) =>
   [name, size, lastModified, type].join("|");

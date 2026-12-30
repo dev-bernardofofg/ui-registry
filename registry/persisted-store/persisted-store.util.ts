@@ -1,7 +1,7 @@
 import type { IStateFormat, IStoredState } from "./persisted-store.interface";
 import { storedStateSchema } from "./persisted-store.schema";
 
-// ui-registry: persisted-store v0.6.0
+// ui-registry: persisted-store v0.6.1
 export const keepStored = (value: unknown) => value;
 
 // Campo por campo: campo novo ou inválido fica com o padrão, e os outros continuam como a pessoa deixou.

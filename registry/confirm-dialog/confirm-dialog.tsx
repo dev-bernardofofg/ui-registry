@@ -1,6 +1,6 @@
 "use client";
 
-// ui-registry: confirm-dialog v0.6.0
+// ui-registry: confirm-dialog v0.6.1
 import { useState, useSyncExternalStore } from "react";
 
 import {
