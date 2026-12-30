@@ -158,11 +158,13 @@ Tela com zod 3, TanStack Table 8 ou peças próprias do projeto: pare ou use as 
 4. Confira se os arquivos existem: a página do item lista cada um. Não confie no código de saída. Confira também a linha `// ui-registry: <item> v<versão>` em cada um: outra versão significa que o projeto já tinha o arquivo e o `yes n |` manteve o antigo (veja a regra 6). Depois rode o `tsc` do projeto.
 5. Nunca use `--overwrite`: ele apaga as alterações locais do projeto.
 6. Antes de aplicar mudança de uma tag nova, veja a diferença arquivo por arquivo com `--diff <caminho>` e aplique à mão. O passo a passo está em [Atualizar](#atualizar).
-7. Antes de usar um item, leia o `docs` dele: props, schema, regras e limites. Ele aparece no fim da instalação, na página do item e em:
+7. Antes de usar um item, leia o `docs` dele: props, schema, regras e limites. Ele aparece no fim da instalação, na página do item e neste comando, que aceita vários itens e serve antes de instalar:
 
    ```bash
-   npx shadcn@4.24.1 view dev-bernardofofg/ui-registry/form-text-field#v0.6.0
+   npx shadcn@4.24.1 view dev-bernardofofg/ui-registry/form-text-field#v0.6.0 | node -p 'JSON.parse(require("fs").readFileSync(0)).map((item) => item.docs).join("\n\n")'
    ```
+
+   Sem o `node` no fim, o `view` traz antes o código de todos os arquivos, e a saída longa pode ser cortada.
 
 8. Não edite este registry a partir de outro projeto. O que não existe aqui, escreva no próprio projeto. Campo de formulário: `Controller` + `Field`, conforme https://ui.shadcn.com/docs/forms/react-hook-form.
 
