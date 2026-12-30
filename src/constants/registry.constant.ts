@@ -1,5 +1,7 @@
 export const REGISTRY_SOURCE = "dev-bernardofofg/ui-registry";
 export const SHADCN_CLI = "shadcn@4.24.1";
+// O view traz o código antes do docs, e a saída longa chega cortada ao agente.
+export const DOCS_FILTER = `node -p 'JSON.parse(require("fs").readFileSync(0)).map((item) => item.docs).join("\\n\\n")'`;
 // Fixo de propósito: o texto copiado de localhost ou de um preview também leva a este endereço.
 export const GALLERY_URL = "https://ui-registry-ten.vercel.app";
 export const INDEX_PATH = "/";

@@ -1,5 +1,6 @@
 import {
   CATEGORY_LABELS,
+  DOCS_FILTER,
   GALLERY_URL,
   REGISTRY_SOURCE,
   SHADCN_CLI,
@@ -73,7 +74,7 @@ function toAgentInstruction(chain: IGalleryItemInput["chain"]) {
   const check = [
     "Confira se o item serve:",
     item.description,
-    `Props e regras de uso: npx ${SHADCN_CLI} view ${toItemReference(item)}`,
+    `Props e regras de uso, no Bash: npx ${SHADCN_CLI} view ${toItemReference(item)} | ${DOCS_FILTER}`,
     `Requisitos: ${requirements}.`,
     "Se o projeto não atende a um requisito, pare e avise, sem mudar nada.",
   ];
