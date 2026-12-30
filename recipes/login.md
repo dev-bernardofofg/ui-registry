@@ -15,7 +15,7 @@ npm install zod@^4 @hookform/resolvers
 
 ## Código
 
-Troque o `app-providers.tsx` da raiz por este, que trata o 401 de uma tela aberta. Se o seu já mudou, some só `onError` e `getErrorMessage`.
+Troque o `app-providers.tsx` da raiz por este, que trata o 401 de uma tela aberta. Se o seu já mudou, como com o `theme` do `<Toaster />`, some só `onError` e `getErrorMessage`.
 
 ```tsx
 // src/components/app-providers.tsx
