@@ -3,7 +3,7 @@ import { createFormControl, get } from "react-hook-form";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
-import { ApiError } from "@/lib/api-client.error";
+import { ApiError, toApiError } from "@/lib/api-client.error";
 import { applyServerErrors } from "@/lib/form-server-errors";
 import { joinMessages, sortServerErrors } from "@/lib/form-server-errors.util";
 
@@ -16,6 +16,15 @@ const FIELDS = ["name", "email", "items", "items.*.name"] as const;
 
 const toError = (fieldErrors?: Record<string, string>) =>
   new ApiError({ status: 422, message: "Confira os dados.", fieldErrors });
+
+// O exemplo do docs, igual: se ele mudar aqui, mude lá.
+function toFormError(error: unknown) {
+  const apiError = toApiError(error);
+  if (!apiError.fieldErrors) return error;
+  const { monthlyFeeCents, ...fieldErrors } = apiError.fieldErrors;
+  if (monthlyFeeCents) fieldErrors.monthlyFee = monthlyFeeCents;
+  return new ApiError({ ...apiError, message: apiError.message, fieldErrors });
+}
 
 function createForm() {
   const form = createFormControl({
@@ -113,6 +122,28 @@ describe("applyServerErrors", () => {
       fallback,
     });
     expect(readMessage("root")).toBe(fallback);
+  });
+
+  it("exemplo do docs troca o nome do campo e mantém o resto", () => {
+    const error = toError({ monthlyFeeCents: "Acima do limite", name: "Curto" });
+    expect(toFormError(error)).toMatchObject({
+      status: 422,
+      message: "Confira os dados.",
+      fieldErrors: { monthlyFee: "Acima do limite", name: "Curto" },
+    });
+    const axiosError = {
+      isAxiosError: true,
+      response: { status: 422, data: { errors: { monthlyFeeCents: ["Alto"] } } },
+    };
+    expect(toFormError(axiosError)).toMatchObject({
+      fieldErrors: { monthlyFee: "Alto" },
+    });
+    const aborted = new DOMException("", "AbortError");
+    expect(toFormError(aborted)).toBe(aborted);
+    const redirect = Object.assign(new Error("NEXT_REDIRECT"), {
+      digest: "NEXT_REDIRECT;replace;/login;307;",
+    });
+    expect(toFormError(redirect)).toBe(redirect);
   });
 
   it("cancelamento não é falha", () => {
